@@ -2,10 +2,16 @@
 
 **Starling** ajoute une économie, des pass de saison, des familiers, un arbre de fabrication et des événements à Minecraft Java. Cette version se joue uniquement en solo. La progression, les achats et les récompenses restent dans la sauvegarde locale.
 
+## Télécharger Starling 0.23.0 en préversion
+
+**[Télécharger le mod au format JAR](https://github.com/Dylan59991/Mod-Starling/releases/download/v0.23.0-pre.1/starling-1.20.1-0.23.0.jar)** · [ZIP avec notice en français](https://github.com/Dylan59991/Mod-Starling/releases/download/v0.23.0-pre.1/Starling-0.23.0-Forge-1.20.1.zip) · [Page de téléchargement](https://github.com/Dylan59991/Mod-Starling/releases/tag/v0.23.0-pre.1)
+
+Choisir un seul format. Avec le ZIP, extraire le JAR avant installation. Déposer uniquement le fichier `.jar` intact dans le dossier `mods` du profil **Minecraft Java 1.20.1 avec Forge 47.3.0**. Le bouton GitHub **Code → Download ZIP** télécharge les sources du projet.
+
 | Référence | Valeur |
 |---|---|
 | Code de référence | [Dylan59991/Mod-Starling, branche main](https://github.com/Dylan59991/Mod-Starling/tree/main) |
-| État importé | 0.23.0 en développement, après la distribution 0.22.0 |
+| Version à télécharger | 0.23.0 en préversion solo |
 | Environnement | Minecraft Java 1.20.1, Forge 47.3.0, JDK 17 |
 | Compilation | Gradle 8.8 et ForgeGradle 6.0.36 |
 | Identifiant | `starling` |
