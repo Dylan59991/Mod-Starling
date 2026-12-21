@@ -3,6 +3,7 @@
 ## 0.23.0 — Préversion solo 1
 
 - Distribution du JAR Forge et du ZIP avec notice française depuis [GitHub](https://github.com/Dylan59991/Mod-Starling/releases/tag/v0.23.0-pre.1). Le contenu de jeu reste celui de la compilation solo vérifiée.
+- Liens de téléchargement directs dans le README et la fiche de préversion. Les fichiers vérifiés sont conservés sous l’étiquette `fichiers-0.23.0-pre.1`, séparément des sources.
 - Mise à jour des [consignes de développement](AGENTS.md) pour préserver les interfaces, fusionner les travaux validés dans `main` et présenter dans le chat les captures en jeu et 50 propositions mêlant nouveautés et améliorations.
 
 ## 0.23.0 en développement — Solo et récompenses

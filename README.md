@@ -4,7 +4,7 @@
 
 ## Télécharger Starling 0.23.0 en préversion
 
-**[Télécharger le mod au format JAR](https://github.com/Dylan59991/Mod-Starling/releases/download/v0.23.0-pre.1/starling-1.20.1-0.23.0.jar)** · [ZIP avec notice en français](https://github.com/Dylan59991/Mod-Starling/releases/download/v0.23.0-pre.1/Starling-0.23.0-Forge-1.20.1.zip) · [Page de téléchargement](https://github.com/Dylan59991/Mod-Starling/releases/tag/v0.23.0-pre.1)
+**[Télécharger le mod au format JAR](https://raw.githubusercontent.com/Dylan59991/Mod-Starling/refs/tags/fichiers-0.23.0-pre.1/starling-1.20.1-0.23.0.jar)** · [ZIP avec notice en français](https://raw.githubusercontent.com/Dylan59991/Mod-Starling/refs/tags/fichiers-0.23.0-pre.1/Starling-0.23.0-Forge-1.20.1.zip) · [Page de téléchargement](https://github.com/Dylan59991/Mod-Starling/releases/tag/v0.23.0-pre.1)
 
 Choisir un seul format. Avec le ZIP, extraire le JAR avant installation. Déposer uniquement le fichier `.jar` intact dans le dossier `mods` du profil **Minecraft Java 1.20.1 avec Forge 47.3.0**. Le bouton GitHub **Code → Download ZIP** télécharge les sources du projet.
 
