@@ -1,5 +1,9 @@
 # Historique de Starling
 
+## Consignes de développement
+
+- Chaque livraison de développement inclut désormais 50 idées au lieu de 20, sauf consigne contraire. Voir [les 50 propositions pour Starling](50-idees-023.md).
+
 ## Sauvegarde initiale sur GitHub
 
 - Import de l’état de travail 0.23.0 avec sources Java, ressources, modèles, données, paramètres par défaut, projet Gradle, guides, outils historiques et scénario de vérification.
