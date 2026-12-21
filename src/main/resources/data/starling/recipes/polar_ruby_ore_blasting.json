@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "starling:polar_ruby_ore"
+  },
+  "result": "starling:polar_ingot",
+  "experience": 1,
+  "cookingtime": 100
+}

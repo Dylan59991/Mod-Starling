@@ -1,0 +1,32 @@
+STARLING 0.14.0 • Minecraft Java 1.20.1 • Forge 47.3.0 • Java 17
+
+Installation
+Fais une copie de ton monde. Ferme Minecraft et remplace l’ancien JAR dans mods sur le serveur et chaque client. La version 0.14.0 est requise des deux côtés. L’inventaire et les données de collection restent dans le monde, fichier data/starling_pets.dat. Conserve une sauvegarde avant toute rétrogradation.
+
+Accessoires
+Dans /familiers, choisis Accessoires en haut, puis le compagnon à gauche. Survole une icône pour lire le prix et le bonus. Clique sur un cadenas pour ouvrir la confirmation d’achat. L’achat en cristaux est permanent pour ce familier. Les missions et les œufs rapportent des cristaux.
+Clique sur les objets débloqués pour les essayer ou les retirer. Survole le modèle pour le faire pivoter. Un seul objet se porte dans chaque catégorie. Utilise Appliquer pour enregistrer tes choix. Retirer tout et Apparence aléatoire modifient seulement l’essayage jusqu’à validation. Les bonus s’appliquent en équipe. Les accessoires sont visibles sur les compagnons qui te suivent.
+Les équipements précédents deviennent le collier étoilé, la cape royale et l’auréole. Les trois conservent leurs bonus de vitesse, protection et chance. Lors d’une fusion, les types achetés sur les trois exemplaires restent débloqués sur le résultat.
+
+Catalogue • coût en cristaux • bonus
+Couronne royale • Tête • 25 • Combat +5 points
+Lunettes arcanes • Spécial • 15 • Mineur +5 points
+Haut-de-forme • Tête • 12 • Expérience +5 points
+Capuche mystique • Tenue • 15 • Protection +5 points
+Ailes angéliques • Dos • 25 • Vitesse +5 points
+Écharpe écarlate • Cou • 10 • Régénération +5 points
+Nœud à grelot • Cou • 12 • Agriculture +5 points
+Collier étoilé • Cou • 10 • Vitesse +5 points
+Lunettes solaires • Spécial • 10 • Fortune +5 points
+Couronne fleurie • Tête • 12 • Régénération +5 points
+Casque musical • Spécial • 15 • Expérience +5 points
+Sac d’aventure • Dos • 10 • Collecteur +5 points
+Auréole • Spécial • 20 • Chance +5 points
+Ailes nocturnes • Dos • 20 • Combat +5 points
+Cape royale • Tenue • 10 • Protection +5 points
+Bonnet de givre • Tête • 10 • Protection +5 points
+
+Incubateur
+Sélectionne un œuf dans Mes œufs ou dans la colonne de droite. Clique sur une des quatre cuves, choisis 1, 3 ou 10 œufs du même type puis Incuber. Chaque cuve traite un œuf par minute et les quatre fonctionnent en parallèle. Le stock est débité au lancement. Les taux s’adaptent à l’œuf sélectionné. Les gains sont automatiquement ajoutés à la collection et à l’historique.
+Sur une cuve occupée, Éclore le prochain termine un œuf sans coût supplémentaire. Sur une cuve libre, Éclosion instantanée ouvre le lot directement depuis l’inventaire. Le temps hors ligne compte et la file de la version 0.13.0 reprend en cuve 1. Si la collection est pleine, fais de la place. L’incubation reprendra sans perdre d’œuf.
+Expéditions dispose de son propre onglet. Les missions et les autres menus sont accessibles via Mes familiers.

@@ -1,0 +1,119 @@
+Loup lunaire|wolf|3|5|d0dcff|ffffff|6fa4ff
+Phénix solaire|bird|4|1|f44520|ffd034|fff695
+Dragon du crépuscule|dragon|5|5|38234d|a445f2|e9abff
+Renard de givre|fox|2|2|69ace5|eefaff|54eeff
+Panda des bambous|panda|1|4|ede9ef|272539|77d54a
+Aigle royal|bird|2|2|af6137|fff5dd|ffc638
+Golem mousseux|golem|1|6|89948d|bcc1ad|6da942
+Chat des abysses|cat|3|8|26193a|512687|ff73ff
+Axolotl cerise|axolotl|2|1|ff8cee|ffd2ec|f03597
+Fantôme nacré|ghost|0|9|e6f4ff|a09cef|6e53ba
+Tortue fleurie|turtle|1|4|aad651|438442|ffad26
+Petit yéti|golem|2|7|9dc5e4|ebffff|45cdff
+Drake de glace|dragon|2|6|62b3ee|bdfeff|faffff
+Panda roux|panda|1|3|cb5421|392537|ffe9cb
+Lapin des nuages|rabbit|0|8|dfd9f3|ffffff|ff91c4
+Caneton doré|duck|0|3|ffe055|fff3a2|ff9031
+Loup des pins|wolf|0|5|7a8296|dcdfe6|5ac08b
+Renard fauve|fox|0|2|ea6825|fff0da|553230
+Chat de velours|cat|0|8|525773|dbe1fa|f192af
+Chouette des bois|owl|0|9|8c5338|efc78e|ffd049
+Cochon truffier|pig|0|0|ff94ac|ffbbbc|e75a89
+Abeille ambrée|bee|0|4|ffb624|593222|c3f9ff
+Grenouille de jade|frog|0|2|60b952|b7e870|feac36
+Chien caramel|dog|0|3|cf8b45|fff1c1|fe5151
+Hérisson des haies|hog|1|0|836152|f9cb94|604951
+Poussin des prés|duck|0|4|f4d369|fff7bf|ea7520
+Loutre des rives|dog|1|1|865440|f8dda6|47befa
+Mouton pompon|sheep|0|6|f8f2ec|c28f69|ebbf59
+Vache noisette|cow|0|4|945039|fff9ea|f39c89
+Poulpe indigo|squid|1|9|7347cd|d679ff|41effa
+Salamandre corail|axolotl|1|7|fa5144|ffb054|ffed86
+Cerf sylvestre|deer|2|1|a26d37|ffdd92|4dd981
+Scarabée de cuivre|bee|1|7|bf662b|1c5364|66e5e2
+Griffon d’or|griffin|4|8|c07c38|ffecbc|ffe530
+Drake volcanique|dragon|4|5|502540|f73917|ffb721
+Serpent des dunes|snake|1|0|cf9a43|ffe7ae|4fc69c
+Pégase d’azur|pegasus|3|2|eeeaff|68b8fd|ffd57d
+Golem de diamant|golem|3|7|368394|51e5ef|f4ffff
+Corbeau astral|bird|3|9|322852|716097|4df3ef
+Tortue de lave|turtle|2|6|752831|381c38|ff8115
+Abeille impériale|bee|3|4|fca62e|5c2870|ffff97
+Chat de fortune|cat|4|0|fff3bf|ffad25|f74a46
+Spectre des océans|ghost|2|3|36b3d3|2a64a6|adfffb
+Chouette arcanique|owl|3|9|412b90|ba6eee|6cfcff
+Lapin de saphir|rabbit|2|8|6295fe|d0ebff|3f40d7
+Gardien du néant|golem|5|6|3a254a|7845bc|fc76ff
+Kitsune des étoiles|kitsune|5|8|fff1db|e24b79|ffd26e
+Serpent céleste|snake|4|7|2b6485|41d8dd|ffd142
+Dragon séraphique|dragon|6|5|f8eaca|ffd153|7fffff
+Loup du firmament|wolf|6|9|5743c2|8cedff|ffe054
+Renne au nez rouge|deer|0|2|8d5132|ffdb99|f12a44
+Lutin des neiges|golem|0|3|368259|e23d4c|ffda4b
+Ourson polaire|panda|1|6|d7efff|94b3dc|b22933
+Manchot du réveillon|owl|1|4|282e4a|fff2dc|ff9d26
+Harfang de minuit|owl|2|9|e2f4ff|81a8cf|ffe767
+Lapin sucre d’orge|rabbit|2|8|fff8ec|ff5d70|cc1832
+Renard du solstice|fox|3|0|48a6bb|f1fffe|fb5143
+Phénix boréal|bird|4|1|286bbf|54ebea|faffff
+Dragon de Noël|dragon|5|5|177155|cb3037|ffcb48
+Cerf de l’aurore|deer|6|7|7160e1|7bfbff|fff1bc
+Citrouille sorcière|pumpkin|0|4|ff741f|532280|ffdc36
+Chauve-souris prune|bat|0|2|442d59|aa57cf|f57cc8
+Fantôme d’octobre|ghost|1|9|dfd6ff|8869ba|ff7f23
+Chat du sabbat|cat|1|8|393049|7b46bc|ffb222
+Araignée venimeuse|spider|2|0|261e39|61358a|96ff3f
+Loup spectral|wolf|2|5|342e61|55b99b|a5ffae
+Golem du cimetière|golem|3|6|514a64|8882a0|abff47
+Corbeau de braise|bird|4|3|231d3b|9b2738|ff872a
+Dragon vampire|dragon|5|1|231834|be144e|fc7664
+Kitsune des ombres|kitsune|6|7|242039|9759eb|61faff
+Poussin pastel|duck|0|4|ffdf62|ffeac2|f5913b
+Lapin chocolat|rabbit|0|3|783d2e|d0905a|fc90ba
+Agneau fleuri|sheep|1|1|ffe6ef|b77778|ffb754
+Abeille des lilas|bee|1|0|db99fd|704487|bbfaff
+Grenouille printanière|frog|2|2|9ddb62|efedaf|fe8eed
+Tortue panier|turtle|2|6|57b788|be8246|ffd250
+Renard de praliné|fox|3|8|bd623c|ffcc80|ff7ca3
+Pégase des fleurs|pegasus|4|9|ffaddb|bc9dff|fdf99e
+Dragon de jade|dragon|5|5|3eb695|9aef9a|ff87b1
+Lièvre des miracles|rabbit|6|7|fff6df|f9a4ce|5ccfe4
+Tigrysse|cat|4|5|e4efff|ffffff|26caff
+Lunare|wolf|3|2|30304c|d7dffe|46caff
+Terrane|turtle|5|4|a08a49|537c27|99ff22
+Magmaroc|dog|4|6|392235|ff6611|ffbd18
+Givralis|deer|3|8|e0edff|a6edff|31ccff
+Bambou|panda|2|4|fff9f0|211e30|32dacd
+Phénoria|bird|5|5|fc4518|ffac19|fff270
+Aqualis|whale|4|1|2952c8|d9eeff|30eeff
+Rochmar|golem|3|7|81736b|98a25c|30fafa
+Kitsune|kitsune|5|8|fff5df|f33326|ff7a0a
+Aérion|griffin|4|6|e4ceae|fffdf5|ffb215
+Nébule|cat|3|9|261738|67209e|fe3dff
+Axolis|axolotl|2|1|ffc7ed|6bdffc|ff409e
+Lanterne|pumpkin|3|3|512638|20172c|ffb620
+Cristalis|fox|4|0|b298ff|ffedff|821aff
+Dracophénix|dragon|5|5|ab1731|ff6612|ffdc39
+Loupgivre|wolf|4|2|6c9fdc|e7faff|36d9ff
+Tigryphon|griffin|4|5|ffe1a2|fffbed|f5a328
+Kitsudrako|kitsune|5|5|fff5eb|ff4335|e62e16
+Aqualion|wolf|4|6|51a6e2|e0ffff|0048a2
+Ombrelynx|cat|3|9|261440|8a21b5|eb57ff
+Cerfcristal|deer|4|8|e5e9ff|9ec8ff|733bfd
+Pandaroc|panda|3|7|fff5ee|332b49|3bcdfa
+Voltgriffon|griffin|4|2|567abf|f9f8ff|ffcb26
+Floradrake|dragon|3|4|accd59|fff8be|ff548d
+Nébuphénix|bird|5|9|6837d3|ff78ec|4be5ff
+Arctotortue|turtle|3|6|83c7f5|345589|49e7ff
+Hydragon|dragon|4|5|4445b5|42c3ef|74faff
+Éclaircorne|pegasus|4|2|fff4e8|ffce72|eda229
+Volcafénec|fox|3|0|b03e22|fff5ca|ff9914
+Sylvargile|wolf|3|4|634938|f9f4d2|85ce32
+Luminorca|whale|4|1|1c356e|f4f4ff|ffc747
+Chimérafée|deer|3|1|bd92ff|fff1fd|e14fb5
+Basiliskombre|snake|5|8|281641|9d62e4|f467ff
+Nagamagma|snake|4|7|3f303c|ff6319|ffbf36
+Corbeau Archiviste|bird|4|9|281845|8843d8|d58eff
+Loutre Exploratrice|dog|3|3|97502e|ffe3ad|23c8e7
+Scarabée Mécanique|spider|5|7|146374|f8a844|57fffc
+Griffon du hasard|griffin|6|8|7127af|ffca36|a5fff6

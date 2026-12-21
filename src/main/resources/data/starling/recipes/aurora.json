@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    "XAX",
+    " B "
+  ],
+  "key": {
+    "X": {
+      "item": "starling:polar_ingot"
+    },
+    "A": {
+      "item": "minecraft:snow_block"
+    },
+    "B": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "item": "starling:aurora",
+    "count": 4
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "XAX",
+    " X "
+  ],
+  "key": {
+    "X": {
+      "item": "starling:aurora_shard"
+    },
+    "A": {
+      "item": "minecraft:elytra"
+    },
+    "B": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "item": "starling:arcane_wings",
+    "count": 1
+  }
+}

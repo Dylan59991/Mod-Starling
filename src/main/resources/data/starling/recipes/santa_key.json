@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    "BAB",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "starling:arctic_ingot"
+    },
+    "A": {
+      "item": "minecraft:tripwire_hook"
+    },
+    "B": {
+      "item": "minecraft:coal"
+    }
+  },
+  "result": {
+    "item": "starling:santa_key",
+    "count": 1
+  }
+}

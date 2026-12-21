@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "XAX",
+    " X "
+  ],
+  "key": {
+    "X": {
+      "item": "starling:aurora_shard"
+    },
+    "A": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "item": "starling:crown",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+# Conserver les octets des ressources, y compris les CSV et les scripts historiques.
+src/main/resources/** -text
+*.png binary
+*.jar binary
+*.csv -text
+gradlew text eol=lf
+gradlew.bat -text
+*.sh text eol=lf

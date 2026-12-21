@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "starling:saphrine_ore"
+  },
+  "result": "starling:arctic_ingot",
+  "experience": 1,
+  "cookingtime": 100
+}

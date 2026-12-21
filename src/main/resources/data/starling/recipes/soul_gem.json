@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    "BAB",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "starling:glacium_ingot"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "B": {
+      "item": "minecraft:flint"
+    }
+  },
+  "result": {
+    "item": "starling:soul_gem",
+    "count": 1
+  }
+}

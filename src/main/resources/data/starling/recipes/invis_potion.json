@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "XAX",
+    " X "
+  ],
+  "key": {
+    "X": {
+      "item": "starling:aetherite_ingot"
+    },
+    "A": {
+      "item": "minecraft:glass_bottle"
+    },
+    "B": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "item": "starling:invis_potion",
+    "count": 1
+  }
+}

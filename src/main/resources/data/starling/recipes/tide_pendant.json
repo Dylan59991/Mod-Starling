@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    "BAB",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "starling:glacium_ingot"
+    },
+    "A": {
+      "item": "minecraft:heart_of_the_sea"
+    },
+    "B": {
+      "item": "minecraft:flint"
+    }
+  },
+  "result": {
+    "item": "starling:tide_pendant",
+    "count": 1
+  }
+}

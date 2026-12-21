@@ -1,0 +1,12 @@
+version:3465
+onboardAccessibility:false
+renderDistance:2
+simulationDistance:5
+graphicsMode:0
+enableVsync:false
+maxFps:30
+guiScale:2
+lang:fr_fr
+ao:false
+clouds:false
+skipMultiplayerWarning:true

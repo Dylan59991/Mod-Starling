@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    "XAX",
+    " B "
+  ],
+  "key": {
+    "X": {
+      "item": "starling:aurora_shard"
+    },
+    "A": {
+      "item": "minecraft:snow_block"
+    },
+    "B": {
+      "item": "minecraft:lapis_lazuli"
+    }
+  },
+  "result": {
+    "item": "starling:snow_guard",
+    "count": 4
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    "BAB",
+    " X "
+  ],
+  "key": {
+    "X": {
+      "item": "starling:aurora_shard"
+    },
+    "A": {
+      "item": "minecraft:honey_bottle"
+    },
+    "B": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "result": {
+    "item": "starling:jade_apple",
+    "count": 1
+  }
+}

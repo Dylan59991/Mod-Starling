@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    "XAX",
+    " B "
+  ],
+  "key": {
+    "X": {
+      "item": "starling:arctic_ingot"
+    },
+    "A": {
+      "item": "minecraft:quartz"
+    },
+    "B": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "item": "starling:eldoria_wood",
+    "count": 4
+  }
+}

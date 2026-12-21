@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    "BAB",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "starling:polar_ingot"
+    },
+    "A": {
+      "item": "minecraft:glass_bottle"
+    },
+    "B": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "result": {
+    "item": "starling:regen_potion",
+    "count": 1
+  }
+}

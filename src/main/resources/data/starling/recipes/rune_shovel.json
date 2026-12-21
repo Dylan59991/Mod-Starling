@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    " A ",
+    " B "
+  ],
+  "key": {
+    "X": {
+      "item": "starling:glacium_ingot"
+    },
+    "A": {
+      "item": "minecraft:stick"
+    },
+    "B": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "item": "starling:rune_shovel",
+    "count": 1
+  }
+}

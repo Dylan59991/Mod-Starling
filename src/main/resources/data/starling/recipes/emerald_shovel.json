@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    " A ",
+    " B "
+  ],
+  "key": {
+    "X": {
+      "item": "starling:aetherite_ingot"
+    },
+    "A": {
+      "item": "minecraft:stick"
+    },
+    "B": {
+      "item": "minecraft:sugar"
+    }
+  },
+  "result": {
+    "item": "starling:emerald_shovel",
+    "count": 1
+  }
+}

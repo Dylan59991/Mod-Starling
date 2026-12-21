@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    "BAB",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "starling:aetherite_ingot"
+    },
+    "A": {
+      "item": "minecraft:quartz"
+    },
+    "B": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "result": {
+    "item": "starling:hourglass",
+    "count": 1
+  }
+}

@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/block","textures":{"particle":"starling:block/lucky_1","side":"starling:block/lucky_1","top":"starling:block/lucky_1_top"},"elements":[{"from":[0,0,0],"to":[16,16,16],"faces":{"north":{"texture":"#side"},"east":{"texture":"#side"},"south":{"texture":"#side"},"west":{"texture":"#side"},"up":{"texture":"#top"},"down":{"texture":"#top"}}}]}

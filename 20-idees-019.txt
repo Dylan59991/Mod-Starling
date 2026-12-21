@@ -1,0 +1,72 @@
+STARLING • 20 idées pour les prochaines versions
+Il s’agit de propositions. Elles ne font pas partie de la version 0.19.0.
+
+ATELIER ET MÉTIERS
+
+01. Carnet de chantier
+Épingle une construction de 64 rails et 2 wagonnets. Le carnet additionne les ingrédients communs et déduit ce que tu as déjà dans tes coffres reliés.
+
+02. Maquette de redstone
+Teste une machine sur une parcelle temporaire. Les composants de démonstration disparaissent à la sortie et la maquette génère une liste de courses.
+
+03. Apprentissage en binôme
+Un maître confie trois travaux à un apprenti. Après validation, l’apprenti obtient une réduction sur une recette que le maître possède déjà.
+
+04. Commandes sur mesure
+Un joueur dépose les matériaux et la paie d’un contrat. L’artisan reçoit l’argent lorsque le serveur vérifie la quantité, l’état et les enchantements demandés.
+
+05. Vestiges technologiques
+Des ruines abritent des plans déchirés. Assemble les trois morceaux d’un plan pour débloquer une variante visuelle d’une machine.
+
+FAMILIERS
+
+06. Castor charpentier
+Quand tu épingles un chantier, il indique quel coffre relié contient le bois recherché. Il peut transporter une pile jusqu’à ton établi.
+
+07. Salamandre de forge
+Elle change de couleur lorsque le four manque de combustible. À pleine affection, elle peut alimenter quatre fours depuis un baril dédié.
+
+08. Hibou archiviste
+Il repère une bibliothèque inexplorée par nuit. Sa première visite rapporte un fragment de plan et les suivantes ajoutent une note au bestiaire.
+
+09. Expédition de sauvetage
+Une expédition signale un compagnon égaré. Choisis une équipe de deux familiers aux talents complémentaires pour le ramener et gagner sa confiance.
+
+PASS ET ÉCONOMIE
+
+10. Pass des maîtres artisans
+À chaque dizaine de niveaux, choisis une spécialisation. Chaque branche se termine par un établi animé aux couleurs de son métier.
+
+11. Défis de précision
+Le pass propose de produire une quantité exacte avec un budget limité de matières. Une tentative ratée rend les pièces d’exercice.
+
+12. Marché de village tournant
+Chaque village commande un matériau local pendant 48 heures. Son prix baisse au fur et à mesure des livraisons, avec un plafond par joueur.
+
+13. Caisse de guilde
+Les membres financent la restauration d’un atelier. Chaque contribution apparaît dans un journal et les retraits importants exigent deux signatures.
+
+OBJETS ET EXPLORATION
+
+14. Gants de démontage
+Démonte une pièce non enchantée pour récupérer une partie de ses matériaux. Le serveur exclut les cycles de conversion rentables.
+
+15. Boussole de prospection
+Insère un échantillon de minerai. L’aiguille indique une bande d’altitude favorable et vibre à proximité d’une veine naturelle.
+
+16. Banc de restauration
+Combine deux objets usés pour conserver leur nom, leur histoire et une partie de leurs enchantements. L’aperçu indique les pertes avant validation.
+
+17. Sac de chantier
+Réserve neuf emplacements aux matériaux d’un projet. Un bouton replace les surplus dans les coffres d’origine lorsque le projet est terminé.
+
+CARTES, CRATES ET BOSS
+
+18. Cartes de constellation
+Certaines cartes montrent un morceau du ciel. Aligne quatre fragments sur une table d’astronomie pour révéler les coordonnées d’un sanctuaire.
+
+19. Crate à choix
+Après dix ouvertures sans nouveauté, la suivante révèle trois lots différents. Le joueur en conserve un et le choix reste enregistré après une déconnexion.
+
+20. Le Forgeron des failles
+Ce boss change de métal à chaque phase. Un joueur attire ses coups sur une enclume pendant que les autres fabriquent le contre-outil qui brise son armure.

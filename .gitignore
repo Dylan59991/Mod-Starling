@@ -1,0 +1,38 @@
+# Sorties locales de Forge et de Gradle
+.gradle/
+build/
+run/
+run-*/
+out/
+logs/
+crash-reports/
+saves/
+world/
+server.properties
+usercache.json
+*.log
+*.class
+*.hprof
+# Outils et environnements
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+node_modules/
+__pycache__/
+.venv/
+.DS_Store
+# Authentification et données privées locales
+.env
+.env.*
+*.pem
+*.key
+*.jks
+*.p12
+*.keystore
+local.properties
+credentials.json
+secrets.*

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "XAX",
+    " X "
+  ],
+  "key": {
+    "X": {
+      "item": "starling:polar_ingot"
+    },
+    "A": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "minecraft:lapis_lazuli"
+    }
+  },
+  "result": {
+    "item": "starling:candy_coat",
+    "count": 1
+  }
+}

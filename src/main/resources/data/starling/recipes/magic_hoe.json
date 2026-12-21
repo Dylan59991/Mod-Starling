@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XX ",
+    " A ",
+    " B "
+  ],
+  "key": {
+    "X": {
+      "item": "starling:polar_ingot"
+    },
+    "A": {
+      "item": "minecraft:stick"
+    },
+    "B": {
+      "item": "minecraft:paper"
+    }
+  },
+  "result": {
+    "item": "starling:magic_hoe",
+    "count": 1
+  }
+}

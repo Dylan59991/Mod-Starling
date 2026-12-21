@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    "BAB",
+    " X "
+  ],
+  "key": {
+    "X": {
+      "item": "starling:glacium_ingot"
+    },
+    "A": {
+      "item": "minecraft:honey_bottle"
+    },
+    "B": {
+      "item": "minecraft:lapis_lazuli"
+    }
+  },
+  "result": {
+    "item": "starling:sky_fruit",
+    "count": 1
+  }
+}

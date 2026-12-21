@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X X",
+    "XBX"
+  ],
+  "key": {
+    "X": {
+      "item": "starling:aetherite_ingot"
+    },
+    "B": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "result": {
+    "item": "starling:astral_boots",
+    "count": 1
+  }
+}

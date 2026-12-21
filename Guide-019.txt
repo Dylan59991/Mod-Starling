@@ -1,0 +1,88 @@
+STARLING • 0.19.0
+Minecraft Java 1.20.1 • Forge 47.3.0 • Java 17
+
+INSTALLATION
+Sauvegarde le monde et la configuration. Ferme le jeu, retire l’ancien JAR Starling et mets le nouveau dans mods. Utilise la même version sur le serveur et chez tous les joueurs. Le ZIP contient le JAR, la liste des lots du pass et ce guide.
+
+CRAFT MASTERY • /craft ou /crafts
+
+Avant de jouer
+Les restrictions s’appliquent en Survie et en Aventure, y compris aux objets déjà possédés. Fais une sauvegarde de ton monde avant installation. Un joueur qui porte une armure verrouillée la récupère dans son inventaire. Si son inventaire est plein, Minecraft peut déposer les pièces au sol. Prévois quatre cases libres. Le mode Créatif permet de construire et de tester sans devoir apprendre les recettes. Un déblocage volontaire dans le menu reste payant.
+
+Premiers pas
+1. Ramasse à la main des bûches. Ouvre /craft, puis la carte Facile. Cherche les planches de ton essence de bois et débloque-les. Taille ensuite tes planches dans la grille de l’inventaire.
+2. Apprends l’établi, puis les bâtons, la pioche en bois, la pioche en pierre et le four. Garde des matériaux pour le déblocage ET pour la fabrication.
+3. Pour passer au fer, étudie le fer brut, puis le lingot. Le four doit pouvoir utiliser son combustible. Si tu choisis le charbon, étudie-le aussi. Tu peux gagner de l’argent avec /sell hand, la boutique, les quêtes et les récompenses du pass.
+4. La pioche en fer demande la pioche en pierre, le niveau 10 de Minecraft, 65 000 $, 16 lingots de fer et 2 bâtons. Le paiement consomme les matériaux et l’argent une seule fois. L’XP reste intacte. Pour créer la pioche, réunis ensuite les 3 lingots et les 2 bâtons habituels.
+
+Tarifs d’apprentissage
+Facile        1 000 à 20 000 $ + matériaux
+Normal       50 000 à 100 000 $ + matériaux
+Difficile   100 000 à 200 000 $ + matériaux
+
+Les objets de paiement doivent être dans l’inventaire principal ou la barre rapide. Les pièces nommées, enchantées ou porteuses de données personnalisées sont écartées. Les ingrédients interchangeables sont additionnés, par exemple plusieurs essences de planches. Les ingrédients affichés dans les conditions sont le prix de l’étude. La grille « Aperçu du craft » correspond à la fabrication.
+
+Navigation
+Les cartes ouvrent un arbre par difficulté. La colonne de gauche filtre les catégories. Les icônes reliées conduisent aux prérequis, aux recettes voisines puis aux branches suivantes. Clique sur le prérequis dans la fiche pour remonter d’une étape. Utilise les flèches du bas, la molette ou les flèches du clavier pour parcourir toute la sélection. Les petites flèches de la fiche changent la variante de fabrication.
+La recherche accepte les noms avec ou sans accents et les identifiants de recette. Par exemple, « starling: » affiche les recettes du mod. Clique sur l’étoile d’une fiche pour l’ajouter aux favoris. Échap revient à l’écran précédent.
+Une coche verte indique un apprentissage terminé. Un nœud doré est sélectionné ou disponible. Le cadenas signale une condition manquante. Les choix sont conservés par joueur et par monde, indépendamment des saisons du pass.
+À 25, 50, 75 et 100 %, sélectionne un coffre dans Progression ou Récompenses, puis récupère le lot une seule fois. Les clés légendaires vont dans /crates, les œufs Mystère dans /familiers. Les étoiles représentent la maîtrise et sont visibles dans /craft.
+
+Périmètre
+Le catalogue lit les recettes enregistrées auprès du gestionnaire de recettes de Minecraft. Plusieurs variantes produisant le même objet partagent son déblocage. Les techniques sans résultat fixe disposent d’une entrée spéciale. Les variantes dynamiques ne disposent pas toutes d’une grille fixe. Le tableau Crafts-019.csv est un instantané de Minecraft et de Starling seuls. Ajouter des mods ou des packs de données peut modifier le nombre de fiches et les pourcentages. La monnaie et les déblocages restent attachés au monde.
+Le stockage d’un objet dans un coffre ou dans l’inventaire ne vaut pas autorisation d’utilisation. Les échanges et la vente restent possibles. L’établi vérifie les ingrédients et le résultat. Les machines reliées au gestionnaire standard vérifient les déblocages du joueur associé à leur bloc lors de la pose ou de la dernière utilisation directe. Un distributeur ne consomme pas la pile sélectionnée si elle est interdite. Pour une ancienne machine sans joueur associé, interagis directement avec elle avant de la relancer.
+Les extensions qui produisent des objets par leur propre code, utilisent une recette précalculée sans consulter le gestionnaire Minecraft ou activent des effets passifs indépendants des événements Forge peuvent nécessiter une intégration spécifique. Un signal de redstone n’indique pas l’identité de son déclencheur. Les automates utilisent donc le joueur associé au bloc, même hors connexion. Teste les machines de ton modpack avant d’ouvrir un serveur public.
+
+QUÊTES ET DOUBLE XP
+Dans /pass quests, clique sur le titre, l’icône ou la barre d’une quête pour la verrouiller. Le cadenas et la bordure dorée signalent une quête protégée. Elle garde sa position et ses progrès à la prochaine rotation, même après une déconnexion. Clique à nouveau pour la déverrouiller. Elle ne peut pas être remplacée manuellement tant qu’elle reste verrouillée. Si son objectif est atteint, elle est validée normalement et son emplacement se libère. Un administrateur qui change la cible d’une quête dans la configuration peut invalider son verrou à la rotation.
+Bois le booster par clic droit. Le multiplicateur s’applique à l’instant où la quête est validée. Une quête de 300 XP vaut 600 XP avec le bonus. Le bandeau du bas distingue l’XP des quêtes et celle des actions depuis minuit UTC. Les quêtes sont indépendantes du plafond des actions. Si le pass atteint une limite de prestige, le surplus est conservé dans la saison et versé après le prestige. Au niveau 350, la progression est terminée.
+L’historique a été retiré de la barre latérale du pass. La commande /pass history reste disponible.
+
+RÉCOMPENSES
+Chaque piste contient exactement 50 niveaux à un lot et 50 niveaux à deux, trois, quatre ou cinq lots parmi les 100 premiers. Chaque tranche de 50 niveaux de prestige en contient 25 de chaque groupe. La répartition est mélangée séparément pour les sept pistes puis conservée à chaque chargement. Les lots déjà réclamés restent acquis. Survole une case pour en voir le détail. Le petit +4 signale quatre lots en plus du premier. Une pile de plusieurs objets identiques compte pour un seul lot.
+
+OUVERTURES EN SÉRIE
+Dans /crates, laisse le mode « Animé » actif. Si tu vois « Rapide », clique dessus pour le changer. En mode animé chaque clé déclenche une roulette distincte, y compris pour les lots de 5, 10 et 50 clés. Dans /familiers → Œufs, ouvre 1, 3 ou 10 œufs. Chaque résultat est révélé dans l’ordre du tirage. Les Prismes révèlent des œufs au lieu de compagnons.
+« Révéler » termine la roulette en cours, « Suivant » avance au tirage suivant et « Tout passer » affiche le bilan. Les gains sont validés sur le serveur avant les animations.
+
+INTERFACE DES CAISSES
+Dans /crates, sélectionne un coffre à gauche ou change de caisse avec la molette. Clique sur un objet de l’aperçu pour afficher sa fiche, ou sur Récompenses en bas à droite pour ouvrir le catalogue. Le bouton Collection assombrit les lots qui te manquent. Le récapitulatif affiche tous les gains, dix par page.
+Pour examiner le modèle 3D, choisis la caisse de Noël puis « Boss • Père Noël » en haut de l’écran. Déplace la souris sur le personnage pour voir la hotte, la canne et le manteau. Échap revient à l’écran précédent. La fiche est accessible aussi depuis la boutique de clés. La consulter ne dépense aucune clé et n’invoque pas le boss.
+
+CAISSES
+/crates ou /crate ouvre le coffre-fort. Le bouton Crates dans /boutique ouvre directement le magasin de clés.
+Chaque clé est liée à une caisse. Clique sur ×1, ×5, ×10 ou ×50 pour dépenser autant de clés et recevoir les lots. « Animé » bascule en mode rapide. La touche Échap ne rembourse pas les clés et ne supprime pas les lots déjà gagnés. Le serveur attribue les récompenses avant le défilement. En cas d’inventaire plein, fais de la place puis clique sur « Lots » ou rouvre /crates. Historique des 150 derniers tirages.
+
+Le catalogue montre les chances du prochain tirage pour chaque lot. L’accueil montre les taux de base par rareté. Les probabilités de chaque ligne ci-dessous vont de commune à divine, en pourcentage.
+Caisse       Crédits    Commune  Rare  Épique  Légendaire  Mythique  Divine    Garantie
+Commune          100       75     20      4       1           0        0        10 → rare
+Rare             250       25     55     16       3           1        0        15 → épique
+Épique           600        0     35     48      13           3        1        25 → légendaire
+Légendaire     1 500        0      0     55      35           9        1        50 → mythique
+Mythique       3 500        0      0     20      45          30        5        75 → divine
+Divine         7 500        0      0      0      30          50       20       100 → canne astrale exclusive
+Noël           1 200       10     25     35      20           8        2        25 → légendaire
+Halloween      1 200        5     30     30      25           8        2        25 → légendaire
+
+Le compteur, individuel et propre à chaque caisse, revient à zéro lorsqu’un gain atteint le seuil indiqué ou le dépasse. Pour la divine, seule la canne exclusive déclenche la remise à zéro. Les paliers de collection sont automatiques, une seule fois par caisse.
+15 % • 10 clés de chaque caisse, 10 œufs de chaque type, 1 million $ et 10 000 crédits
+25 % • 30 clés rares et 30 œufs Mystère
+50 % • 20 clés épiques et 20 œufs Mystère
+75 % • 10 clés légendaires et 10 œufs Mystère
+100 % • 60 clés de chaque type et 60 œufs de chaque type
+
+CONTRATS
+/quetes affiche trois objectifs indépendants des missions du pass. En survie, extrais 64 minerais par jour pour deux clés rares, élimine 100 monstres par semaine pour deux clés épiques et vaincs quatre boss pour deux clés légendaires une fois. Le jour change à minuit UTC et la semaine le lundi. Le dragon, le Wither et le Warden donnent aussi une clé légendaire à leur vainqueur.
+
+NOËL
+Dans /boutique → Crates, le pack coûte 10 000 crédits et peut être acheté cinq fois par joueur et par monde. Chaque achat apporte 13 clés Noël, 4 légendaires, 4 épiques, 3 œufs du Père Noël, 14 000 points de fidélité et 1 530 crédits. Le solde baisse donc de 8 470 crédits. Les crédits sont une monnaie du jeu.
+Utilise l’œuf du Père Noël en extérieur, hors mode Paisible. Pour les opérateurs, /give @s starling:santa_egg
+Le boss a 1 000 PV et réduit de 80 % les dégâts ordinaires. Évite sa canne et les lutins. À 70 % il ajoute des cadeaux explosifs et une tempête de neige. À 40 % il accélère et appelle les rennes. À 10 % les attaques et les pluies de cadeaux s’intensifient. Les cadeaux ne cassent pas le terrain.
+Le joueur qui porte le coup fatal reçoit bonnet, manteau, canne, cadeau, 12 essences, 10 œufs de chacun des 13 types, 10 clés de chacune des 8 caisses, 10 000 crédits et 1 million $. Le cadeau s’ouvre par clic droit. Huit essences autour d’un coffre donnent un cadeau.
+
+FAMILIERS
+/familiers → Boutique. Les œufs s’achètent en dollars et vont dans le portefeuille. Les anciens œufs physiques restent utilisables. Le solde affiché additionne les deux stocks, avec priorité au virtuel. Les œufs Prisme et Prestige se traitent dans Œufs. Les sept types à éclosion aléatoire restent accessibles dans Incubateur. La collection, les expéditions, l’incubateur et les accessoires sont accessibles par la colonne de gauche. Les anciens rangs restent acquis. L’évolution, la fusion et les talents ne sont plus disponibles. Les anciens points de talent ne sont plus comptés dans les bonus.
+
+PASS
+Le pass Fidélité s’achète dans /boutique, section des pass, pour 50 000 points par saison. Le booster se boit. Pendant 15 minutes, le multiplicateur s’applique aux nouvelles actions, quêtes et gains d’XP des caisses. Les limites des actions doublent pendant le bonus. Les XP de quêtes automatiques et de caisses sont mises en réserve si le prestige bloque la progression. La réserve est liée à la saison. Les missions complétées sont annoncées dans le chat et remplacées tant que la réserve d’objectifs du cycle le permet. Remplacements manuels gratuits et recharges restent séparés.
+Pass-018.csv répertorie les lots par défaut des sept pistes, y compris les niveaux de prestige. Les serveurs ayant personnalisé starling-pass-09.properties peuvent avoir des objets principaux différents. La colonne « Nombre de récompenses » compte les lots distincts et ne décrit pas la taille des piles.

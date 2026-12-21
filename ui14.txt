@@ -1,0 +1,144 @@
+ int picked=-1,draft=-1,filter=-1,targetId=-1,cell=0,batch=1;
+ boolean lockedOnly=false;
+ int buying=-1;
+ void navigate(){
+   String[] title={"Mes familiers","Accessoires","Incubateur","Fusion","Évolution","Collection","Expéditions"};
+   int[] dest={0,11,12,2,3,6,10};
+   for(int i=0;i<7;i++){
+    int x=133+i*90,k=dest[i];
+    if(k==tab||inside(x,4,89,44)){g.fillGradient(x,2,x+89,48,0xff241738,0xff6d349b);g.fill(x,47,x+89,49,0xffdf8cff);}
+    mid(title[i],x+44,27,83,11,k==tab?TEXT:DIM);hit(x,4,89,44,()->go(k));
+   }
+   pane(768,10,63,29);pic("item/soul_gem",771,16,16,16);mid(""+d.getInt("dust"),809,25,40,10,LILAC);
+   pane(834,10,82,29);pic("gui/coin",836,16,16,16);mid(ShopScreen.fmt(money),883,25,59,10,GOLD);
+   button("×",922,10,30,29,false,this::onClose);
+ }
+ void selectAcc(int i){
+    int prev=Wardrobe.match(draft,Wardrobe.slot[i]);
+    if(prev>=0)draft&=~(1<<prev);
+    if(prev!=i)draft|=1<<i;
+    picked=i;
+ }
+ void fitting(){
+   pic("gui/pets/salon",194,53,506,424);
+   pane(7,57,188,419);
+   left("Mes familiers ("+pets(d).size()+")",18,77,165,13,TEXT);
+   pager((pets(d).size()+6)/7,101,444);
+   for(int i=0;i<7&&i+7*page<pets(d).size();i++){
+    var a=pets(d).getCompound(i+7*page);int id=a.getInt("id"),y=95+i*49;
+    box(14,y,174,45,id==selected?LILAC:EDGE,id==selected?0xff653b8a:0xff312848,0xff171528);
+    art(""+a.getInt("n"),17,y+2,41);
+    left(name(a),64,y+14,119,11,TEXT);left("Niv. "+level(a)+" • "+rarity[pet(a).rank()],64,y+31,115,9,colors[pet(a).rank()]);
+    hit(14,y,174,45,()->{selected=id;targetId=-1;});
+   }
+   var a=lookup(d,selected);
+   if(targetId!=selected){targetId=selected;draft=a==null?0:Wardrobe.worn(a);picked=-1;}
+   int own=a==null?0:Wardrobe.owned(a);
+   pane(701,57,252,419);
+   left("Accessoires",713,77,114,13,TEXT);
+   button(lockedOnly?"Bloqués":"Tous",832,65,108,25,lockedOnly,()->lockedOnly=!lockedOnly);
+   int pos=0,hover=-1;
+   for(int i=0;i<16;i++){
+    int k=i,bit=1<<i;boolean locked=(own&bit)==0;
+    if(filter>=0&&filter!=Wardrobe.slot[i]||lockedOnly&&!locked)continue;
+    int x=712+(pos%4)*58,y=104+(pos/4)*63;pos++;
+    boolean over=inside(x,y,54,58),on=(draft&bit)!=0;
+    if(over)hover=i;
+    box(x,y,54,58,on?GOLD:over?TEXT:0xff714289,on?0xff694830:0xff161026,0xff492569);
+    art("acc"+i,x+3,y+4,48);
+    if(locked){box(x+35,y+39,19,18,EDGE,0xff25182d,0xff140f23);pic("gui/lock",x+39,y+41,11,13);}
+    else if(on)mid("✔",x+44,y+47,15,12,GOOD);
+    hit(x,y,54,58,()->{if(a==null){msg="Obtiens un familier avant d’acheter";noticeUntil=now+2500;return;}
+     if(locked){buying=k;modal="buyAcc";}else selectAcc(k);});
+   }
+   if(pos==0)mid("Aucun accessoire",826,184,212,11,DIM);
+   int show=hover>=0?hover:picked;
+   if(show>=0){
+    mid(Wardrobe.names[show],827,372,222,13,TEXT);
+    mid(skills[Wardrobe.stat[show]]+" +5 %",827,395,223,11,GOOD);
+    mid((own&(1<<show))==0?Wardrobe.cost[show]+" cristaux":"Débloqué",827,417,214,11,GOLD);
+   }else mid("Survole un accessoire",827,392,218,11,DIM);
+   button("Toutes les catégories",714,436,225,28,filter<0,()->filter=-1);
+   if(a==null){mid("Aucun familier obtenu",450,231,369,17,TEXT);button("Ouvrir des œufs",350,270,200,40,true,()->go(1));return;}
+   left(name(a),216,80,252,19,TEXT);
+   left("Niv. "+level(a)+" / 100",216,109,91,11,DIM);
+   meter(309,101,200,level(a)==100?500:a.getInt("xp")%500,500,level(a)==100?"MAX":a.getInt("xp")%500+" / 500 XP");
+   button(a.getBoolean("fav")?"★":"☆",556,69,34,32,false,()->act("fav"));
+   button(a.getBoolean("lock")?"Protégé":"Verrouiller",597,69,88,32,false,()->act("lock"));
+   for(int i=0;i<5;i++){
+    int k=i,y=137+i*55,acc=Wardrobe.match(draft,k);
+    button(acc<0?"+":"",209,y,49,49,filter==k,()->filter=k);
+    if(acc>=0)art("acc"+acc,212,y+3,43);
+    button(Wardrobe.slots[k],208+i*97,430,92,37,filter==k,()->filter=filter==k?-1:k);
+   }
+   pane(548,128,139,145);left("Bonus d’essayage",557,145,123,11,LILAC);
+   int b=0;
+   for(int i=0;i<10;i++){int v=Wardrobe.bonus(draft,i);if(v>0){left(skills[i],557,169+19*b,86,10,TEXT);mid("+"+v+" %",664,169+19*b,39,10,GOOD);b++;}}
+   if(b==0)mid("Aucun bonus",618,193,116,10,DIM);
+   double angle=inside(270,127,275,287)?(mx-404)*1.32:30;
+   var pose=g.pose();g.flush();pose.pushPose();pose.translate(410,382,250);pose.scale(10,-10,-10);
+   pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-14));pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees((float)angle));
+   com.mojang.blaze3d.systems.RenderSystem.enableDepthTest();
+   CompanionRenderer.model(a.getInt("n"),grade(a),draft,(now%300000)/50f,0,pose,g.bufferSource(),15728880);
+   g.flush();pose.popPose();
+   mid("Survole le familier pour le faire pivoter",449,413,360,10,TEXT);
+   button("Apparence aléatoire",149,488,218,37,false,()->{
+    draft=0;var rand=new Random();for(int i=0;i<5;i++){int c=0,choice=-1;for(int z=0;z<16;z++)if(Wardrobe.slot[z]==i&&(own&(1<<z))!=0&&rand.nextInt(++c)==0)choice=z;if(choice>=0)draft|=1<<choice;}
+   });
+   button("Retirer tout",553,488,171,37,false,()->draft=0);
+   button("Appliquer",735,488,215,37,true,()->send("apply",selected,draft,""));
+ }
+ void purchase(){
+    hits.clear();g.fill(0,0,960,540,0xd8090516);pane(264,146,432,249);
+    art("acc"+buying,282,172,111);
+    left(Wardrobe.names[buying],404,190,268,16,TEXT);
+    left(skills[Wardrobe.stat[buying]]+" +5 %",404,224,251,12,GOOD);
+    left("Pour "+name(lookup(d,selected)),404,254,249,12,DIM);
+    mid("Solde • "+d.getInt("dust")+" cristaux",480,303,385,12,GOLD);
+    button("Annuler",282,334,155,40,false,()->modal="");
+    button("Acheter • "+Wardrobe.cost[buying]+" cristaux",447,334,230,40,true,()->{modal="";send("unlock",selected,buying,"");});
+ }
+ void incubator(){
+  pic("gui/pets/lab",6,54,751,353);
+  icon(eggIndex,45,66,60);left("Incubateur de familiers",112,89,581,22,TEXT);
+  left("Une éclosion par minute et par emplacement",112,116,554,12,DIM);
+  long server=now+deltaTime;
+  for(int i=0;i<4;i++){
+    int k=i,x=105+i*183,q=d.getInt("queue"+i),type=d.getInt("kind"+i);
+    boolean lit=cell==i;
+    if(lit)g.fill(x-69,393,x+69,396,0xffeb9cff);
+    mid("N° "+(i+1),x,166,88,12,lit?GOLD:TEXT);
+    if(q>0){
+      icon(type,x-48,191+(int)(Math.sin(now/383d+i)*4),96);
+      long t=Math.max(0,d.getLong("due"+i)-server);
+      mid(t==0&&pets(d).size()>=1200?"Collection pleine":titles[type]+"  × "+q,x,298,124,11,TEXT);
+      mid(String.format(Locale.ROOT,"00:%02d:%02d",t/60000,t/1000%60),x,318,117,14,GOLD);
+      meter(x-58,336,116,(int)Math.max(0,60000-t),60000,"");
+    }else{
+      mid("+",x,238,93,38,LILAC);mid("Disponible",x,309,122,12,TEXT);
+    }
+    hit(x-80,147,160,249,()->cell=k);
+  }
+  pane(764,54,189,257);left("Types d’œufs",777,73,160,13,TEXT);
+  for(int i=0;i<7;i++){
+    int k=i,y=88+i*31;
+    if(i==eggIndex)box(770,y,176,29,LILAC,0xff572480,0xff302049);
+    icon(k,774,y+1,26);left(titles[k],808,y+15,101,11,TEXT);mid("×"+stock[k],924,y+15,40,10,GOLD);
+    hit(770,y,175,29,()->eggIndex=k);
+  }
+  pane(764,316,189,205);left("Taux d’obtention",776,337,163,13,TEXT);
+  int min=eggIndex==6?6:eggIndex==5?3:eggIndex==4?4:0,sum=0;
+  for(int i=min;i<7;i++)sum+=weights[i];
+  for(int i=0;i<7;i++){left(rarity[i],778,364+i*22,100,10,colors[i]);mid(i<min?"—":String.format(Locale.FRANCE,"%.2f %%",100d*weights[i]/sum),914,364+i*22,63,10,TEXT);}
+  pane(7,410,748,113);
+  left("Mes œufs",20,429,121,12,TEXT);
+  for(int i=0;i<7;i++){
+    int k=i,x=18+54*i;
+    button("",x,451,50,59,i==eggIndex,()->eggIndex=k);icon(k,x+6,454,38);mid("×"+stock[i],x+25,501,47,10,TEXT);
+  }
+  for(int i=0;i<3;i++){int n=new int[]{1,3,10}[i];button("×"+n,406+55*i,421,49,29,batch==n,()->batch=n);}
+  button("Historique",585,421,155,29,false,()->go(8));
+  boolean full=d.getInt("queue"+cell)>0;
+  button(full?"Occupé":"Incuber • "+(cell+1),406,464,139,44,!full,()->{if(!full)send("incubate",cell,batch,""+eggIndex);});
+  button(full?"Éclore le prochain":"Éclosion instantanée",552,464,188,44,false,()->{if(full){eggIndex=d.getInt("kind"+cell);send("instant",cell,0,"");}else send("hatch",eggIndex,batch,"");});
+ }

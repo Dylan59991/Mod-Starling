@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "XBX",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "starling:aurora_shard"
+    },
+    "B": {
+      "item": "minecraft:lapis_lazuli"
+    }
+  },
+  "result": {
+    "item": "starling:astral_legs",
+    "count": 1
+  }
+}

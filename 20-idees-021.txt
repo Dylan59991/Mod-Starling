@@ -1,0 +1,29 @@
+STARLING • 20 idées pour la suite
+
+ARTISANAT
+1. Épingler trois recettes et partager la réserve de matériaux entre elles par ordre de priorité.
+2. Choisir la quantité à produire et calculer les séries de crafts avec leurs surplus.
+3. Déposer les matériaux d’étude dans un coffre de projet personnel, sans les dépenser avant confirmation.
+4. Suivre une chaîne de fabrication inversée qui détaille les sous-recettes jusqu’aux ressources brutes.
+5. Placer un établi de guilde où chacun peut apporter sa part d’une commande.
+
+BOUTIQUE
+6. Ajouter un filtre « Utilisable maintenant » dans les recherches.
+7. Afficher dans le panier un total séparé pour les produits encore verrouillés.
+8. Créer une alerte quand un ingrédient suivi descend sous le prix choisi.
+9. Afficher un comparatif entre achat direct et fabrication à partir des prix du jour.
+10. Créer un marché de commandes avec paiement conservé jusqu’à la livraison.
+
+FAMILIERS ET EXPLORATION
+11. Ajouter un corbeau capable de retrouver dans quel coffre un ingrédient a été rangé.
+12. Créer une loutre qui rapporte des coquillages à échanger contre des plans marins.
+13. Ajouter un scarabée de cuivre qui détecte les machines en panne de combustible.
+14. Débloquer des expéditions ciblées sur le premier matériau manquant d’une recette.
+15. Créer une boussole de prospection dont la portée augmente à chaque biome exploré.
+
+PASS, CARTES ET ÉVÉNEMENTS
+16. Proposer un pass Bâtisseur avec des commandes de ponts, de tours et de villages à restaurer.
+17. Organiser une foire hebdomadaire où les joueurs exposent les objets qu’ils ont fabriqués.
+18. Ajouter des cartes de plans déchirés à reconstituer dans plusieurs donjons.
+19. Créer une série de défis de forge avec des ingrédients imposés et un temps limité.
+20. Débloquer une gare communautaire en livrant collectivement des rails, du bois et de la redstone.

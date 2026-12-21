@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    "BAB",
+    " X "
+  ],
+  "key": {
+    "X": {
+      "item": "starling:aetherite_ingot"
+    },
+    "A": {
+      "item": "minecraft:honey_bottle"
+    },
+    "B": {
+      "item": "minecraft:lapis_lazuli"
+    }
+  },
+  "result": {
+    "item": "starling:ruby_pie",
+    "count": 1
+  }
+}

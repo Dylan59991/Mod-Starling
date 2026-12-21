@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    "XAX",
+    " B "
+  ],
+  "key": {
+    "X": {
+      "item": "starling:glacium_ingot"
+    },
+    "A": {
+      "item": "minecraft:snow_block"
+    },
+    "B": {
+      "item": "minecraft:paper"
+    }
+  },
+  "result": {
+    "item": "starling:flake",
+    "count": 4
+  }
+}

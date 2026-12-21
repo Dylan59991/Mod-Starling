@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    " A ",
+    " B "
+  ],
+  "key": {
+    "X": {
+      "item": "starling:arctic_ingot"
+    },
+    "A": {
+      "item": "minecraft:stick"
+    },
+    "B": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "item": "starling:dawn_pick",
+    "count": 1
+  }
+}

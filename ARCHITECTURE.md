@@ -1,0 +1,68 @@
+# Architecture de Starling
+
+## Projet Forge
+
+Le module Gradle unique s’appelle `starling`. Le point d’entrée est [Starling.java](src/main/java/fr/starling/Starling.java), annoté `@Mod("starling")`. Les sources de production sont dans `src/main/java/fr/starling`. L’import initial comprend 34 fichiers Java de production et 1 187 fichiers de ressources. Les scripts historiques à la racine restent distincts du code chargé au démarrage.
+
+| Responsabilité | Fichiers Java |
+|---|---|
+| Registres Forge, onglet créatif, anciens identifiants | `Starling`, `CollectionIndex`, `Relics` |
+| Commandes et canal réseau | `Network` |
+| Économie, panier et marché | `Economy`, `ShopScreen` |
+| Progression et missions | `Pass`, `SpecialPasses`, `Restoration` et vues de `ShopScreen` |
+| Artisanat | `CraftMastery`, `CraftScreen`, `CraftTracker` |
+| Contrôle des menus et machines | `mixin/GridLock`, `MenuLock`, `DispenserLock`, `MachineTick`, `MachineRecipe` |
+| Familiers | `Pets`, `PetScreen`, `Companion`, `CompanionRenderer`, `Wardrobe`, `Adventures` |
+| Caisses et animations d’ouverture | `Crates`, `CrateScreen`, `RevealSequence` |
+| Lucky Blocks et parchemins | `LuckRules`, `LuckyContent`, `Lucky`, `LuckyEffects`, `LuckyScreen` |
+| Boss, équipements et rendu | `Santa`, `SantaRenderer`, `FlightTextures` |
+
+## Flux de jeu
+
+1. Les enregistrements se font sur le bus de chargement du mod. Les actions de jeu et les commandes utilisent les événements Forge.
+2. Une commande serveur prépare la vue initiale. Le client reçoit des données NBT par le canal `starling:shop` et affiche l’écran correspondant.
+3. Une action envoie un identifiant de session, une opération, une cible, une quantité et du texte. `Network` traite les demandes sur le thread principal, contrôle la session et distribue l’opération au domaine concerné.
+4. Le serveur lit l’état réel du joueur. Pour les opérations utilisant `Economy.Bag`, les changements d’inventaire sont simulés avant validation. Les coûts et limites sont recalculés côté serveur. Les choix Lucky en attente sont conservés sans révéler le deuxième résultat au client.
+5. Le serveur renvoie une vue actualisée. Tester ensemble le client et le serveur après toute modification du protocole.
+
+## Données persistantes
+
+Les sauvegardes `SavedData` sont attachées aux données du monde principal. Les clés des joueurs reposent sur leurs UUID.
+
+| Stockage | Données |
+|---|---|
+| `starling_market` | Profils, soldes, marché, codes, saison, catalogue, progression du pass et du craft, caisses et données Lucky |
+| `starling_pets` | Collection, équipe, niveau, affection, tenues, incubation, missions et expéditions |
+| NBT des machines | Attribution à un joueur quand la machine est prise en charge par les contrôles de craft |
+
+Les clés historiques telles que `lucky22` sont conservées. Les indices des pass, lots et espèces font partie du format des sauvegardes. Avant une migration, sauvegarder un monde de test représentatif et documenter la conversion. Le dépôt ne contient aucune donnée de joueur réel.
+
+## Ressources et paramètres
+
+- `src/main/resources/META-INF/mods.toml`, `pack.mcmeta` et `starling.mixins.json` décrivent le mod, le pack et les cinq mixins. Le manifeste Gradle déclare le fichier de mixins.
+- `assets/starling` comprend les langues, états de blocs, 173 modèles d’objets et 46 modèles de blocs à l’import. Les textures vont dans `textures/{block,item,entity,models,gui}`.
+- `companions.txt` est le catalogue chargé par le jeu. `assets/starling/companions.json`, `costumes.json` et `santa.json` décrivent les volumes des modèles. Les portraits numériques suivent l’ordre des espèces.
+- `data/starling` rassemble recettes, progrès, butin, génération et modificateurs de biomes. `data/forge` et `data/minecraft` contiennent les tags.
+- `starling-pass-09.properties` est la configuration fournie. `legacy12.properties` et `defaults15.properties` servent aux migrations. `LuckRules.defaults()` fournit les valeurs initiales Lucky. `Lucky-exemple.json` est une copie de référence.
+- Les CSV, les guides datés par version et `roster.txt` documentent le contenu ou servent aux scripts. Les fichiers distribués dans le JAR proviennent de `src/main/resources`.
+
+## Dépendances
+
+Le wrapper Gradle 8.8, ses deux lanceurs et son JAR sont inclus. `settings.gradle` déclare les dépôts. `build.gradle` fixe ForgeGradle 6.0.36, Forge 1.20.1-47.3.0 et les mappings officiels 1.20.1, configure Java 17 et lie la réobfuscation à la tâche `jar`. Utiliser la version Forge de compilation pour reproduire les tests.
+
+Les scripts historiques de création artistique ont été conservés avec leurs entrées. L’environnement d’import fournissait Node.js 24, `@napi-rs/canvas` 0.1.100, Python 3 et Pillow 13.0.0. Certains scripts demandent les polices Noto Serif et DejaVu Sans. Plusieurs utilisent des chemins relatifs hors du dossier courant ou réécrivent des fichiers entiers. Les exécuter uniquement dans une copie isolée après lecture de leurs entrées et sorties. Ils ne sont pas requis pour compiler et ne constituent pas une chaîne de régénération intégrale.
+
+## Vérification
+
+Depuis la racine, compiler avec `./gradlew clean build`. Exécuter `python3 tools/verify_snapshot.py` pour contrôler le wrapper, les JSON, les PNG, les modèles, les versions et la correspondance des classes et ressources dans le JAR. L’option `--sources-only` s’utilise avant compilation. `python3 check22.py` contrôle les prix et les dépendances du catalogue CSV historique. Les autres scripts numérotés restent attachés à leur version.
+
+Le scénario graphique ne s’exécute pas avec la tâche Gradle `test`. Pour le reproduire dans un clone jetable avec un affichage disponible, utiliser les commandes suivantes.
+
+```sh
+mkdir -p run
+cp verification/options.txt run/options.txt
+cp verification/ClientTest.java src/main/java/fr/starling/ClientTest.java
+./gradlew runClient
+```
+
+Le scénario crée une partie plate, simule des soldes et du contenu, teste des parcours serveur et écrit ses captures dans `run`. Vérifier les messages `CHECK23`, dont `CHECK23 sealed UI, network OK`, et l’absence d’erreur d’assertion. Ne jamais distribuer un binaire issu de cette copie. Compiler la version livrable depuis un arbre propre. Les notices plus anciennes du dossier `verification` restent archivées avec les sources d’origine.

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "starling:void_ore"
+  },
+  "result": "starling:void_ingot",
+  "experience": 1,
+  "cookingtime": 100
+}

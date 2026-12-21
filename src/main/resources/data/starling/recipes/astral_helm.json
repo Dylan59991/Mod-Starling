@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "XBX"
+  ],
+  "key": {
+    "X": {
+      "item": "starling:polar_ingot"
+    },
+    "B": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "item": "starling:astral_helm",
+    "count": 1
+  }
+}

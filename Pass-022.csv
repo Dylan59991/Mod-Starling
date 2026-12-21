@@ -1,0 +1,101 @@
+﻿Niveau Bâtisseur;XP cumulée;Objet;Quantité;Pièces;Clé légendaire;Œuf divin
+1;1000;Bûche de chêne;16;0;0;0
+2;2000;Pierre taillée;16;550;0;0
+3;3000;Verre;16;0;0;0
+4;4000;Bloc de quartz;16;600;0;0
+5;5000;Parchemin de craft;1;0;0;0
+6;6000;Planches de cerisier;16;650;0;0
+7;7000;Briques;16;0;0;0
+8;8000;Lanterne aquatique;16;700;0;0
+9;9000;Carreaux des abîmes;16;0;0;0
+10;10000;Lucky Block Inhabituel;1;750;0;0
+11;11000;Pierre taillée;16;0;0;0
+12;12000;Verre;16;800;0;0
+13;13000;Bloc de quartz;16;0;0;0
+14;14000;Lanterne;16;850;0;0
+15;15000;Parchemin de craft;1;0;0;0
+16;16000;Briques;16;900;0;0
+17;17000;Lanterne aquatique;16;0;0;0
+18;18000;Carreaux des abîmes;16;950;0;0
+19;19000;Bloc de cuivre;16;0;0;0
+20;20000;Lucky Block Rare;1;1000;0;0
+21;21000;Verre;24;0;0;0
+22;22000;Bloc de quartz;24;1050;0;0
+23;23000;Lanterne;24;0;0;0
+24;24000;Planches de cerisier;24;1100;0;0
+25;25000;Parchemin normal;1;0;1;0
+26;26000;Lanterne aquatique;24;1150;0;0
+27;27000;Carreaux des abîmes;24;0;0;0
+28;28000;Bloc de cuivre;24;1200;0;0
+29;29000;Bûche de chêne;24;0;0;0
+30;30000;Lucky Block Rare;1;1250;0;0
+31;31000;Bloc de quartz;24;0;0;0
+32;32000;Lanterne;24;1300;0;0
+33;33000;Planches de cerisier;24;0;0;0
+34;34000;Briques;24;1350;0;0
+35;35000;Parchemin de craft;1;0;0;0
+36;36000;Carreaux des abîmes;24;1400;0;0
+37;37000;Bloc de cuivre;24;0;0;0
+38;38000;Bûche de chêne;24;1450;0;0
+39;39000;Pierre taillée;24;0;0;0
+40;40000;Lucky Block Épique;1;1500;0;0
+41;41000;Lanterne;32;0;0;0
+42;42000;Planches de cerisier;32;1550;0;0
+43;43000;Briques;32;0;0;0
+44;44000;Lanterne aquatique;32;1600;0;0
+45;45000;Parchemin de craft;1;0;0;0
+46;46000;Bloc de cuivre;32;1650;0;0
+47;47000;Bûche de chêne;32;0;0;0
+48;48000;Pierre taillée;32;1700;0;0
+49;49000;Verre;32;0;0;0
+50;50000;Lucky Block Épique;1;1750;1;0
+51;51000;Planches de cerisier;32;0;0;0
+52;52000;Briques;32;1800;0;0
+53;53000;Lanterne aquatique;32;0;0;0
+54;54000;Carreaux des abîmes;32;1850;0;0
+55;55000;Parchemin de craft;1;0;0;0
+56;56000;Bûche de chêne;32;1900;0;0
+57;57000;Pierre taillée;32;0;0;0
+58;58000;Verre;32;1950;0;0
+59;59000;Bloc de quartz;32;0;0;0
+60;60000;Lucky Block Légendaire;1;2000;0;0
+61;61000;Briques;40;0;0;0
+62;62000;Lanterne aquatique;40;2050;0;0
+63;63000;Carreaux des abîmes;40;0;0;0
+64;64000;Bloc de cuivre;40;2100;0;0
+65;65000;Parchemin de craft;1;0;0;0
+66;66000;Pierre taillée;40;2150;0;0
+67;67000;Verre;40;0;0;0
+68;68000;Bloc de quartz;40;2200;0;0
+69;69000;Lanterne;40;0;0;0
+70;70000;Lucky Block Légendaire;1;2250;0;0
+71;71000;Lanterne aquatique;40;0;0;0
+72;72000;Carreaux des abîmes;40;2300;0;0
+73;73000;Bloc de cuivre;40;0;0;0
+74;74000;Bûche de chêne;40;2350;0;0
+75;75000;Parchemin de craft;1;0;1;0
+76;76000;Verre;40;2400;0;0
+77;77000;Bloc de quartz;40;0;0;0
+78;78000;Lanterne;40;2450;0;0
+79;79000;Planches de cerisier;40;0;0;0
+80;80000;Lucky Block Mythique;1;2500;0;0
+81;81000;Carreaux des abîmes;48;0;0;0
+82;82000;Bloc de cuivre;48;2550;0;0
+83;83000;Bûche de chêne;48;0;0;0
+84;84000;Pierre taillée;48;2600;0;0
+85;85000;Parchemin de craft;1;0;0;0
+86;86000;Bloc de quartz;48;2650;0;0
+87;87000;Lanterne;48;0;0;0
+88;88000;Planches de cerisier;48;2700;0;0
+89;89000;Briques;48;0;0;0
+90;90000;Lucky Block Mythique;1;2750;0;0
+91;91000;Bloc de cuivre;48;0;0;0
+92;92000;Bûche de chêne;48;2800;0;0
+93;93000;Pierre taillée;48;0;0;0
+94;94000;Verre;48;2850;0;0
+95;95000;Parchemin de craft;1;0;0;0
+96;96000;Lanterne;48;2900;0;0
+97;97000;Planches de cerisier;48;0;0;0
+98;98000;Briques;48;2950;0;0
+99;99000;Lanterne aquatique;48;0;0;0
+100;100000;Lucky Block Céleste;1;3000;1;1

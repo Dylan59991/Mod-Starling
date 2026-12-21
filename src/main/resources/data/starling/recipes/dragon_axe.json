@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XX ",
+    "XA ",
+    " B "
+  ],
+  "key": {
+    "X": {
+      "item": "starling:void_ingot"
+    },
+    "A": {
+      "item": "minecraft:stick"
+    },
+    "B": {
+      "item": "minecraft:flint"
+    }
+  },
+  "result": {
+    "item": "starling:dragon_axe",
+    "count": 1
+  }
+}

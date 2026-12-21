@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "starling:block/moon_block"
+    }
+  }
+}

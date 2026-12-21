@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "starling:block/legendary_chest",
+    "top": "starling:block/legendary_chest_top",
+    "bottom": "starling:block/legendary_chest_top"
+  }
+}

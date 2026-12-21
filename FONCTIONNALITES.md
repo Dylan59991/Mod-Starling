@@ -1,0 +1,83 @@
+# Fonctionnalités
+
+## Boutique et économie
+
+Le joueur ouvre `/boutique`, recherche un objet par son nom, filtre les catégories et trie les prix. Les écrans présentent le prix de référence, la réduction applicable, la quantité, les stocks et les conditions d’usage. Le panier, les favoris, la prévisualisation d’équipement et les alertes accompagnent les achats. La boutique gère les promotions, les codes, les prix variables, les réapprovisionnements et des articles sans limite de stock. Le marché des joueurs, les mouvements de compte, les statistiques et les réglages de notifications sont distincts.
+
+- `/money` affiche le solde. `/pay <joueur> <montant>` transfère de la monnaie virtuelle.
+- `/sell hand` et `/sell all` appliquent les règles de revente aux objets admissibles.
+- Les points de fidélité financent des conversions et le pass Fidélité. Les crédits et les cristaux de familiers ont leurs usages propres.
+- Les opérateurs utilisent `/eco give`, `/eco set` et `/eco remove`. Le tableau d’administration permet de gérer articles, stocks, comptes et codes. Le mode créatif conditionne la visibilité des écrans d’administration et le serveur contrôle les permissions.
+
+## Pass et quêtes
+
+Les douze pistes sont réunies dans `/pass` → **Tous les pass**. L’achat des licences se fait dans `/boutique` → **Acheter des pass**. Les lots déjà retirés restent marqués dans la saison du joueur. Les niveaux de chaque piste ont leurs propres conditions.
+
+| Piste | Progression et accès |
+|---|---|
+| Gratuit | Accessible par défaut. L’XP de saison est distincte de l’expérience de Minecraft. |
+| Premium, Noël, Halloween, Pâques, Été | Licences en monnaie du jeu, récompenses propres et progression de saison partagée. |
+| Fidélité | Licence en points, même progression de saison. |
+| Communautaire | Gratuit, 500 niveaux alimentés par les contributions du monde. Chaque joueur récupère ses lots. |
+| Mineur | 100 niveaux. Extraction admissible de minerais naturels avec le bon outil. Plafond de base de 6 000 XP par jour. |
+| Évolutif | 100 niveaux liés à l’XP de saison. Choix définitif par chapitre de dix niveaux entre Forge, Familiers et Fortune. |
+| Bâtisseur | 100 niveaux. Poses distinctes et chantiers Pont de bois, Tour de garde et Village éclairé. Limite de 400 poses quotidiennes. |
+| Restaurateur | 100 niveaux. Cinq plans de réparation en trois étapes, détaillés ci-dessous. |
+
+Les sept pistes classiques commencent avec 100 niveaux, puis cinq prestiges de 50 niveaux permettent d’atteindre 350 niveaux. Les lots comprennent notamment objets, argent, clés, œufs et boosters. Le pass dispose d’un atelier pour les boosters et recharges. Le doublement d’XP intervient au moment de la validation de la quête.
+
+Le catalogue intégré comprend 1 500 quêtes. Les sélections comprennent 10 quotidiennes, 50 hebdomadaires et 150 saisonnières. La progression tient compte des événements de jeu et des quantités admissibles. Verrouiller une quête la protège au renouvellement. Les échanges disposent d’un quota quotidien et d’améliorations.
+
+Les entrées directes comprennent `/pass quests`, `/pass history`, `/pass communautaire`, `/pass mineur`, `/pass evolutif`, `/pass batisseur` et `/pass restaurateur`. Les sous-commandes de `/pass admin` incluent `addxp`, `setlevel`, `premium`, `start`, `stop` et `reload`. Démarrer une saison change la progression active. Sauvegarder le monde avant cette opération.
+
+### Restauration
+
+Le prix initial est de 26 000 pièces, paramètre `price.11`. Les objectifs peuvent progresser avant l’achat. La première pose doit se faire près d’un village reconnu ou à proximité d’un villageois vivant. Le plan est lié à la dimension et à la position de départ, dans un rayon de 16 blocs. Conserver les blocs posés aux étapes précédentes.
+
+| Plan | Première étape | Deuxième étape | Troisième étape |
+|---|---|---|---|
+| Maison du meunier | 12 planches | 4 escaliers | 4 vitres |
+| Puits du village | 10 pierres | 4 clôtures | 6 dalles |
+| Forge abandonnée | 12 pierres | 6 blocs de briques | 2 fours |
+| Bibliothèque | 12 planches | 6 bibliothèques | 2 lanternes |
+| Remparts effondrés | 10 pierres taillées | 6 murets | 4 torches |
+
+Une nouvelle position créditée rapporte 100 XP de base. Terminer un plan ajoute 2 000 XP. Le plafond est de quatre restaurations terminées par jour. Le plan suivant est révélé dans l’ordre du tableau. Recommencer ailleurs oublie le plan en cours et conserve l’XP. La validation repose sur les matériaux et leur position. Elle ne reconnaît pas la forme architecturale d’un bâtiment ni son état d’abandon.
+
+## Craft et équipements
+
+`/craft` rassemble les recettes publiées par le gestionnaire Minecraft. Les variantes produisant le même objet peuvent être regroupées. Le catalogue de référence contient 928 fiches pour 1 299 recettes, selon les mods et datapacks chargés. Les niveaux Facile, Normal et Difficile organisent les arbres. L’étude combine les prérequis, le niveau, la monnaie et les matériaux. Le joueur doit confirmer l’étude, puis fournir les ingrédients de fabrication.
+
+Le joueur peut conserver un objet verrouillé. La fabrication, la pose, l’équipement, le combat, le minage et les machines prises en charge sont soumis aux contrôles. Le suivi affiche les manques pour l’étude puis les ingrédients du craft. `/craft stop` le désactive. Les paliers de maîtrise sont à 25, 50, 75 et 100 %.
+
+Le parchemin mixte choisit une recette accessible en pondérant les difficultés 60/30/10, renormalisées selon les choix disponibles. Trois versions ciblent une difficulté. Sans choix valide le parchemin est conservé. Un objet reçu seul ne débloque pas son étude.
+
+L’onglet créatif Starling regroupe les ajouts. Le catalogue comprend notamment minerais, lingots, blocs décoratifs, coffres, outils, armes, armures avec rendu porté, consommables, potions, ailes et reliques. Les nouvelles veines utilisent les fichiers de génération dans les nouveaux chunks.
+
+## Familiers
+
+`/familiers`, `/familier` et `/pets` ouvrent une collection de 119 espèces à l’import. Les sept raretés vont de Commun à Divin. Les œufs incluent les séries saisonnières, Mystère, Mythique, Boss, Divin, Prisme et Prestige. Les ouvertures en série ont un historique et des animations. Quatre incubateurs acceptent des améliorations et préviennent le joueur à l’éclosion.
+
+Les familiers gagnent des niveaux et de l’affection. Le joueur peut les chercher, les renommer, les masquer, les nourrir, les protéger, les équiper et les envoyer en expédition. Les missions, les bonus d’équipe et l’encyclopédie récompensent la collection. La fusion de trois exemplaires admissibles de même espèce et de même grade fait progresser de Normal à Amélioré, Shiny, Rainbow puis Céleste. La garde-robe propose 16 accessoires, cinq emplacements, des favoris et des tenues enregistrées.
+
+Le Corbeau Archiviste mémorise les coffres consultés en étant accroupi. Utiliser `/lucky archive` avec un objet en main. La Loutre Exploratrice collecte des coquillages océaniques. Le Scarabée Mécanique signale les fours sans combustible. Le Griffon du hasard se récupère au palier des 250 Lucky Blocks.
+
+## Caisses, contrats et boss
+
+`/crates` et `/crate` donnent accès aux caisses Commune, Rare, Épique, Légendaire, Mythique, Divine, Noël et Halloween. Le joueur consulte les probabilités, dépense les clés du type choisi, suit les garanties et récupère les récompenses de collection. La séquence animée propose une révélation individuelle et une avance rapide. Les contrats de `/quetes` portent sur l’extraction, les monstres et les boss.
+
+Le Père Noël utilise un modèle et des textures dédiés. L’œuf du boss fonctionne hors difficulté Paisible. Les phases à 70 %, 40 % et 10 % modifient ses attaques et renforts. Les gains incluent notamment équipement de Noël, canne, essences et cadeau. Les tables et commandes d’administration sont à tester dans un monde isolé.
+
+## Lucky Blocks
+
+`/lucky` regroupe huit raretés principales, quatre éditions saisonnières et huit variantes spéciales. Les douze premières variantes sont aussi générées sous terre. Les autres sources incluent boutique, quêtes, boss et pass. La chance de 0 à 100 dépend de l’équipe, de la maîtrise, des talents, du porte-bonheur et de l’élixir. Les 200 entrées configurables correspondent à 20 familles d’effets. Une série de cinq résultats négatifs déclenche par défaut une garantie positive.
+
+- La relance scellée présente le premier lot. Les deux résultats sont fixés côté serveur. Conserver valide le premier. Confirmer une relance gratuite valide le second, même inférieur. Chaque bloc n’accorde qu’un résultat et une entrée d’historique. Fermer puis rouvrir le menu permet de reprendre le choix.
+- La maîtrise monte à 50. La fusion devient disponible au niveau 10, les ouvertures multiples au niveau 20 et la fabrication avancée au niveau 30. Les fragments et les quantités de blocs dépendent de la recette.
+- `/lucky stock` présente paliers, titres et lots en attente. L’historique conserve cent résultats. Les classements portent sur la semaine, le mois ou l’ensemble des ouvertures.
+- `/lucky boutique` tient compte des stocks et des limites quotidiennes. Les commandes `/lucky admin give`, `stats` et `reload` exigent une permission d’opérateur.
+- Les monstres Lucky demandent une arène autorisée. Le portail ouvre un défi temporaire contre un gardien. Définir les zones à protéger dans la configuration du serveur.
+
+## Références de données
+
+Les fichiers [Pass-018](Pass-018.csv), [Pass-020](Pass-020.csv), [Pass-022](Pass-022.csv) et [Pass-023](Pass-023.csv) détaillent les lots par génération de pass. Voir aussi le [catalogue des crafts](Crafts-022.csv), les [événements](Lucky-evenements.csv) et la [configuration Lucky de référence](Lucky-exemple.json). Les paramètres personnalisés d’un serveur peuvent changer ces valeurs.

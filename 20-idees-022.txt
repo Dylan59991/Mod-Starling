@@ -1,0 +1,31 @@
+STARLING • 20 propositions pour la suite
+
+LUCKY BLOCKS
+1. Puits de fortune — sacrifier une ouverture positive pour alimenter un jackpot partagé entre les donateurs.
+2. Relance scellée — conserver un premier lot ou tenter un second tirage irréversible.
+3. Cartographe du hasard — vendre une carte qui mène à un filon naturel encore intact.
+4. Tour du risque — enchaîner cinq salles et choisir après chacune entre sortir avec ses gains ou les remettre en jeu.
+
+FAMILIERS
+5. Castor charpentier — déplacer les matériaux d’un coffre de chantier vers la barre rapide.
+6. Taupe géologue — indiquer par vibrations si un minerai recherché se trouve au-dessus ou au-dessous.
+7. Chouette des ruines — rapporter un indice sur la prochaine structure encore inexplorée.
+8. Duo élémentaire — combiner Loupgivre et Dracophénix pour former un bouclier de vapeur après une esquive.
+
+PASS ET CONSTRUCTION
+9. Pass restaurateur — reconstruire des villages endommagés à partir de plans partiels.
+10. Chantier coopératif — répartir charpente, vitres et éclairage entre plusieurs joueurs.
+11. Contrôle du pont — valider deux rives reliées par un chemin praticable.
+12. Concours de façades — permettre un vote anonyme sur les constructions de la semaine.
+
+ARTISANAT ET BOUTIQUE
+13. Parchemin spécialisé — choisir une catégorie de recettes avant le tirage.
+14. Établi de recyclage — décomposer un objet usé selon sa durabilité restante.
+15. Coffret de chantier — acheter en un clic uniquement les matériaux manquants d’un objectif.
+16. Bourse des surplus — proposer aux autres bâtisseurs les blocs restants après un chantier.
+
+CARTES ET AVENTURE
+17. Atlas de cartes — compléter une page par biome pour débloquer une décoration locale.
+18. Cartes jumelles — rapprocher deux moitiés détenues par deux joueurs pour révéler un trésor commun.
+19. Carte évolutive — faire changer son illustration selon les boss vaincus avec elle en main.
+20. Donjon à embranchements — voter entre deux cartes de salle après chaque combat du groupe.

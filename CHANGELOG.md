@@ -1,0 +1,31 @@
+# Historique de Starling
+
+## Sauvegarde initiale sur GitHub
+
+- Import de l’état de travail 0.23.0 avec sources Java, ressources, modèles, données, paramètres par défaut, projet Gradle, guides, outils historiques et scénario de vérification.
+- Ajout des sept documents de référence, des captures de test et de la procédure de synchronisation dans [AGENTS.md](AGENTS.md).
+- Ajout des exclusions de données locales, des règles de conservation des fichiers et du [contrôle de la sauvegarde](tools/verify_snapshot.py).
+- Compilation propre avec les dépendances en cache et comparaison des entrées du JAR avec la copie de développement. Le code de jeu et ses ressources ont été conservés à l’identique. Aucune version publiée à cette occasion.
+
+## 0.23.0 en développement avant la sauvegarde
+
+- Regroupement des douze pistes dans le sélecteur commun du pass et affichage de leurs récompenses.
+- Pass Restaurateur avec cinq chantiers, étapes et progression dédiées.
+- Relance scellée des Lucky Blocks, choix persistants et traitement individuel des ouvertures multiples.
+
+## Repères historiques
+
+Les entrées ci-dessous résument les guides conservés. Elles ne constituent pas une reconstitution des anciens commits Git.
+
+| Version | Évolution principale |
+|---|---|
+| [0.22.0](Guide-022.txt) | Lucky Blocks, familiers hybrides et spécialistes, parchemins de craft, pass Bâtisseur. |
+| [0.21.0](Guide-021.txt) | Suivi des recettes et contrôles de verrouillage. |
+| [0.20.0](Guide-020.txt) | Pass Communautaire, Mineur et Évolutif, progression des prérequis de craft. |
+| [0.19.0](Guide-019.txt) | Arbres de maîtrise, étude des recettes et récompenses de progression. |
+| [0.18.0](Guide-018.txt) | Double XP, verrouillage des quêtes, répartition des lots simples et multiples, révélations individuelles des caisses et œufs. |
+| [0.17.0](Guide-017.txt) | Présentation des caisses et rendu du boss de Noël. |
+| [0.16.0](Guide-016.txt) | Caisses, clés, contrats et boss de Noël. |
+| [0.15.0](Guide-015.txt) | Quinze familiers, recherche, tenues, améliorations d’incubation et œuf Prisme. |
+| [0.14.0](Guide-0140.txt) | Accessoires et interface des incubateurs. |
+| [0.13.0](Guide-0130.txt) | Quêtes, récompenses de prestige, aperçu des équipements et expéditions des familiers. |

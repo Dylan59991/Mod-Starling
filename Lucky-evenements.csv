@@ -1,0 +1,201 @@
+﻿ID;Événement;Signe;Effet;Puissance;Poids;Lot;Quantité
+0;Pluie de diamants du levant;Positif;0;1;11;minecraft:diamond;1
+1;Pluie de diamants des abysses;Positif;0;2;10;minecraft:diamond;1
+2;Pluie de diamants des ruines;Positif;0;3;9;minecraft:diamond;2
+3;Pluie de diamants des étoiles;Positif;0;4;8;minecraft:diamond;2
+4;Pluie de diamants des brumes;Positif;0;5;7;minecraft:diamond;3
+5;Pluie de diamants du solstice;Positif;0;6;6;minecraft:diamond;3
+6;Pluie de diamants de la lune;Positif;0;7;5;minecraft:diamond;4
+7;Pluie de diamants du zénith;Positif;0;8;4;minecraft:diamond;4
+8;Pluie de diamants du crépuscule;Positif;0;9;3;minecraft:diamond;5
+9;Pluie de diamants de minuit;Positif;0;10;2;minecraft:diamond;5
+10;Jackpot du levant;Positif;1;1;11;money;500
+11;Jackpot des abysses;Positif;1;2;10;money;1000
+12;Jackpot des ruines;Positif;1;3;9;money;1500
+13;Jackpot des étoiles;Positif;1;4;8;money;2000
+14;Jackpot des brumes;Positif;1;5;7;money;2500
+15;Jackpot du solstice;Positif;1;6;6;money;3000
+16;Jackpot de la lune;Positif;1;7;5;money;3500
+17;Jackpot du zénith;Positif;1;8;4;money;4000
+18;Jackpot du crépuscule;Positif;1;9;3;money;4500
+19;Jackpot de minuit;Positif;1;10;2;money;5000
+20;Œuf mystérieux du levant;Positif;2;1;11;egg;1
+21;Œuf mystérieux des abysses;Positif;2;2;10;egg;1
+22;Œuf mystérieux des ruines;Positif;2;3;9;egg;1
+23;Œuf mystérieux des étoiles;Positif;2;4;8;egg;1
+24;Œuf mystérieux des brumes;Positif;2;5;7;egg;1
+25;Œuf mystérieux du solstice;Positif;2;6;6;egg;1
+26;Œuf mystérieux de la lune;Positif;2;7;5;egg;1
+27;Œuf mystérieux du zénith;Positif;2;8;4;egg;1
+28;Œuf mystérieux du crépuscule;Positif;2;9;3;egg;1
+29;Œuf mystérieux de minuit;Positif;2;10;2;egg;1
+30;Portail de donjon du levant;Positif;3;1;11;key;1
+31;Portail de donjon des abysses;Positif;3;2;10;starling:luck_fragment;1
+32;Portail de donjon des ruines;Positif;3;3;9;tokens;5
+33;Portail de donjon des étoiles;Positif;3;4;8;potion;1
+34;Portail de donjon des brumes;Positif;3;5;7;minecraft:iron_sword;1
+35;Portail de donjon du solstice;Positif;3;6;6;enchant;1
+36;Portail de donjon de la lune;Positif;3;7;5;talent;1
+37;Portail de donjon du zénith;Positif;3;8;4;credits;415
+38;Portail de donjon du crépuscule;Positif;3;9;3;gems;11
+39;Portail de donjon de minuit;Positif;3;10;2;fragment;12
+40;Double butin du levant;Positif;4;1;11;minecraft:amethyst_shard;1
+41;Double butin des abysses;Positif;4;2;10;minecraft:gold_ingot;1
+42;Double butin des ruines;Positif;4;3;9;minecraft:iron_ingot;1
+43;Double butin des étoiles;Positif;4;4;8;minecraft:emerald;1
+44;Double butin des brumes;Positif;4;5;7;minecraft:diamond_pickaxe;1
+45;Double butin du solstice;Positif;4;6;6;minecraft:iron_chestplate;1
+46;Double butin de la lune;Positif;4;7;5;minecraft:golden_apple;1
+47;Double butin du zénith;Positif;4;8;4;xp;415
+48;Double butin du crépuscule;Positif;4;9;3;starling:xp_booster;1
+49;Double butin de minuit;Positif;4;10;2;starling:craft_scroll;1
+50;Marchand mystérieux du levant;Positif;5;1;11;accessory;1
+51;Marchand mystérieux des abysses;Positif;5;2;10;aura;1
+52;Marchand mystérieux des ruines;Positif;5;3;9;title;1
+53;Marchand mystérieux des étoiles;Positif;5;4;8;starling:luck_elixir;1
+54;Marchand mystérieux des brumes;Positif;5;5;7;starling:luck_charm;1
+55;Marchand mystérieux du solstice;Positif;5;6;6;minecraft:lapis_lazuli;1
+56;Marchand mystérieux de la lune;Positif;5;7;5;minecraft:obsidian;1
+57;Marchand mystérieux du zénith;Positif;5;8;4;minecraft:diamond;4
+58;Marchand mystérieux du crépuscule;Positif;5;9;3;money;4500
+59;Marchand mystérieux de minuit;Positif;5;10;2;egg;1
+60;Fontaine magique du levant;Positif;6;1;11;key;1
+61;Fontaine magique des abysses;Positif;6;2;10;starling:luck_fragment;1
+62;Fontaine magique des ruines;Positif;6;3;9;tokens;5
+63;Fontaine magique des étoiles;Positif;6;4;8;potion;1
+64;Fontaine magique des brumes;Positif;6;5;7;minecraft:iron_sword;1
+65;Fontaine magique du solstice;Positif;6;6;6;enchant;1
+66;Fontaine magique de la lune;Positif;6;7;5;talent;1
+67;Fontaine magique du zénith;Positif;6;8;4;credits;415
+68;Fontaine magique du crépuscule;Positif;6;9;3;gems;11
+69;Fontaine magique de minuit;Positif;6;10;2;fragment;12
+70;Forge antique du levant;Positif;7;1;11;minecraft:amethyst_shard;1
+71;Forge antique des abysses;Positif;7;2;10;minecraft:gold_ingot;1
+72;Forge antique des ruines;Positif;7;3;9;minecraft:iron_ingot;1
+73;Forge antique des étoiles;Positif;7;4;8;minecraft:emerald;1
+74;Forge antique des brumes;Positif;7;5;7;minecraft:diamond_pickaxe;1
+75;Forge antique du solstice;Positif;7;6;6;minecraft:iron_chestplate;1
+76;Forge antique de la lune;Positif;7;7;5;minecraft:golden_apple;1
+77;Forge antique du zénith;Positif;7;8;4;xp;415
+78;Forge antique du crépuscule;Positif;7;9;3;starling:xp_booster;1
+79;Forge antique de minuit;Positif;7;10;2;starling:craft_scroll;1
+80;Trésor enchanté du levant;Positif;8;1;11;accessory;1
+81;Trésor enchanté des abysses;Positif;8;2;10;aura;1
+82;Trésor enchanté des ruines;Positif;8;3;9;title;1
+83;Trésor enchanté des étoiles;Positif;8;4;8;starling:luck_elixir;1
+84;Trésor enchanté des brumes;Positif;8;5;7;starling:luck_charm;1
+85;Trésor enchanté du solstice;Positif;8;6;6;minecraft:lapis_lazuli;1
+86;Trésor enchanté de la lune;Positif;8;7;5;minecraft:obsidian;1
+87;Trésor enchanté du zénith;Positif;8;8;4;minecraft:diamond;4
+88;Trésor enchanté du crépuscule;Positif;8;9;3;money;4500
+89;Trésor enchanté de minuit;Positif;8;10;2;egg;1
+90;Bénédiction du levant;Positif;9;1;11;key;1
+91;Bénédiction des abysses;Positif;9;2;10;starling:luck_fragment;1
+92;Bénédiction des ruines;Positif;9;3;9;tokens;5
+93;Bénédiction des étoiles;Positif;9;4;8;potion;1
+94;Bénédiction des brumes;Positif;9;5;7;minecraft:iron_sword;1
+95;Bénédiction du solstice;Positif;9;6;6;enchant;1
+96;Bénédiction de la lune;Positif;9;7;5;talent;1
+97;Bénédiction du zénith;Positif;9;8;4;credits;415
+98;Bénédiction du crépuscule;Positif;9;9;3;gems;11
+99;Bénédiction de minuit;Positif;9;10;2;fragment;12
+100;Météo féerique du levant;Neutre;10;1;11;none;0
+101;Météo féerique des abysses;Neutre;10;2;10;none;0
+102;Météo féerique des ruines;Neutre;10;3;9;none;0
+103;Météo féerique des étoiles;Neutre;10;4;8;none;0
+104;Météo féerique des brumes;Neutre;10;5;7;none;0
+105;Météo féerique du solstice;Neutre;10;6;6;none;0
+106;Météo féerique de la lune;Neutre;10;7;5;none;0
+107;Météo féerique du zénith;Neutre;10;8;4;none;0
+108;Météo féerique du crépuscule;Neutre;10;9;3;none;0
+109;Météo féerique de minuit;Neutre;10;10;2;none;0
+110;Métamorphose du levant;Neutre;11;1;11;none;0
+111;Métamorphose des abysses;Neutre;11;2;10;none;0
+112;Métamorphose des ruines;Neutre;11;3;9;none;0
+113;Métamorphose des étoiles;Neutre;11;4;8;none;0
+114;Métamorphose des brumes;Neutre;11;5;7;none;0
+115;Métamorphose du solstice;Neutre;11;6;6;none;0
+116;Métamorphose de la lune;Neutre;11;7;5;none;0
+117;Métamorphose du zénith;Neutre;11;8;4;none;0
+118;Métamorphose du crépuscule;Neutre;11;9;3;none;0
+119;Métamorphose de minuit;Neutre;11;10;2;none;0
+120;Saut spatial du levant;Neutre;12;1;11;none;0
+121;Saut spatial des abysses;Neutre;12;2;10;none;0
+122;Saut spatial des ruines;Neutre;12;3;9;none;0
+123;Saut spatial des étoiles;Neutre;12;4;8;none;0
+124;Saut spatial des brumes;Neutre;12;5;7;none;0
+125;Saut spatial du solstice;Neutre;12;6;6;none;0
+126;Saut spatial de la lune;Neutre;12;7;5;none;0
+127;Saut spatial du zénith;Neutre;12;8;4;none;0
+128;Saut spatial du crépuscule;Neutre;12;9;3;none;0
+129;Saut spatial de minuit;Neutre;12;10;2;none;0
+130;Feu d’artifice du levant;Neutre;13;1;11;none;0
+131;Feu d’artifice des abysses;Neutre;13;2;10;none;0
+132;Feu d’artifice des ruines;Neutre;13;3;9;none;0
+133;Feu d’artifice des étoiles;Neutre;13;4;8;none;0
+134;Feu d’artifice des brumes;Neutre;13;5;7;none;0
+135;Feu d’artifice du solstice;Neutre;13;6;6;none;0
+136;Feu d’artifice de la lune;Neutre;13;7;5;none;0
+137;Feu d’artifice du zénith;Neutre;13;8;4;none;0
+138;Feu d’artifice du crépuscule;Neutre;13;9;3;none;0
+139;Feu d’artifice de minuit;Neutre;13;10;2;none;0
+140;Invasion du levant;Négatif;14;1;11;none;0
+141;Invasion des abysses;Négatif;14;2;10;none;0
+142;Invasion des ruines;Négatif;14;3;9;none;0
+143;Invasion des étoiles;Négatif;14;4;8;none;0
+144;Invasion des brumes;Négatif;14;5;7;none;0
+145;Invasion du solstice;Négatif;14;6;6;none;0
+146;Invasion de la lune;Négatif;14;7;5;none;0
+147;Invasion du zénith;Négatif;14;8;4;none;0
+148;Invasion du crépuscule;Négatif;14;9;3;none;0
+149;Invasion de minuit;Négatif;14;10;2;none;0
+150;Prison de glace du levant;Négatif;15;1;11;none;0
+151;Prison de glace des abysses;Négatif;15;2;10;none;0
+152;Prison de glace des ruines;Négatif;15;3;9;none;0
+153;Prison de glace des étoiles;Négatif;15;4;8;none;0
+154;Prison de glace des brumes;Négatif;15;5;7;none;0
+155;Prison de glace du solstice;Négatif;15;6;6;none;0
+156;Prison de glace de la lune;Négatif;15;7;5;none;0
+157;Prison de glace du zénith;Négatif;15;8;4;none;0
+158;Prison de glace du crépuscule;Négatif;15;9;3;none;0
+159;Prison de glace de minuit;Négatif;15;10;2;none;0
+160;Malédiction du levant;Négatif;16;1;11;none;0
+161;Malédiction des abysses;Négatif;16;2;10;none;0
+162;Malédiction des ruines;Négatif;16;3;9;none;0
+163;Malédiction des étoiles;Négatif;16;4;8;none;0
+164;Malédiction des brumes;Négatif;16;5;7;none;0
+165;Malédiction du solstice;Négatif;16;6;6;none;0
+166;Malédiction de la lune;Négatif;16;7;5;none;0
+167;Malédiction du zénith;Négatif;16;8;4;none;0
+168;Malédiction du crépuscule;Négatif;16;9;3;none;0
+169;Malédiction de minuit;Négatif;16;10;2;none;0
+170;Météorites du levant;Négatif;17;1;11;none;0
+171;Météorites des abysses;Négatif;17;2;10;none;0
+172;Météorites des ruines;Négatif;17;3;9;none;0
+173;Météorites des étoiles;Négatif;17;4;8;none;0
+174;Météorites des brumes;Négatif;17;5;7;none;0
+175;Météorites du solstice;Négatif;17;6;6;none;0
+176;Météorites de la lune;Négatif;17;7;5;none;0
+177;Météorites du zénith;Négatif;17;8;4;none;0
+178;Météorites du crépuscule;Négatif;17;9;3;none;0
+179;Météorites de minuit;Négatif;17;10;2;none;0
+180;Mimique hostile du levant;Négatif;18;1;11;none;0
+181;Mimique hostile des abysses;Négatif;18;2;10;none;0
+182;Mimique hostile des ruines;Négatif;18;3;9;none;0
+183;Mimique hostile des étoiles;Négatif;18;4;8;none;0
+184;Mimique hostile des brumes;Négatif;18;5;7;none;0
+185;Mimique hostile du solstice;Négatif;18;6;6;none;0
+186;Mimique hostile de la lune;Négatif;18;7;5;none;0
+187;Mimique hostile du zénith;Négatif;18;8;4;none;0
+188;Mimique hostile du crépuscule;Négatif;18;9;3;none;0
+189;Mimique hostile de minuit;Négatif;18;10;2;none;0
+190;Brume sombre du levant;Négatif;19;1;11;none;0
+191;Brume sombre des abysses;Négatif;19;2;10;none;0
+192;Brume sombre des ruines;Négatif;19;3;9;none;0
+193;Brume sombre des étoiles;Négatif;19;4;8;none;0
+194;Brume sombre des brumes;Négatif;19;5;7;none;0
+195;Brume sombre du solstice;Négatif;19;6;6;none;0
+196;Brume sombre de la lune;Négatif;19;7;5;none;0
+197;Brume sombre du zénith;Négatif;19;8;4;none;0
+198;Brume sombre du crépuscule;Négatif;19;9;3;none;0
+199;Brume sombre de minuit;Négatif;19;10;2;none;0

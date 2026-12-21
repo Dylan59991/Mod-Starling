@@ -1,0 +1,17 @@
+STARLING 0.15.0 • Minecraft 1.20.1 • Forge 47.3.0 • Java 17
+Sauvegarde ton monde, ferme le jeu et remplace l’ancien JAR dans mods sur le client et le serveur.
+
+Dans /familiers, clique sur Rechercher, écris un surnom ou une espèce. Entrée termine la saisie et ↻ efface la recherche. Les accents sont facultatifs.
+
+Les 15 nouveaux familiers sont disponibles dans l’œuf Mystère. L’œuf Mythique peut également donner les légendaires et mythiques de cette liste. Chaque espèce partage les chances de son rang avec les autres espèces classiques du même rang.
+R • Rare — Bambou, Axolis
+SR • Épique — Lunare, Givralis, Rochmar, Nébule, Lanterne
+SSR • Légendaire — Tigrysse, Magmaroc, Aqualis, Aérion, Cristalis
+UR • Mythique — Terrane, Phénoria, Kitsune
+
+Accessoires — Clique sur l’étoile d’une vignette pour la mettre en favori. Le filtre Favoris est commun à tes familiers. Le bouton Tenue sélectionne le numéro de 1 à 3. Sauver remplace la tenue de cet emplacement pour ce familier. Charger permet de l’essayer, puis Appliquer la rend active. En fusion, la première tenue trouvée pour chaque emplacement est conservée en priorité dans l’ordre des trois familiers.
+
+Incubateur — Sélectionne une cuve, puis Améliorer. Chaque clic achète directement le palier suivant pour cette cuve. Départ à 60 secondes, puis 45 s pour 10 cristaux, 30 s pour 20 et 15 s pour 30. Le bouton Alertes coupe ou réactive le son, le message et la notification au-dessus de la barre d’action.
+
+Boutique — Cherche Prisme. Prix de base 3 500 $. Clic droit avec l’œuf en main pour le transformer en un œuf à ouvrir ou à incuber.
+Mystère 50 % • Noël 12 % • Halloween 12 % • Pâques 12 % • Mythique 10 % • Boss 3 % • Divin 1 %.

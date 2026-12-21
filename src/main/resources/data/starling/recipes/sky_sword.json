@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    " X ",
+    " B "
+  ],
+  "key": {
+    "X": {
+      "item": "starling:sky_ingot"
+    },
+    "B": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "starling:sky_sword",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "starling:glacium_ore",
+    "starling:polar_ruby_ore",
+    "starling:saphrine_ore",
+    "starling:luminite_ore",
+    "starling:aetherite_ore",
+    "starling:void_ore"
+  ]
+}

@@ -1,0 +1,2 @@
+Test Forge 47.3.0 • Java 17
+Dans une copie de développement isolée, place ClientTest.java dans src/main/java/fr/starling et exécute gradlew runClient. Un monde de test neuf sera créé avec un inventaire et des compteurs simulés. Utilise une configuration vierge et le français pour les captures. Les vérifications impriment CHECK22 dans la console. Retire le fichier de test avant toute compilation pour distribution. Exécute python3 check22.py à la racine pour contrôler le catalogue CSV.

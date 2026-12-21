@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "starling:block/sun_block"
+    }
+  }
+}

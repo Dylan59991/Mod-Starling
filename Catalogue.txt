@@ -1,0 +1,123 @@
+001   Bloc Aurore Boréale   •   starling:aurora
+002   Bloc Neige lumineuse   •   starling:luminous_snow
+003   Bloc Garde-Neige   •   starling:snow_guard
+004   Bloc Fontaine givrée   •   starling:ice_fountain
+005   Bloc Boule à neige   •   starling:snow_globe
+006   Bloc Chalet   •   starling:chalet
+007   Bloc Marché de Noël   •   starling:christmas_market
+008   Bloc Flocon de givre   •   starling:flake
+009   Bloc Couronne   •   starling:wreath
+010   Chemin de glace   •   starling:ice_path
+011   Minerai de Glacium   •   starling:glacium_ore
+012   Minerai de Rubis polaire   •   starling:polar_ruby_ore
+013   Minerai de Saphrine   •   starling:saphrine_ore
+014   Minerai de Luminite   •   starling:luminite_ore
+015   Lingot de Glacium   •   starling:glacium_ingot
+016   Lingot polaire   •   starling:polar_ingot
+017   Lingot arctique   •   starling:arctic_ingot
+018   Poudre de neige éternelle   •   starling:eternal_snow
+019   Éclat d’aurore   •   starling:aurora_shard
+020   Cœur du solstice   •   starling:solstice_heart
+021   Faux de l’hiver   •   starling:winter_scythe
+022   Marteau Tempête de neige   •   starling:blizzard_hammer
+023   Lance givrée   •   starling:ice_lance
+024   Dagues jumelles festives   •   starling:twin_daggers
+025   Bouclier du Pôle Nord   •   starling:north_shield
+026   Orbe des neiges   •   starling:snow_orb
+027   Tromblon de Noël   •   starling:blunderbuss
+028   Harpe enchantée   •   starling:harp
+029   Cloche de contrôle   •   starling:bell
+030   Lanterne de guidance   •   starling:guiding_light
+031   Armure du Gardien d’hiver   •   starling:guardian_coat
+032   Armure du renne   •   starling:reindeer_coat
+033   Armure sucre d’orge   •   starling:candy_coat
+034   Armure givrée royale   •   starling:royal_coat
+035   Capuche du voyageur   •   starling:hood
+036   Écharpe enchantée   •   starling:scarf
+037   Lunettes festives   •   starling:goggles
+038   Sac d’aventurier   •   starling:backpack
+039   Ailes de cristal boréal   •   starling:aurora_wings
+040   Aura de l’hiver   •   starling:winter_aura
+041   Velouté de neige   •   starling:snow_soup
+042   Dinde festive   •   starling:turkey
+043   Macaron de Noël   •   starling:macaron
+044   Cocktail boréal   •   starling:cocktail
+045   Potion d’expansion du sac   •   starling:bag_potion
+046   Potion de gravité légère   •   starling:gravity_potion
+047   Potion d’invisibilité polaire   •   starling:polar_potion
+049   Sérum de domptage   •   starling:taming_serum
+050   Relique du Père Noël   •   starling:santa_key
+051   Bloc de mana   •   starling:mana_block
+052   Bloc runique   •   starling:rune_block
+053   Bloc de cristal   •   starling:crystal_block
+054   Bloc d’éther   •   starling:ether_block
+055   Bloc de lune   •   starling:moon_block
+056   Bloc solaire   •   starling:sun_block
+057   Bois d’Eldoria   •   starling:eldoria_wood
+058   Pierre draconique   •   starling:dragon_stone
+059   Minerai d’Aetherite   •   starling:aetherite_ore
+060   Minerai du Néant   •   starling:void_ore
+061   Lingot d’Aetherite   •   starling:aetherite_ingot
+062   Lingot de Draconium   •   starling:draconium_ingot
+063   Lingot du Néant   •   starling:void_ingot
+064   Lingot céleste   •   starling:sky_ingot
+065   Lingot d’ombre   •   starling:shadow_ingot
+066   Gemme d’âme   •   starling:soul_gem
+067   Éclat stellaire primordial   •   starling:prime_star
+068   Essence de dragon   •   starling:dragon_essence
+069   Essence de mana   •   starling:mana_essence
+070   Cœur d’élément   •   starling:element_heart
+071   Épée céleste   •   starling:sky_sword
+072   Épée d’ombre   •   starling:shadow_sword
+073   Bâton arcanique   •   starling:arcane_staff
+074   Trident d’éther   •   starling:ether_trident
+075   Pioche d’Aetherite   •   starling:aether_pick
+076   Hache draconique   •   starling:dragon_axe
+077   Pelle runique   •   starling:rune_shovel
+078   Houe magique   •   starling:magic_hoe
+079   Canne à pêche mystique   •   starling:mystic_rod
+080   Arc lunaire   •   starling:lunar_bow
+081   Casque d’Aetherite   •   starling:aether_helm
+082   Plastron draconique   •   starling:dragon_plate
+083   Jambières d’éther   •   starling:ether_legs
+084   Bottes célestes   •   starling:sky_boots
+085   Élytres d’arcane   •   starling:arcane_wings
+086   Cape du conquérant   •   starling:cape
+087   Anneau de puissance   •   starling:power_ring
+088   Anneau de vitesse   •   starling:speed_ring
+089   Grimoire des éléments   •   starling:spellbook
+090   Orbe de téléportation   •   starling:warp_orb
+091   Steak épique   •   starling:steak
+092   Soupe de mana   •   starling:mana_soup
+093   Fruit céleste   •   starling:sky_fruit
+094   Potion de régénération   •   starling:regen_potion
+095   Potion de mana   •   starling:mana_potion
+096   Potion de force   •   starling:force_potion
+097   Potion d’invisibilité   •   starling:invis_potion
+098   Coffre légendaire   •   starling:legendary_chest
+101   Booster d’XP du pass   •   starling:xp_booster
+102   Sablier du mineur   •   starling:hourglass
+103   Plume des cimes   •   starling:feather
+104   Boussole du retour   •   starling:home_compass
+105   Médaillon du soleil   •   starling:solar_charm
+106   Amulette du givre   •   starling:ice_pendant
+107   Couronne d’Astrée   •   starling:crown
+108   Œil du veilleur   •   starling:watch_eye
+109   Lanterne des échos   •   starling:echo_lamp
+110   Trèfle doré   •   starling:clover
+111   Prisme de guérison   •   starling:healing_prism
+112   Pomme émeraude   •   starling:jade_apple
+113   Tarte rubis   •   starling:ruby_pie
+114   Biscuit étoilé   •   starling:star_cookie
+115   Raisins lunaires   •   starling:lunar_grapes
+116   Épée des marées   •   starling:tide_sword
+117   Pioche de l’aube   •   starling:dawn_pick
+118   Hache d’obsidienne   •   starling:obsidian_axe
+119   Pelle d’émeraude   •   starling:emerald_shovel
+120   Arc carmin   •   starling:crimson_bow
+121   Heaume astral   •   starling:astral_helm
+122   Plastron astral   •   starling:astral_plate
+123   Jambières astrales   •   starling:astral_legs
+124   Bottes astrales   •   starling:astral_boots
+125   Coffre cosmique   •   starling:cosmic_chest
+126   Pendentif des marées   •   starling:tide_pendant

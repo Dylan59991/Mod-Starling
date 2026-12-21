@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "XBX"
+  ],
+  "key": {
+    "X": {
+      "item": "starling:void_ingot"
+    },
+    "B": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "item": "starling:aether_helm",
+    "count": 1
+  }
+}

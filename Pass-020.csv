@@ -1,0 +1,901 @@
+﻿Pass;Voie;Niveau;XP cumulée;Objet;Quantité;Dollars;Œuf;Clé;Identifiant
+Communautaire;;1;1000;Émeraude;2;;;Rare;minecraft:emerald
+Communautaire;;2;2000;Lingot d'or;2;524;;;minecraft:gold_ingot
+Communautaire;;3;3000;Éclat stellaire;2;;;;starling:stellar_shard
+Communautaire;;4;4000;Fiole d’expérience;2;;;;minecraft:experience_bottle
+Communautaire;;5;5000;Diamant;2;560;;;minecraft:diamond
+Communautaire;;6;6000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;7;7000;Pomme dorée;2;;;;minecraft:golden_apple
+Communautaire;;8;8000;Perle de l’Ender;2;596;;;minecraft:ender_pearl
+Communautaire;;9;9000;Gemme d’âme;2;;Mystère;;starling:soul_gem
+Communautaire;;10;10000;Éclat d’améthyste;2;;;;minecraft:amethyst_shard
+Communautaire;;11;11000;Fiole d’expérience;2;;;;minecraft:experience_bottle
+Communautaire;;12;12000;Diamant;2;;Mystère;;minecraft:diamond
+Communautaire;;13;13000;Booster d’XP du pass;1;;;Rare;starling:xp_booster
+Communautaire;;14;14000;Pomme dorée;2;;;;minecraft:golden_apple
+Communautaire;;15;15000;Perle de l’Ender;2;;;;minecraft:ender_pearl
+Communautaire;;16;16000;Gemme d’âme;2;;;Rare;starling:soul_gem
+Communautaire;;17;17000;Éclat d’améthyste;2;;;;minecraft:amethyst_shard
+Communautaire;;18;18000;Émeraude;2;;;;minecraft:emerald
+Communautaire;;19;19000;Lingot d'or;2;;;Rare;minecraft:gold_ingot
+Communautaire;;20;20000;Éclat stellaire;2;740;;;starling:stellar_shard
+Communautaire;;21;21000;Pomme dorée;2;;Mystère;;minecraft:golden_apple
+Communautaire;;22;22000;Perle de l’Ender;2;;;;minecraft:ender_pearl
+Communautaire;;23;23000;Gemme d’âme;2;776;;;starling:soul_gem
+Communautaire;;24;24000;Éclat d’améthyste;2;;Mystère;;minecraft:amethyst_shard
+Communautaire;;25;25000;Émeraude;3;;;;minecraft:emerald
+Communautaire;;26;26000;Lingot d'or;3;;;;minecraft:gold_ingot
+Communautaire;;27;27000;Éclat stellaire;3;;Mystère;;starling:stellar_shard
+Communautaire;;28;28000;Fiole d’expérience;3;;;;minecraft:experience_bottle
+Communautaire;;29;29000;Diamant;3;;;;minecraft:diamond
+Communautaire;;30;30000;Booster d’XP du pass;1;;Mythique;;starling:xp_booster
+Communautaire;;31;31000;Éclat d’améthyste;3;;;Rare;minecraft:amethyst_shard
+Communautaire;;32;32000;Émeraude;3;884;;;minecraft:emerald
+Communautaire;;33;33000;Lingot d'or;3;;;;minecraft:gold_ingot
+Communautaire;;34;34000;Éclat stellaire;3;;;Rare;starling:stellar_shard
+Communautaire;;35;35000;Fiole d’expérience;3;920;;;minecraft:experience_bottle
+Communautaire;;36;36000;Diamant;3;;;;minecraft:diamond
+Communautaire;;37;37000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;38;38000;Pomme dorée;3;956;;;minecraft:golden_apple
+Communautaire;;39;39000;Perle de l’Ender;3;;;;minecraft:ender_pearl
+Communautaire;;40;40000;Gemme d’âme;3;;;;starling:soul_gem
+Communautaire;;41;41000;Éclat stellaire;3;;;;starling:stellar_shard
+Communautaire;;42;42000;Fiole d’expérience;3;;Mystère;;minecraft:experience_bottle
+Communautaire;;43;43000;Diamant;3;;;Rare;minecraft:diamond
+Communautaire;;44;44000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;45;45000;Pomme dorée;3;;Mystère;;minecraft:golden_apple
+Communautaire;;46;46000;Perle de l’Ender;3;;;Rare;minecraft:ender_pearl
+Communautaire;;47;47000;Gemme d’âme;3;;;;starling:soul_gem
+Communautaire;;48;48000;Éclat d’améthyste;3;;;;minecraft:amethyst_shard
+Communautaire;;49;49000;Émeraude;3;;;Rare;minecraft:emerald
+Communautaire;;50;50000;Étoile du Nether;4;;;;minecraft:nether_star
+Communautaire;;51;51000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;52;52000;Pomme dorée;4;;;;minecraft:golden_apple
+Communautaire;;53;53000;Perle de l’Ender;4;1136;;;minecraft:ender_pearl
+Communautaire;;54;54000;Gemme d’âme;4;;Mystère;;starling:soul_gem
+Communautaire;;55;55000;Éclat d’améthyste;4;;;;minecraft:amethyst_shard
+Communautaire;;56;56000;Émeraude;4;1172;;;minecraft:emerald
+Communautaire;;57;57000;Lingot d'or;4;;Mystère;;minecraft:gold_ingot
+Communautaire;;58;58000;Éclat stellaire;4;;;;starling:stellar_shard
+Communautaire;;59;59000;Fiole d’expérience;4;;;;minecraft:experience_bottle
+Communautaire;;60;60000;Diamant;4;;Mythique;;minecraft:diamond
+Communautaire;;61;61000;Gemme d’âme;4;;;Rare;starling:soul_gem
+Communautaire;;62;62000;Éclat d’améthyste;4;;;;minecraft:amethyst_shard
+Communautaire;;63;63000;Émeraude;4;;;;minecraft:emerald
+Communautaire;;64;64000;Lingot d'or;4;;;Rare;minecraft:gold_ingot
+Communautaire;;65;65000;Éclat stellaire;4;1280;;;starling:stellar_shard
+Communautaire;;66;66000;Fiole d’expérience;4;;;;minecraft:experience_bottle
+Communautaire;;67;67000;Diamant;4;;;Rare;minecraft:diamond
+Communautaire;;68;68000;Booster d’XP du pass;1;1316;;;starling:xp_booster
+Communautaire;;69;69000;Pomme dorée;4;;;;minecraft:golden_apple
+Communautaire;;70;70000;Perle de l’Ender;4;;;;minecraft:ender_pearl
+Communautaire;;71;71000;Lingot d'or;4;;;;minecraft:gold_ingot
+Communautaire;;72;72000;Éclat stellaire;4;;Mystère;;starling:stellar_shard
+Communautaire;;73;73000;Fiole d’expérience;4;;;;minecraft:experience_bottle
+Communautaire;;74;74000;Diamant;4;;;;minecraft:diamond
+Communautaire;;75;75000;Booster d’XP du pass;1;;Mystère;;starling:xp_booster
+Communautaire;;76;76000;Pomme dorée;5;;;Rare;minecraft:golden_apple
+Communautaire;;77;77000;Perle de l’Ender;5;;;;minecraft:ender_pearl
+Communautaire;;78;78000;Gemme d’âme;5;;Mystère;;starling:soul_gem
+Communautaire;;79;79000;Éclat d’améthyste;5;;;Rare;minecraft:amethyst_shard
+Communautaire;;80;80000;Émeraude;5;;;;minecraft:emerald
+Communautaire;;81;81000;Diamant;5;;;;minecraft:diamond
+Communautaire;;82;82000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;83;83000;Pomme dorée;5;1496;;;minecraft:golden_apple
+Communautaire;;84;84000;Perle de l’Ender;5;;;;minecraft:ender_pearl
+Communautaire;;85;85000;Gemme d’âme;5;;;;starling:soul_gem
+Communautaire;;86;86000;Éclat d’améthyste;5;1532;;;minecraft:amethyst_shard
+Communautaire;;87;87000;Émeraude;5;;Mystère;;minecraft:emerald
+Communautaire;;88;88000;Lingot d'or;5;;;;minecraft:gold_ingot
+Communautaire;;89;89000;Éclat stellaire;5;1568;;;starling:stellar_shard
+Communautaire;;90;90000;Fiole d’expérience;5;;Mythique;;minecraft:experience_bottle
+Communautaire;;91;91000;Perle de l’Ender;5;;;Rare;minecraft:ender_pearl
+Communautaire;;92;92000;Gemme d’âme;5;;;;starling:soul_gem
+Communautaire;;93;93000;Éclat d’améthyste;5;;;;minecraft:amethyst_shard
+Communautaire;;94;94000;Émeraude;5;;;Rare;minecraft:emerald
+Communautaire;;95;95000;Lingot d'or;5;;;;minecraft:gold_ingot
+Communautaire;;96;96000;Éclat stellaire;5;;;;starling:stellar_shard
+Communautaire;;97;97000;Fiole d’expérience;5;;;Rare;minecraft:experience_bottle
+Communautaire;;98;98000;Diamant;5;1676;;;minecraft:diamond
+Communautaire;;99;99000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;100;100000;Étoile du Nether;6;;;Légendaire;minecraft:nether_star
+Communautaire;;101;101000;Émeraude;6;1712;;;minecraft:emerald
+Communautaire;;102;102000;Lingot d'or;6;;Mystère;;minecraft:gold_ingot
+Communautaire;;103;103000;Éclat stellaire;6;;;;starling:stellar_shard
+Communautaire;;104;104000;Fiole d’expérience;6;;;;minecraft:experience_bottle
+Communautaire;;105;105000;Diamant;6;;Mystère;;minecraft:diamond
+Communautaire;;106;106000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;107;107000;Pomme dorée;6;;;;minecraft:golden_apple
+Communautaire;;108;108000;Perle de l’Ender;6;;Mystère;;minecraft:ender_pearl
+Communautaire;;109;109000;Gemme d’âme;6;;;Rare;starling:soul_gem
+Communautaire;;110;110000;Éclat d’améthyste;6;;;;minecraft:amethyst_shard
+Communautaire;;111;111000;Fiole d’expérience;6;;;;minecraft:experience_bottle
+Communautaire;;112;112000;Diamant;6;;;Rare;minecraft:diamond
+Communautaire;;113;113000;Booster d’XP du pass;1;1856;;;starling:xp_booster
+Communautaire;;114;114000;Pomme dorée;6;;;;minecraft:golden_apple
+Communautaire;;115;115000;Perle de l’Ender;6;;;;minecraft:ender_pearl
+Communautaire;;116;116000;Gemme d’âme;6;1892;;;starling:soul_gem
+Communautaire;;117;117000;Éclat d’améthyste;6;;;;minecraft:amethyst_shard
+Communautaire;;118;118000;Émeraude;6;;;;minecraft:emerald
+Communautaire;;119;119000;Lingot d'or;6;1928;;;minecraft:gold_ingot
+Communautaire;;120;120000;Éclat stellaire;6;;Mythique;;starling:stellar_shard
+Communautaire;;121;121000;Pomme dorée;6;;;Rare;minecraft:golden_apple
+Communautaire;;122;122000;Perle de l’Ender;6;;;;minecraft:ender_pearl
+Communautaire;;123;123000;Gemme d’âme;6;;Mystère;;starling:soul_gem
+Communautaire;;124;124000;Éclat d’améthyste;6;;;Rare;minecraft:amethyst_shard
+Communautaire;;125;125000;Émeraude;7;;;;minecraft:emerald
+Communautaire;;126;126000;Lingot d'or;7;;;;minecraft:gold_ingot
+Communautaire;;127;127000;Éclat stellaire;7;;;Rare;starling:stellar_shard
+Communautaire;;128;128000;Fiole d’expérience;7;;;;minecraft:experience_bottle
+Communautaire;;129;129000;Diamant;7;;;;minecraft:diamond
+Communautaire;;130;130000;Booster d’XP du pass;1;;;Légendaire;starling:xp_booster
+Communautaire;;131;131000;Éclat d’améthyste;7;2072;;;minecraft:amethyst_shard
+Communautaire;;132;132000;Émeraude;7;;Mystère;;minecraft:emerald
+Communautaire;;133;133000;Lingot d'or;7;;;;minecraft:gold_ingot
+Communautaire;;134;134000;Éclat stellaire;7;2108;;;starling:stellar_shard
+Communautaire;;135;135000;Fiole d’expérience;7;;Mystère;;minecraft:experience_bottle
+Communautaire;;136;136000;Diamant;7;;;;minecraft:diamond
+Communautaire;;137;137000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;138;138000;Pomme dorée;7;;Mystère;;minecraft:golden_apple
+Communautaire;;139;139000;Perle de l’Ender;7;;;;minecraft:ender_pearl
+Communautaire;;140;140000;Gemme d’âme;7;;;;starling:soul_gem
+Communautaire;;141;141000;Éclat stellaire;7;;;;starling:stellar_shard
+Communautaire;;142;142000;Fiole d’expérience;7;;;Rare;minecraft:experience_bottle
+Communautaire;;143;143000;Diamant;7;2216;;;minecraft:diamond
+Communautaire;;144;144000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;145;145000;Pomme dorée;7;;;Rare;minecraft:golden_apple
+Communautaire;;146;146000;Perle de l’Ender;7;2252;;;minecraft:ender_pearl
+Communautaire;;147;147000;Gemme d’âme;7;;;;starling:soul_gem
+Communautaire;;148;148000;Éclat d’améthyste;7;;;;minecraft:amethyst_shard
+Communautaire;;149;149000;Émeraude;7;2288;;;minecraft:emerald
+Communautaire;;150;150000;Étoile du Nether;8;;;;minecraft:nether_star
+Communautaire;;151;151000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;152;152000;Pomme dorée;8;;;;minecraft:golden_apple
+Communautaire;;153;153000;Perle de l’Ender;8;;Mystère;;minecraft:ender_pearl
+Communautaire;;154;154000;Gemme d’âme;8;;;Rare;starling:soul_gem
+Communautaire;;155;155000;Éclat d’améthyste;8;;;;minecraft:amethyst_shard
+Communautaire;;156;156000;Émeraude;8;;Mystère;;minecraft:emerald
+Communautaire;;157;157000;Lingot d'or;8;;;Rare;minecraft:gold_ingot
+Communautaire;;158;158000;Éclat stellaire;8;;;;starling:stellar_shard
+Communautaire;;159;159000;Fiole d’expérience;8;;;;minecraft:experience_bottle
+Communautaire;;160;160000;Diamant;8;;;Légendaire;minecraft:diamond
+Communautaire;;161;161000;Gemme d’âme;8;2432;;;starling:soul_gem
+Communautaire;;162;162000;Éclat d’améthyste;8;;;;minecraft:amethyst_shard
+Communautaire;;163;163000;Émeraude;8;;;;minecraft:emerald
+Communautaire;;164;164000;Lingot d'or;8;2468;;;minecraft:gold_ingot
+Communautaire;;165;165000;Éclat stellaire;8;;Mystère;;starling:stellar_shard
+Communautaire;;166;166000;Fiole d’expérience;8;;;;minecraft:experience_bottle
+Communautaire;;167;167000;Diamant;8;2504;;;minecraft:diamond
+Communautaire;;168;168000;Booster d’XP du pass;1;;Mystère;;starling:xp_booster
+Communautaire;;169;169000;Pomme dorée;8;;;;minecraft:golden_apple
+Communautaire;;170;170000;Perle de l’Ender;8;;;;minecraft:ender_pearl
+Communautaire;;171;171000;Lingot d'or;8;;;;minecraft:gold_ingot
+Communautaire;;172;172000;Éclat stellaire;8;;;Rare;starling:stellar_shard
+Communautaire;;173;173000;Fiole d’expérience;8;;;;minecraft:experience_bottle
+Communautaire;;174;174000;Diamant;8;;;;minecraft:diamond
+Communautaire;;175;175000;Booster d’XP du pass;1;;;Rare;starling:xp_booster
+Communautaire;;176;176000;Pomme dorée;9;2612;;;minecraft:golden_apple
+Communautaire;;177;177000;Perle de l’Ender;9;;;;minecraft:ender_pearl
+Communautaire;;178;178000;Gemme d’âme;9;;;Rare;starling:soul_gem
+Communautaire;;179;179000;Éclat d’améthyste;9;2648;;;minecraft:amethyst_shard
+Communautaire;;180;180000;Émeraude;9;;;;minecraft:emerald
+Communautaire;;181;181000;Diamant;9;;;;minecraft:diamond
+Communautaire;;182;182000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;183;183000;Pomme dorée;9;;Mystère;;minecraft:golden_apple
+Communautaire;;184;184000;Perle de l’Ender;9;;;;minecraft:ender_pearl
+Communautaire;;185;185000;Gemme d’âme;9;;;;starling:soul_gem
+Communautaire;;186;186000;Éclat d’améthyste;9;;Mystère;;minecraft:amethyst_shard
+Communautaire;;187;187000;Émeraude;9;;;Rare;minecraft:emerald
+Communautaire;;188;188000;Lingot d'or;9;;;;minecraft:gold_ingot
+Communautaire;;189;189000;Éclat stellaire;9;;Mystère;;starling:stellar_shard
+Communautaire;;190;190000;Fiole d’expérience;9;;;Légendaire;minecraft:experience_bottle
+Communautaire;;191;191000;Perle de l’Ender;9;2792;;;minecraft:ender_pearl
+Communautaire;;192;192000;Gemme d’âme;9;;;;starling:soul_gem
+Communautaire;;193;193000;Éclat d’améthyste;9;;;;minecraft:amethyst_shard
+Communautaire;;194;194000;Émeraude;9;2828;;;minecraft:emerald
+Communautaire;;195;195000;Lingot d'or;9;;;;minecraft:gold_ingot
+Communautaire;;196;196000;Éclat stellaire;9;;;;starling:stellar_shard
+Communautaire;;197;197000;Fiole d’expérience;9;2864;;;minecraft:experience_bottle
+Communautaire;;198;198000;Diamant;9;;Mystère;;minecraft:diamond
+Communautaire;;199;199000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;200;200000;Étoile du Nether;10;2900;;;minecraft:nether_star
+Communautaire;;201;201000;Émeraude;10;;Mystère;;minecraft:emerald
+Communautaire;;202;202000;Lingot d'or;10;;;Rare;minecraft:gold_ingot
+Communautaire;;203;203000;Éclat stellaire;10;;;;starling:stellar_shard
+Communautaire;;204;204000;Fiole d’expérience;10;;;;minecraft:experience_bottle
+Communautaire;;205;205000;Diamant;10;;;Rare;minecraft:diamond
+Communautaire;;206;206000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;207;207000;Pomme dorée;10;;;;minecraft:golden_apple
+Communautaire;;208;208000;Perle de l’Ender;10;;;Rare;minecraft:ender_pearl
+Communautaire;;209;209000;Gemme d’âme;10;3008;;;starling:soul_gem
+Communautaire;;210;210000;Éclat d’améthyste;10;;;;minecraft:amethyst_shard
+Communautaire;;211;211000;Fiole d’expérience;10;;;;minecraft:experience_bottle
+Communautaire;;212;212000;Diamant;10;3044;;;minecraft:diamond
+Communautaire;;213;213000;Booster d’XP du pass;1;;Mystère;;starling:xp_booster
+Communautaire;;214;214000;Pomme dorée;10;;;;minecraft:golden_apple
+Communautaire;;215;215000;Perle de l’Ender;10;;;;minecraft:ender_pearl
+Communautaire;;216;216000;Gemme d’âme;10;;Mystère;;starling:soul_gem
+Communautaire;;217;217000;Éclat d’améthyste;10;;;;minecraft:amethyst_shard
+Communautaire;;218;218000;Émeraude;10;;;;minecraft:emerald
+Communautaire;;219;219000;Lingot d'or;10;;Mystère;;minecraft:gold_ingot
+Communautaire;;220;220000;Éclat stellaire;10;;;Légendaire;starling:stellar_shard
+Communautaire;;221;221000;Pomme dorée;10;3152;;;minecraft:golden_apple
+Communautaire;;222;222000;Perle de l’Ender;10;;;;minecraft:ender_pearl
+Communautaire;;223;223000;Gemme d’âme;10;;;Rare;starling:soul_gem
+Communautaire;;224;224000;Éclat d’améthyste;10;3188;;;minecraft:amethyst_shard
+Communautaire;;225;225000;Émeraude;11;;;;minecraft:emerald
+Communautaire;;226;226000;Lingot d'or;11;;;;minecraft:gold_ingot
+Communautaire;;227;227000;Éclat stellaire;11;3224;;;starling:stellar_shard
+Communautaire;;228;228000;Fiole d’expérience;11;;;;minecraft:experience_bottle
+Communautaire;;229;229000;Diamant;11;;;;minecraft:diamond
+Communautaire;;230;230000;Booster d’XP du pass;1;3260;;;starling:xp_booster
+Communautaire;;231;231000;Éclat d’améthyste;11;;Mystère;;minecraft:amethyst_shard
+Communautaire;;232;232000;Émeraude;11;;;Rare;minecraft:emerald
+Communautaire;;233;233000;Lingot d'or;11;;;;minecraft:gold_ingot
+Communautaire;;234;234000;Éclat stellaire;11;;Mystère;;starling:stellar_shard
+Communautaire;;235;235000;Fiole d’expérience;11;;;Rare;minecraft:experience_bottle
+Communautaire;;236;236000;Diamant;11;;;;minecraft:diamond
+Communautaire;;237;237000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;238;238000;Pomme dorée;11;;;Rare;minecraft:golden_apple
+Communautaire;;239;239000;Perle de l’Ender;11;;;;minecraft:ender_pearl
+Communautaire;;240;240000;Gemme d’âme;11;;;;starling:soul_gem
+Communautaire;;241;241000;Éclat stellaire;11;;;;starling:stellar_shard
+Communautaire;;242;242000;Fiole d’expérience;11;3404;;;minecraft:experience_bottle
+Communautaire;;243;243000;Diamant;11;;Mystère;;minecraft:diamond
+Communautaire;;244;244000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;245;245000;Pomme dorée;11;3440;;;minecraft:golden_apple
+Communautaire;;246;246000;Perle de l’Ender;11;;Mystère;;minecraft:ender_pearl
+Communautaire;;247;247000;Gemme d’âme;11;;;;starling:soul_gem
+Communautaire;;248;248000;Éclat d’améthyste;11;;;;minecraft:amethyst_shard
+Communautaire;;249;249000;Émeraude;11;;Mystère;;minecraft:emerald
+Communautaire;;250;250000;Étoile du Nether;12;;;;minecraft:nether_star
+Communautaire;;251;251000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;252;252000;Pomme dorée;12;;;;minecraft:golden_apple
+Communautaire;;253;253000;Perle de l’Ender;12;;;Rare;minecraft:ender_pearl
+Communautaire;;254;254000;Gemme d’âme;12;3548;;;starling:soul_gem
+Communautaire;;255;255000;Éclat d’améthyste;12;;;;minecraft:amethyst_shard
+Communautaire;;256;256000;Émeraude;12;;;Rare;minecraft:emerald
+Communautaire;;257;257000;Lingot d'or;12;3584;;;minecraft:gold_ingot
+Communautaire;;258;258000;Éclat stellaire;12;;;;starling:stellar_shard
+Communautaire;;259;259000;Fiole d’expérience;12;;;;minecraft:experience_bottle
+Communautaire;;260;260000;Diamant;12;3620;;;minecraft:diamond
+Communautaire;;261;261000;Gemme d’âme;12;;Mystère;;starling:soul_gem
+Communautaire;;262;262000;Éclat d’améthyste;12;;;;minecraft:amethyst_shard
+Communautaire;;263;263000;Émeraude;12;;;;minecraft:emerald
+Communautaire;;264;264000;Lingot d'or;12;;Mystère;;minecraft:gold_ingot
+Communautaire;;265;265000;Éclat stellaire;12;;;Rare;starling:stellar_shard
+Communautaire;;266;266000;Fiole d’expérience;12;;;;minecraft:experience_bottle
+Communautaire;;267;267000;Diamant;12;;Mystère;;minecraft:diamond
+Communautaire;;268;268000;Booster d’XP du pass;1;;;Rare;starling:xp_booster
+Communautaire;;269;269000;Pomme dorée;12;;;;minecraft:golden_apple
+Communautaire;;270;270000;Perle de l’Ender;12;;;;minecraft:ender_pearl
+Communautaire;;271;271000;Lingot d'or;12;;;;minecraft:gold_ingot
+Communautaire;;272;272000;Éclat stellaire;12;3764;;;starling:stellar_shard
+Communautaire;;273;273000;Fiole d’expérience;12;;;;minecraft:experience_bottle
+Communautaire;;274;274000;Diamant;12;;;;minecraft:diamond
+Communautaire;;275;275000;Booster d’XP du pass;1;3800;;;starling:xp_booster
+Communautaire;;276;276000;Pomme dorée;13;;Mystère;;minecraft:golden_apple
+Communautaire;;277;277000;Perle de l’Ender;13;;;;minecraft:ender_pearl
+Communautaire;;278;278000;Gemme d’âme;13;3836;;;starling:soul_gem
+Communautaire;;279;279000;Éclat d’améthyste;13;;Mystère;;minecraft:amethyst_shard
+Communautaire;;280;280000;Émeraude;13;;;;minecraft:emerald
+Communautaire;;281;281000;Diamant;13;;;;minecraft:diamond
+Communautaire;;282;282000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;283;283000;Pomme dorée;13;;;Rare;minecraft:golden_apple
+Communautaire;;284;284000;Perle de l’Ender;13;;;;minecraft:ender_pearl
+Communautaire;;285;285000;Gemme d’âme;13;;;;starling:soul_gem
+Communautaire;;286;286000;Éclat d’améthyste;13;;;Rare;minecraft:amethyst_shard
+Communautaire;;287;287000;Émeraude;13;3944;;;minecraft:emerald
+Communautaire;;288;288000;Lingot d'or;13;;;;minecraft:gold_ingot
+Communautaire;;289;289000;Éclat stellaire;13;;;Rare;starling:stellar_shard
+Communautaire;;290;290000;Fiole d’expérience;13;3980;;;minecraft:experience_bottle
+Communautaire;;291;291000;Perle de l’Ender;13;;Mystère;;minecraft:ender_pearl
+Communautaire;;292;292000;Gemme d’âme;13;;;;starling:soul_gem
+Communautaire;;293;293000;Éclat d’améthyste;13;;;;minecraft:amethyst_shard
+Communautaire;;294;294000;Émeraude;13;;Mystère;;minecraft:emerald
+Communautaire;;295;295000;Lingot d'or;13;;;;minecraft:gold_ingot
+Communautaire;;296;296000;Éclat stellaire;13;;;;starling:stellar_shard
+Communautaire;;297;297000;Fiole d’expérience;13;;Mystère;;minecraft:experience_bottle
+Communautaire;;298;298000;Diamant;13;;;Rare;minecraft:diamond
+Communautaire;;299;299000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;300;300000;Étoile du Nether;14;;Mythique;;minecraft:nether_star
+Communautaire;;301;301000;Émeraude;14;;;Rare;minecraft:emerald
+Communautaire;;302;302000;Lingot d'or;14;4124;;;minecraft:gold_ingot
+Communautaire;;303;303000;Éclat stellaire;14;;;;starling:stellar_shard
+Communautaire;;304;304000;Fiole d’expérience;14;;;;minecraft:experience_bottle
+Communautaire;;305;305000;Diamant;14;4160;;;minecraft:diamond
+Communautaire;;306;306000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;307;307000;Pomme dorée;14;;;;minecraft:golden_apple
+Communautaire;;308;308000;Perle de l’Ender;14;4196;;;minecraft:ender_pearl
+Communautaire;;309;309000;Gemme d’âme;14;;Mystère;;starling:soul_gem
+Communautaire;;310;310000;Éclat d’améthyste;14;;;;minecraft:amethyst_shard
+Communautaire;;311;311000;Fiole d’expérience;14;;;;minecraft:experience_bottle
+Communautaire;;312;312000;Diamant;14;;Mystère;;minecraft:diamond
+Communautaire;;313;313000;Booster d’XP du pass;1;;;Rare;starling:xp_booster
+Communautaire;;314;314000;Pomme dorée;14;;;;minecraft:golden_apple
+Communautaire;;315;315000;Perle de l’Ender;14;;;;minecraft:ender_pearl
+Communautaire;;316;316000;Gemme d’âme;14;;;Rare;starling:soul_gem
+Communautaire;;317;317000;Éclat d’améthyste;14;;;;minecraft:amethyst_shard
+Communautaire;;318;318000;Émeraude;14;;;;minecraft:emerald
+Communautaire;;319;319000;Lingot d'or;14;;;Rare;minecraft:gold_ingot
+Communautaire;;320;320000;Éclat stellaire;14;4340;;;starling:stellar_shard
+Communautaire;;321;321000;Pomme dorée;14;;Mystère;;minecraft:golden_apple
+Communautaire;;322;322000;Perle de l’Ender;14;;;;minecraft:ender_pearl
+Communautaire;;323;323000;Gemme d’âme;14;4376;;;starling:soul_gem
+Communautaire;;324;324000;Éclat d’améthyste;14;;Mystère;;minecraft:amethyst_shard
+Communautaire;;325;325000;Émeraude;15;;;;minecraft:emerald
+Communautaire;;326;326000;Lingot d'or;15;;;;minecraft:gold_ingot
+Communautaire;;327;327000;Éclat stellaire;15;;Mystère;;starling:stellar_shard
+Communautaire;;328;328000;Fiole d’expérience;15;;;;minecraft:experience_bottle
+Communautaire;;329;329000;Diamant;15;;;;minecraft:diamond
+Communautaire;;330;330000;Booster d’XP du pass;1;;Mythique;;starling:xp_booster
+Communautaire;;331;331000;Éclat d’améthyste;15;;;Rare;minecraft:amethyst_shard
+Communautaire;;332;332000;Émeraude;15;4484;;;minecraft:emerald
+Communautaire;;333;333000;Lingot d'or;15;;;;minecraft:gold_ingot
+Communautaire;;334;334000;Éclat stellaire;15;;;Rare;starling:stellar_shard
+Communautaire;;335;335000;Fiole d’expérience;15;4520;;;minecraft:experience_bottle
+Communautaire;;336;336000;Diamant;15;;;;minecraft:diamond
+Communautaire;;337;337000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;338;338000;Pomme dorée;15;4556;;;minecraft:golden_apple
+Communautaire;;339;339000;Perle de l’Ender;15;;;;minecraft:ender_pearl
+Communautaire;;340;340000;Gemme d’âme;15;;;;starling:soul_gem
+Communautaire;;341;341000;Éclat stellaire;15;;;;starling:stellar_shard
+Communautaire;;342;342000;Fiole d’expérience;15;;Mystère;;minecraft:experience_bottle
+Communautaire;;343;343000;Diamant;15;;;Rare;minecraft:diamond
+Communautaire;;344;344000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;345;345000;Pomme dorée;15;;Mystère;;minecraft:golden_apple
+Communautaire;;346;346000;Perle de l’Ender;15;;;Rare;minecraft:ender_pearl
+Communautaire;;347;347000;Gemme d’âme;15;;;;starling:soul_gem
+Communautaire;;348;348000;Éclat d’améthyste;15;;;;minecraft:amethyst_shard
+Communautaire;;349;349000;Émeraude;15;;;Rare;minecraft:emerald
+Communautaire;;350;350000;Étoile du Nether;16;;;;minecraft:nether_star
+Communautaire;;351;351000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;352;352000;Pomme dorée;16;;;;minecraft:golden_apple
+Communautaire;;353;353000;Perle de l’Ender;16;4736;;;minecraft:ender_pearl
+Communautaire;;354;354000;Gemme d’âme;16;;Mystère;;starling:soul_gem
+Communautaire;;355;355000;Éclat d’améthyste;16;;;;minecraft:amethyst_shard
+Communautaire;;356;356000;Émeraude;16;4772;;;minecraft:emerald
+Communautaire;;357;357000;Lingot d'or;16;;Mystère;;minecraft:gold_ingot
+Communautaire;;358;358000;Éclat stellaire;16;;;;starling:stellar_shard
+Communautaire;;359;359000;Fiole d’expérience;16;;;;minecraft:experience_bottle
+Communautaire;;360;360000;Diamant;16;;Mythique;;minecraft:diamond
+Communautaire;;361;361000;Gemme d’âme;16;;;Rare;starling:soul_gem
+Communautaire;;362;362000;Éclat d’améthyste;16;;;;minecraft:amethyst_shard
+Communautaire;;363;363000;Émeraude;16;;;;minecraft:emerald
+Communautaire;;364;364000;Lingot d'or;16;;;Rare;minecraft:gold_ingot
+Communautaire;;365;365000;Éclat stellaire;16;4880;;;starling:stellar_shard
+Communautaire;;366;366000;Fiole d’expérience;16;;;;minecraft:experience_bottle
+Communautaire;;367;367000;Diamant;16;;;Rare;minecraft:diamond
+Communautaire;;368;368000;Booster d’XP du pass;1;4916;;;starling:xp_booster
+Communautaire;;369;369000;Pomme dorée;16;;;;minecraft:golden_apple
+Communautaire;;370;370000;Perle de l’Ender;16;;;;minecraft:ender_pearl
+Communautaire;;371;371000;Lingot d'or;16;;;;minecraft:gold_ingot
+Communautaire;;372;372000;Éclat stellaire;16;;Mystère;;starling:stellar_shard
+Communautaire;;373;373000;Fiole d’expérience;16;;;;minecraft:experience_bottle
+Communautaire;;374;374000;Diamant;16;;;;minecraft:diamond
+Communautaire;;375;375000;Booster d’XP du pass;1;;Mystère;;starling:xp_booster
+Communautaire;;376;376000;Pomme dorée;17;;;Rare;minecraft:golden_apple
+Communautaire;;377;377000;Perle de l’Ender;16;;;;minecraft:ender_pearl
+Communautaire;;378;378000;Gemme d’âme;17;;Mystère;;starling:soul_gem
+Communautaire;;379;379000;Éclat d’améthyste;17;;;Rare;minecraft:amethyst_shard
+Communautaire;;380;380000;Émeraude;17;;;;minecraft:emerald
+Communautaire;;381;381000;Diamant;17;;;;minecraft:diamond
+Communautaire;;382;382000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;383;383000;Pomme dorée;17;5096;;;minecraft:golden_apple
+Communautaire;;384;384000;Perle de l’Ender;16;;;;minecraft:ender_pearl
+Communautaire;;385;385000;Gemme d’âme;17;;;;starling:soul_gem
+Communautaire;;386;386000;Éclat d’améthyste;17;5132;;;minecraft:amethyst_shard
+Communautaire;;387;387000;Émeraude;17;;Mystère;;minecraft:emerald
+Communautaire;;388;388000;Lingot d'or;17;;;;minecraft:gold_ingot
+Communautaire;;389;389000;Éclat stellaire;17;5168;;;starling:stellar_shard
+Communautaire;;390;390000;Fiole d’expérience;17;;Mythique;;minecraft:experience_bottle
+Communautaire;;391;391000;Perle de l’Ender;16;;;Rare;minecraft:ender_pearl
+Communautaire;;392;392000;Gemme d’âme;17;;;;starling:soul_gem
+Communautaire;;393;393000;Éclat d’améthyste;17;;;;minecraft:amethyst_shard
+Communautaire;;394;394000;Émeraude;17;;;Rare;minecraft:emerald
+Communautaire;;395;395000;Lingot d'or;17;;;;minecraft:gold_ingot
+Communautaire;;396;396000;Éclat stellaire;17;;;;starling:stellar_shard
+Communautaire;;397;397000;Fiole d’expérience;17;;;Rare;minecraft:experience_bottle
+Communautaire;;398;398000;Diamant;17;5276;;;minecraft:diamond
+Communautaire;;399;399000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;400;400000;Étoile du Nether;18;;;Légendaire;minecraft:nether_star
+Communautaire;;401;401000;Émeraude;18;5312;;;minecraft:emerald
+Communautaire;;402;402000;Lingot d'or;18;;Mystère;;minecraft:gold_ingot
+Communautaire;;403;403000;Éclat stellaire;18;;;;starling:stellar_shard
+Communautaire;;404;404000;Fiole d’expérience;18;;;;minecraft:experience_bottle
+Communautaire;;405;405000;Diamant;18;;Mystère;;minecraft:diamond
+Communautaire;;406;406000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;407;407000;Pomme dorée;18;;;;minecraft:golden_apple
+Communautaire;;408;408000;Perle de l’Ender;16;;Mystère;;minecraft:ender_pearl
+Communautaire;;409;409000;Gemme d’âme;18;;;Rare;starling:soul_gem
+Communautaire;;410;410000;Éclat d’améthyste;18;;;;minecraft:amethyst_shard
+Communautaire;;411;411000;Fiole d’expérience;18;;;;minecraft:experience_bottle
+Communautaire;;412;412000;Diamant;18;;;Rare;minecraft:diamond
+Communautaire;;413;413000;Booster d’XP du pass;1;5456;;;starling:xp_booster
+Communautaire;;414;414000;Pomme dorée;18;;;;minecraft:golden_apple
+Communautaire;;415;415000;Perle de l’Ender;16;;;;minecraft:ender_pearl
+Communautaire;;416;416000;Gemme d’âme;18;5492;;;starling:soul_gem
+Communautaire;;417;417000;Éclat d’améthyste;18;;;;minecraft:amethyst_shard
+Communautaire;;418;418000;Émeraude;18;;;;minecraft:emerald
+Communautaire;;419;419000;Lingot d'or;18;5528;;;minecraft:gold_ingot
+Communautaire;;420;420000;Éclat stellaire;18;;Mythique;;starling:stellar_shard
+Communautaire;;421;421000;Pomme dorée;18;;;Rare;minecraft:golden_apple
+Communautaire;;422;422000;Perle de l’Ender;16;;;;minecraft:ender_pearl
+Communautaire;;423;423000;Gemme d’âme;18;;Mystère;;starling:soul_gem
+Communautaire;;424;424000;Éclat d’améthyste;18;;;Rare;minecraft:amethyst_shard
+Communautaire;;425;425000;Émeraude;19;;;;minecraft:emerald
+Communautaire;;426;426000;Lingot d'or;19;;;;minecraft:gold_ingot
+Communautaire;;427;427000;Éclat stellaire;19;;;Rare;starling:stellar_shard
+Communautaire;;428;428000;Fiole d’expérience;19;;;;minecraft:experience_bottle
+Communautaire;;429;429000;Diamant;19;;;;minecraft:diamond
+Communautaire;;430;430000;Booster d’XP du pass;1;;;Légendaire;starling:xp_booster
+Communautaire;;431;431000;Éclat d’améthyste;19;5672;;;minecraft:amethyst_shard
+Communautaire;;432;432000;Émeraude;19;;Mystère;;minecraft:emerald
+Communautaire;;433;433000;Lingot d'or;19;;;;minecraft:gold_ingot
+Communautaire;;434;434000;Éclat stellaire;19;5708;;;starling:stellar_shard
+Communautaire;;435;435000;Fiole d’expérience;19;;Mystère;;minecraft:experience_bottle
+Communautaire;;436;436000;Diamant;19;;;;minecraft:diamond
+Communautaire;;437;437000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;438;438000;Pomme dorée;19;;Mystère;;minecraft:golden_apple
+Communautaire;;439;439000;Perle de l’Ender;16;;;;minecraft:ender_pearl
+Communautaire;;440;440000;Gemme d’âme;19;;;;starling:soul_gem
+Communautaire;;441;441000;Éclat stellaire;19;;;;starling:stellar_shard
+Communautaire;;442;442000;Fiole d’expérience;19;;;Rare;minecraft:experience_bottle
+Communautaire;;443;443000;Diamant;19;5816;;;minecraft:diamond
+Communautaire;;444;444000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;445;445000;Pomme dorée;19;;;Rare;minecraft:golden_apple
+Communautaire;;446;446000;Perle de l’Ender;16;5852;;;minecraft:ender_pearl
+Communautaire;;447;447000;Gemme d’âme;19;;;;starling:soul_gem
+Communautaire;;448;448000;Éclat d’améthyste;19;;;;minecraft:amethyst_shard
+Communautaire;;449;449000;Émeraude;19;5888;;;minecraft:emerald
+Communautaire;;450;450000;Étoile du Nether;20;;;;minecraft:nether_star
+Communautaire;;451;451000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;452;452000;Pomme dorée;20;;;;minecraft:golden_apple
+Communautaire;;453;453000;Perle de l’Ender;16;;Mystère;;minecraft:ender_pearl
+Communautaire;;454;454000;Gemme d’âme;20;;;Rare;starling:soul_gem
+Communautaire;;455;455000;Éclat d’améthyste;20;;;;minecraft:amethyst_shard
+Communautaire;;456;456000;Émeraude;20;;Mystère;;minecraft:emerald
+Communautaire;;457;457000;Lingot d'or;20;;;Rare;minecraft:gold_ingot
+Communautaire;;458;458000;Éclat stellaire;20;;;;starling:stellar_shard
+Communautaire;;459;459000;Fiole d’expérience;20;;;;minecraft:experience_bottle
+Communautaire;;460;460000;Diamant;20;;;Légendaire;minecraft:diamond
+Communautaire;;461;461000;Gemme d’âme;20;6032;;;starling:soul_gem
+Communautaire;;462;462000;Éclat d’améthyste;20;;;;minecraft:amethyst_shard
+Communautaire;;463;463000;Émeraude;20;;;;minecraft:emerald
+Communautaire;;464;464000;Lingot d'or;20;6068;;;minecraft:gold_ingot
+Communautaire;;465;465000;Éclat stellaire;20;;Mystère;;starling:stellar_shard
+Communautaire;;466;466000;Fiole d’expérience;20;;;;minecraft:experience_bottle
+Communautaire;;467;467000;Diamant;20;6104;;;minecraft:diamond
+Communautaire;;468;468000;Booster d’XP du pass;1;;Mystère;;starling:xp_booster
+Communautaire;;469;469000;Pomme dorée;20;;;;minecraft:golden_apple
+Communautaire;;470;470000;Perle de l’Ender;16;;;;minecraft:ender_pearl
+Communautaire;;471;471000;Lingot d'or;20;;;;minecraft:gold_ingot
+Communautaire;;472;472000;Éclat stellaire;20;;;Rare;starling:stellar_shard
+Communautaire;;473;473000;Fiole d’expérience;20;;;;minecraft:experience_bottle
+Communautaire;;474;474000;Diamant;20;;;;minecraft:diamond
+Communautaire;;475;475000;Booster d’XP du pass;1;;;Rare;starling:xp_booster
+Communautaire;;476;476000;Pomme dorée;21;6212;;;minecraft:golden_apple
+Communautaire;;477;477000;Perle de l’Ender;16;;;;minecraft:ender_pearl
+Communautaire;;478;478000;Gemme d’âme;21;;;Rare;starling:soul_gem
+Communautaire;;479;479000;Éclat d’améthyste;21;6248;;;minecraft:amethyst_shard
+Communautaire;;480;480000;Émeraude;21;;;;minecraft:emerald
+Communautaire;;481;481000;Diamant;21;;;;minecraft:diamond
+Communautaire;;482;482000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;483;483000;Pomme dorée;21;;Mystère;;minecraft:golden_apple
+Communautaire;;484;484000;Perle de l’Ender;16;;;;minecraft:ender_pearl
+Communautaire;;485;485000;Gemme d’âme;21;;;;starling:soul_gem
+Communautaire;;486;486000;Éclat d’améthyste;21;;Mystère;;minecraft:amethyst_shard
+Communautaire;;487;487000;Émeraude;21;;;Rare;minecraft:emerald
+Communautaire;;488;488000;Lingot d'or;21;;;;minecraft:gold_ingot
+Communautaire;;489;489000;Éclat stellaire;21;;Mystère;;starling:stellar_shard
+Communautaire;;490;490000;Fiole d’expérience;21;;;Légendaire;minecraft:experience_bottle
+Communautaire;;491;491000;Perle de l’Ender;16;6392;;;minecraft:ender_pearl
+Communautaire;;492;492000;Gemme d’âme;21;;;;starling:soul_gem
+Communautaire;;493;493000;Éclat d’améthyste;21;;;;minecraft:amethyst_shard
+Communautaire;;494;494000;Émeraude;21;6428;;;minecraft:emerald
+Communautaire;;495;495000;Lingot d'or;21;;;;minecraft:gold_ingot
+Communautaire;;496;496000;Éclat stellaire;21;;;;starling:stellar_shard
+Communautaire;;497;497000;Fiole d’expérience;21;6464;;;minecraft:experience_bottle
+Communautaire;;498;498000;Diamant;21;;Mystère;;minecraft:diamond
+Communautaire;;499;499000;Booster d’XP du pass;1;;;;starling:xp_booster
+Communautaire;;500;500000;Étoile du Nether;22;21500;Divin;Divine;minecraft:nether_star
+Mineur;;1;1000;Torche;2;;;;minecraft:torch
+Mineur;;2;2000;Lingot de fer;2;524;;;minecraft:iron_ingot
+Mineur;;3;3000;Lapis-lazuli;2;;;;minecraft:lapis_lazuli
+Mineur;;4;4000;Lingot d'or;2;;;;minecraft:gold_ingot
+Mineur;;5;5000;Poudre de redstone;2;560;;;minecraft:redstone
+Mineur;;6;6000;Diamant;2;;Mystère;;minecraft:diamond
+Mineur;;7;7000;Lingot de Glacium;2;;;;starling:glacium_ingot
+Mineur;;8;8000;Fiole d’expérience;2;596;;;minecraft:experience_bottle
+Mineur;;9;9000;Émeraude;2;;Mystère;;minecraft:emerald
+Mineur;;10;10000;Lingot d’Aetherite;2;;;;starling:aetherite_ingot
+Mineur;;11;11000;Lingot d'or;2;;;;minecraft:gold_ingot
+Mineur;;12;12000;Poudre de redstone;2;;;;minecraft:redstone
+Mineur;;13;13000;Diamant;2;;;Rare;minecraft:diamond
+Mineur;;14;14000;Lingot de Glacium;2;;;;starling:glacium_ingot
+Mineur;;15;15000;Fiole d’expérience;2;;;;minecraft:experience_bottle
+Mineur;;16;16000;Émeraude;2;;;Rare;minecraft:emerald
+Mineur;;17;17000;Lingot d’Aetherite;2;704;;;starling:aetherite_ingot
+Mineur;;18;18000;Torche;2;;;;minecraft:torch
+Mineur;;19;19000;Lingot de fer;2;;;Rare;minecraft:iron_ingot
+Mineur;;20;20000;Lapis-lazuli;2;740;;;minecraft:lapis_lazuli
+Mineur;;21;21000;Lingot de Glacium;2;;Mystère;;starling:glacium_ingot
+Mineur;;22;22000;Fiole d’expérience;2;;;;minecraft:experience_bottle
+Mineur;;23;23000;Émeraude;2;;;;minecraft:emerald
+Mineur;;24;24000;Lingot d’Aetherite;2;;Mystère;;starling:aetherite_ingot
+Mineur;;25;25000;Pioche en diamant;1;;;;minecraft:diamond_pickaxe
+Mineur;;26;26000;Lingot de fer;3;;;;minecraft:iron_ingot
+Mineur;;27;27000;Lapis-lazuli;3;;Mystère;;minecraft:lapis_lazuli
+Mineur;;28;28000;Lingot d'or;3;;;Rare;minecraft:gold_ingot
+Mineur;;29;29000;Poudre de redstone;3;;;;minecraft:redstone
+Mineur;;30;30000;Diamant;3;;Mythique;;minecraft:diamond
+Mineur;;31;31000;Lingot d’Aetherite;3;;;Rare;starling:aetherite_ingot
+Mineur;;32;32000;Torche;3;884;;;minecraft:torch
+Mineur;;33;33000;Lingot de fer;3;;;;minecraft:iron_ingot
+Mineur;;34;34000;Lapis-lazuli;3;;;;minecraft:lapis_lazuli
+Mineur;;35;35000;Lingot d'or;3;920;;;minecraft:gold_ingot
+Mineur;;36;36000;Poudre de redstone;3;;;;minecraft:redstone
+Mineur;;37;37000;Diamant;3;;;;minecraft:diamond
+Mineur;;38;38000;Lingot de Glacium;3;956;;;starling:glacium_ingot
+Mineur;;39;39000;Fiole d’expérience;3;;Mystère;;minecraft:experience_bottle
+Mineur;;40;40000;Émeraude;3;;;;minecraft:emerald
+Mineur;;41;41000;Lapis-lazuli;3;;;;minecraft:lapis_lazuli
+Mineur;;42;42000;Lingot d'or;3;;Mystère;;minecraft:gold_ingot
+Mineur;;43;43000;Poudre de redstone;3;;;Rare;minecraft:redstone
+Mineur;;44;44000;Diamant;3;;;;minecraft:diamond
+Mineur;;45;45000;Lingot de Glacium;3;;;;starling:glacium_ingot
+Mineur;;46;46000;Fiole d’expérience;3;;;Rare;minecraft:experience_bottle
+Mineur;;47;47000;Émeraude;3;;;;minecraft:emerald
+Mineur;;48;48000;Lingot d’Aetherite;3;;;;starling:aetherite_ingot
+Mineur;;49;49000;Torche;3;;;Rare;minecraft:torch
+Mineur;;50;50000;Pioche d’Aetherite;1;1100;;;starling:aether_pick
+Mineur;;51;51000;Diamant;4;;Mystère;;minecraft:diamond
+Mineur;;52;52000;Lingot de Glacium;4;;;;starling:glacium_ingot
+Mineur;;53;53000;Fiole d’expérience;4;1136;;;minecraft:experience_bottle
+Mineur;;54;54000;Émeraude;4;;Mystère;;minecraft:emerald
+Mineur;;55;55000;Lingot d’Aetherite;4;;;;starling:aetherite_ingot
+Mineur;;56;56000;Torche;4;;;;minecraft:torch
+Mineur;;57;57000;Lingot de fer;4;;Mystère;;minecraft:iron_ingot
+Mineur;;58;58000;Lapis-lazuli;4;;;;minecraft:lapis_lazuli
+Mineur;;59;59000;Lingot d'or;4;;;;minecraft:gold_ingot
+Mineur;;60;60000;Poudre de redstone;4;;Mythique;;minecraft:redstone
+Mineur;;61;61000;Émeraude;4;;;Rare;minecraft:emerald
+Mineur;;62;62000;Lingot d’Aetherite;4;1244;;;starling:aetherite_ingot
+Mineur;;63;63000;Torche;4;;;;minecraft:torch
+Mineur;;64;64000;Lingot de fer;4;;;Rare;minecraft:iron_ingot
+Mineur;;65;65000;Lapis-lazuli;4;1280;;;minecraft:lapis_lazuli
+Mineur;;66;66000;Lingot d'or;4;;;;minecraft:gold_ingot
+Mineur;;67;67000;Poudre de redstone;4;;;;minecraft:redstone
+Mineur;;68;68000;Diamant;4;1316;;;minecraft:diamond
+Mineur;;69;69000;Lingot de Glacium;4;;;;starling:glacium_ingot
+Mineur;;70;70000;Fiole d’expérience;4;;;;minecraft:experience_bottle
+Mineur;;71;71000;Lingot de fer;4;;;;minecraft:iron_ingot
+Mineur;;72;72000;Lapis-lazuli;4;;Mystère;;minecraft:lapis_lazuli
+Mineur;;73;73000;Lingot d'or;4;;;Rare;minecraft:gold_ingot
+Mineur;;74;74000;Poudre de redstone;4;;;;minecraft:redstone
+Mineur;;75;75000;Pioche en netherite;1;;Mystère;;minecraft:netherite_pickaxe
+Mineur;;76;76000;Lingot de Glacium;5;;;Rare;starling:glacium_ingot
+Mineur;;77;77000;Fiole d’expérience;5;;;;minecraft:experience_bottle
+Mineur;;78;78000;Émeraude;5;;;;minecraft:emerald
+Mineur;;79;79000;Lingot d’Aetherite;5;;;Rare;starling:aetherite_ingot
+Mineur;;80;80000;Torche;5;;;;minecraft:torch
+Mineur;;81;81000;Poudre de redstone;5;;;;minecraft:redstone
+Mineur;;82;82000;Diamant;5;;;;minecraft:diamond
+Mineur;;83;83000;Lingot de Glacium;5;1496;;;starling:glacium_ingot
+Mineur;;84;84000;Fiole d’expérience;5;;Mystère;;minecraft:experience_bottle
+Mineur;;85;85000;Émeraude;5;;;;minecraft:emerald
+Mineur;;86;86000;Lingot d’Aetherite;5;1532;;;starling:aetherite_ingot
+Mineur;;87;87000;Torche;5;;Mystère;;minecraft:torch
+Mineur;;88;88000;Lingot de fer;5;;;;minecraft:iron_ingot
+Mineur;;89;89000;Lapis-lazuli;5;;;;minecraft:lapis_lazuli
+Mineur;;90;90000;Lingot d'or;5;;Mythique;;minecraft:gold_ingot
+Mineur;;91;91000;Fiole d’expérience;5;;;Rare;minecraft:experience_bottle
+Mineur;;92;92000;Émeraude;5;;;;minecraft:emerald
+Mineur;;93;93000;Lingot d’Aetherite;5;;;;starling:aetherite_ingot
+Mineur;;94;94000;Torche;5;;;Rare;minecraft:torch
+Mineur;;95;95000;Lingot de fer;5;1640;;;minecraft:iron_ingot
+Mineur;;96;96000;Lapis-lazuli;5;;;;minecraft:lapis_lazuli
+Mineur;;97;97000;Lingot d'or;5;;;Rare;minecraft:gold_ingot
+Mineur;;98;98000;Poudre de redstone;5;1676;;;minecraft:redstone
+Mineur;;99;99000;Diamant;5;;;;minecraft:diamond
+Mineur;;100;100000;Pioche de l’aube;1;15000;Divin;Divine;starling:dawn_pick
+Évolutif;Forge;1;1000;Lingot de fer;2;;;;minecraft:iron_ingot
+Évolutif;Forge;2;2000;Lingot d'or;2;524;;;minecraft:gold_ingot
+Évolutif;Forge;3;3000;Obsidienne;2;;Mystère;;minecraft:obsidian
+Évolutif;Forge;4;4000;Lingot d’Aetherite;2;;;;starling:aetherite_ingot
+Évolutif;Forge;5;5000;Diamant;2;560;;;minecraft:diamond
+Évolutif;Forge;6;6000;Lingot céleste;2;;Mystère;;starling:sky_ingot
+Évolutif;Forge;7;7000;Éclat d’améthyste;2;;;;minecraft:amethyst_shard
+Évolutif;Forge;8;8000;Fiole d’expérience;2;;;;minecraft:experience_bottle
+Évolutif;Forge;9;9000;Lingot d’ombre;2;;Mystère;;starling:shadow_ingot
+Évolutif;Forge;10;10000;Pioche d’Aetherite;1;;;;starling:aether_pick
+Évolutif;Forge;11;11000;Lingot d’Aetherite;2;;;;starling:aetherite_ingot
+Évolutif;Forge;12;12000;Diamant;2;;;;minecraft:diamond
+Évolutif;Forge;13;13000;Lingot céleste;2;;;Rare;starling:sky_ingot
+Évolutif;Forge;14;14000;Éclat d’améthyste;2;668;;;minecraft:amethyst_shard
+Évolutif;Forge;15;15000;Fiole d’expérience;2;;;;minecraft:experience_bottle
+Évolutif;Forge;16;16000;Lingot d’ombre;2;;;Rare;starling:shadow_ingot
+Évolutif;Forge;17;17000;Fragment de Netherite;2;704;;;minecraft:netherite_scrap
+Évolutif;Forge;18;18000;Lingot de fer;2;;;;minecraft:iron_ingot
+Évolutif;Forge;19;19000;Lingot d'or;2;;;;minecraft:gold_ingot
+Évolutif;Forge;20;20000;Épée d’ombre;1;740;;;starling:shadow_sword
+Évolutif;Forge;21;21000;Éclat d’améthyste;2;;Mystère;;minecraft:amethyst_shard
+Évolutif;Forge;22;22000;Fiole d’expérience;2;;;;minecraft:experience_bottle
+Évolutif;Forge;23;23000;Lingot d’ombre;2;;;;starling:shadow_ingot
+Évolutif;Forge;24;24000;Fragment de Netherite;2;;Mystère;;minecraft:netherite_scrap
+Évolutif;Forge;25;25000;Lingot de fer;3;;;Rare;minecraft:iron_ingot
+Évolutif;Forge;26;26000;Lingot d'or;3;;;;minecraft:gold_ingot
+Évolutif;Forge;27;27000;Obsidienne;3;;Mystère;;minecraft:obsidian
+Évolutif;Forge;28;28000;Lingot d’Aetherite;3;;;Rare;starling:aetherite_ingot
+Évolutif;Forge;29;29000;Diamant;3;;;;minecraft:diamond
+Évolutif;Forge;30;30000;Pioche d’Aetherite;1;;;;starling:aether_pick
+Évolutif;Forge;31;31000;Fragment de Netherite;3;;;;minecraft:netherite_scrap
+Évolutif;Forge;32;32000;Lingot de fer;3;884;;;minecraft:iron_ingot
+Évolutif;Forge;33;33000;Lingot d'or;3;;;;minecraft:gold_ingot
+Évolutif;Forge;34;34000;Obsidienne;3;;;;minecraft:obsidian
+Évolutif;Forge;35;35000;Lingot d’Aetherite;3;920;;;starling:aetherite_ingot
+Évolutif;Forge;36;36000;Diamant;3;;Mystère;;minecraft:diamond
+Évolutif;Forge;37;37000;Lingot céleste;3;;;;starling:sky_ingot
+Évolutif;Forge;38;38000;Éclat d’améthyste;3;956;;;minecraft:amethyst_shard
+Évolutif;Forge;39;39000;Fiole d’expérience;3;;Mystère;;minecraft:experience_bottle
+Évolutif;Forge;40;40000;Épée d’ombre;1;;;;starling:shadow_sword
+Évolutif;Forge;41;41000;Obsidienne;3;;;;minecraft:obsidian
+Évolutif;Forge;42;42000;Lingot d’Aetherite;3;;;;starling:aetherite_ingot
+Évolutif;Forge;43;43000;Diamant;3;;;Rare;minecraft:diamond
+Évolutif;Forge;44;44000;Lingot céleste;3;;;;starling:sky_ingot
+Évolutif;Forge;45;45000;Éclat d’améthyste;3;;;;minecraft:amethyst_shard
+Évolutif;Forge;46;46000;Fiole d’expérience;3;;;Rare;minecraft:experience_bottle
+Évolutif;Forge;47;47000;Lingot d’ombre;3;1064;;;starling:shadow_ingot
+Évolutif;Forge;48;48000;Fragment de Netherite;3;;;;minecraft:netherite_scrap
+Évolutif;Forge;49;49000;Lingot de fer;3;;;Rare;minecraft:iron_ingot
+Évolutif;Forge;50;50000;Pioche d’Aetherite;1;1100;;;starling:aether_pick
+Évolutif;Forge;51;51000;Lingot céleste;4;;Mystère;;starling:sky_ingot
+Évolutif;Forge;52;52000;Éclat d’améthyste;4;;;;minecraft:amethyst_shard
+Évolutif;Forge;53;53000;Fiole d’expérience;4;;;;minecraft:experience_bottle
+Évolutif;Forge;54;54000;Lingot d’ombre;4;;Mystère;;starling:shadow_ingot
+Évolutif;Forge;55;55000;Fragment de Netherite;4;;;;minecraft:netherite_scrap
+Évolutif;Forge;56;56000;Lingot de fer;4;;;;minecraft:iron_ingot
+Évolutif;Forge;57;57000;Lingot d'or;4;;Mystère;;minecraft:gold_ingot
+Évolutif;Forge;58;58000;Obsidienne;4;;;Rare;minecraft:obsidian
+Évolutif;Forge;59;59000;Lingot d’Aetherite;4;;;;starling:aetherite_ingot
+Évolutif;Forge;60;60000;Épée d’ombre;1;;Mythique;;starling:shadow_sword
+Évolutif;Forge;61;61000;Lingot d’ombre;4;;;Rare;starling:shadow_ingot
+Évolutif;Forge;62;62000;Fragment de Netherite;4;1244;;;minecraft:netherite_scrap
+Évolutif;Forge;63;63000;Lingot de fer;4;;;;minecraft:iron_ingot
+Évolutif;Forge;64;64000;Lingot d'or;4;;;;minecraft:gold_ingot
+Évolutif;Forge;65;65000;Obsidienne;4;1280;;;minecraft:obsidian
+Évolutif;Forge;66;66000;Lingot d’Aetherite;4;;;;starling:aetherite_ingot
+Évolutif;Forge;67;67000;Diamant;4;;;;minecraft:diamond
+Évolutif;Forge;68;68000;Lingot céleste;4;1316;;;starling:sky_ingot
+Évolutif;Forge;69;69000;Éclat d’améthyste;4;;Mystère;;minecraft:amethyst_shard
+Évolutif;Forge;70;70000;Pioche d’Aetherite;1;;;;starling:aether_pick
+Évolutif;Forge;71;71000;Lingot d'or;4;;;;minecraft:gold_ingot
+Évolutif;Forge;72;72000;Obsidienne;4;;Mystère;;minecraft:obsidian
+Évolutif;Forge;73;73000;Lingot d’Aetherite;4;;;Rare;starling:aetherite_ingot
+Évolutif;Forge;74;74000;Diamant;4;;;;minecraft:diamond
+Évolutif;Forge;75;75000;Lingot céleste;5;;;;starling:sky_ingot
+Évolutif;Forge;76;76000;Éclat d’améthyste;5;;;Rare;minecraft:amethyst_shard
+Évolutif;Forge;77;77000;Fiole d’expérience;5;;;;minecraft:experience_bottle
+Évolutif;Forge;78;78000;Lingot d’ombre;5;;;;starling:shadow_ingot
+Évolutif;Forge;79;79000;Fragment de Netherite;5;;;Rare;minecraft:netherite_scrap
+Évolutif;Forge;80;80000;Épée d’ombre;1;1460;;;starling:shadow_sword
+Évolutif;Forge;81;81000;Diamant;5;;Mystère;;minecraft:diamond
+Évolutif;Forge;82;82000;Lingot céleste;5;;;;starling:sky_ingot
+Évolutif;Forge;83;83000;Éclat d’améthyste;5;1496;;;minecraft:amethyst_shard
+Évolutif;Forge;84;84000;Fiole d’expérience;5;;Mystère;;minecraft:experience_bottle
+Évolutif;Forge;85;85000;Lingot d’ombre;5;;;;starling:shadow_ingot
+Évolutif;Forge;86;86000;Fragment de Netherite;5;;;;minecraft:netherite_scrap
+Évolutif;Forge;87;87000;Lingot de fer;5;;Mystère;;minecraft:iron_ingot
+Évolutif;Forge;88;88000;Lingot d'or;5;;;;minecraft:gold_ingot
+Évolutif;Forge;89;89000;Obsidienne;5;;;;minecraft:obsidian
+Évolutif;Forge;90;90000;Pioche d’Aetherite;1;;Mythique;;starling:aether_pick
+Évolutif;Forge;91;91000;Fiole d’expérience;5;;;Rare;minecraft:experience_bottle
+Évolutif;Forge;92;92000;Lingot d’ombre;5;1604;;;starling:shadow_ingot
+Évolutif;Forge;93;93000;Fragment de Netherite;5;;;;minecraft:netherite_scrap
+Évolutif;Forge;94;94000;Lingot de fer;5;;;Rare;minecraft:iron_ingot
+Évolutif;Forge;95;95000;Lingot d'or;5;1640;;;minecraft:gold_ingot
+Évolutif;Forge;96;96000;Obsidienne;5;;;;minecraft:obsidian
+Évolutif;Forge;97;97000;Lingot d’Aetherite;5;;;;starling:aetherite_ingot
+Évolutif;Forge;98;98000;Diamant;5;1676;;;minecraft:diamond
+Évolutif;Forge;99;99000;Lingot céleste;5;;;;starling:sky_ingot
+Évolutif;Forge;100;100000;Épée céleste;1;15000;Divin;Divine;starling:sky_sword
+Évolutif;Familiers;1;1000;;;;Mystère;;
+Évolutif;Familiers;2;2000;;;530;Mystère;;
+Évolutif;Familiers;3;3000;;;545;Mystère;;
+Évolutif;Familiers;4;4000;;;;Prisme;;
+Évolutif;Familiers;5;5000;;;575;Mystère;;
+Évolutif;Familiers;6;6000;;;590;Mystère;;
+Évolutif;Familiers;7;7000;;;;Mystère;;
+Évolutif;Familiers;8;8000;;;;Prisme;;
+Évolutif;Familiers;9;9000;;;635;Mystère;;
+Évolutif;Familiers;10;10000;;;;Mythique;;
+Évolutif;Familiers;11;11000;;;;Mystère;;
+Évolutif;Familiers;12;12000;;;;Prisme;;
+Évolutif;Familiers;13;13000;;;695;Mystère;;
+Évolutif;Familiers;14;14000;;;710;Mystère;;
+Évolutif;Familiers;15;15000;;;;Mystère;;
+Évolutif;Familiers;16;16000;;;740;Prisme;;
+Évolutif;Familiers;17;17000;;;755;Mystère;;
+Évolutif;Familiers;18;18000;;;;Mystère;;
+Évolutif;Familiers;19;19000;;;;Mystère;;
+Évolutif;Familiers;20;20000;;;800;Mythique;;
+Évolutif;Familiers;21;21000;;;815;Mystère;;
+Évolutif;Familiers;22;22000;;;;Mystère;;
+Évolutif;Familiers;23;23000;;;;Mystère;;
+Évolutif;Familiers;24;24000;;;860;Prisme;;
+Évolutif;Familiers;25;25000;;;875;Mystère;;
+Évolutif;Familiers;26;26000;;;;Mystère;;
+Évolutif;Familiers;27;27000;;;905;Mystère;;
+Évolutif;Familiers;28;28000;;;920;Prisme;;
+Évolutif;Familiers;29;29000;;;;Mystère;;
+Évolutif;Familiers;30;30000;;;;Mythique;;
+Évolutif;Familiers;31;31000;;;;Mystère;;
+Évolutif;Familiers;32;32000;;;980;Prisme;;
+Évolutif;Familiers;33;33000;;;;Mystère;;
+Évolutif;Familiers;34;34000;;;;Mystère;;
+Évolutif;Familiers;35;35000;;;1025;Mystère;;
+Évolutif;Familiers;36;36000;;;1040;Prisme;;
+Évolutif;Familiers;37;37000;;;;Mystère;;
+Évolutif;Familiers;38;38000;;;1070;Mystère;;
+Évolutif;Familiers;39;39000;;;1085;Mystère;;
+Évolutif;Familiers;40;40000;;;;Mythique;;
+Évolutif;Familiers;41;41000;;;;Mystère;;
+Évolutif;Familiers;42;42000;;;;Mystère;;
+Évolutif;Familiers;43;43000;;;1145;Mystère;;
+Évolutif;Familiers;44;44000;;;;Prisme;;
+Évolutif;Familiers;45;45000;;;;Mystère;;
+Évolutif;Familiers;46;46000;;;1190;Mystère;;
+Évolutif;Familiers;47;47000;;;1205;Mystère;;
+Évolutif;Familiers;48;48000;;;;Prisme;;
+Évolutif;Familiers;49;49000;;;1235;Mystère;;
+Évolutif;Familiers;50;50000;;;1250;Mythique;;
+Évolutif;Familiers;51;51000;;;1265;Mystère;;
+Évolutif;Familiers;52;52000;;;;Prisme;;
+Évolutif;Familiers;53;53000;;;;Mystère;;
+Évolutif;Familiers;54;54000;;;1310;Mystère;;
+Évolutif;Familiers;55;55000;;;;Mystère;;
+Évolutif;Familiers;56;56000;;;;Prisme;;
+Évolutif;Familiers;57;57000;;;1355;Mystère;;
+Évolutif;Familiers;58;58000;;;1370;Mystère;;
+Évolutif;Familiers;59;59000;;;;Mystère;;
+Évolutif;Familiers;60;60000;;;1400;Mythique;;
+Évolutif;Familiers;61;61000;;;1415;Mystère;;
+Évolutif;Familiers;62;62000;;;1430;Mystère;;
+Évolutif;Familiers;63;63000;;;;Mystère;;
+Évolutif;Familiers;64;64000;;;;Prisme;;
+Évolutif;Familiers;65;65000;;;1475;Mystère;;
+Évolutif;Familiers;66;66000;;;;Mystère;;
+Évolutif;Familiers;67;67000;;;;Mystère;;
+Évolutif;Familiers;68;68000;;;1520;Prisme;;
+Évolutif;Familiers;69;69000;;;1535;Mystère;;
+Évolutif;Familiers;70;70000;;;;Mythique;;
+Évolutif;Familiers;71;71000;;;;Mystère;;
+Évolutif;Familiers;72;72000;;;1580;Prisme;;
+Évolutif;Familiers;73;73000;;;1595;Mystère;;
+Évolutif;Familiers;74;74000;;;;Mystère;;
+Évolutif;Familiers;75;75000;;;;Mystère;;
+Évolutif;Familiers;76;76000;;;1640;Prisme;;
+Évolutif;Familiers;77;77000;;;;Mystère;;
+Évolutif;Familiers;78;78000;;;;Mystère;;
+Évolutif;Familiers;79;79000;;;1685;Mystère;;
+Évolutif;Familiers;80;80000;;;1700;Mythique;;
+Évolutif;Familiers;81;81000;;;1715;Mystère;;
+Évolutif;Familiers;82;82000;;;;Mystère;;
+Évolutif;Familiers;83;83000;;;1745;Mystère;;
+Évolutif;Familiers;84;84000;;;1760;Prisme;;
+Évolutif;Familiers;85;85000;;;;Mystère;;
+Évolutif;Familiers;86;86000;;;;Mystère;;
+Évolutif;Familiers;87;87000;;;1805;Mystère;;
+Évolutif;Familiers;88;88000;;;;Prisme;;
+Évolutif;Familiers;89;89000;;;;Mystère;;
+Évolutif;Familiers;90;90000;;;1850;Mythique;;
+Évolutif;Familiers;91;91000;;;1865;Mystère;;
+Évolutif;Familiers;92;92000;;;1880;Prisme;;
+Évolutif;Familiers;93;93000;;;;Mystère;;
+Évolutif;Familiers;94;94000;;;1910;Mystère;;
+Évolutif;Familiers;95;95000;;;1925;Mystère;;
+Évolutif;Familiers;96;96000;;;;Prisme;;
+Évolutif;Familiers;97;97000;;;;Mystère;;
+Évolutif;Familiers;98;98000;;;1970;Mystère;;
+Évolutif;Familiers;99;99000;;;;Mystère;;
+Évolutif;Familiers;100;100000;;;15000;Divin;Divine;
+Évolutif;Fortune;1;1000;;;1240;;;
+Évolutif;Fortune;2;2000;;;1280;;Épique;
+Évolutif;Fortune;3;3000;;;1320;;Épique;
+Évolutif;Fortune;4;4000;;;1360;;;
+Évolutif;Fortune;5;5000;;;1400;;Épique;
+Évolutif;Fortune;6;6000;;;1440;;Épique;
+Évolutif;Fortune;7;7000;;;1480;;;
+Évolutif;Fortune;8;8000;;;1520;;;
+Évolutif;Fortune;9;9000;;;1560;;Épique;
+Évolutif;Fortune;10;10000;;;7600;;;
+Évolutif;Fortune;11;11000;;;1640;;;
+Évolutif;Fortune;12;12000;;;1680;;;
+Évolutif;Fortune;13;13000;;;1720;;Épique;
+Évolutif;Fortune;14;14000;;;1760;;Épique;
+Évolutif;Fortune;15;15000;;;1800;;;
+Évolutif;Fortune;16;16000;;;1840;;Épique;
+Évolutif;Fortune;17;17000;;;1880;;Épique;
+Évolutif;Fortune;18;18000;;;1920;;;
+Évolutif;Fortune;19;19000;;;1960;;;
+Évolutif;Fortune;20;20000;;;8000;;Épique;
+Évolutif;Fortune;21;21000;;;2040;;Épique;
+Évolutif;Fortune;22;22000;;;2080;;;
+Évolutif;Fortune;23;23000;;;2120;;;
+Évolutif;Fortune;24;24000;;;2160;;Épique;
+Évolutif;Fortune;25;25000;;;2200;;Épique;
+Évolutif;Fortune;26;26000;;;2240;;;
+Évolutif;Fortune;27;27000;;;2280;;Épique;
+Évolutif;Fortune;28;28000;;;2320;;Épique;
+Évolutif;Fortune;29;29000;;;2360;;;
+Évolutif;Fortune;30;30000;;;8400;;;
+Évolutif;Fortune;31;31000;;;2440;;;
+Évolutif;Fortune;32;32000;;;2480;;Épique;
+Évolutif;Fortune;33;33000;;;2520;;;
+Évolutif;Fortune;34;34000;;;2560;;;
+Évolutif;Fortune;35;35000;;;2600;;Épique;
+Évolutif;Fortune;36;36000;;;2640;;Épique;
+Évolutif;Fortune;37;37000;;;2680;;;
+Évolutif;Fortune;38;38000;;;2720;;Épique;
+Évolutif;Fortune;39;39000;;;2760;;Épique;
+Évolutif;Fortune;40;40000;;;8800;;;
+Évolutif;Fortune;41;41000;;;2840;;;
+Évolutif;Fortune;42;42000;;;2880;;;
+Évolutif;Fortune;43;43000;;;2920;;Légendaire;
+Évolutif;Fortune;44;44000;;;2960;;;
+Évolutif;Fortune;45;45000;;;3000;;;
+Évolutif;Fortune;46;46000;;;3040;;Légendaire;
+Évolutif;Fortune;47;47000;;;3080;;Légendaire;
+Évolutif;Fortune;48;48000;;;3120;;;
+Évolutif;Fortune;49;49000;;;3160;;Légendaire;
+Évolutif;Fortune;50;50000;;;9200;;Légendaire;
+Évolutif;Fortune;51;51000;;;3240;;Légendaire;
+Évolutif;Fortune;52;52000;;;3280;;;
+Évolutif;Fortune;53;53000;;;3320;;;
+Évolutif;Fortune;54;54000;;;3360;;Légendaire;
+Évolutif;Fortune;55;55000;;;3400;;;
+Évolutif;Fortune;56;56000;;;3440;;;
+Évolutif;Fortune;57;57000;;;3480;;Légendaire;
+Évolutif;Fortune;58;58000;;;3520;;Légendaire;
+Évolutif;Fortune;59;59000;;;3560;;;
+Évolutif;Fortune;60;60000;;;9600;;Légendaire;
+Évolutif;Fortune;61;61000;;;3640;;Légendaire;
+Évolutif;Fortune;62;62000;;;3680;;Légendaire;
+Évolutif;Fortune;63;63000;;;3720;;;
+Évolutif;Fortune;64;64000;;;3760;;;
+Évolutif;Fortune;65;65000;;;3800;;Légendaire;
+Évolutif;Fortune;66;66000;;;3840;;;
+Évolutif;Fortune;67;67000;;;3880;;;
+Évolutif;Fortune;68;68000;;;3920;;Légendaire;
+Évolutif;Fortune;69;69000;;;3960;;Légendaire;
+Évolutif;Fortune;70;70000;;;10000;;;
+Évolutif;Fortune;71;71000;;;4040;;;
+Évolutif;Fortune;72;72000;;;4080;;Légendaire;
+Évolutif;Fortune;73;73000;;;4120;;Légendaire;
+Évolutif;Fortune;74;74000;;;4160;;;
+Évolutif;Fortune;75;75000;;;4200;;;
+Évolutif;Fortune;76;76000;;;4240;;Légendaire;
+Évolutif;Fortune;77;77000;;;4280;;;
+Évolutif;Fortune;78;78000;;;4320;;;
+Évolutif;Fortune;79;79000;;;4360;;Légendaire;
+Évolutif;Fortune;80;80000;;;10400;;Mythique;
+Évolutif;Fortune;81;81000;;;4440;;Mythique;
+Évolutif;Fortune;82;82000;;;4480;;;
+Évolutif;Fortune;83;83000;;;4520;;Mythique;
+Évolutif;Fortune;84;84000;;;4560;;Mythique;
+Évolutif;Fortune;85;85000;;;4600;;;
+Évolutif;Fortune;86;86000;;;4640;;;
+Évolutif;Fortune;87;87000;;;4680;;Mythique;
+Évolutif;Fortune;88;88000;;;4720;;;
+Évolutif;Fortune;89;89000;;;4760;;;
+Évolutif;Fortune;90;90000;;;10800;;Mythique;
+Évolutif;Fortune;91;91000;;;4840;;Mythique;
+Évolutif;Fortune;92;92000;;;4880;;Mythique;
+Évolutif;Fortune;93;93000;;;4920;;;
+Évolutif;Fortune;94;94000;;;4960;;Mythique;
+Évolutif;Fortune;95;95000;;;5000;;Mythique;
+Évolutif;Fortune;96;96000;;;5040;;;
+Évolutif;Fortune;97;97000;;;5080;;;
+Évolutif;Fortune;98;98000;;;5120;;Mythique;
+Évolutif;Fortune;99;99000;;;5160;;;
+Évolutif;Fortune;100;100000;;;26200;Divin;Divine;

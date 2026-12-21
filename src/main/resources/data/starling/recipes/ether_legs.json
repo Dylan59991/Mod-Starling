@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "XBX",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "starling:polar_ingot"
+    },
+    "B": {
+      "item": "minecraft:lapis_lazuli"
+    }
+  },
+  "result": {
+    "item": "starling:ether_legs",
+    "count": 1
+  }
+}

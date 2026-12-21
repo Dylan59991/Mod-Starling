@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    " X ",
+    " B "
+  ],
+  "key": {
+    "X": {
+      "item": "starling:shadow_ingot"
+    },
+    "B": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "starling:shadow_sword",
+    "count": 1
+  }
+}

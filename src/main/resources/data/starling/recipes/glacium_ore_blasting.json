@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "starling:glacium_ore"
+  },
+  "result": "starling:glacium_ingot",
+  "experience": 1,
+  "cookingtime": 100
+}

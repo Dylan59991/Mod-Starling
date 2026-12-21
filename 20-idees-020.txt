@@ -1,0 +1,29 @@
+STARLING • 20 propositions pour la suite
+
+CRAFT
+1. Épingler une recette pour afficher en jeu la quantité de chaque matériau qui manque.
+2. Sélectionner une recette lointaine et afficher le coût cumulé de toutes les étapes manquantes.
+3. Proposer une liste de courses qui déduit les ressources déjà en inventaire.
+4. Signaler dans la boutique les objets que tu peux acheter mais dont l’utilisation reste verrouillée.
+5. Afficher une infobulle sur chaque objet verrouillé avec un raccourci vers sa fiche.
+
+COMMUNAUTÉ
+6. Voter chaque semaine pour le prochain objectif collectif entre construction, chasse et exploration.
+7. Afficher au spawn une statue qui se complète tous les 50 niveaux du pass communautaire.
+8. Débloquer une heure de bonus serveur à un horaire choisi par les joueurs.
+9. Organiser une course de relais où un mineur livre du métal à un artisan qui équipe un combattant.
+10. Créer une salle des saisons qui conserve les contributions et les records du serveur.
+
+MINEUR
+11. Ajouter des filons instables qui demandent de poser des étais avant extraction.
+12. Découvrir des géodes à ouvrir avec un choix entre un cristal garanti et plusieurs éclats aléatoires.
+13. Créer une lampe de casque rechargeable avec de la redstone.
+14. Ajouter un journal géologique qui consigne les minerais trouvés par biome et par profondeur.
+15. Créer un familier taupe qui indique si la veine se prolonge derrière la roche.
+
+ÉVOLUTION, CARTES ET FAMILIERS
+16. Donner une apparence finale au pass évolutif selon les voies choisies le plus souvent.
+17. Offrir une épreuve différente au dixième niveau de chaque chapitre.
+18. Ajouter des cartes de métiers qui acquièrent une bordure animée quand leur défi est terminé.
+19. Faire éclore un familier hybride selon deux voies choisies dans des chapitres consécutifs.
+20. Ajouter un boss de guilde dont les points faibles dépendent du vote collectif de la semaine.

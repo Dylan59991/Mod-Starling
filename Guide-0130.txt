@@ -1,0 +1,15 @@
+STARLING 0.13.0 • Minecraft Java 1.20.1 • Forge 47.3.0 • Java 17
+
+Ferme le jeu et sauvegarde ton monde et le dossier config. Remplace l’ancien JAR dans mods sur le serveur et chaque client. Les données restent dans le monde. Les anciens objectifs et libellés de quêtes identiques aux valeurs 0.12.0 sont actualisés en mémoire. Les valeurs personnalisées sont conservées. Les compteurs existants restent associés à leur action. Les anciennes ventes sous-comptées ne peuvent pas être reconstituées automatiquement.
+
+PASS
+/pass quests • Les quêtes quotidiennes se renouvellent à minuit UTC, les hebdomadaires le lundi à minuit UTC et les saisonnières au lancement de la saison suivante. Le compteur saisonnier indique le temps avant la fin de la saison. Les actions en créatif ne font pas avancer les missions. Le délai anti-farm s’applique aux XP d’action, indépendamment des quantités. Une quête remplacée démarre à zéro. Les remplacements sont partagés entre les trois périodes.
+Boutique du pass • Booster ×2 de 15 minutes pour 1 500 $, recharge complète pour 15 000 $, capacité permanente +5 pour 50 000 $ par palier jusqu’à 50. Une amélioration ajoute cinq utilisations immédiatement. Les achats sont immédiats. La recharge gratuite revient à minuit UTC.
+Récompenses • Le tableau regroupe les six pistes. Survole un lot pour voir son contenu et clique sur une case dorée pour la réclamer. Le tableau s’étend avec le prestige. Sur l’accueil, clique sur le nom de la deuxième piste pour changer de pass. Les licences restent dans /boutique.
+Prestiges • Chaque prestige donne un titre, une traînée et un œuf exclusif. Sélectionne le titre dans la boutique du pass ou choisis Sans titre. Les œufs donnent une version céleste verrouillée d’une espèce existante, dans l’ordre Loup lunaire, Griffon d’or, Kitsune des étoiles, Dragon séraphique et Loup du firmament. Clic droit avec l’œuf pour l’ouvrir. Les anciens prestiges de la saison courante sont pris en compte à la première ouverture du pass.
+BOUTIQUE
+Clique sur le nom d’une armure ou d’élytres puis sur Essayer dans la fiche. Déplace la souris pour faire pivoter le personnage. Le bouton du panier reprend la quantité sélectionnée.
+FAMILIERS
+/familiers • Choisis un type d’œuf puis Incubateur. La file accepte 1, 3 ou 10 œufs du même type et produit un familier par minute. Les œufs sont prélevés au départ et l’historique conserve les résultats. Le temps hors ligne compte, les gains sont traités à la reconnexion. Libère des places si la collection est pleine.
+Sélectionne un compagnon dans la collection puis Expéditions. Chaque équipement virtuel coûte 10 cristaux une seule fois par compagnon. Collier +5 % vitesse, armure +5 % protection et talisman +5 % chance. Clique à nouveau pour retirer ou remettre le bonus. Ces accessoires ne changent pas le modèle. Les bonus s’appliquent en équipe. La fusion conserve les types d’équipement débloqués, à rééquiper.
+Déséquipe le familier avant le départ. Une expédition dure 5 minutes. Récupère les lingots de fer ou d’or et les 200 XP au retour. Le familier reste protégé jusqu’à la récupération.

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "starling:luminite_ore"
+  },
+  "result": "starling:aurora_shard",
+  "experience": 1,
+  "cookingtime": 100
+}

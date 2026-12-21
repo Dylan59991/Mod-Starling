@@ -1,0 +1,52 @@
+# Interfaces de Starling
+
+Les captures de cette page proviennent du client Forge de vérification 0.23.0. Les soldes et les progressions sont des valeurs de test. Les [règles de progression](FONCTIONNALITES.md) et les [instructions de reproduction](ARCHITECTURE.md#vérification) complètent ces vues.
+
+## Boutique et pass
+
+Les deux parcours se trouvent dans `ShopScreen.java`. Dans `/boutique`, rechercher un produit, modifier la quantité puis vérifier le prix total avant achat ou mise au panier. Le marché, les favoris et les promotions ont leurs propres vues. L’administration visible en créatif reste soumise au contrôle serveur.
+
+La page [Acheter des pass](docs/images/shop23.png) regroupe les licences payantes. Le pass Gratuit et le Communautaire sont déjà accessibles. La boutique interne au pass sert aux boosters et aux recharges de quêtes.
+
+![Sélecteur de pass](docs/images/list23.png)
+
+Dans `/pass`, choisir **Tous les pass** ou utiliser les flèches pour changer de piste. La bannière situe la saison. Les niveaux et la barre d’XP suivent la piste affichée. Sélectionner un lot accessible ou récupérer les lots disponibles. L’onglet [Récompenses](docs/images/lots23.png) réunit les pistes dans le même tableau. L’historique de saison reste accessible par commande.
+
+| Vue | Action propre à la piste |
+|---|---|
+| [Classique](docs/images/classic23.png) | Comparer les lots gratuits avec ceux de la piste active. |
+| [Communautaire](docs/images/community23.png) | Consulter la contribution globale puis retirer ses récompenses. |
+| [Mineur](docs/images/miner23.png) | Vérifier les gains d’extraction et le plafond journalier. |
+| [Évolutif](docs/images/evo23.png) | Consulter les branches avant de confirmer un choix de chapitre. |
+| [Bâtisseur](docs/images/builder23.png) | Vérifier les poses et les objectifs de chantier. |
+| [Restaurateur](docs/images/rest23.png) | Ouvrir le plan, vérifier l’étape visible et les quantités requises. |
+
+![Plan de restauration en cours](docs/images/plan23.png)
+
+Dans **Quêtes**, changer de période pour consulter les objectifs, leur avancement et le renouvellement. Le verrou protège une quête au changement de période. Vérifier le nombre de remplacements avant un échange.
+
+## Craft
+
+`CraftScreen` affiche les cartes Facile, Normal et Difficile. Ouvrir un arbre, filtrer par catégorie puis choisir un nœud. Le détail distingue les prérequis, le coût d’étude et la recette. Utiliser le bouton de déblocage pour payer. La recherche, les favoris et la progression permettent de retrouver les fiches. `CraftTracker` affiche l’objectif suivi en jeu. Utiliser `/craft stop` pour le retirer.
+
+## Familiers
+
+`PetScreen` ouvre la collection. Rechercher un nom et choisir une espèce pour afficher le compagnon, ses compétences et son niveau. La garde-robe distingue l’achat d’un accessoire, son application et la sauvegarde d’une tenue. L’incubateur affiche les emplacements et les durées. Vérifier les doublons choisis avant une fusion et les durées avant une expédition.
+
+## Caisses et œufs
+
+`CrateScreen` regroupe le choix de la caisse, le solde de clés, les probabilités, les garanties et le détail des récompenses. Les animations en série des caisses et des œufs utilisent `RevealSequence`. Révéler le lot courant puis passer au suivant, ou accélérer la série. Comparer les gains avec l’historique après une ouverture multiple.
+
+## Lucky Blocks
+
+`LuckyScreen` sépare ouverture, fusion, améliorations, collection, paliers, statistiques, classement et boutique. Vérifier la rareté active et les probabilités ajustées avant l’ouverture.
+
+![Premier lot de la relance scellée](docs/images/seal23.png)
+
+1. Examiner le premier lot. En série, prendre une décision pour chaque bloc.
+2. Conserver pour valider immédiatement, ou ouvrir la [confirmation du risque](docs/images/risk23.png). Le deuxième résultat est secret et définitif après confirmation.
+3. En cas de fermeture, rouvrir le menu pour reprendre le choix en attente. Consulter [l’historique](docs/images/log23.png) puis les lots en attente si l’inventaire est plein.
+
+## Contrôles lors d’une modification
+
+Vérifier l’alignement des zones cliquables et des textes à plusieurs échelles d’interface, la navigation entre pages, les états vides et bloqués, les quantités maximales et la fermeture en cours d’action. Confirmer côté serveur le solde et l’état enregistrés après reconnexion. Actualiser les captures touchées en évitant les données de joueurs réels.

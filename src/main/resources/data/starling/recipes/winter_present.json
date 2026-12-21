@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["EEE", "ECE", "EEE"], "key": {"E": {"item": "starling:xmas_essence"}, "C": {"item": "minecraft:chest"}}, "result": {"item": "starling:xmas_gift"}}
