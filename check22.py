@@ -29,3 +29,23 @@ assert len(variants)==1299
 assert 'minecraft:iron_ingot=16' in lookup['minecraft:iron_pickaxe']['Coût']
 assert lookup['minecraft:diamond_sword']['Prérequis']=='minecraft:iron_sword'
 assert lookup['starling:shadow_sword']['Prérequis']=='starling:shadow_ingot'
+
+# Le CSV 0.22 reste une référence historique. Contrôler séparément le lot du moulin.
+import json
+mill = Path(__file__).parent / "src/main/resources/data/starling/recipes/mill"
+recipes = [json.loads(p.read_text(encoding="utf-8")) for p in mill.glob("*.json")]
+grinding = [r for r in recipes if r["type"] == "starling:milling"]
+assert len(grinding) == 9
+assert {r["ingredient"]["item"]: (r["result"]["item"], r["result"]["count"], r["seconds"])
+        for r in grinding} == {
+    "minecraft:wheat": ("starling:wheat_flour", 2, 10),
+    "starling:corn": ("starling:corn_flour", 2, 12),
+    "starling:barley": ("starling:barley_flour", 2, 12),
+    "starling:rice": ("starling:rice_flour", 2, 15),
+    "minecraft:sugar_cane": ("minecraft:sugar", 2, 8),
+    "minecraft:cocoa_beans": ("starling:cocoa_powder", 2, 15),
+    "minecraft:bone": ("minecraft:bone_meal", 4, 20),
+    "minecraft:coal": ("starling:coal_powder", 2, 25),
+    "starling:raw_salt": ("starling:fine_salt", 2, 10),
+}
+print("Moulin", len(recipes), "recettes dont", len(grinding), "broyages")

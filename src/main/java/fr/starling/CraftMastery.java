@@ -305,6 +305,11 @@ public final class CraftMastery {
         costs.put(parent, 1);
         costs.put(mc(path.replace("_wool", "_dye")), 1);
       }
+      if (mod
+          && recipes.stream()
+              .anyMatch(
+                  r -> r.getNamespace().equals("starling") && r.getPath().startsWith("mill/")))
+        rule(0, 0, 2500, "crafting_table");
       if (costs.isEmpty()) materialCost();
       if (mod && !special()) {
         for (String material : costs.keySet())
@@ -754,7 +759,7 @@ public final class CraftMastery {
               || block instanceof CartographyTableBlock
               || !key(block.asItem()).startsWith("minecraft:"))) {
         denied = warn(p, new ItemStack(block));
-        if (!denied) assign(be, p);
+        if (!denied && !(be instanceof MillEngine)) assign(be, p);
       }
     }
     if (denied) {

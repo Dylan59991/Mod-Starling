@@ -216,7 +216,9 @@ class Network {
             "mineur",
             "evolutif",
             "batisseur",
-            "restaurateur"))
+            "restaurateur",
+            "cuisinier",
+            "cartographe"))
       root.then(
           Commands.literal(k)
               .executes(c -> open(c.getSource().getPlayerOrException(), "pass" + k)));

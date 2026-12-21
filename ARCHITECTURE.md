@@ -66,3 +66,18 @@ cp verification/ClientTest.java src/main/java/fr/starling/ClientTest.java
 ```
 
 Le scénario crée une partie plate, simule des soldes et du contenu, teste des parcours serveur et écrit ses captures dans `run`. Vérifier les messages `CHECK23`, dont `CHECK23 sealed UI, network OK`, et l’absence d’erreur d’assertion. Ne jamais distribuer un binaire issu de cette copie. Compiler la version livrable depuis un arbre propre. Les notices plus anciennes du dossier `verification` restent archivées avec les sources d’origine.
+
+## Moulin, métiers et familiers
+
+`Mill` enregistre le bloc, les cultures et le plan. `MillEngine` persiste dans le chunk avec son inventaire, ses compteurs de durabilité et la progression du cycle en unités de 1/160 s. Le serveur vérifie les études de l’opérateur, les quantités et l’espace avant de consommer. Les entonnoirs utilisent des capacités Forge par face. `Milling` décrit les recettes de type `starling:milling` accessibles au catalogue. `MillMenu` synchronise les cases et les indicateurs de `MillScreen`.
+
+La structure utilise un pool jigsaw à une pièce. Pour modifier la tour, installer nbtlib 2 dans un environnement Python séparé et lancer `python3 tools/windmill.py` à la racine. Conserver les coordonnées relatives utilisées par `MillEngine.restore`. Les fichiers générés sont versionnés. Le réglage de fréquence figure dans `data/starling/worldgen/structure_set/windmill.json`.
+
+Les deux métiers utilisent les indices 12 et 13 et les prix `price.12` et `price.13`. Les découvertes quotidiennes sont personnelles et limitées à dix par métier. `FieldPets` traite les indices 119 à 122 sans modifier le griffon à l’indice 118.
+
+### Vérifications supplémentaires
+
+Répéter la procédure graphique dans une copie isolée pour chaque scénario, en remplaçant le fichier ClientTest par un seul autre scénario à la fois. Ne jamais intégrer les scénarios au JAR distribué.
+
+- `verification/MillTest.java` vérifie les six étapes, les coûts, l’étude verrouillée, le plan, les capacités Forge, les neuf transformations, les vitesses, la maintenance, la persistance NBT et les deux licences. Attendre `MILL OK`, `MILL UI OK` et `PETS UI OK`.
+- `verification/WindmillWorldTest.java` utilise le monde standard de graine 9218 avec structures. Régler la distance d’affichage à cinq chunks pour la capture. Vérifier `NATURAL MILL OK` puis `run/windmill.png`. Le test localise une structure générée par Minecraft et vérifie son contrôleur.

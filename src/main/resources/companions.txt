@@ -117,3 +117,7 @@ Corbeau Archiviste|bird|4|9|281845|8843d8|d58eff
 Loutre Exploratrice|dog|3|3|97502e|ffe3ad|23c8e7
 Scarabée Mécanique|spider|5|7|146374|f8a844|57fffc
 Griffon du hasard|griffin|6|8|7127af|ffca36|a5fff6
+Crabe serrurier|crab|3|8|df3020|ffd147|75341d
+Caméléon explorateur|chameleon|4|2|54c731|ecb34b|188254
+Axolotl sauveteur|axolotl|3|4|ff94c6|ffffff|dc253e
+Luciole éclaireuse|bee|2|1|ffd02f|ffefa8|7d3712

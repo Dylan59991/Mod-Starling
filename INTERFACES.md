@@ -50,3 +50,9 @@ Dans **Quêtes**, changer de période pour consulter les objectifs, leur avancem
 ## Contrôles lors d’une modification
 
 Vérifier l’alignement des zones cliquables et des textes à plusieurs échelles d’interface, la navigation entre pages, les états vides et bloqués, les quantités maximales et la fermeture en cours d’action. Confirmer côté serveur le solde et l’état enregistrés après reconnexion. Actualiser les captures touchées en évitant les données de joueurs réels.
+
+## Moulin et nouveaux compagnons
+
+Clic droit sur le contrôleur ou sur le plan à proximité. [Production](docs/images/mill0.png) permet de restaurer la machine puis de gérer les piles. Les flèches sous la sortie parcourent les pages de neuf cases. [Recettes](docs/images/mill1.png) affiche la durée de base. [Améliorations](docs/images/mill2.png) indique le prochain coût ou le niveau maximal. [Maintenance](docs/images/mill3.png) affiche les dégâts puis l’usure des pièces. [Statistiques](docs/images/mill4.png) indique la production cumulée et permet de changer d’opérateur.
+
+La dernière page de [l’encyclopédie](docs/images/fieldpets.png) regroupe les quatre nouveaux familiers. Le panneau de droite précise le talent de l’espèce sélectionnée.

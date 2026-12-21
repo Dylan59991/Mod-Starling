@@ -672,6 +672,7 @@ public class Pets {
         || p.tickCount % 10 != 0) return;
     State s = state(p);
     Adventures.tick(p, s);
+    FieldPets.tick(p, s);
     int size = p.isSpectator() || !p.isAlive() || s.d.getBoolean("hide") ? 0 : s.team.size();
     if (s.followers.size() != size
         || s.followers.stream().anyMatch(c -> c.isRemoved() || c.level() != p.level())) s.clear();

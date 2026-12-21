@@ -75,7 +75,7 @@ if "--sources-only" not in sys.argv:
     with zipfile.ZipFile(jar) as package:
         names = set(package.namelist())
         require(package.testzip() is None, "archive JAR illisible")
-        require(not any("ClientTest" in k for k in names), "scénario de test dans le JAR")
+        require(not any(k.endswith("Test.class") for k in names), "scénario de test dans le JAR")
         for p in files:
             key = p.relative_to(res).as_posix()
             require(key in names and package.read(key) == p.read_bytes(), key)

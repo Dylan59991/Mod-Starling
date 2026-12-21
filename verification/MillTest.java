@@ -1,0 +1,285 @@
+package fr.starling;
+
+import java.io.File;
+import net.minecraft.client.*;
+import net.minecraft.client.gui.screens.*;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.levelgen.*;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+@Mod.EventBusSubscriber(modid = "starling", value = Dist.CLIENT)
+public class MillTest {
+  static int stage = 0, tick = 0;
+
+  @SubscribeEvent
+  public static void onTick(TickEvent.ClientTickEvent e) {
+    Minecraft mc = Minecraft.getInstance();
+    mc.getToasts().clear();
+    ShopScreen.until = 0;
+    if (e.phase != TickEvent.Phase.END || mc.getOverlay() != null || ++tick % 5 != 0) return;
+    try {
+      if (stage == 0 && mc.screen instanceof TitleScreen) {
+        stage++;
+        mc.createWorldOpenFlows()
+            .createFreshLevel(
+                "Test" + System.currentTimeMillis(),
+                new LevelSettings(
+                    "Vérification",
+                    GameType.SURVIVAL,
+                    false,
+                    Difficulty.NORMAL,
+                    true,
+                    new GameRules(),
+                    WorldDataConfiguration.DEFAULT),
+                new WorldOptions(9218L, false, false),
+                a ->
+                    a.registryOrThrow(Registries.WORLD_PRESET)
+                        .getOrThrow(WorldPresets.FLAT)
+                        .createWorldDimensions());
+      } else if (stage == 1 && mc.player != null && mc.screen == null) {
+        stage++;
+        var srv = mc.getSingleplayerServer();
+        srv.execute(
+            () -> {
+              var p = srv.getPlayerList().getPlayers().get(0);
+              try {
+
+                var eco = new Economy(p, "market");
+                CraftMastery.catalog(p);
+                var level = p.serverLevel();
+                var template =
+                    srv.getStructureManager()
+                        .get(new net.minecraft.resources.ResourceLocation("starling:windmill"))
+                        .orElseThrow();
+                var pos = p.blockPosition().above(7);
+                var base = pos.offset(-10, -7, -10);
+                check(
+                    template.placeInWorld(
+                        level,
+                        base,
+                        base,
+                        new net.minecraft.world.level.levelgen.structure.templatesystem
+                            .StructurePlaceSettings(),
+                        level.random,
+                        2),
+                    "structure");
+                var engine = (MillEngine) level.getBlockEntity(pos);
+                check(engine != null, "controller");
+                p.teleportTo(pos.getX() + .5, pos.getY(), pos.getZ() - 2.5);
+                var known = Economy.child(Economy.child(eco.user, "mastery"), "known");
+                CraftMastery.nodes.keySet().forEach(k -> known.putBoolean(k, true));
+                check(Milling.recipes(level).size() == 9, "recipes");
+                check(
+                    CraftMastery.learned(CraftMastery.nodes, known).size()
+                        == CraftMastery.nodes.size(),
+                    "reachable");
+                p.setItemInHand(
+                    net.minecraft.world.InteractionHand.MAIN_HAND,
+                    new ItemStack(Mill.item("mill_plan")));
+                Mill.item("mill_plan").use(level, p, net.minecraft.world.InteractionHand.MAIN_HAND);
+                check(p.containerMenu instanceof MillMenu, "plan opened");
+                p.closeContainer();
+                for (String id :
+                    java.util.List.of(
+                        "mill_plan",
+                        "corn",
+                        "barley",
+                        "rice",
+                        "drive_shaft",
+                        "iron_gear",
+                        "machine_oil",
+                        "millstone",
+                        "repair_kit",
+                        "wheat_flour",
+                        "raw_salt",
+                        "fine_salt",
+                        "coal_powder",
+                        "cocoa_powder",
+                        "dough")) check(CraftMastery.nodes.containsKey("starling:" + id), id);
+                for (int j = 0; j < 6; j++) {
+                  if (j == 1) check(!engine.act(p, 1), "missing cost");
+                  for (var s : MillEngine.bill(j, 0)) p.getInventory().add(s.copy());
+                  check(engine.act(p, j) && !engine.act(p, j), "stage " + j);
+                }
+                check(
+                    level
+                        .getBlockState(pos.offset(3, 0, 0))
+                        .is(net.minecraft.world.level.block.Blocks.BARREL),
+                    "storage repaired");
+                check(
+                    level
+                        .getBlockState(pos.offset(4, 16, -7))
+                        .is(net.minecraft.world.level.block.Blocks.WHITE_WOOL),
+                    "blade repaired");
+                check(
+                    engine.getSlotsForFace(net.minecraft.core.Direction.DOWN).length == 9,
+                    "hopper");
+                engine.wind = 2;
+                var top =
+                    engine
+                        .getCapability(
+                            net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER,
+                            net.minecraft.core.Direction.UP)
+                        .orElseThrow(AssertionError::new);
+                var drain =
+                    engine
+                        .getCapability(
+                            net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER,
+                            net.minecraft.core.Direction.DOWN)
+                        .orElseThrow(AssertionError::new);
+                check(
+                    top.insertItem(0, new ItemStack(Items.WHEAT), false).isEmpty()
+                        && drain.extractItem(0, 1, false).isEmpty(),
+                    "sided feed");
+                known.remove("starling:wheat_flour");
+                check(engine.process() == 6 && engine.work == 0, "locked processing");
+                known.putBoolean("starling:wheat_flour", true);
+                engine.clearContent();
+                for (var r : Milling.recipes(level)) {
+                  var in = r.getIngredients().get(0).getItems()[0].copyWithCount(1);
+                  check(engine.canPlaceItem(0, in), "feed");
+                  engine.setItem(0, in);
+                  for (int j = 0; j < r.seconds * 20; j++)
+                    check(engine.process() == 5, "process " + r.getId());
+                  check(
+                      ItemStack.matches(engine.getItem(9), r.getResultItem(level.registryAccess()))
+                          && in.isEmpty(),
+                      "yield");
+                  check(drain.extractItem(0, 1, false).getCount() == 1, "output extraction");
+                  engine.clearContent();
+                }
+                engine.setItem(0, new ItemStack(Items.WHEAT, 64));
+                engine.wind = 0;
+                check(engine.process() == 2, "calm");
+                engine.wind = 4;
+                for (int j = 9; j < 18; j++) engine.setItem(j, new ItemStack(Items.SUGAR, 64));
+                check(engine.process() == 4, "full");
+                engine.removeItemNoUpdate(9);
+                for (int i = 0; i < 100; i++) engine.process();
+                check(engine.life[0] == 4988, "wear " + engine.life[0]);
+                engine.life[0] = 0;
+                check(engine.process() == 3, "broken");
+                p.getInventory().add(new ItemStack(Mill.item("repair_kit")));
+                check(engine.act(p, 8) && engine.life[0] == 1250, "kit");
+                for (int t = 0; t < 4; t++) {
+                  for (var cost : MillEngine.bill(6, t)) p.getInventory().add(cost.copy());
+                  check(engine.act(p, 6), "tier");
+                }
+                var saved = engine.saveWithFullMetadata();
+                engine.load(saved);
+                check(
+                    engine.tier == 4
+                        && engine.stage == 6
+                        && engine.life[0] == 1250
+                        && engine.total == 22,
+                    "persistence");
+                engine.clearContent();
+                engine.setItem(0, new ItemStack(Items.WHEAT, 64));
+                for (int t = 0; t < 5; t++) {
+                  engine.tier = t;
+                  engine.wind = 2;
+                  engine.work = 0;
+                  int previous = engine.total;
+                  for (int i = 0; i < 400; i++) engine.process();
+                  check(engine.total - previous == 2 * MillEngine.SPEED[t], "rate " + t);
+                }
+                check(drain.getSlots() == 54, "hopper grows");
+                p.getInventory().add(new ItemStack(Mill.item("machine_oil")));
+                check(engine.act(p, 7) && !engine.act(p, 7), "oil");
+                p.getInventory().add(new ItemStack(Items.WHITE_WOOL, 6));
+                check(engine.act(p, 9) && engine.life[0] == 5000, "replacement");
+                var pass = new Pass(eco);
+                var sp = new SpecialPasses(pass);
+                eco.user.putLong("money", 46000);
+                for (int i = 12; i <= 13; i++) {
+                  eco.action(new Network.Request(0, "buyPass", i, 1, ""));
+                  check(pass.owns(i), "pass " + i);
+                  sp.discover(i, "test");
+                  int xp = sp.xp(i);
+                  sp.discover(i, "test");
+                  check(xp > 0 && sp.xp(i) == xp, "unique");
+                }
+                check(eco.user.getLong("money") == 0, "licenses");
+                sp.cook(new ItemStack(Items.BREAD));
+                check(
+                    sp.claim(12, 1) == 1 && sp.claim(12, 1) == 0 && sp.claim(13, 1) == 1, "claim");
+                var pets = Pets.state(p);
+                for (int i = 119; i <= 122; i++) {
+                  var a = Pets.obtain(pets.d, i, 0, "Test");
+                  a.putBoolean("on", true);
+                  pets.refresh();
+                  FieldPets.tick(p, pets);
+                  a.putBoolean("on", false);
+                }
+                pets.refresh();
+                System.out.println("MILL OK");
+                Mill.BLOCK
+                    .get()
+                    .use(
+                        engine.getBlockState(),
+                        level,
+                        pos,
+                        p,
+                        net.minecraft.world.InteractionHand.MAIN_HAND,
+                        null);
+              } catch (Throwable t) {
+                t.printStackTrace();
+                mc.execute(mc::stop);
+              }
+            });
+      } else if (mc.screen instanceof MillScreen c) {
+        if (stage == 2) {
+          tick = -20;
+          mc.options.hideGui = true;
+        }
+        if (stage >= 8 && stage % 3 == 2) {
+          save(mc, "mill" + c.getMenu().tab);
+          if (c.getMenu().tab == 4) {
+            System.out.println("MILL UI OK");
+            mc.player.closeContainer();
+            server(mc, p -> Pets.open(p, 6, -1));
+          } else c.getMenu().tab++;
+        }
+        stage++;
+      }
+      if (mc.screen instanceof PetScreen pets) {
+        pets.page = 7;
+        pets.atlas = 120;
+        if (++stage > 28) {
+          save(mc, "fieldpets");
+          System.out.println("PETS UI OK");
+          mc.stop();
+        }
+      }
+      if (tick > 4000) mc.stop();
+    } catch (Throwable ex) {
+      ex.printStackTrace();
+      mc.stop();
+    }
+  }
+
+  static boolean shot;
+
+  static void server(
+      Minecraft mc, java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> fn) {
+    var s = mc.getSingleplayerServer();
+    s.execute(() -> fn.accept(s.getPlayerList().getPlayers().get(0)));
+  }
+
+  static void check(boolean ok, String name) {
+    if (!ok) throw new AssertionError(name);
+  }
+
+  static void save(Minecraft mc, String name) throws Exception {
+    try (var img = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
+      img.writeToFile(new File(name + ".png"));
+    }
+  }
+}

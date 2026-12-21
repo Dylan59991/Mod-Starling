@@ -55,7 +55,7 @@ public class ClientTest {
                 CraftMastery.catalog(p);
                 var rules = LuckRules.get();
                 rules.validate();
-                check(Pets.roster.length == 119 && CompanionRenderer.boxes.length == 119, "pets");
+                check(Pets.roster.length == 123 && CompanionRenderer.boxes.length == 123, "pets");
                 for (int t = 0; t < 20; t++)
                   for (int l = 0; l <= 100; l++) {
                     int[] prob = rules.odds(t, l, false);
@@ -80,7 +80,7 @@ public class ClientTest {
                 System.out.println(
                     "CHECK23 all "
                         + CraftMastery.nodes.size()
-                        + " crafts, 2020 odds, 6060 draws, 119 pets, config OK");
+                        + " crafts, 2020 odds, 6060 draws, 123 pets, config OK");
                 var d = Lucky.data(eco);
                 var slots = p.getInventory().items;
                 long money = eco.user.getLong("money");

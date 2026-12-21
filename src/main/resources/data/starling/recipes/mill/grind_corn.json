@@ -1,0 +1,11 @@
+{
+  "type": "starling:milling",
+  "ingredient": {
+    "item": "starling:corn"
+  },
+  "result": {
+    "item": "starling:corn_flour",
+    "count": 2
+  },
+  "seconds": 12
+}

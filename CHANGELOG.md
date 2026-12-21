@@ -1,5 +1,11 @@
 # Historique de Starling
 
+## 0.23.0 en développement — Moulin en marche
+
+- Génération et restauration du [moulin](MOULIN.md), broyage automatisé, entretien, trois cultures, farine en boutique et 26 recettes.
+- Deux nouveaux pass de 100 niveaux et quatre familiers avec modèles et portraits. Les anciens indices restent inchangés.
+- Scénarios Forge de production et de génération, captures en jeu et [50 pistes pour la suite](50-idees-moulin.md). Aucun changement de version publiée.
+
 ## Consignes de développement
 
 - Chaque livraison de développement inclut désormais 50 idées au lieu de 20, sauf consigne contraire. Voir [les 50 propositions pour Starling](50-idees-023.md).

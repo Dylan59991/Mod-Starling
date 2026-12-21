@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "starling:iron_gear"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "starling:iron_gear"
+    }
+  ],
+  "result": {
+    "item": "starling:drive_shaft",
+    "count": 1
+  }
+}

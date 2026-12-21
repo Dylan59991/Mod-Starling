@@ -4,6 +4,8 @@
 
 ## Vérifications prioritaires
 
+- [ ] Mesurer la densité des moulins sur plusieurs graines, tester les interactions simultanées et les protections de terrain. Vérifier les quatre talents en conditions réelles sur un serveur dédié.
+
 - [ ] Tester sur un serveur dédié à plusieurs joueurs. Vérifier les achats simultanés sur le dernier stock, les contributions communes et la séparation des inventaires et des soldes.
 - [ ] Charger une copie de monde 0.22.0 et comparer avant et après sauvegarde les licences, prestiges, quêtes, familiers, recettes, historiques, lots en attente et paramètres personnalisés.
 - [ ] Redémarrer un serveur avec une relance scellée en attente et reprendre une série en inventaire plein. Vérifier une seule attribution par bloc.

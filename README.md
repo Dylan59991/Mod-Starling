@@ -11,7 +11,7 @@
 | Identifiant | `starling` |
 | Licence déclarée | All Rights Reserved |
 
-![Sélection des douze pass dans la partie de test](docs/images/list23.png)
+![Sélection des quatorze pass dans la partie de test](docs/images/list23.png)
 
 ## Premiers pas
 
@@ -23,7 +23,8 @@
 | Système | Accès et usage |
 |---|---|
 | Économie | `/money`, `/pay`, `/sell hand`, `/sell all` et `/boutique` pour les prix, stocks, offres, favoris et échanges entre joueurs |
-| Pass | `/pass`, `/pass quests` et `/pass restaurateur` pour les pistes classiques, les projets et les récompenses |
+| Pass | `/pass`, `/pass quests`, `/pass restaurateur`, `/pass cuisinier` et `/pass cartographe` pour les pistes classiques, les projets et les récompenses |
+| [Moulin en marche](MOULIN.md) | Clic droit sur le contrôleur au deuxième niveau ou sur le plan à proximité. Neuf broyages et cinq niveaux. |
 | Artisanat | `/craft`, `/crafts` et `/craft stop` pour les prérequis, le paiement et le suivi |
 | Familiers | `/familiers` pour les œufs, les incubateurs, l’équipement, la fusion et les expéditions |
 | Caisses | `/crates` et `/quetes` pour les probabilités, les garanties et les contrats de clés |

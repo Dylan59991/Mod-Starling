@@ -1,0 +1,11 @@
+{
+  "type": "starling:milling",
+  "ingredient": {
+    "item": "starling:barley"
+  },
+  "result": {
+    "item": "starling:barley_flour",
+    "count": 2
+  },
+  "seconds": 12
+}

@@ -37,7 +37,9 @@ public class Pass {
     "Mineur",
     "Évolutif",
     "Bâtisseur",
-    "Restaurateur"
+    "Restaurateur",
+    "Cuisinier",
+    "Cartographe"
   };
   static final String[] periods = {"Jour", "Semaine", "Saison"};
   static final int[] counts = {10, 50, 150};
@@ -127,7 +129,9 @@ public class Pass {
               SpecialPasses.MINER,
               SpecialPasses.EVOLVING,
               SpecialPasses.BUILDER,
-              SpecialPasses.RESTORER)) number(cfg.getProperty("price." + t), 1, 100000000);
+              SpecialPasses.RESTORER,
+              SpecialPasses.COOK,
+              SpecialPasses.MAPPER)) number(cfg.getProperty("price." + t), 1, 100000000);
       for (int i = 1; i <= 350; i++) {
         if (goal(i) <= (i == 1 ? 0 : goal(i - 1)) || goal(i) > 10000000)
           throw new IllegalArgumentException("level." + i);
@@ -632,7 +636,7 @@ public class Pass {
       int n = op.equals("psAll") ? claim(0, 2450) : claim(i, i + 1);
       if (op.equals("psAll")) {
         var specials = new SpecialPasses(this);
-        for (int track = SpecialPasses.COMMUNITY; track <= SpecialPasses.RESTORER; track++)
+        for (int track = SpecialPasses.COMMUNITY; track <= SpecialPasses.MAPPER; track++)
           n += specials.claim(track, 0);
       }
       return n == 0
@@ -739,6 +743,29 @@ public class Pass {
     return !p.isCreative() && !p.isSpectator() && p.isAlive();
   }
 
+  @SubscribeEvent
+  public static void survey(net.minecraftforge.event.TickEvent.PlayerTickEvent event) {
+    if (event.phase != net.minecraftforge.event.TickEvent.Phase.END
+        || !(event.player instanceof ServerPlayer p)
+        || p.tickCount % 100 != 0
+        || !valid(p)
+        || !p.isHolding(Items.FILLED_MAP)) return;
+    var stack = p.getMainHandItem().is(Items.FILLED_MAP) ? p.getMainHandItem() : p.getOffhandItem();
+    var map = MapItem.getSavedData(stack, p.level());
+    if (map == null
+        || map.locked
+        || !map.dimension.equals(p.level().dimension())
+        || Math.abs(p.getX() - map.centerX) >= (64 << map.scale)
+        || Math.abs(p.getZ() - map.centerZ) >= (64 << map.scale)) return;
+    p.level()
+        .getBiome(p.blockPosition())
+        .unwrapKey()
+        .ifPresent(
+            key ->
+                new SpecialPasses(player(p))
+                    .discover(SpecialPasses.MAPPER, key.location().toString()));
+  }
+
   static String location(ServerPlayer p, net.minecraft.core.BlockPos pos) {
     return p.level().dimension().location() + "_" + pos.asLong();
   }
@@ -821,6 +848,7 @@ public class Pass {
     if (a.getEntity() instanceof ServerPlayer p && valid(p) && !a.getCrafting().isEmpty()) {
       String key = ForgeRegistries.ITEMS.getKey(a.getCrafting().getItem()).getPath();
       var pass = player(p);
+      new SpecialPasses(pass).cook(a.getCrafting());
       pass.event(
           "craft",
           key,
@@ -831,13 +859,15 @@ public class Pass {
 
   @SubscribeEvent
   public static void smelt(PlayerEvent.ItemSmeltedEvent a) {
-    if (a.getEntity() instanceof ServerPlayer p && valid(p))
-      player(p)
-          .event(
-              "smelt",
-              ForgeRegistries.ITEMS.getKey(a.getSmelting().getItem()).getPath(),
-              0,
-              Math.max(1, a.getSmelting().getCount()));
+    if (a.getEntity() instanceof ServerPlayer p && valid(p)) {
+      var pass = player(p);
+      new SpecialPasses(pass).cook(a.getSmelting());
+      pass.event(
+          "smelt",
+          ForgeRegistries.ITEMS.getKey(a.getSmelting().getItem()).getPath(),
+          0,
+          Math.max(1, a.getSmelting().getCount()));
+    }
   }
 
   @SubscribeEvent

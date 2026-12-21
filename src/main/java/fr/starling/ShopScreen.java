@@ -1257,10 +1257,10 @@ public class ShopScreen extends Screen {
   void licenses() {
     var v = data.getCompound("pass");
     int row = 0;
-    for (int t : new int[] {1, 2, 3, 4, 5, 6, 8, 9, 10, 11}) {
-      int y = 169 + row++ * 23;
+    for (int t : new int[] {1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13}) {
+      int y = 165 + row++ * 20;
       boolean owned = v.getBoolean("own" + t);
-      box(200, y, 435, 23, owned ? 0xff609677 : 0xff785080, deep, base);
+      box(200, y, 435, 20, owned ? 0xff609677 : 0xff785080, deep, base);
       item(passIcon(t), 219, y + 11, 19);
       label("Pass " + Pass.names[t], 309, y + 13, 148, 12, WHITE);
       label(
@@ -1293,6 +1293,8 @@ public class ShopScreen extends Screen {
           case 8 -> Items.DIAMOND_PICKAXE;
           case 9 -> Items.AMETHYST_CLUSTER;
           case 10 -> Items.BRICKS;
+          case 12 -> Items.CAKE;
+          case 13 -> Items.MAP;
           default -> Items.BELL;
         });
   }
@@ -1314,22 +1316,22 @@ public class ShopScreen extends Screen {
   void chooser(CompoundTag v) {
     label("Tous les pass", 482, 115, 600, 19, GOLD);
     for (int t = 0; t < Pass.names.length; t++) {
-      int j = t, x = 168 + t % 3 * 214, y = 136 + t / 3 * 72, lv = level(v, t), max = cap(v, t);
+      int j = t, x = 168 + t % 3 * 214, y = 130 + t / 3 * 57, lv = level(v, t), max = cap(v, t);
       boolean owned = v.getBoolean("own" + t), on = track == t;
       box(
           x,
           y,
           207,
-          66,
-          on ? GOLD : over(x, y, 207, 66) ? WHITE : 0xff745f91,
+          54,
+          on ? GOLD : over(x, y, 207, 54) ? WHITE : 0xff745f91,
           on ? 0xff722399 : 0xff392a56,
           0xff100c25);
       item(passIcon(t), x + 27, y + 30, 32);
-      label(Pass.names[t], x + 119, y + 17, 137, 14, on ? GOLD : WHITE);
-      label("Niv. " + lv + " / " + max, x + 117, y + 36, 125, 11, owned ? GREEN : GRAY);
-      bar(x + 13, y + 50, 181, 8, lv, max);
+      label(Pass.names[t], x + 119, y + 13, 137, 14, on ? GOLD : WHITE);
+      label("Niv. " + lv + " / " + max, x + 117, y + 31, 125, 11, owned ? GREEN : GRAY);
+      bar(x + 13, y + 43, 181, 8, lv, max);
       if (!owned) pic("lock", x + 182, y + 26, 15, 16);
-      hit(x, y, 207, 66, () -> selectTrack(j));
+      hit(x, y, 207, 54, () -> selectTrack(j));
     }
     label(
         "Sélectionne un pass pour afficher ses niveaux et ses récompenses",
@@ -1512,28 +1514,28 @@ public class ShopScreen extends Screen {
     String hint = "";
     for (int j = 0; j < 8; j++) label("Niv. " + (start + j + 1), 302 + j * 67, 108, 62, 11, WHITE);
     for (int t = 0; t < Pass.names.length; t++) {
-      int y = 118 + t * 23, k = t;
-      label(Pass.names[t], 215, y + 11, 100, 11, v.getBoolean("own" + t) ? GOLD : GRAY);
-      hit(164, y, 103, 23, () -> selectTrack(k));
+      int y = 118 + t * 20, k = t;
+      label(Pass.names[t], 215, y + 10, 100, 11, v.getBoolean("own" + t) ? GOLD : GRAY);
+      hit(164, y, 103, 20, () -> selectTrack(k));
       for (int j = 0; j < 8; j++) {
         int l = start + j + 1, x = 270 + j * 67;
         if (l > cap(v, t)) {
-          label("—", x + 32, y + 11, 50, 10, GRAY);
+          label("—", x + 32, y + 10, 50, 10, GRAY);
           continue;
         }
         Lot a = lot(v, t, l);
-        box(x, y, 65, 22, a.got ? GREEN : a.ready ? GOLD : 0xff554768, 0xff2e2247, 0xff100c27);
-        item(a.main, x + 14, y + 11, 19);
-        label(a.more > 0 ? "+" + a.more : "×" + a.main.getCount(), x + 36, y + 11, 24, 10, WHITE);
+        box(x, y, 65, 19, a.got ? GREEN : a.ready ? GOLD : 0xff554768, 0xff2e2247, 0xff100c27);
+        item(a.main, x + 14, y + 10, 16);
+        label(a.more > 0 ? "+" + a.more : "×" + a.main.getCount(), x + 36, y + 10, 24, 10, WHITE);
         label(
             a.got ? "✔" : a.choose ? "?" : a.ready ? "+" : "-",
             x + 55,
-            y + 11,
+            y + 10,
             14,
             11,
             a.got ? GREEN : GOLD);
-        hit(x, y, 65, 22, () -> take(v, k, l, a));
-        if (over(x, y, 65, 22)) hint = Pass.names[k] + " • " + a.detail;
+        hit(x, y, 65, 19, () -> take(v, k, l, a));
+        if (over(x, y, 65, 19)) hint = Pass.names[k] + " • " + a.detail;
       }
     }
     label(
@@ -1974,6 +1976,8 @@ public class ShopScreen extends Screen {
                     + "   •   "
                     + progress.getInt("built")
                     + "/400 poses";
+            case 12 -> "Cuisine 10 plats différents par jour • 500 XP chacun";
+            case 13 -> "Carte ouverte en main • 10 biomes distincts par jour • 1 000 XP chacun";
             case 11 ->
                 Restoration.plan(progress).name()
                     + "   •   "

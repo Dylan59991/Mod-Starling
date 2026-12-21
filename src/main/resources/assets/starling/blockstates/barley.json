@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "starling:block/barley0"
+    },
+    "age=1": {
+      "model": "starling:block/barley0"
+    },
+    "age=2": {
+      "model": "starling:block/barley1"
+    },
+    "age=3": {
+      "model": "starling:block/barley1"
+    },
+    "age=4": {
+      "model": "starling:block/barley2"
+    },
+    "age=5": {
+      "model": "starling:block/barley2"
+    },
+    "age=6": {
+      "model": "starling:block/barley3"
+    },
+    "age=7": {
+      "model": "starling:block/barley3"
+    }
+  }
+}

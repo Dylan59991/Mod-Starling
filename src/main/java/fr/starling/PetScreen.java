@@ -857,6 +857,8 @@ class PetScreen extends Screen {
         216,
         11,
         GOOD);
+    if (atlas >= FieldPets.CRAB && atlas <= FieldPets.FIREFLY)
+      mid(FieldPets.TALENTS[atlas - FieldPets.CRAB], 816, 210, 215, 10, GOLD);
     mid("Récompenses de série", 816, 233, 215, 12, GOLD);
     for (int i = 0; i < 5; i++) {
       int k = i, m = i == 4 ? roster.length : i == 0 ? roster.length - 31 : 10, c = collected(d, i);
@@ -1147,7 +1149,15 @@ class PetScreen extends Screen {
     pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees((float) angle));
     com.mojang.blaze3d.systems.RenderSystem.enableDepthTest();
     CompanionRenderer.model(
-        a.getInt("n"), grade(a), draft, (now % 300000) / 50f, 0, pose, g.bufferSource(), 15728880);
+        a.getInt("n"),
+        grade(a),
+        draft,
+        a.getInt("tint"),
+        (now % 300000) / 50f,
+        0,
+        pose,
+        g.bufferSource(),
+        15728880);
     g.flush();
     pose.popPose();
     mid("Survole le familier pour le faire pivoter", 449, 413, 360, 10, TEXT);

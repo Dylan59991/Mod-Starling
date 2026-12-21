@@ -154,6 +154,13 @@ class Economy {
           market.remove(k);
       shop.putBoolean("atelier16", true);
     }
+    if (!season && !shop.getBoolean("mill")) {
+      for (String grain : List.of("wheat", "corn", "barley", "rice")) {
+        var flour = new ItemStack(Mill.item(grain + "_flour"));
+        product(flour, flour.getHoverName().getString(), 4, 12);
+      }
+      shop.putBoolean("mill", true);
+    }
     age = Math.max(0, now - shop.getLong("start"));
     int[] events =
         season
@@ -607,7 +614,7 @@ class Economy {
     if (r.op().equals("buyPass")) {
       var a = new Pass(this);
       int i = r.id();
-      if (!a.active || i < 1 || i > SpecialPasses.RESTORER || a.owns(i))
+      if (!a.active || i < 1 || i > SpecialPasses.MAPPER || a.owns(i))
         return "Pass indisponible ou déjà acheté";
       int cost = Pass.num("price." + i);
       if (i == 6) {

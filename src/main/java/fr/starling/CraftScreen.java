@@ -637,6 +637,7 @@ class CraftScreen extends PetScreen {
         mid(
             switch (type) {
               case "smelting" -> "Four";
+              case "milling" -> "Moulin";
               case "smoking" -> "Fumoir";
               case "stonecutting" -> "Taille";
               case "blasting" -> "Haut fourneau";

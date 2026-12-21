@@ -11,7 +11,7 @@ Le joueur ouvre `/boutique`, recherche un objet par son nom, filtre les catégor
 
 ## Pass et quêtes
 
-Les douze pistes sont réunies dans `/pass` → **Tous les pass**. L’achat des licences se fait dans `/boutique` → **Acheter des pass**. Les lots déjà retirés restent marqués dans la saison du joueur. Les niveaux de chaque piste ont leurs propres conditions.
+Les quatorze pistes sont réunies dans `/pass` → **Tous les pass**. L’achat des licences se fait dans `/boutique` → **Acheter des pass**. Les lots déjà retirés restent marqués dans la saison du joueur. Les niveaux de chaque piste ont leurs propres conditions.
 
 | Piste | Progression et accès |
 |---|---|
@@ -23,6 +23,10 @@ Les douze pistes sont réunies dans `/pass` → **Tous les pass**. L’achat des
 | Évolutif | 100 niveaux liés à l’XP de saison. Choix définitif par chapitre de dix niveaux entre Forge, Familiers et Fortune. |
 | Bâtisseur | 100 niveaux. Poses distinctes et chantiers Pont de bois, Tour de garde et Village éclairé. Limite de 400 poses quotidiennes. |
 | Restaurateur | 100 niveaux. Cinq plans de réparation en trois étapes, détaillés ci-dessous. |
+| Cuisinier | `/pass cuisinier` • 22 000 pièces par défaut. Fabriquer un aliment ou le récupérer en sortie de cuisson rapporte 500 XP de base par aliment distinct. |
+| Cartographe | `/pass cartographe` • 24 000 pièces par défaut. Tenir une carte remplie et modifiable couvrant sa position dans la bonne dimension rapporte 1 000 XP de base par biome distinct. |
+
+Les deux nouvelles pistes comptent 100 niveaux de 1 000 XP et dix découvertes distinctes par jour chacune. La carte est contrôlée toutes les cinq secondes. La progression démarre avant l’achat, la licence permet de réclamer les lots. Chaque niveau rapporte dix fois son numéro en pièces et huit carottes dorées ou huit papiers selon le métier. Chaque dixième niveau remplace ce lot d’objets par deux pommes dorées ou deux perles de l’Ender avec une clé commune.
 
 Les sept pistes classiques commencent avec 100 niveaux, puis cinq prestiges de 50 niveaux permettent d’atteindre 350 niveaux. Les lots comprennent notamment objets, argent, clés, œufs et boosters. Le pass dispose d’un atelier pour les boosters et recharges. Le doublement d’XP intervient au moment de la validation de la quête.
 
@@ -44,6 +48,10 @@ Le prix initial est de 26 000 pièces, paramètre `price.11`. Les objectifs peuv
 
 Une nouvelle position créditée rapporte 100 XP de base. Terminer un plan ajoute 2 000 XP. Le plafond est de quatre restaurations terminées par jour. Le plan suivant est révélé dans l’ordre du tableau. Recommencer ailleurs oublie le plan en cours et conserve l’XP. La validation repose sur les matériaux et leur position. Elle ne reconnaît pas la forme architecturale d’un bâtiment ni son état d’abandon.
 
+## Moulin en marche
+
+Le [guide du moulin](MOULIN.md) décrit les réparations, les cultures et la production. Le plan du moulin, les pièces, les consommables et les produits de broyage sont intégrés aux études de fabrication.
+
 ## Craft et équipements
 
 `/craft` rassemble les recettes publiées par le gestionnaire Minecraft. Les variantes produisant le même objet peuvent être regroupées. Le catalogue de référence contient 928 fiches pour 1 299 recettes, selon les mods et datapacks chargés. Les niveaux Facile, Normal et Difficile organisent les arbres. L’étude combine les prérequis, le niveau, la monnaie et les matériaux. Le joueur doit confirmer l’étude, puis fournir les ingrédients de fabrication.
@@ -56,11 +64,18 @@ L’onglet créatif Starling regroupe les ajouts. Le catalogue comprend notammen
 
 ## Familiers
 
-`/familiers`, `/familier` et `/pets` ouvrent une collection de 119 espèces à l’import. Les sept raretés vont de Commun à Divin. Les œufs incluent les séries saisonnières, Mystère, Mythique, Boss, Divin, Prisme et Prestige. Les ouvertures en série ont un historique et des animations. Quatre incubateurs acceptent des améliorations et préviennent le joueur à l’éclosion.
+`/familiers`, `/familier` et `/pets` ouvrent une collection de 123 espèces. Les sept raretés vont de Commun à Divin. Les œufs incluent les séries saisonnières, Mystère, Mythique, Boss, Divin, Prisme et Prestige. Les ouvertures en série ont un historique et des animations. Quatre incubateurs acceptent des améliorations et préviennent le joueur à l’éclosion.
 
 Les familiers gagnent des niveaux et de l’affection. Le joueur peut les chercher, les renommer, les masquer, les nourrir, les protéger, les équiper et les envoyer en expédition. Les missions, les bonus d’équipe et l’encyclopédie récompensent la collection. La fusion de trois exemplaires admissibles de même espèce et de même grade fait progresser de Normal à Amélioré, Shiny, Rainbow puis Céleste. La garde-robe propose 16 accessoires, cinq emplacements, des favoris et des tenues enregistrées.
 
 Le Corbeau Archiviste mémorise les coffres consultés en étant accroupi. Utiliser `/lucky archive` avec un objet en main. La Loutre Exploratrice collecte des coquillages océaniques. Le Scarabée Mécanique signale les fours sans combustible. Le Griffon du hasard se récupère au palier des 250 Lucky Blocks.
+
+Les quatre [nouveaux familiers](docs/images/fieldpets.png) rejoignent le tirage classique. Leurs talents fonctionnent quand ils sont équipés en survie.
+
+- Le **Crabe serrurier** fouille le sable des plages. Cinq fragments créditent une clé commune.
+- Le **Caméléon explorateur** mémorise cinq couleurs d’herbe de biomes et reprend une teinte connue en revenant dans le biome.
+- L’**Axolotl sauveteur** rend jusqu’à 120 ticks d’air une fois par plongée. Il faut reprendre tout son souffle pour réarmer le secours.
+- La **Luciole éclaireuse** indique avec des particules une zone sombre au sol à cinq blocs maximum. La détection est indicative.
 
 ## Caisses, contrats et boss
 

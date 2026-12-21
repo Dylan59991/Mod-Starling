@@ -15,6 +15,8 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.network.NetworkHooks;
 
 public class Companion extends Entity {
+  static final EntityDataAccessor<Integer> TINT =
+      SynchedEntityData.defineId(Companion.class, EntityDataSerializers.INT);
   static final EntityDataAccessor<Integer> LOOK =
       SynchedEntityData.defineId(Companion.class, EntityDataSerializers.INT);
   ServerPlayer owner;
@@ -31,6 +33,7 @@ public class Companion extends Entity {
 
   protected void defineSynchedData() {
     entityData.define(LOOK, 0);
+    entityData.define(TINT, 0);
     entityData.define(OUTFIT, 0);
   }
 
@@ -60,6 +63,7 @@ public class Companion extends Entity {
 
   void bind(CompoundTag a) {
     entityData.set(OUTFIT, Wardrobe.worn(a));
+    entityData.set(TINT, a.getInt("tint"));
     uid = a.getInt("id");
     entityData.set(LOOK, a.getInt("n") + 65536 * Pets.grade(a));
     setCustomName(Component.literal(Pets.name(a) + " • " + Pets.level(a)));
