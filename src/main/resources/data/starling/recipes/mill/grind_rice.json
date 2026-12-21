@@ -1,0 +1,11 @@
+{
+  "type": "starling:milling",
+  "ingredient": {
+    "item": "starling:rice"
+  },
+  "result": {
+    "item": "starling:rice_flour",
+    "count": 2
+  },
+  "seconds": 15
+}

@@ -172,7 +172,15 @@ public class ShopScreen extends Screen {
     send(op, index, "");
   }
 
+  boolean extraTracks;
+
+  void trackPage(int x, int y, int width, int height) {
+    button(
+        x, y, width, height, extraTracks ? "‹ 2 / 2" : "1 / 2 ›", () -> extraTracks = !extraTracks);
+  }
+
   void go(String dest) {
+    extraTracks = track >= 12;
     if (dest.endsWith("admin") && !admin) {
       message = "Permission opérateur nécessaire";
       lastMsg = System.currentTimeMillis();
@@ -271,7 +279,10 @@ public class ShopScreen extends Screen {
   }
 
   public boolean mouseScrolled(double x, double y, double delta) {
-    if (page.equals("pass") && prompt.isEmpty()) first = Math.max(0, first + (delta < 0 ? 7 : -7));
+    if ((page.equals("passlist") || page.equals("licenses")) && prompt.isEmpty())
+      extraTracks = delta < 0;
+    else if (page.equals("pass") && prompt.isEmpty())
+      first = Math.max(0, first + (delta < 0 ? 7 : -7));
     else if (page.equals("passrewards"))
       offset =
           Math.min(
@@ -407,7 +418,7 @@ public class ShopScreen extends Screen {
       "Boutique",
       "Promotions",
       "Nouveautés",
-      "Marché (joueurs)",
+      "Mes dépôts",
       "Panier " + me.getCompound("cart").size(),
       "Historique",
       creative() ? "Admin" : "Favoris"
@@ -496,7 +507,7 @@ public class ShopScreen extends Screen {
           go("chart");
           send("chart");
         });
-    nav(647, 352, 109, 25, "Classement", 18, "top");
+    nav(647, 352, 109, 25, "Mon solde", 18, "top");
     nav(647, 380, 109, 25, "Circulation", 8, "money");
     nav(82, 412, 144, 32, "Acheter de l’argent", 2, "points");
     nav(229, 412, 94, 32, "VIP Starling", 18, "vip");
@@ -687,12 +698,12 @@ public class ShopScreen extends Screen {
     }
     panel(192, 335, 288, 70);
     pic("i3", 200, 338, 17, 17);
-    text("Marché des joueurs", 287, 348, 139);
+    text("Mes dépôts", 287, 348, 139);
     button(404, 339, 70, 17, "Voir tout", () -> go("market"));
     var market = list(data, "market");
     if (market.isEmpty()) {
-      label("Aucune annonce pour le moment", 336, 368, 260, 10, GRAY);
-      btn(240, 380, 192, 19, "Publier le lot en main", 4, true, this::publish);
+      label("Aucun lot déposé", 336, 368, 260, 10, GRAY);
+      btn(240, 380, 192, 19, "Déposer le lot en main", 4, true, this::deposit);
     } else
       for (int i = 0; i < Math.min(3, market.size()); i++) {
         int a = 197 + i * 93;
@@ -702,7 +713,7 @@ public class ShopScreen extends Screen {
         lock(n, a + 2, 361, 12);
         label(n.getString("name"), a + 58, 370, 56, 9, WHITE);
         label(n.getString("owner"), a + 58, 380, 56, 8, GRAY);
-        label(cash(n.getInt("price")), a + 58, 390, 56, 9, GOLD);
+        label("×" + model(n).getCount(), a + 58, 390, 56, 9, GOLD);
       }
     var n = selected;
     panel(484, 134, 159, 271);
@@ -788,8 +799,8 @@ public class ShopScreen extends Screen {
     return rows.getCompound(i).getInt("buy");
   }
 
-  void publish() {
-    ask("Prix du lot complet tenu en main • en $", s -> send("list", 0, s));
+  void deposit() {
+    send("list", 0, "");
   }
 
   void line(String s, int y) {
@@ -811,10 +822,10 @@ public class ShopScreen extends Screen {
           case "products" -> query.isEmpty() ? groups[category] : "Recherche • " + query;
           case "favorites" -> "Mes favoris";
           case "new" -> "Nouveautés";
-          case "market" -> "Marché des joueurs";
+          case "market" -> "Mes dépôts";
           case "cart" -> "Mon panier";
           case "history" -> "Historique";
-          case "top" -> "Classement des fortunes";
+          case "top" -> "Mon solde";
           case "money" -> "Circulation monétaire";
           case "alerts" -> "Notifications";
           case "prefs" -> "Préférences des notifications";
@@ -826,7 +837,7 @@ public class ShopScreen extends Screen {
           case "chart" -> "Cours • " + selected.getString("name");
           case "admin" -> "Tableau de bord";
           case "edit" -> "Modifier • " + selected.getString("name");
-          case "accounts" -> "Comptes joueurs";
+          case "accounts" -> "Mon compte";
           case "codes" -> "Codes promo";
           case "catalog" -> "Éditeur de boutique";
           default -> "";
@@ -846,7 +857,8 @@ public class ShopScreen extends Screen {
                   default -> "home";
                 }));
     label(head, 411, 154, 263, 13, GOLD);
-    if (page.equals("market")) button(552, 143, 81, 21, "Publier", this::publish);
+    if (page.equals("market")) button(552, 143, 81, 21, "Déposer", this::deposit);
+    else if (page.equals("licenses")) trackPage(552, 143, 81, 21);
     else if (page.equals("alerts")) button(552, 143, 81, 21, "Réglages", () -> go("prefs"));
     else if (page.equals("catalog"))
       button(
@@ -904,10 +916,8 @@ public class ShopScreen extends Screen {
       }
       case "money" -> {
         pic("coin", 382, 183, 70, 70);
-        line(
-            cash(data.getLong("total")) + " répartis entre " + data.getInt("players") + " comptes",
-            277);
-        wide("Voir les fortunes", 312, () -> go("top"));
+        line("Solde du monde • " + cash(data.getLong("total")), 277);
+        wide("Voir mon compte", 312, () -> go("top"));
       }
       case "prefs" -> {
         for (int j = 0; j < 4; j++) {
@@ -1036,7 +1046,9 @@ public class ShopScreen extends Screen {
     if (sortable && sortMode != 0)
       entries.sort(
           java.util.Comparator.comparingInt(
-              n -> (sortMode == 1 ? 1 : -1) * n.getInt(page.equals("market") ? "price" : "buy")));
+              n ->
+                  (sortMode == 1 ? 1 : -1)
+                      * (page.equals("market") ? model(n).getCount() : n.getInt("buy"))));
     int size = entries.size(), end = Math.max(0, (size - 1) / 6 * 6);
     offset = Math.min(offset, end);
     if (size == 0) line("Aucun résultat pour le moment", 255);
@@ -1109,14 +1121,8 @@ public class ShopScreen extends Screen {
               143);
           if (n.getBoolean("craftLocked")) label("Usage bloqué • /craft", 307, y + 22, 140, 9, RED);
           text(n.getString("owner"), 423, y + 15, 77);
-          label(cash(n.getInt("price")), 499, y + 15, 70, 10, GOLD);
-          button(
-              538,
-              y + 3,
-              89,
-              24,
-              me.getString("uuid").equals(n.getString("uuid")) ? "Retirer" : "Acheter",
-              () -> send("listing", id, ""));
+          label("Dépôt", 499, y + 15, 70, 10, GOLD);
+          button(538, y + 3, 89, 24, "Retirer", () -> send("listing", id, ""));
         }
         default -> {
           int q = quantities.getOrDefault(id, 1);
@@ -1189,7 +1195,12 @@ public class ShopScreen extends Screen {
           25,
           size
               + " articles • "
-              + new String[] {"Trier par prix", "Prix croissant", "Prix décroissant"}[sortMode],
+              + (page.equals("market")
+                      ? new String[] {
+                        "Trier par quantité", "Quantité croissante", "Quantité décroissante"
+                      }
+                      : new String[] {"Trier par prix", "Prix croissant", "Prix décroissant"})
+                  [sortMode],
           () -> sortMode = (sortMode + 1) % 3);
     else label(size + " résultat(s)", 458, 382, 220, 10, GRAY);
   }
@@ -1257,7 +1268,7 @@ public class ShopScreen extends Screen {
   void licenses() {
     var v = data.getCompound("pass");
     int row = 0;
-    for (int t : new int[] {1, 2, 3, 4, 5, 6, 8, 9, 10, 11}) {
+    for (int t : extraTracks ? new int[] {12, 13} : new int[] {1, 2, 3, 4, 5, 6, 8, 9, 10, 11}) {
       int y = 169 + row++ * 23;
       boolean owned = v.getBoolean("own" + t);
       box(200, y, 435, 23, owned ? 0xff609677 : 0xff785080, deep, base);
@@ -1293,6 +1304,8 @@ public class ShopScreen extends Screen {
           case 8 -> Items.DIAMOND_PICKAXE;
           case 9 -> Items.AMETHYST_CLUSTER;
           case 10 -> Items.BRICKS;
+          case 12 -> Items.CAKE;
+          case 13 -> Items.MAP;
           default -> Items.BELL;
         });
   }
@@ -1313,8 +1326,13 @@ public class ShopScreen extends Screen {
 
   void chooser(CompoundTag v) {
     label("Tous les pass", 482, 115, 600, 19, GOLD);
-    for (int t = 0; t < Pass.names.length; t++) {
-      int j = t, x = 168 + t % 3 * 214, y = 136 + t / 3 * 72, lv = level(v, t), max = cap(v, t);
+    trackPage(728, 104, 80, 22);
+    for (int t = extraTracks ? 12 : 0; t < (extraTracks ? Pass.names.length : 12); t++) {
+      int j = t,
+          x = 168 + t % 3 * 214,
+          y = 136 + (t % 12) / 3 * 72,
+          lv = level(v, t),
+          max = cap(v, t);
       boolean owned = v.getBoolean("own" + t), on = track == t;
       box(
           x,
@@ -1511,8 +1529,9 @@ public class ShopScreen extends Screen {
     int start = Math.min(offset, SpecialPasses.limit(7) - 8);
     String hint = "";
     for (int j = 0; j < 8; j++) label("Niv. " + (start + j + 1), 302 + j * 67, 108, 62, 11, WHITE);
-    for (int t = 0; t < Pass.names.length; t++) {
-      int y = 118 + t * 23, k = t;
+    trackPage(166, 99, 97, 18);
+    for (int t = extraTracks ? 12 : 0; t < (extraTracks ? Pass.names.length : 12); t++) {
+      int y = 118 + (t % 12) * 23, k = t;
       label(Pass.names[t], 215, y + 11, 100, 11, v.getBoolean("own" + t) ? GOLD : GRAY);
       hit(164, y, 103, 23, () -> selectTrack(k));
       for (int j = 0; j < 8; j++) {
@@ -1953,11 +1972,7 @@ public class ShopScreen extends Screen {
           });
       String detail =
           switch (track) {
-            case 7 ->
-                progress.getInt("players")
-                    + " contributeur(s) • Ma contribution  "
-                    + fmt(progress.getInt("given"))
-                    + " XP";
+            case 7 -> "Ma contribution  " + fmt(progress.getInt("given")) + " XP";
             case 8 ->
                 "Minerais naturels   •   "
                     + fmt(progress.getInt("today"))
@@ -1974,6 +1989,8 @@ public class ShopScreen extends Screen {
                     + "   •   "
                     + progress.getInt("built")
                     + "/400 poses";
+            case 12 -> "Cuisine 10 plats différents par jour • 500 XP chacun";
+            case 13 -> "Carte ouverte en main • 10 biomes distincts par jour • 1 000 XP chacun";
             case 11 ->
                 Restoration.plan(progress).name()
                     + "   •   "
@@ -2079,11 +2096,7 @@ public class ShopScreen extends Screen {
                   }));
       for (int i = 0; i < 3; i++)
         text(
-            "/pass admin "
-                + new String[] {
-                      "addxp <joueur> <XP>", "setlevel <joueur> <niveau>", "premium <joueur>"
-                    }
-                    [i],
+            "/pass admin " + new String[] {"addxp <XP>", "setlevel <niveau>", "premium"}[i],
             487,
             329 + 28 * i,
             570);
@@ -2095,7 +2108,7 @@ public class ShopScreen extends Screen {
               "Minerai naturel +5 • Monstre +10 • Fabrication saisonnière +25",
               "Émissaire stellaire +50 • Générateur de donjon détruit +250 • Boss +500",
               "Quêtes • XP selon la difficulté. Le booster double les gains durant 15 min.",
-              "Communautaire • XP du serveur. Mineur • minerais. Évolutif • XP de saison.",
+              "Communautaire • XP du monde. Mineur • minerais. Évolutif • XP de saison.",
               "À partir du niveau 100, confirme chaque prestige pour ouvrir 50 niveaux.",
               "Plafond quotidien • " + v.getInt("cap") + " XP")) {
         label(line, 485, y, 590, 12, WHITE);

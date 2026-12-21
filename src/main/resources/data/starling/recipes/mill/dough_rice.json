@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "starling:rice_flour"
+    },
+    {
+      "item": "minecraft:water_bucket"
+    },
+    {
+      "item": "starling:fine_salt"
+    }
+  ],
+  "result": {
+    "item": "starling:dough",
+    "count": 2
+  }
+}

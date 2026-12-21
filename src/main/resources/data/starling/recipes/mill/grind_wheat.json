@@ -1,0 +1,11 @@
+{
+  "type": "starling:milling",
+  "ingredient": {
+    "item": "minecraft:wheat"
+  },
+  "result": {
+    "item": "starling:wheat_flour",
+    "count": 2
+  },
+  "seconds": 10
+}

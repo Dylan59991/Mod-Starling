@@ -18,7 +18,7 @@ class LuckyScreen extends PetScreen {
     "Collection",
     "Récompenses",
     "Statistiques",
-    "Classement",
+    "Mes scores",
     "Boutique"
   };
   static final Item[] icons = {
@@ -389,8 +389,9 @@ class LuckyScreen extends PetScreen {
         16,
         GOLD);
     String extra = n.contains("bonus") ? "+ " + prizeText(n.getString("bonus"), 1, type) : "";
+    if (n.contains("mill")) extra += " + " + prizeText(n.getString("mill"), 1, type);
     if (group == 0 && type == 15) extra += "  + Œuf Boss";
-    if (group == 0 && (type == 12 || type == 18)) extra += "  + Partage de 1 000 $";
+    if (group == 0 && (type == 12 || type == 18)) extra += "  + 1 000 $";
     if (effect == 3) extra += "  •  Portail 5 min";
     if (effect == 5) extra += "  •  Marchand 5 min";
     mid(extra, 270, 379, 365, 13, LILAC);
@@ -841,7 +842,7 @@ class LuckyScreen extends PetScreen {
   }
 
   void leaders() {
-    panel(28, 143, 905, 347, "Classement des ouvertures");
+    panel(28, 143, 905, 347, "Mes ouvertures");
     for (int j = 0; j < 3; j++) {
       int k = j;
       button(

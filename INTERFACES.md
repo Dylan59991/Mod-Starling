@@ -4,18 +4,20 @@ Les captures de cette page proviennent du client Forge de vérification 0.23.0. 
 
 ## Boutique et pass
 
-Les deux parcours se trouvent dans `ShopScreen.java`. Dans `/boutique`, rechercher un produit, modifier la quantité puis vérifier le prix total avant achat ou mise au panier. Le marché, les favoris et les promotions ont leurs propres vues. L’administration visible en créatif reste soumise au contrôle serveur.
+Les deux parcours se trouvent dans `ShopScreen.java`. Dans `/boutique`, rechercher un produit, modifier la quantité puis vérifier le prix total avant achat ou mise au panier. Les dépôts personnels, les favoris et les promotions ont leurs propres vues. L’administration visible en créatif reste soumise au contrôle du jeu solo.
 
 La page [Acheter des pass](docs/images/shop23.png) regroupe les licences payantes. Le pass Gratuit et le Communautaire sont déjà accessibles. La boutique interne au pass sert aux boosters et aux recharges de quêtes.
 
 ![Sélecteur de pass](docs/images/list23.png)
+
+La première page conserve les tailles d’origine. Utiliser **1 / 2 ›** pour voir les deux nouveaux pass dans le [sélecteur](docs/images/list23bis.png), les [licences](docs/images/shop23bis.png) et les [récompenses](docs/images/lots23bis.png). La molette change de page dans le sélecteur et les licences. Dans les récompenses, elle continue de parcourir les niveaux.
 
 Dans `/pass`, choisir **Tous les pass** ou utiliser les flèches pour changer de piste. La bannière situe la saison. Les niveaux et la barre d’XP suivent la piste affichée. Sélectionner un lot accessible ou récupérer les lots disponibles. L’onglet [Récompenses](docs/images/lots23.png) réunit les pistes dans le même tableau. L’historique de saison reste accessible par commande.
 
 | Vue | Action propre à la piste |
 |---|---|
 | [Classique](docs/images/classic23.png) | Comparer les lots gratuits avec ceux de la piste active. |
-| [Communautaire](docs/images/community23.png) | Consulter la contribution globale puis retirer ses récompenses. |
+| [Communautaire](docs/images/community23.png) | Consulter sa contribution puis retirer ses récompenses. |
 | [Mineur](docs/images/miner23.png) | Vérifier les gains d’extraction et le plafond journalier. |
 | [Évolutif](docs/images/evo23.png) | Consulter les branches avant de confirmer un choix de chapitre. |
 | [Bâtisseur](docs/images/builder23.png) | Vérifier les poses et les objectifs de chantier. |
@@ -39,7 +41,7 @@ Dans **Quêtes**, changer de période pour consulter les objectifs, leur avancem
 
 ## Lucky Blocks
 
-`LuckyScreen` sépare ouverture, fusion, améliorations, collection, paliers, statistiques, classement et boutique. Vérifier la rareté active et les probabilités ajustées avant l’ouverture.
+`LuckyScreen` sépare ouverture, fusion, améliorations, collection, paliers, statistiques, scores personnels et boutique. Vérifier la rareté active et les probabilités ajustées avant l’ouverture.
 
 ![Premier lot de la relance scellée](docs/images/seal23.png)
 
@@ -49,4 +51,14 @@ Dans **Quêtes**, changer de période pour consulter les objectifs, leur avancem
 
 ## Contrôles lors d’une modification
 
-Vérifier l’alignement des zones cliquables et des textes à plusieurs échelles d’interface, la navigation entre pages, les états vides et bloqués, les quantités maximales et la fermeture en cours d’action. Confirmer côté serveur le solde et l’état enregistrés après reconnexion. Actualiser les captures touchées en évitant les données de joueurs réels.
+Vérifier l’alignement des zones cliquables et des textes à plusieurs échelles d’interface, la navigation entre pages, les états vides et bloqués, les quantités maximales et la fermeture en cours d’action. Confirmer dans la sauvegarde le solde et l’état enregistrés après reconnexion. Actualiser les captures touchées en évitant les données de joueurs réels.
+
+## Moulin et nouveaux compagnons
+
+Clic droit sur le contrôleur ou sur le plan à proximité. [Production](docs/images/mill0.png) permet de restaurer la machine puis de gérer les piles. Les flèches sous la sortie parcourent les pages de neuf cases. [Recettes](docs/images/mill1.png) affiche la durée de base. [Améliorations](docs/images/mill2.png) indique le prochain coût ou le niveau maximal. [Maintenance](docs/images/mill3.png) affiche les dégâts puis l’usure des pièces. [Statistiques](docs/images/mill4.png) indique la production cumulée et permet de changer d’opérateur.
+
+La dernière page de [l’encyclopédie](docs/images/fieldpets.png) regroupe les quatre nouveaux familiers. Le panneau de droite précise le talent de l’espèce sélectionnée.
+
+## Objets du moulin
+
+Les [19 icônes](docs/images/objets-moulin.png) ont une texture individuelle de 256 × 256 pixels. La dernière représente le contrôleur en inventaire. Dans les caisses, ouvrir **Récompenses**, choisir le filtre des objets et parcourir les pages. Voir [le kit dans la caisse de Noël](docs/images/crate23.png).

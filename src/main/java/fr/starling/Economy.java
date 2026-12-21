@@ -154,6 +154,13 @@ class Economy {
           market.remove(k);
       shop.putBoolean("atelier16", true);
     }
+    if (!season && !shop.getBoolean("mill")) {
+      for (String grain : List.of("wheat", "corn", "barley", "rice")) {
+        var flour = new ItemStack(Mill.item(grain + "_flour"));
+        product(flour, flour.getHoverName().getString(), 4, 12);
+      }
+      shop.putBoolean("mill", true);
+    }
     age = Math.max(0, now - shop.getLong("start"));
     int[] events =
         season
@@ -486,17 +493,6 @@ class Economy {
     }
   }
 
-  String pay(ServerPlayer other, long value) {
-    if (other == p || value < 1 || user.getLong("money") < value)
-      return "Paiement refusé. Vérifie le solde et le destinataire.";
-    var u = new Economy(other, "market").user;
-    money(user, -value);
-    money(u, value);
-    log(user, "Paiement envoyé à " + u.getString("name") + " • " + value + " $", 1);
-    log(u, user.getString("name") + " t’a envoyé " + value + " $", 1);
-    return "Paiement envoyé • " + value + " $";
-  }
-
   // Simulate the whole transaction before committing any inventory change.
   class Bag {
     final List<ItemStack> slots = new ArrayList<>();
@@ -530,21 +526,13 @@ class Economy {
     }
   }
 
-  CompoundTag target(String name) {
-    for (String key : users.getAllKeys()) {
-      var u = users.getCompound(key);
-      if (u.getString("name").equalsIgnoreCase(name)) return u;
-    }
-    throw new IllegalArgumentException();
-  }
-
   int serial() {
     int i = root.getInt("serial") + 1;
     root.putInt("serial", i);
     return i;
   }
 
-  String purchase(CompoundTag basket, CompoundTag recipient) {
+  String purchase(CompoundTag basket) {
     if (user.getBoolean("noBuy") || basket.isEmpty()) return "Achat impossible";
     var bag = new Bag();
     long total = 0;
@@ -559,28 +547,13 @@ class Economy {
           || n.getInt("group") == 11 && !user.getBoolean("vip"))
         return "Article indisponible ou réservé aux VIP";
       if (n.getInt("mode") != 2 && n.getInt("stock") < qty) return "Stock insuffisant";
-      if (recipient == null && !bag.move(model(n), qty)) return "Pas assez de place";
+      if (!bag.move(model(n), qty)) return "Pas assez de place";
       count += qty;
       total += (long) qty * buy(n);
     }
     if (user.getLong("money") < total) return "Solde insuffisant";
-    if (recipient == null) bag.commit();
-    else {
-      var gifts = list(local(recipient), "gifts");
-      if (gifts.size() >= 30 || recipient == user) return "Boîte pleine ou destinataire invalide";
-      var n = products.getCompound(Integer.parseInt(basket.getAllKeys().iterator().next()));
-      var gift = new CompoundTag();
-      gift.putInt("id", serial());
-      gift.put("item", n.get("item").copy());
-      gift.putString("name", n.getString("name"));
-      gift.putInt("qty", count);
-      gift.putString("owner", user.getString("name"));
-      gifts.add(0, gift);
-      log(
-          recipient,
-          "Cadeau de " + user.getString("name") + " • /" + (season ? theme : "boutique"),
-          2);
-    }
+    bag.commit();
+    if (Pass.valid(p)) new Pass(this).event("market", "lot", 0);
     for (String key : basket.getAllKeys()) {
       int i = Integer.parseInt(key), q = basket.getInt(key);
       trade(i, q, (long) q * buy(products.getCompound(i)));
@@ -591,13 +564,7 @@ class Economy {
     }
     money(user, -total);
     user.putLong("points", user.getLong("points") + total / 100);
-    String msg =
-        (recipient == null ? "Achat" : "Cadeau à " + recipient.getString("name"))
-            + " ×"
-            + count
-            + " • −"
-            + total
-            + " $";
+    String msg = "Achat" + " ×" + count + " • −" + total + " $";
     log(user, msg, 0);
     if (basket == cart) account.remove("cart");
     return msg;
@@ -607,7 +574,7 @@ class Economy {
     if (r.op().equals("buyPass")) {
       var a = new Pass(this);
       int i = r.id();
-      if (!a.active || i < 1 || i > SpecialPasses.RESTORER || a.owns(i))
+      if (!a.active || i < 1 || i > SpecialPasses.MAPPER || a.owns(i))
         return "Pass indisponible ou déjà acheté";
       int cost = Pass.num("price." + i);
       if (i == 6) {
@@ -699,7 +666,7 @@ class Economy {
           return "+" + amount + " jetons";
         }
       case "checkout":
-        return purchase(cart, null);
+        return purchase(cart);
       case "claim":
         {
           var gifts = list(account, "gifts");
@@ -716,41 +683,30 @@ class Economy {
         {
           var held = p.getMainHandItem();
           if (!seller || held.isEmpty() || market.size() >= 100 || stack(held).sizeInBytes() > 4096)
-            return "Vente refusée • tiens un objet simple en survie";
-          int price = number(t, 1, 100000000);
+            return "Dépôt refusé • tiens un objet simple en survie";
+
           var a = new CompoundTag();
           a.putInt("id", serial());
-          a.putInt("price", price);
+
           a.put("item", stack(held));
           a.putString("owner", user.getString("name"));
           a.putString("uuid", uuid);
           a.putString("name", held.getHoverName().getString());
           market.add(0, a);
           p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-          return "Lot publié";
+          return "Lot déposé";
         }
       case "listing":
         {
           int j = find(market, i);
-          if (j < 0) return "Annonce expirée";
+          if (j < 0) return "Lot déjà retiré";
           var a = market.getCompound(j);
-          boolean mine = uuid.equals(a.getString("uuid"));
-          long price = a.getInt("price");
+          if (!uuid.equals(a.getString("uuid"))) return "Dépôt inaccessible";
           var s = model(a);
           if (!bag.move(s, s.getCount())) return "Inventaire plein";
-          if (!mine) {
-            if (user.getBoolean("noBuy") || user.getLong("money") < price)
-              return "Achat impossible";
-            var u = users.getCompound(a.getString("uuid"));
-            money(user, -price);
-            money(u, price);
-            if (Pass.valid(p)) new Pass(this).event("market", "lot", 0);
-            log(user, "Marché • −" + price + " $", 0);
-            log(u, "Lot vendu • +" + price + " $", 3);
-          }
           bag.commit();
           market.remove(j);
-          return mine ? "Lot récupéré" : "Lot acheté";
+          return "Lot récupéré";
         }
     }
     if (admin && p.isCreative()) {
@@ -775,7 +731,8 @@ class Economy {
         case "account":
           {
             var f = t.split(" +", 2);
-            var u = target(f[0]);
+            if (!user.getString("name").equalsIgnoreCase(f[0])) break;
+            var u = user;
             if (i == 0 && f.length > 1) {
               long x = Long.parseLong(f[1]);
               if (x < 0 || x > 1000000000000L) break;
@@ -838,7 +795,7 @@ class Economy {
         case "buy":
           var b = new CompoundTag();
           b.putInt(key, q);
-          return purchase(b, null);
+          return purchase(b);
         case "sell":
           long value = (long) q * n.getInt("sell");
           if (!seller)
@@ -930,28 +887,19 @@ class Economy {
       if (account.contains(k)) me.put(k, account.get(k));
     v.put("me", me);
     var offers = market.copy();
+    offers.removeIf(tag -> !uuid.equals(((CompoundTag) tag).getString("uuid")));
     for (var tag : offers) {
       var offer = (CompoundTag) tag;
       if (restricted.test(offer.getCompound("item").getString("id")))
         offer.putBoolean("craftLocked", true);
     }
     v.put("market", offers);
-    var top = new ArrayList<CompoundTag>();
-    long total = 0;
-    for (String id : users.getAllKeys()) {
-      var u = users.getCompound(id);
-      total += u.getLong("money");
-      top.add(u);
-    }
-    top.sort(Comparator.comparingLong((CompoundTag u) -> u.getLong("money")).reversed());
-    v.putLong("total", total);
-    v.putInt("players", top.size());
-    for (var u : top.subList(0, Math.min(admin ? 500 : 50, top.size()))) {
-      var info = new CompoundTag();
-      for (String k : List.of("name", "money", "vip", "noBuy", "noSell"))
-        if (u.contains(k)) info.put(k, u.get(k));
-      list(v, "top").add(info);
-    }
+    v.putLong("total", user.getLong("money"));
+    v.putInt("players", 1);
+    var info = new CompoundTag();
+    for (String k : List.of("name", "money", "vip", "noBuy", "noSell"))
+      if (user.contains(k)) info.put(k, user.get(k));
+    list(v, "top").add(info);
     v.putString("page", initialPage);
     v.put("pass", new Pass(this).view());
     Network.view(p, v);

@@ -77,7 +77,16 @@ public class CompanionRenderer extends EntityRenderer<Companion> {
     pose.mulPose(Axis.YP.rotationDegrees(180 - yaw));
     float size = .046f + g * .002f;
     pose.scale(size, size, size);
-    model(n, g, c.getEntityData().get(Companion.OUTFIT), age, step, pose, buffers, light);
+    model(
+        n,
+        g,
+        c.getEntityData().get(Companion.OUTFIT),
+        c.getEntityData().get(Companion.TINT),
+        age,
+        step,
+        pose,
+        buffers,
+        light);
     pose.popPose();
     if (Minecraft.getInstance().crosshairPickEntity == c && c.hasCustomName())
       renderNameTag(c, c.getDisplayName(), pose, buffers, light);
@@ -87,15 +96,19 @@ public class CompanionRenderer extends EntityRenderer<Companion> {
       int n,
       int g,
       int mask,
+      int tint,
       float age,
       float step,
       PoseStack pose,
       MultiBufferSource buffers,
       int light) {
     var vertex = buffers.getBuffer(RenderType.entityCutoutNoCull(TEX));
-    draw(boxes[n], g, age, step, pose, vertex, light);
+    draw(boxes[n], g, age, step, pose, vertex, n == FieldPets.FIREFLY ? 15728880 : light, tint);
     String kind = Pets.roster[n].type();
-    boolean low = Set.of("turtle", "frog", "axolotl", "spider", "hog").contains(kind),
+    boolean
+        low =
+            Set.of("crab", "chameleon", "turtle", "frog", "axolotl", "spider", "hog")
+                .contains(kind),
         big = kind.equals("golem"),
         bird = Set.of("bird", "griffin", "bat").contains(kind),
         round = Set.of("bee", "pumpkin", "ghost", "squid", "duck", "owl").contains(kind);
@@ -121,7 +134,7 @@ public class CompanionRenderer extends EntityRenderer<Companion> {
         pose.translate(0, y, Wardrobe.slot[k] == 1 || k == 14 ? 2.45f : z);
         float scale = big ? .88f : round ? 1.13f : bird ? .82f : 1;
         pose.scale(scale, low ? .77f : 1, kind.equals("bee") ? 1.4f : low ? .76f : scale);
-        draw(gear[k], 0, age, 0, pose, vertex, light);
+        draw(gear[k], 0, age, 0, pose, vertex, light, 0);
         pose.popPose();
       }
   }
@@ -134,6 +147,18 @@ public class CompanionRenderer extends EntityRenderer<Companion> {
       PoseStack pose,
       VertexConsumer vertex,
       int light) {
+    draw(parts, g, age, step, pose, vertex, light, 0);
+  }
+
+  static void draw(
+      float[][] parts,
+      int g,
+      float age,
+      float step,
+      PoseStack pose,
+      VertexConsumer vertex,
+      int light,
+      int tint) {
     for (float[] a : parts) {
       pose.pushPose();
       int part = (int) a[7];
@@ -149,6 +174,7 @@ public class CompanionRenderer extends EntityRenderer<Companion> {
       } else if (part != 0)
         pose.translate(0, Math.max(0, step * (part == 1 ? 1 : -1)), step * (part == 1 ? 1 : -1));
       int color = (int) a[6];
+      if (color == 0x63d429 && tint != 0) color = tint;
       if (g > 0) {
         int custom =
             switch (g) {

@@ -1,5 +1,28 @@
 # Historique de Starling
 
+## 0.23.0 — Préversion solo 1
+
+- Distribution du JAR Forge et du ZIP avec notice française depuis [GitHub](https://github.com/Dylan59991/Mod-Starling/releases/tag/v0.23.0-pre.1). Le contenu de jeu reste celui de la compilation solo vérifiée.
+- Mise à jour des [consignes de développement](AGENTS.md) pour préserver les interfaces, fusionner les travaux validés dans `main` et présenter dans le chat les captures en jeu et 50 propositions mêlant nouveautés et améliorations.
+
+## 0.23.0 en développement — Solo et récompenses
+
+- Jeu solo, blocage des connexions distantes et du partage LAN. Retrait de `/pay` et des échanges, reprise des anciens dépôts et du pass Communautaire. Les commandes administratives agissent sur le joueur local.
+- Rétablissement des dimensions d’origine des pass et des licences. Cuisinier et Cartographe restent accessibles sur la seconde page.
+- [19 textures du moulin](docs/images/objets-moulin.png) et 18 objets de survie ajoutés aux caisses et aux bonus Lucky. Conservation des anciens identifiants de récompense.
+- Compilation Java 17 et audits réussis. Vérifications en jeu sous Forge 47.3.0 avec inventaire plein, double clic, réouverture du monde, pages des pass et interdiction du partage LAN.
+- [50 idées de jeu solo](50-idees-solo.md). Aucune nouvelle version publiée.
+
+## 0.23.0 en développement — Moulin en marche
+
+- Génération et restauration du [moulin](MOULIN.md), broyage automatisé, entretien, trois cultures, farine en boutique et 26 recettes.
+- Deux nouveaux pass de 100 niveaux et quatre familiers avec modèles et portraits. Les anciens indices restent inchangés.
+- Scénarios Forge de production et de génération, captures en jeu et [50 pistes pour la suite](50-idees-moulin.md). Aucun changement de version publiée.
+
+## Consignes de développement
+
+- Chaque livraison de développement inclut désormais 50 idées au lieu de 20, sauf consigne contraire. Voir [les 50 propositions pour Starling](50-idees-023.md).
+
 ## Sauvegarde initiale sur GitHub
 
 - Import de l’état de travail 0.23.0 avec sources Java, ressources, modèles, données, paramètres par défaut, projet Gradle, guides, outils historiques et scénario de vérification.

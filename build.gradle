@@ -7,7 +7,6 @@ minecraft {
  runs {
  configureEach { args '--mixin.config','starling.mixins.json'; workingDirectory project.file('run'); mods { starling { source sourceSets.main } } }
  client { args '--width','1672','--height','940' }
- server { args '--nogui' }
  }
 }
 dependencies { minecraft 'net.minecraftforge:forge:1.20.1-47.3.0' }

@@ -1,0 +1,11 @@
+{
+  "type": "starling:milling",
+  "ingredient": {
+    "item": "minecraft:cocoa_beans"
+  },
+  "result": {
+    "item": "starling:cocoa_powder",
+    "count": 2
+  },
+  "seconds": 15
+}

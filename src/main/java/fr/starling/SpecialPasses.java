@@ -6,15 +6,24 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
 
-/**
- * Season-specific tracks. Only community XP is shared. Purchases, choices and claims belong to the
- * player.
- */
+/** Tracks and rewards belong to the local player. */
 final class SpecialPasses {
-  static final int COMMUNITY = 7, MINER = 8, EVOLVING = 9, BUILDER = 10, RESTORER = 11;
+  static final int COMMUNITY = 7,
+      MINER = 8,
+      EVOLVING = 9,
+      BUILDER = 10,
+      RESTORER = 11,
+      COOK = 12,
+      MAPPER = 13;
   static final String[] PATHS = {"Forge", "Familiers", "Fortune"};
   static final String[] PAGES = {
-    "passcommunautaire", "passmineur", "passevolutif", "passbatisseur", "passrestaurateur"
+    "passcommunautaire",
+    "passmineur",
+    "passevolutif",
+    "passbatisseur",
+    "passrestaurateur",
+    "passcuisinier",
+    "passcartographe"
   };
   static final int STEP = 1000;
   static final int MINER_DAILY = 6000;
@@ -30,17 +39,19 @@ final class SpecialPasses {
 
   private final Pass pass;
   private final CompoundTag personal;
-  private final CompoundTag server;
 
   SpecialPasses(Pass pass) {
     this.pass = pass;
     personal = Economy.child(pass.state, "special");
-    server = Economy.child(pass.world, "team" + pass.id);
+    // Keep already earned levels when opening a world from an earlier release.
+    if (!personal.contains("communityXP"))
+      personal.putInt("communityXP", pass.world.getCompound("team" + pass.id).getInt("xp"));
   }
 
   int xp(int track) {
     return switch (track) {
-      case COMMUNITY -> server.getInt("xp");
+      case COMMUNITY -> personal.getInt("communityXP");
+      case COOK, MAPPER -> personal.getInt("job" + track);
       case RESTORER -> personal.getInt("restoreXP");
       case BUILDER -> personal.getInt("buildXP");
       case MINER -> personal.getInt("mining");
@@ -49,11 +60,31 @@ final class SpecialPasses {
     };
   }
 
+  void cook(ItemStack food) {
+    if (food.isEdible()) discover(COOK, ForgeRegistries.ITEMS.getKey(food.getItem()).toString());
+  }
+
+  void discover(int track, String key) {
+    if (!pass.active || xp(track) >= 100000) return;
+    String date = "date" + track;
+    if (personal.getLong(date) != pass.day) {
+      personal.putLong(date, pass.day);
+      personal.remove("seen" + track);
+    }
+    var seen = Economy.child(personal, "seen" + track);
+    if (seen.contains(key) || seen.size() >= 10) return;
+    seen.putBoolean(key, true);
+    int score = Math.min(100000, xp(track) + (track == COOK ? 500 : 1000) * pass.multiplier());
+    personal.putInt("job" + track, score);
+    pass.e.p.displayClientMessage(
+        net.minecraft.network.chat.Component.literal(Pass.names[track] + " • " + score + " XP"),
+        true);
+  }
+
   void contribute(int amount) {
     int credit = Math.min(amount, limit(COMMUNITY) * STEP - xp(COMMUNITY));
     if (!pass.active || credit <= 0) return;
-    if (personal.getInt("given") == 0) Pets.add(server, "players", 1);
-    Pets.add(server, "xp", credit);
+    Pets.add(personal, "communityXP", credit);
     Pets.add(personal, "given", credit);
   }
 
@@ -244,6 +275,17 @@ final class SpecialPasses {
 
   static Prize prize(int track, int level, int path) {
     boolean milestone = level % 10 == 0;
+    if (track == COOK || track == MAPPER) {
+      var item =
+          track == COOK
+              ? (milestone
+                  ? net.minecraft.world.item.Items.GOLDEN_APPLE
+                  : net.minecraft.world.item.Items.GOLDEN_CARROT)
+              : (milestone
+                  ? net.minecraft.world.item.Items.ENDER_PEARL
+                  : net.minecraft.world.item.Items.PAPER);
+      return new Prize(new ItemStack(item, milestone ? 2 : 8), level * 10, milestone ? 0 : -1, -1);
+    }
     if (track == RESTORER) return Restoration.prize(level);
     if (track == BUILDER) {
       var palette =
@@ -320,7 +362,7 @@ final class SpecialPasses {
   }
 
   int claim(int track, int requested) {
-    if (!pass.active || track < COMMUNITY || track > RESTORER || !pass.owns(track) || requested < 0)
+    if (!pass.active || track < COMMUNITY || track > MAPPER || !pass.owns(track) || requested < 0)
       return 0;
     int last = xp(track) / STEP;
     if (requested > last) return 0;
@@ -343,15 +385,16 @@ final class SpecialPasses {
   void view(CompoundTag view) {
     CompoundTag summary = personal.copy();
     summary.remove("sites");
+    summary.remove("seen12");
+    summary.remove("seen13");
     summary.remove("restoredSites");
     summary.remove("credited");
     summary.remove("work");
     Restoration.summary(pass, personal, summary);
     if (personal.getLong("buildDay") != pass.day) summary.putInt("built", 0);
-    summary.putInt("players", server.getInt("players"));
     if (personal.getLong("mineDay") != pass.day) summary.putInt("today", 0);
     summary.putInt("mineCap", MINER_DAILY * pass.multiplier());
-    for (int track = COMMUNITY; track <= RESTORER; track++) {
+    for (int track = COMMUNITY; track <= MAPPER; track++) {
       view.putBoolean("own" + track, pass.owns(track));
       summary.putInt("xp" + track, xp(track));
       if (track != COMMUNITY) view.putInt("cost" + track, Pass.num("price." + track));

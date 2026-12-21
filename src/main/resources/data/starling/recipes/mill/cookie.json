@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "starling:dough"
+    },
+    {
+      "item": "starling:cocoa_powder"
+    }
+  ],
+  "result": {
+    "item": "minecraft:cookie",
+    "count": 4
+  }
+}

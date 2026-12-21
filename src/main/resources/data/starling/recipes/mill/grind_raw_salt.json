@@ -1,0 +1,11 @@
+{
+  "type": "starling:milling",
+  "ingredient": {
+    "item": "starling:raw_salt"
+  },
+  "result": {
+    "item": "starling:fine_salt",
+    "count": 2
+  },
+  "seconds": 10
+}

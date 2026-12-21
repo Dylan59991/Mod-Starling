@@ -16,7 +16,8 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = "starling", value = Dist.CLIENT)
 public class ClientTest {
-  static int stage = 0, tick = 0;
+  static int stage = 0, tick = 0, delay = 0;
+  static final String WORLD = "Test" + System.currentTimeMillis();
 
   @SubscribeEvent
   public static void onTick(TickEvent.ClientTickEvent e) {
@@ -24,12 +25,59 @@ public class ClientTest {
     mc.getToasts().clear();
     ShopScreen.until = 0;
     if (e.phase != TickEvent.Phase.END || mc.getOverlay() != null || ++tick % 5 != 0) return;
+    if (delay > 0) {
+      delay--;
+      return;
+    }
     try {
+      if (stage == 101) {
+        stage = 102;
+        mc.level.disconnect();
+        var title = new TitleScreen();
+        mc.clearLevel(title);
+        mc.createWorldOpenFlows().loadLevel(title, WORLD);
+        return;
+      }
+      if (stage == 102 && mc.player != null && mc.screen == null) {
+        stage++;
+        server(
+            mc,
+            p -> {
+              try {
+                var e2 = new Economy(p, "market");
+                var d = Lucky.data(e2);
+                var seal = d.getCompound("sealed");
+                check(
+                    "starling:mill_plan".equals(seal.getCompound("first").getString("mill")),
+                    "saved mill bonus");
+                check(Economy.list(Crates.bank(e2), "mail").size() == 1, "saved crate");
+                int serial = seal.getInt("serial");
+                Lucky.settle(e2, serial, false);
+                Lucky.settle(e2, serial, false);
+                for (int i = 0; i < 36; i++) p.getInventory().items.set(i, ItemStack.EMPTY);
+                Lucky.collect(e2);
+                Lucky.collect(e2);
+                Crates.mail(e2);
+                Crates.mail(e2);
+                check(
+                    Lucky.count(p, new ItemStack(Mill.item("mill_plan"))) == 1
+                        && Lucky.count(p, new ItemStack(Mill.item("repair_kit"))) == 1,
+                    "one award on reload");
+                System.out.println("CHECK23 saved world, pending roll and crate delivered once OK");
+              } catch (Throwable ex) {
+                ex.printStackTrace();
+              } finally {
+                mc.execute(mc::stop);
+              }
+            });
+        return;
+      }
       if (stage == 0 && mc.screen instanceof TitleScreen) {
+        check(!mc.allowsMultiplayer(), "solo only");
         stage++;
         mc.createWorldOpenFlows()
             .createFreshLevel(
-                "Test" + System.currentTimeMillis(),
+                WORLD,
                 new LevelSettings(
                     "Vérification",
                     GameType.SURVIVAL,
@@ -51,11 +99,17 @@ public class ClientTest {
               var p = srv.getPlayerList().getPlayers().get(0);
               try {
 
+                check(
+                    !srv.publishServer(GameType.SURVIVAL, false, 0) && !srv.isPublished(),
+                    "LAN blocked");
+                check(
+                    srv.getCommands().getDispatcher().getRoot().getChild("pay") == null,
+                    "no payments");
                 var eco = new Economy(p, "market");
                 CraftMastery.catalog(p);
                 var rules = LuckRules.get();
                 rules.validate();
-                check(Pets.roster.length == 119 && CompanionRenderer.boxes.length == 119, "pets");
+                check(Pets.roster.length == 123 && CompanionRenderer.boxes.length == 123, "pets");
                 for (int t = 0; t < 20; t++)
                   for (int l = 0; l <= 100; l++) {
                     int[] prob = rules.odds(t, l, false);
@@ -68,6 +122,7 @@ public class ClientTest {
                     for (int g = 0; g < 3; g++)
                       check(rules.events[rules.pick(t, g, p.getRandom())].group() == g, "table");
                   }
+                loot(eco);
                 var known = Economy.child(Economy.child(eco.user, "mastery"), "known");
                 var everything = new net.minecraft.nbt.CompoundTag();
                 CraftMastery.nodes.keySet().forEach(k -> everything.putBoolean(k, true));
@@ -80,7 +135,7 @@ public class ClientTest {
                 System.out.println(
                     "CHECK23 all "
                         + CraftMastery.nodes.size()
-                        + " crafts, 2020 odds, 6060 draws, 119 pets, config OK");
+                        + " crafts, 2020 odds, 6060 draws, 123 pets, config OK");
                 var d = Lucky.data(eco);
                 var slots = p.getInventory().items;
                 long money = eco.user.getLong("money");
@@ -120,6 +175,9 @@ public class ClientTest {
                 check(
                     d.contains("sealed") && d.getInt("opens") == 0 && d.getInt("bad") == 5,
                     "unclaimed draw");
+                d.getCompound("sealed")
+                    .getCompound("first")
+                    .putString("mill", "starling:mill_plan");
                 var frozen = d.getCompound("sealed").copy();
                 check(
                     frozen.getCompound("first").getInt("effect") < 10
@@ -140,6 +198,9 @@ public class ClientTest {
                     "keep");
                 Lucky.settle(eco, serial, true);
                 check(d.getInt("opens") == 1 && !d.contains("sealed"), "already settled");
+                check(
+                    Lucky.count(p, new ItemStack(Mill.item("mill_plan"))) == 1,
+                    "sealed mill item awarded once");
                 d.putInt("level", 20);
                 Lucky.roll(eco, 7, 10);
                 for (int j = 0; j < 10; j++) {
@@ -256,6 +317,12 @@ public class ClientTest {
             break;
           case 10:
             save(mc, "list23");
+            delay = 2;
+            c.mouseClicked(c.ox + 759 * c.scale, c.oy + 114 * c.scale, 0);
+            check(c.extraTracks, "list23 page 2");
+            break;
+          case 11:
+            save(mc, "list23bis");
             c.selectTrack(10);
             break;
           case 12:
@@ -278,6 +345,12 @@ public class ClientTest {
             break;
           case 20:
             save(mc, "lots23");
+            delay = 2;
+            c.mouseClicked(c.ox + 195 * c.scale, c.oy + 108 * c.scale, 0);
+            check(c.extraTracks, "lots23 page 2");
+            break;
+          case 21:
+            save(mc, "lots23bis");
             c.selectTrack(1);
             break;
           case 22:
@@ -286,6 +359,12 @@ public class ClientTest {
             break;
           case 24:
             save(mc, "shop23");
+            delay = 2;
+            c.mouseClicked(c.ox + 580 * c.scale, c.oy + 154 * c.scale, 0);
+            check(c.extraTracks, "shop23 page 2");
+            break;
+          case 25:
+            save(mc, "shop23bis");
             System.out.println("CHECK23 unified tracks UI and summary OK");
             server(
                 mc,
@@ -294,11 +373,14 @@ public class ClientTest {
                   var d2 = Lucky.data(e2);
                   d2.putInt("bad", 5);
                   Lucky.roll(e2, 3, 2);
+                  d2.getCompound("sealed")
+                      .getCompound("first")
+                      .putString("mill", "starling:iron_gear");
                   Lucky.open(player, 3, 0);
                 });
             break;
         }
-        if (stage > 25) stage = 25;
+        if (stage > 26) stage = 26;
       } else if (mc.screen instanceof LuckyScreen c && !c.waiting) {
         switch (stage++) {
           case 28:
@@ -325,8 +407,36 @@ public class ClientTest {
           case 39:
             save(mc, "log23");
             System.out.println("CHECK23 sealed UI, network OK");
-            mc.stop();
+            server(mc, p -> Crates.open(p, "crates"));
             break;
+        }
+      } else if (stage < 100 && mc.screen instanceof CrateScreen c) {
+        if (c.section == 0) {
+          c.section = 1;
+          c.filterKind = 4;
+          c.t = 6;
+          c.sel = c.available().indexOf(65);
+          check(c.sel >= 0 && c.available().size() == 30, "crate items");
+          c.page = c.sel / 24;
+          delay = 3;
+        } else {
+          save(mc, "crate23");
+          System.out.println("CHECK23 crate UI OK");
+          stage = 100;
+          server(
+              mc,
+              p -> {
+                var e2 = new Economy(p, "market");
+                var d = Lucky.data(e2);
+                for (int i = 0; i < 36; i++)
+                  p.getInventory().items.set(i, new ItemStack(Items.DIRT, 64));
+                Crates.grant(e2, 6, 65);
+                d.putInt("bad", 5);
+                var seal = Lucky.prepare(e2, 0, 1, 1);
+                seal.getCompound("first").putString("mill", "starling:mill_plan");
+                d.put("sealed", seal);
+                mc.execute(() -> stage = 101);
+              });
         }
       }
       if (tick > 4000) mc.stop();
@@ -334,6 +444,57 @@ public class ClientTest {
       ex.printStackTrace();
       mc.stop();
     }
+  }
+
+  static void loot(Economy e) {
+    var random = net.minecraft.util.RandomSource.create(246);
+    var found = new java.util.HashSet<Integer>();
+    check(Crates.qty(5, 48) == 1 && Crates.roll(5, true, random) == 48, "exclusive rod");
+    for (int t = 0; t < Crates.types.length; t++) {
+      for (int j = 0; j < 8000; j++) {
+        boolean pity = j % 2 == 0;
+        int i = Crates.roll(t, pity, random);
+        check(
+            Crates.visible(t, i) && (!pity || Crates.rank(i) >= Crates.floor[t]),
+            "valid crate roll");
+        if (i >= MillLoot.FIRST) found.add(i);
+      }
+    }
+    var lucky = new java.util.HashSet<String>();
+    for (int j = 0; j < 4000; j++) {
+      var draw = Lucky.draw(e, 0, 0, new int[] {10000, 0, 0});
+      if (draw.contains("mill")) lucky.add(draw.getString("mill"));
+    }
+    check(found.size() == 18 && lucky.size() == 18, "18 rewards in both pools");
+    var slots = e.p.getInventory().items;
+    for (int i = 0; i < 36; i++) slots.set(i, new ItemStack(Items.DIRT, 64));
+    for (int i : found) {
+      String name = MillLoot.ITEMS.get(i - MillLoot.FIRST);
+      check(lucky.contains("starling:" + name) && Crates.icon(6, i).is(Mill.item(name)), name);
+      Crates.grant(e, 6, i);
+      Lucky.reward(e, "starling:" + name, 1, 0);
+    }
+    check(Economy.list(Crates.bank(e), "mail").size() == 18 && Lucky.collect(e) == 0, "full bags");
+    for (int i = 0; i < 36; i++) slots.set(i, ItemStack.EMPTY);
+    var reopened = new Economy(e.p, "market");
+    Crates.mail(reopened);
+    Crates.mail(reopened);
+    check(Lucky.collect(reopened) == 18 && Lucky.collect(reopened) == 0, "mail once");
+    for (int i : found)
+      check(Lucky.count(e.p, Crates.icon(6, i)) == Crates.qty(6, i) + 1, "both rewards once");
+    for (int i = 0; i < 36; i++) slots.set(i, ItemStack.EMPTY);
+    slots.set(0, new ItemStack(Items.APPLE, 2));
+    var req = new Network.Request(0, "list", 0, 1, "");
+    e.action(req);
+    e.action(req);
+    check(e.market.size() == 1 && slots.get(0).isEmpty(), "private storage");
+    int id = e.market.getCompound(0).getInt("id");
+    var take = new Network.Request(0, "listing", id, 1, "");
+    reopened.action(take);
+    reopened.action(take);
+    check(e.market.isEmpty() && slots.get(0).getCount() == 2, "single withdrawal");
+    slots.set(0, ItemStack.EMPTY);
+    System.out.println("CHECK23 solo, deposits, 18 crate and lucky rewards, pity, full bags OK");
   }
 
   static boolean shot;

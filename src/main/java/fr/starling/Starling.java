@@ -31,6 +31,9 @@ public class Starling {
   }
 
   public Starling() {
+    if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isDedicatedServer())
+      throw new IllegalStateException(
+          "Starling est réservé au jeu solo. Installe ce mod dans ton profil Minecraft client.");
     var bus = FMLJavaModLoadingContext.get().getModEventBus();
     items.put(
         "stellar_shard",
@@ -38,6 +41,7 @@ public class Starling {
 
     CollectionIndex.load();
     LuckyContent.register();
+    Mill.register(bus);
     Pets.register(bus);
     Santa.register(bus);
     Adventures.register();

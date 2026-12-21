@@ -5,7 +5,7 @@ license="All Rights Reserved"
 modId="starling"
 version="0.23.0"
 displayName="Starling"
-description="Pass de saison, boutique, marché, quêtes, équipements et familiers Starling."
+description="Jeu solo uniquement. Pass de saison, boutique, dépôts, quêtes, équipements et familiers Starling."
 [[dependencies.starling]]
 modId="forge"
 mandatory=true
