@@ -6,10 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
 
-/**
- * Season-specific tracks. Only community XP is shared. Purchases, choices and claims belong to the
- * player.
- */
+/** Tracks and rewards belong to the local player. */
 final class SpecialPasses {
   static final int COMMUNITY = 7,
       MINER = 8,
@@ -42,17 +39,18 @@ final class SpecialPasses {
 
   private final Pass pass;
   private final CompoundTag personal;
-  private final CompoundTag server;
 
   SpecialPasses(Pass pass) {
     this.pass = pass;
     personal = Economy.child(pass.state, "special");
-    server = Economy.child(pass.world, "team" + pass.id);
+    // Keep already earned levels when opening a world from an earlier release.
+    if (!personal.contains("communityXP"))
+      personal.putInt("communityXP", pass.world.getCompound("team" + pass.id).getInt("xp"));
   }
 
   int xp(int track) {
     return switch (track) {
-      case COMMUNITY -> server.getInt("xp");
+      case COMMUNITY -> personal.getInt("communityXP");
       case COOK, MAPPER -> personal.getInt("job" + track);
       case RESTORER -> personal.getInt("restoreXP");
       case BUILDER -> personal.getInt("buildXP");
@@ -86,8 +84,7 @@ final class SpecialPasses {
   void contribute(int amount) {
     int credit = Math.min(amount, limit(COMMUNITY) * STEP - xp(COMMUNITY));
     if (!pass.active || credit <= 0) return;
-    if (personal.getInt("given") == 0) Pets.add(server, "players", 1);
-    Pets.add(server, "xp", credit);
+    Pets.add(personal, "communityXP", credit);
     Pets.add(personal, "given", credit);
   }
 
@@ -395,7 +392,6 @@ final class SpecialPasses {
     summary.remove("work");
     Restoration.summary(pass, personal, summary);
     if (personal.getLong("buildDay") != pass.day) summary.putInt("built", 0);
-    summary.putInt("players", server.getInt("players"));
     if (personal.getLong("mineDay") != pass.day) summary.putInt("today", 0);
     summary.putInt("mineCap", MINER_DAILY * pass.multiplier());
     for (int track = COMMUNITY; track <= MAPPER; track++) {

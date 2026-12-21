@@ -857,8 +857,6 @@ class PetScreen extends Screen {
         216,
         11,
         GOOD);
-    if (atlas >= FieldPets.CRAB && atlas <= FieldPets.FIREFLY)
-      mid(FieldPets.TALENTS[atlas - FieldPets.CRAB], 816, 210, 215, 10, GOLD);
     mid("Récompenses de série", 816, 233, 215, 12, GOLD);
     for (int i = 0; i < 5; i++) {
       int k = i, m = i == 4 ? roster.length : i == 0 ? roster.length - 31 : 10, c = collected(d, i);

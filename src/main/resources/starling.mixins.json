@@ -4,5 +4,6 @@
   "package": "fr.starling.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": ["MenuLock", "GridLock", "DispenserLock", "MachineTick", "MachineRecipe"],
+  "client": ["SoloGame", "LocalWorld", "LocalConnection"],
   "injectors": { "defaultRequire": 1 }
 }

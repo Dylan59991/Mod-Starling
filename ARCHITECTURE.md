@@ -8,7 +8,7 @@ Le module Gradle unique s’appelle `starling`. Le point d’entrée est [Starli
 |---|---|
 | Registres Forge, onglet créatif, anciens identifiants | `Starling`, `CollectionIndex`, `Relics` |
 | Commandes et canal réseau | `Network` |
-| Économie, panier et marché | `Economy`, `ShopScreen` |
+| Économie, panier et dépôts | `Economy`, `ShopScreen` |
 | Progression et missions | `Pass`, `SpecialPasses`, `Restoration` et vues de `ShopScreen` |
 | Artisanat | `CraftMastery`, `CraftScreen`, `CraftTracker` |
 | Contrôle des menus et machines | `mixin/GridLock`, `MenuLock`, `DispenserLock`, `MachineTick`, `MachineRecipe` |
@@ -17,13 +17,21 @@ Le module Gradle unique s’appelle `starling`. Le point d’entrée est [Starli
 | Lucky Blocks et parchemins | `LuckRules`, `LuckyContent`, `Lucky`, `LuckyEffects`, `LuckyScreen` |
 | Boss, équipements et rendu | `Santa`, `SantaRenderer`, `FlightTextures` |
 
+## Jeu solo
+
+Minecraft utilise un serveur intégré pour la simulation locale et les sauvegardes. Le canal Forge communique avec cette instance dans le même processus. Le point d’entrée refuse un environnement dédié. Les mixins client `SoloGame`, `LocalConnection` et `LocalWorld` désactivent respectivement le multijoueur, les connexions directes et la publication LAN, y compris via `/publish`.
+
+`SpecialPasses` initialise une fois `special.communityXP` avec le total de saison historique puis progresse localement. Les dépôts restent sous la clé `market` et seul le propriétaire peut les retirer. Les quêtes `market` comptent une transaction de boutique réussie. Les anciens cadeaux déjà enregistrés restent récupérables.
+
+`MillLoot` partage une liste ordonnée entre Lucky et les caisses. Les identifiants historiques 0 à 48 sont conservés. Les lots 49 à 66 ajoutent trois objets par rareté. La rareté se calcule avec `Crates.rank`, y compris dans le récapitulatif. Les tirages Lucky enregistrent l’éventuel bonus `mill` dans chaque choix scellé avant affichage. Un ancien tirage sans ce champ reste valide.
+
 ## Flux de jeu
 
 1. Les enregistrements se font sur le bus de chargement du mod. Les actions de jeu et les commandes utilisent les événements Forge.
-2. Une commande serveur prépare la vue initiale. Le client reçoit des données NBT par le canal `starling:shop` et affiche l’écran correspondant.
+2. Une commande locale prépare la vue initiale. Le client reçoit des données NBT par le canal `starling:shop` et affiche l’écran correspondant.
 3. Une action envoie un identifiant de session, une opération, une cible, une quantité et du texte. `Network` traite les demandes sur le thread principal, contrôle la session et distribue l’opération au domaine concerné.
-4. Le serveur lit l’état réel du joueur. Pour les opérations utilisant `Economy.Bag`, les changements d’inventaire sont simulés avant validation. Les coûts et limites sont recalculés côté serveur. Les choix Lucky en attente sont conservés sans révéler le deuxième résultat au client.
-5. Le serveur renvoie une vue actualisée. Tester ensemble le client et le serveur après toute modification du protocole.
+4. Le serveur intégré lit l’état réel du joueur. Pour les opérations utilisant `Economy.Bag`, les changements d’inventaire sont simulés avant validation. Les coûts et limites sont recalculés côté serveur. Les choix Lucky en attente sont conservés sans révéler le deuxième résultat au client.
+5. Le serveur intégré renvoie une vue actualisée. Tester dans un monde solo après toute modification du protocole.
 
 ## Données persistantes
 
@@ -31,7 +39,7 @@ Les sauvegardes `SavedData` sont attachées aux données du monde principal. Les
 
 | Stockage | Données |
 |---|---|
-| `starling_market` | Profils, soldes, marché, codes, saison, catalogue, progression du pass et du craft, caisses et données Lucky |
+| `starling_market` | Profils, soldes, dépôts, codes, saison, catalogue, progression du pass et du craft, caisses et données Lucky |
 | `starling_pets` | Collection, équipe, niveau, affection, tenues, incubation, missions et expéditions |
 | NBT des machines | Attribution à un joueur quand la machine est prise en charge par les contrôles de craft |
 
@@ -65,11 +73,11 @@ cp verification/ClientTest.java src/main/java/fr/starling/ClientTest.java
 ./gradlew runClient
 ```
 
-Le scénario crée une partie plate, simule des soldes et du contenu, teste des parcours serveur et écrit ses captures dans `run`. Vérifier les messages `CHECK23`, dont `CHECK23 sealed UI, network OK`, et l’absence d’erreur d’assertion. Ne jamais distribuer un binaire issu de cette copie. Compiler la version livrable depuis un arbre propre. Les notices plus anciennes du dossier `verification` restent archivées avec les sources d’origine.
+Le scénario crée une partie plate, simule des soldes et du contenu, teste des parcours solo et écrit ses captures dans `run`. Vérifier les messages `CHECK23`, dont `CHECK23 sealed UI, network OK`, `CHECK23 crate UI OK` et `CHECK23 saved world, pending roll and crate delivered once OK`, et l’absence d’erreur d’assertion. Ne jamais distribuer un binaire issu de cette copie. Compiler la version livrable depuis un arbre propre. Les notices plus anciennes du dossier `verification` restent archivées avec les sources d’origine.
 
 ## Moulin, métiers et familiers
 
-`Mill` enregistre le bloc, les cultures et le plan. `MillEngine` persiste dans le chunk avec son inventaire, ses compteurs de durabilité et la progression du cycle en unités de 1/160 s. Le serveur vérifie les études de l’opérateur, les quantités et l’espace avant de consommer. Les entonnoirs utilisent des capacités Forge par face. `Milling` décrit les recettes de type `starling:milling` accessibles au catalogue. `MillMenu` synchronise les cases et les indicateurs de `MillScreen`.
+`Mill` enregistre le bloc, les cultures et le plan. `MillEngine` persiste dans le chunk avec son inventaire, ses compteurs de durabilité et la progression du cycle en unités de 1/160 s. Le serveur intégré vérifie les études de l’opérateur, les quantités et l’espace avant de consommer. Les entonnoirs utilisent des capacités Forge par face. `Milling` décrit les recettes de type `starling:milling` accessibles au catalogue. `MillMenu` synchronise les cases et les indicateurs de `MillScreen`.
 
 La structure utilise un pool jigsaw à une pièce. Pour modifier la tour, installer nbtlib 2 dans un environnement Python séparé et lancer `python3 tools/windmill.py` à la racine. Conserver les coordonnées relatives utilisées par `MillEngine.restore`. Les fichiers générés sont versionnés. Le réglage de fréquence figure dans `data/starling/worldgen/structure_set/windmill.json`.
 

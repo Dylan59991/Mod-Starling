@@ -1,5 +1,13 @@
 # Historique de Starling
 
+## 0.23.0 en développement — Solo et récompenses
+
+- Jeu solo, blocage des connexions distantes et du partage LAN. Retrait de `/pay` et des échanges, reprise des anciens dépôts et du pass Communautaire. Les commandes administratives agissent sur le joueur local.
+- Rétablissement des dimensions d’origine des pass et des licences. Cuisinier et Cartographe restent accessibles sur la seconde page.
+- [19 textures du moulin](docs/images/objets-moulin.png) et 18 objets de survie ajoutés aux caisses et aux bonus Lucky. Conservation des anciens identifiants de récompense.
+- Compilation Java 17 et audits réussis. Vérifications en jeu sous Forge 47.3.0 avec inventaire plein, double clic, réouverture du monde, pages des pass et interdiction du partage LAN.
+- [50 idées de jeu solo](50-idees-solo.md). Aucune nouvelle version publiée.
+
 ## 0.23.0 en développement — Moulin en marche
 
 - Génération et restauration du [moulin](MOULIN.md), broyage automatisé, entretien, trois cultures, farine en boutique et 26 recettes.

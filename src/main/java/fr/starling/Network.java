@@ -3,7 +3,6 @@ package fr.starling;
 import com.mojang.brigadier.arguments.LongArgumentType;
 import java.util.*;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -129,17 +128,7 @@ class Network {
                                     c ->
                                         give(
                                             c.getSource().getPlayerOrException(),
-                                            LongArgumentType.getLong(c, "montant"))))
-                        .then(
-                            Commands.argument("joueur", EntityArgument.player())
-                                .then(
-                                    Commands.argument(
-                                            "somme", LongArgumentType.longArg(1, 1000000000000L))
-                                        .executes(
-                                            c ->
-                                                give(
-                                                    EntityArgument.getPlayer(c, "joueur"),
-                                                    LongArgumentType.getLong(c, "somme")))))));
+                                            LongArgumentType.getLong(c, "montant"))))));
     for (String name : List.of("boutique"))
       e.getDispatcher()
           .register(
@@ -156,25 +145,6 @@ class Network {
                         new Economy(p, s.theme).send("", true);
                         return 1;
                       }));
-    e.getDispatcher()
-        .register(
-            Commands.literal("pay")
-                .then(
-                    Commands.argument("joueur", EntityArgument.player())
-                        .then(
-                            Commands.argument(
-                                    "montant", LongArgumentType.longArg(1, 1000000000000L))
-                                .executes(
-                                    c -> {
-                                      var p = c.getSource().getPlayerOrException();
-                                      String msg =
-                                          new Economy(p, "market")
-                                              .pay(
-                                                  EntityArgument.getPlayer(c, "joueur"),
-                                                  LongArgumentType.getLong(c, "montant"));
-                                      p.sendSystemMessage(Component.literal(msg));
-                                      return msg.startsWith("Paiement envoyé") ? 1 : 0;
-                                    }))));
   }
 
   static void view(ServerPlayer p, CompoundTag data) {
@@ -239,11 +209,11 @@ class Network {
                     }
                   }));
     for (String op : List.of("premium", "addxp", "setlevel")) {
-      var arg = Commands.argument("joueur", EntityArgument.player());
+      var arg = Commands.literal(op);
       if (op.equals("premium"))
         arg.executes(
             c -> {
-              Pass.player(EntityArgument.getPlayer(c, "joueur")).state.putBoolean("own1", true);
+              Pass.player(c.getSource().getPlayerOrException()).state.putBoolean("own1", true);
               return feedback(c.getSource(), "Premium activé");
             });
       else
@@ -254,7 +224,7 @@ class Network {
                         0, op.equals("setlevel") ? 350 : 10000000))
                 .executes(
                     c -> {
-                      var a = Pass.player(EntityArgument.getPlayer(c, "joueur"));
+                      var a = Pass.player(c.getSource().getPlayerOrException());
                       int n =
                           com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(
                               c, "valeur");
@@ -263,7 +233,7 @@ class Network {
                       a.set(op.equals("setlevel") ? (n == 0 ? 0 : Pass.goal(n)) : a.xp() + n);
                       return feedback(c.getSource(), "XP du pass • " + a.xp());
                     }));
-      admin.then(Commands.literal(op).then(arg));
+      admin.then(arg);
     }
     d.register(root.then(admin));
     var sell = Commands.literal("sell");
@@ -282,7 +252,7 @@ class Network {
           Commands.argument("montant", LongArgumentType.longArg(0, 1000000000000L))
               .executes(
                   c -> {
-                    var e = new Economy(EntityArgument.getPlayer(c, "joueur"), "market");
+                    var e = new Economy(c.getSource().getPlayerOrException(), "market");
                     long v = LongArgumentType.getLong(c, "montant");
                     long balance = k.equals("set") ? v : Math.max(0, e.user.getLong("money") - v);
                     e.user.putLong("money", balance);
@@ -292,9 +262,7 @@ class Network {
       d.register(
           Commands.literal("eco")
               .requires(s -> s.hasPermission(2))
-              .then(
-                  Commands.literal(k)
-                      .then(Commands.argument("joueur", EntityArgument.player()).then(amount))));
+              .then(Commands.literal(k).then(amount)));
     }
   }
 }

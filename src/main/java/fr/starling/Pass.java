@@ -104,6 +104,8 @@ public class Pass {
         }
       for (String key : next.stringPropertyNames()) {
         var value = next.getProperty(key);
+        if (key.startsWith("label.") && value.equals("Acheter sur le marché des joueurs"))
+          next.setProperty(key, "Effectuer un achat en boutique");
         if (key.startsWith("label.") && value.endsWith(" • Bloc Flocon 3D"))
           next.setProperty(key, value.replace("Bloc Flocon 3D", "Bloc Flocon de givre"));
         if (key.startsWith("reward.") && Starling.old(value.split(" ")[0]))

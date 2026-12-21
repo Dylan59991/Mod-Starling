@@ -118,7 +118,7 @@ class Crates {
   }
 
   static int rank(int id) {
-    return id / 8;
+    return id < MillLoot.FIRST ? id / 8 : (id - MillLoot.FIRST) / MillLoot.PER_RANK;
   }
 
   static int weight(int t, int r, boolean pity) {
@@ -133,7 +133,7 @@ class Crates {
   }
 
   static int size(int t) {
-    return t == 5 ? 49 : 48;
+    return MillLoot.FIRST + MillLoot.ITEMS.size();
   }
 
   static boolean visible(int t, int id) {
@@ -155,6 +155,8 @@ class Crates {
   }
 
   static int qty(int t, int i) {
+    if (i == 48) return 1;
+    if (i >= MillLoot.FIRST) return rank(i) < 4 ? 4 : 1;
     int m = (rank(i) + 1) * (t + 2);
     return switch (i % 8) {
       case 0 -> m * 5000;
@@ -169,6 +171,8 @@ class Crates {
   }
 
   static ItemStack icon(int t, int i) {
+    if (i >= MillLoot.FIRST)
+      return new ItemStack(Mill.item(MillLoot.ITEMS.get(i - MillLoot.FIRST)));
     if (i == 48) {
       var a = item("astral_cane");
       return a;
@@ -203,7 +207,7 @@ class Crates {
 
   static String label(int t, int i) {
     if (i == 48) return "Canne astrale exclusive";
-    int k = i % 8;
+    int k = i >= MillLoot.FIRST ? 7 : i % 8;
     return qty(t, i)
         + " × "
         + (k < 4
@@ -213,8 +217,8 @@ class Crates {
 
   static void grant(Economy e, int t, int i) {
     int q = qty(t, i);
-    if (i == 48) {
-      deliver(e, icon(t, i));
+    if (i >= 48) {
+      deliver(e, icon(t, i).copyWithCount(q));
       return;
     }
     switch (i % 8) {
@@ -236,7 +240,9 @@ class Crates {
       v -= weight(t, r, pity);
       r++;
     }
-    return r == 6 ? 48 : r * 8 + rnd.nextInt(8);
+    if (r == 6) return 48;
+    int slot = rnd.nextInt(8 + MillLoot.PER_RANK);
+    return slot < 8 ? r * 8 + slot : MillLoot.FIRST + r * MillLoot.PER_RANK + slot - 8;
   }
 
   static final int[] milestones = {15, 25, 50, 75, 100};
@@ -308,11 +314,9 @@ class Crates {
       else {
         key(e, t, -q);
         wins = new int[q];
-        int best = 0;
         for (int j = 0; j < q; j++) {
           int n = d.getInt("p" + t) + 1, i = roll(t, n >= limit[t], p.getRandom());
           wins[j] = i;
-          if (i > best) best = i;
           d.putInt("p" + t, rank(i) >= floor[t] ? 0 : n);
           add(d, "opened" + t, 1);
           add(d, "rank" + rank(i), 1);
@@ -329,15 +333,6 @@ class Crates {
           if (h.size() > 150) h.remove(150);
         }
         milestone(e, t);
-        if (rank(best) >= 4) {
-          var announcement =
-              Component.literal(
-                  "§6✦ " + p.getScoreboardName() + " • " + types[t] + " • " + label(t, best));
-          // The opener sees the announcement with the recap, never ahead of the roulette.
-          for (var viewer : p.getServer().getPlayerList().getPlayers()) {
-            if (viewer != p) viewer.sendSystemMessage(announcement);
-          }
-        }
       }
     }
     view(e, "", msg, wins, t);

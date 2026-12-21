@@ -10,7 +10,6 @@ import static net.minecraft.commands.Commands.*;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import java.time.*;
 import java.util.*;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.particles.*;
 import net.minecraft.nbt.*;
 import net.minecraft.network.chat.Component;
@@ -106,47 +105,37 @@ final class Lucky {
                 }));
     admin.then(
         literal("stats")
-            .then(
-                argument("joueur", EntityArgument.player())
-                    .executes(
-                        c -> {
-                          var p = EntityArgument.getPlayer(c, "joueur");
-                          var d = data(new Economy(p, "market"));
-                          return Network.feedback(
-                              c.getSource(),
-                              p.getScoreboardName()
-                                  + " • "
-                                  + d.getInt("opens")
-                                  + " ouvertures • niveau "
-                                  + level(d)
-                                  + " • "
-                                  + d.getInt("jack")
-                                  + " jackpots • "
-                                  + d.getInt("fusions")
-                                  + " fusions");
-                        })));
+            .executes(
+                c -> {
+                  var p = c.getSource().getPlayerOrException();
+                  var d = data(new Economy(p, "market"));
+                  return Network.feedback(
+                      c.getSource(),
+                      p.getScoreboardName()
+                          + " • "
+                          + d.getInt("opens")
+                          + " ouvertures • niveau "
+                          + level(d)
+                          + " • "
+                          + d.getInt("jack")
+                          + " jackpots • "
+                          + d.getInt("fusions")
+                          + " fusions");
+                }));
     admin.then(
         literal("give")
             .then(
-                argument("joueur", EntityArgument.player())
+                argument("variante", IntegerArgumentType.integer(0, 19))
                     .then(
-                        argument("variante", IntegerArgumentType.integer(0, 19))
-                            .then(
-                                argument("nombre", IntegerArgumentType.integer(1, 640))
-                                    .executes(
-                                        c -> {
-                                          var p = EntityArgument.getPlayer(c, "joueur");
-                                          int t = IntegerArgumentType.getInteger(c, "variante"),
-                                              n = IntegerArgumentType.getInteger(c, "nombre");
-                                          gift(new Economy(p, "market"), t, n);
-                                          LOG.info(
-                                              "Lucky give {} to {} type {} x{}",
-                                              c.getSource().getTextName(),
-                                              p.getUUID(),
-                                              t,
-                                              n);
-                                          return 1;
-                                        })))));
+                        argument("nombre", IntegerArgumentType.integer(1, 640))
+                            .executes(
+                                c -> {
+                                  var p = c.getSource().getPlayerOrException();
+                                  int t = IntegerArgumentType.getInteger(c, "variante"),
+                                      n = IntegerArgumentType.getInteger(c, "nombre");
+                                  gift(new Economy(p, "market"), t, n);
+                                  return 1;
+                                }))));
     cmd.then(admin);
     ev.getDispatcher().register(cmd);
   }
@@ -429,7 +418,6 @@ final class Lucky {
     if (d.contains("sealed")) return "Un tirage est déjà en attente";
     if (t < 0 || t >= 20 || !enabled(t) || q < 1 || q > 10 || q > 1 && level(d) < 20)
       return "Ouverture indisponible";
-    if (t == 18 && p.getTeam() == null) return "Rejoins une équipe Minecraft pour ce bloc";
     if (!r.allowed(p)) return "Zone non autorisée";
     if (list(d, "inbox").size() > 500) return "Récupère tes lots en attente";
     var bag = e.new Bag();
@@ -486,6 +474,7 @@ final class Lucky {
                   ? Math.min(6, d.getInt("custom"))
                   : t == 17 ? (rnd.nextBoolean() ? 5 : 7) : table;
       n.putString("bonus", r.tables[bonus].bonus);
+      if (rnd.nextInt(4) == 0) n.putString("mill", MillLoot.lucky(rnd));
     }
     return n;
   }
@@ -513,28 +502,19 @@ final class Lucky {
     if (group == 0) {
       String extra = reward(e, n.getString("bonus"), 1, table);
       text += (text.isEmpty() ? "" : " + ") + extra;
+      if (n.contains("mill")) text += " + " + reward(e, n.getString("mill"), 1, table);
       if (t >= 12) child(d, "exclusive").putBoolean("" + t, true);
       if (t == 15) Crates.egg(p, 5, 1);
-      if (t == 12 || t == 18)
-        for (var target : p.serverLevel().players())
-          if (Pass.valid(target)
-              && target.distanceToSqr(p) < 1024
-              && (t == 12 || p.isAlliedTo(target))) {
-            var team = new Economy(target, "market");
-            team.money(team.user, 1000);
-            target.sendSystemMessage(Component.literal("§6Lucky collectif • +1 000 $"));
-          }
+      if (t == 12 || t == 18) {
+        e.money(e.user, 1000);
+        text += " + 1 000 $";
+      }
     }
     if (event.effect == 4) text += " + " + reward(e, event.reward, event.amount, table);
     if (event.effect == 1) {
       add(d, "jack", 1);
       if (event.power >= 8)
-        p.getServer()
-            .getPlayerList()
-            .broadcastSystemMessage(
-                Component.literal(
-                    "§6★ Jackpot exceptionnel • " + p.getScoreboardName() + " • " + text),
-                false);
+        p.sendSystemMessage(Component.literal("§6★ Jackpot exceptionnel • " + text));
     }
     log(e, t, index, (retry ? "Relance • " : "") + text, event);
     try {
@@ -688,6 +668,7 @@ final class Lucky {
               && event.weight * r.tables[a].weights[j] > 0
               && !event.reward.equals("none")) preview.add(event.reward);
         }
+        for (String id : MillLoot.ITEMS) preview.add("starling:" + id);
         n.putString("preview", String.join(" ", preview));
       }
     }
@@ -698,18 +679,13 @@ final class Lucky {
     }
     for (int k = 0; k < 3; k++) {
       String period = period(e, k);
-      var ranking = new ArrayList<CompoundTag>();
-      for (String id : e.users.getAllKeys()) {
-        var user = e.users.getCompound(id);
-        int score = user.getCompound("lucky22").getInt(period);
-        if (score == 0) continue;
+      int score = e.user.getCompound("lucky22").getInt(period);
+      if (score > 0) {
         CompoundTag row = new CompoundTag();
-        row.putString("name", user.getString("name"));
+        row.putString("name", e.user.getString("name"));
         row.putInt("score", score);
-        ranking.add(row);
+        list(v, "rank" + k).add(row);
       }
-      ranking.sort(Comparator.comparingInt((CompoundTag row) -> row.getInt("score")).reversed());
-      list(v, "rank" + k).addAll(ranking.subList(0, Math.min(100, ranking.size())));
     }
     Network.view(p, v);
   }

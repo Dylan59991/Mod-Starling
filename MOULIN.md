@@ -8,6 +8,10 @@ Explore des **chunks encore jamais générés** dans les plaines, les plaines de
 
 Entre par le tapis violet et monte l’échelle jusqu’au deuxième niveau. Fais un **clic droit sur le bloc lumineux marqué de pales**. Le plan du moulin (papier, engrenage et poche d’encre) ouvre aussi un contrôleur à huit blocs maximum par clic droit en main. Le contrôleur lui-même se découvre dans la structure. Il ne se fabrique pas et ne se récupère pas en survie.
 
+Les [18 objets de survie du moulin](FONCTIONNALITES.md#objets-du-moulin-dans-les-tirages) se trouvent aussi parmi les récompenses Lucky et les caisses. Les règles de déblocage de `/craft` restent applicables.
+
+![Pièces mécaniques, récoltes, ingrédients et contrôleur](docs/images/objets-moulin.png)
+
 ## Remettre le moulin en service
 
 Consulte **Maintenance** pour le diagnostic et **Production** pour fournir les matériaux. Les pièces et les produits s’étudient dans `/craft`. Les matériaux doivent se trouver dans l’inventaire principal ou la barre rapide.

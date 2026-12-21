@@ -227,7 +227,7 @@ class CrateScreen extends PetScreen {
 
   void reward(int i, int x, int y, int s, boolean preview) {
     int k = i % 8;
-    if (i == 48) {
+    if (i >= 48) {
       draw(Crates.icon(t, i), x, y, s, preview);
       return;
     }
@@ -261,7 +261,7 @@ class CrateScreen extends PetScreen {
       for (int col : DISPLAY_ORDER) {
         int r = Math.floorMod(6 - round - col * 2, 7);
         int i = r * 8 + col;
-        if (i < size(t)
+        if (i < MillLoot.FIRST
             && visible(t, i)
             && ((section != 1 && section != 2) || filterKind == 0 || group(i) == filterKind))
           a.add(i);
@@ -274,11 +274,15 @@ class CrateScreen extends PetScreen {
         a.add(0, first);
       }
     }
+    for (int i = MillLoot.FIRST; i < size(t); i++)
+      if (visible(t, i)
+          && ((section != 1 && section != 2) || filterKind == 0 || group(i) == filterKind))
+        a.add(i);
     return a;
   }
 
   int group(int i) {
-    if (i == 48) return 4;
+    if (i >= 48) return 4;
     return switch (i % 8) {
       case 0, 1, 2, 3 -> 1;
       case 4 -> 2;
@@ -451,7 +455,7 @@ class CrateScreen extends PetScreen {
       int target = new int[] {5, 2, 3, 4, 1, 2, 3, 2}[k];
       int nearest = 10;
       for (int v : a) {
-        if (v % 8 != DISPLAY_ORDER[k] || v == 48) continue;
+        if (v % 8 != DISPLAY_ORDER[k] || v >= 48) continue;
         int distance = Math.abs(rank(v) - target);
         if (distance < nearest) {
           nearest = distance;
@@ -615,7 +619,8 @@ class CrateScreen extends PetScreen {
     left("Rareté", 746, 432, 61, 11, DIM);
     mid(r == 6 ? "Exclusive" : types[r], 876, 432, 113, 12, hue[r]);
     boolean pity = d.getInt("p" + t) + 1 >= limit[t];
-    double chance = 100d * weight(t, r, pity) / total(t, pity) / (r == 6 ? 1 : 8);
+    double chance =
+        100d * weight(t, r, pity) / total(t, pity) / (r == 6 ? 1 : 8 + MillLoot.PER_RANK);
     mid("Prochaine ouverture", 842, 467, 182, 12, DIM);
     mid(String.format(Locale.FRANCE, "%.3f %%", chance), 842, 492, 180, 15, GOLD);
   }
@@ -737,7 +742,14 @@ class CrateScreen extends PetScreen {
 
   void reveal() {
     int duration = wins.length > 1 ? 1950 : 4200;
-    int best = Arrays.stream(wins).max().orElse(0), r = rank(best), c = hue[r];
+    int
+        best =
+            Arrays.stream(wins)
+                .boxed()
+                .max(java.util.Comparator.comparingInt(Crates::rank))
+                .orElse(0),
+        r = rank(best),
+        c = hue[r];
     backdrop(0, -29, 960, 569);
     art17("reel", 0, 0, 960, 540);
     gem(12, 358, 5, 45);

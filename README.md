@@ -1,6 +1,6 @@
 # Mod-Starling
 
-**Starling** ajoute une économie, des pass de saison, des familiers, un arbre de fabrication et des événements à Minecraft Java. Le serveur conserve la progression des joueurs et décide des achats, des déblocages et des récompenses.
+**Starling** ajoute une économie, des pass de saison, des familiers, un arbre de fabrication et des événements à Minecraft Java. Cette version se joue uniquement en solo. La progression, les achats et les récompenses restent dans la sauvegarde locale.
 
 | Référence | Valeur |
 |---|---|
@@ -11,18 +11,20 @@
 | Identifiant | `starling` |
 | Licence déclarée | All Rights Reserved |
 
-![Sélection des quatorze pass dans la partie de test](docs/images/list23.png)
+![Première page des pass dans la partie de test](docs/images/list23.png)
+
+Les douze pistes d’origine gardent leur place. Le bouton **1 / 2 ›** donne accès aux pass [Cuisinier et Cartographe](docs/images/list23bis.png). Les [objets du moulin](docs/images/objets-moulin.png) peuvent aussi être obtenus dans les Lucky Blocks et les caisses.
 
 ## Premiers pas
 
 1. Sauvegarder le monde et le dossier de configuration avant toute mise à niveau.
-2. Installer la même version du JAR dans le dossier `mods` du serveur et des clients. Retirer l’ancienne copie du JAR pour éviter un doublon.
-3. Essayer dans un monde de test. Utiliser `/boutique` pour ouvrir le marché et `/craft` pour étudier une recette avant d’utiliser un objet verrouillé.
+2. Placer le JAR dans le dossier `mods` du profil Forge solo. Ce profil désactive le multijoueur, Realms et le partage en réseau local. Le mod refuse le démarrage sur un serveur dédié. Retirer l’ancienne copie du JAR pour éviter un doublon.
+3. Essayer dans un monde de test. Utiliser `/boutique` pour ouvrir la boutique et `/craft` pour étudier une recette avant d’utiliser un objet verrouillé.
 4. Consulter `/pass` pour les objectifs puis `/familiers`, `/crates` et `/lucky` pour les collections et les tirages.
 
 | Système | Accès et usage |
 |---|---|
-| Économie | `/money`, `/pay`, `/sell hand`, `/sell all` et `/boutique` pour les prix, stocks, offres, favoris et échanges entre joueurs |
+| Économie | `/money`, `/sell hand`, `/sell all` et `/boutique` pour les prix, stocks, offres, favoris et dépôts personnels |
 | Pass | `/pass`, `/pass quests`, `/pass restaurateur`, `/pass cuisinier` et `/pass cartographe` pour les pistes classiques, les projets et les récompenses |
 | [Moulin en marche](MOULIN.md) | Clic droit sur le contrôleur au deuxième niveau ou sur le plan à proximité. Neuf broyages et cinq niveaux. |
 | Artisanat | `/craft`, `/crafts` et `/craft stop` pour les prérequis, le paiement et le suivi |
@@ -44,7 +46,7 @@ python3 tools/verify_snapshot.py
 python3 check22.py
 ```
 
-Sous Windows, utiliser `gradlew.bat` et `py -3`. Le résultat de cette version est `build/libs/starling-1.20.1-0.23.0.jar`. Lancer `./gradlew runClient` pour tester le client ou `./gradlew runServer` pour vérifier un serveur dédié isolé, sous réserve d’acceptation personnelle du contrat Minecraft. Les contrôles Python utilisent la bibliothèque standard.
+Sous Windows, utiliser `gradlew.bat` et `py -3`. Le résultat de cette version est `build/libs/starling-1.20.1-0.23.0.jar`. Lancer `./gradlew runClient` pour tester la partie solo. Les contrôles Python utilisent la bibliothèque standard.
 
 Pour tester l’intégration graphique, suivre [la procédure de test](ARCHITECTURE.md#vérification). Les textures, modèles et données générés sont déjà versionnés. Les outils artistiques sont facultatifs.
 
@@ -52,7 +54,7 @@ Pour tester l’intégration graphique, suivre [la procédure de test](ARCHITECT
 
 Le fichier `config/starling-pass-09.properties` règle la saison et les récompenses. Le fichier `config/starling-lucky.json` règle les tirages, les stocks, les saisons et les zones. Les valeurs par défaut figurent dans les ressources et le code du mod. Les administrateurs peuvent recharger leurs modifications avec `/pass admin reload` et `/lucky admin reload`.
 
-Le dépôt sauvegarde le projet de développement. Les données individuelles de jeu restent dans le monde du serveur. Sauvegarder séparément le monde complet avec ses données Forge et ses configurations privées.
+Le dépôt sauvegarde le projet de développement. Les données individuelles de jeu restent dans la sauvegarde du monde. Sauvegarder séparément le monde complet avec ses données Forge et ses configurations privées.
 
 ## Documentation
 
