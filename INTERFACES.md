@@ -1,6 +1,6 @@
 # Interfaces de Starling
 
-Les captures de cette page proviennent du client Forge de vérification (0.23.0, 1.0.0, 1.1.0 et 1.1.1). Les soldes et les progressions sont des valeurs de test. Les [règles de progression](FONCTIONNALITES.md) et les [instructions de reproduction](ARCHITECTURE.md#vérification) complètent ces vues.
+Les captures de cette page proviennent du client Forge de vérification (0.23.0, 1.0.0, 1.1.0, 1.1.1 et 1.1.2). Les soldes et les progressions sont des valeurs de test. Les [règles de progression](FONCTIONNALITES.md) et les [instructions de reproduction](ARCHITECTURE.md#vérification) complètent ces vues.
 
 ## Boutique et pass
 
@@ -67,6 +67,8 @@ Les [19 icônes](docs/images/objets-moulin.png) ont une texture individuelle de 
 
 ## Meunier Arcaniste
 
-Le [portrait et le message du meunier](docs/images/miller-welcome.png) apparaissent pendant huit secondes quand tu arrives à son étage, à cinq blocs ou moins et à portée de vue. Tu peux te déplacer et interagir immédiatement.
+Le [bandeau du meunier](docs/images/miller-welcome.png) apparaît quand tu arrives à son étage, à cinq blocs ou moins et à portée de vue. Le portrait accompagne 35 fiches de huit secondes. Le compteur indique la fiche en cours et la barre indique le temps restant. Le clic droit sur le meunier ouvre immédiatement le comptoir.
+
+**← et →** changent de fiche. **↑** alterne pause et lecture. **↓** ferme le bandeau. [Le vent en pause](docs/images/miller-tour-wind.png) · [Les quêtes en lecture automatique](docs/images/miller-tour-quests.png)
 
 Le clic droit sur le [PNJ et sa pièce](docs/images/miller-coin.png) ouvre un écran indépendant. Les quatre onglets sont [Échanger](docs/images/miller-0.png), [Quêtes](docs/images/miller-1.png), [Améliorations](docs/images/miller-2.png) et [Plans](docs/images/miller-3.png). Les prix sont exprimés en pièces. La barre du bas affiche le solde de l’inventaire et la réputation du site. La croix et Échap ferment le dialogue.

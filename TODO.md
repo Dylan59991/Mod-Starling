@@ -1,6 +1,6 @@
 # Travail restant et limites connues
 
-État de la version 1.1.1. Les points suivants sont à vérifier ou à traiter dans des tâches distinctes.
+État de la version 1.1.2. Les points suivants sont à vérifier ou à traiter dans des tâches distinctes.
 
 ## Vérifications prioritaires
 

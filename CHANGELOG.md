@@ -1,9 +1,15 @@
 # Historique de Starling
 
-## 1.1.1 — Accueil du meunier, branche principale
+## 1.1.2 — Visite guidée du moulin, branche principale
+
+- Le [Meunier Arcaniste](docs/images/miller-welcome.png) présente le moulin en 35 fiches en français et en anglais, de la découverte du bâtiment aux [contrats](docs/images/miller-tour-quests.png).
+- Les flèches permettent de feuilleter, de [suspendre la lecture](docs/images/miller-tour-wind.png), de la reprendre ou de fermer la visite. Le clic droit sur le meunier ouvre le comptoir à tout moment.
+- Aucun changement des sauvegardes, des coûts, des contrats ou de l’emplacement du meunier. La version publique 1.0.0 reste disponible séparément.
+
+## 1.1.1 — Accueil du meunier
 
 - Le [meunier](docs/images/miller-npc.png) s’installe désormais dans un coin du deuxième niveau, en priorité près du tonneau. L’emplacement reste fixe après rechargement.
-- À l’approche, une [courte présentation du moulin](docs/images/miller-welcome.png) précède le clic droit. Le comptoir, les quêtes, les prix et la réputation restent inchangés.
+- À l’approche, une courte présentation du moulin précède le clic droit. Le comptoir, les quêtes, les prix et la réputation restent inchangés.
 
 ## 1.1.0 — Meunier Arcaniste
 
