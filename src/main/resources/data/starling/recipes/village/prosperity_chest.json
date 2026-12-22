@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:chest"
+    },
+    {
+      "item": "starling:prosperity_rune"
+    },
+    {
+      "item": "starling:royal_seal"
+    }
+  ],
+  "result": {
+    "item": "starling:prosperity_chest"
+  }
+}

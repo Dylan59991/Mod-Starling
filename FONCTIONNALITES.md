@@ -56,6 +56,10 @@ Le prix initial est de 26 000 pièces, paramètre `price.11`. Les objectifs peuv
 
 Une nouvelle position créditée rapporte 100 XP de base. Terminer un plan ajoute 2 000 XP. Le plafond est de quatre restaurations terminées par jour. Le plan suivant est révélé dans l’ordre du tableau. Recommencer ailleurs oublie le plan en cours et conserve l’XP. La validation repose sur les matériaux et leur position. Elle ne reconnaît pas la forme architecturale d’un bâtiment ni son état d’abandon.
 
+## Village évolutif
+
+Le [guide du village](VILLAGE.md) présente la restauration de la mairie, les 30 bâtiments, la simulation de population et de bonheur, les 24 technologies, les sièges et les 12 objets. Le pass gratuit donne un objet du village aux paliers 8, 13, 18, 23, 28, 33, 38, 43, 48, 53, 58 et 63.
+
 ## Moulin en marche
 
 Au deuxième niveau, le [Meunier Arcaniste](MOULIN.md#meunier-arcaniste) explique le fonctionnement du moulin en 35 fiches avant toute interaction. Le [guide du moulin](MOULIN.md) décrit les réparations, les cultures et la production. Le plan du moulin, les pièces, les consommables et les produits de broyage sont intégrés aux études de fabrication.
@@ -93,7 +97,7 @@ Le Père Noël utilise un modèle et des textures dédiés. L’œuf du boss fon
 
 ### Objets du moulin dans les tirages
 
-Les 18 objets de survie du moulin apparaissent dans les deux systèmes. La pose du contrôleur est réservée à la génération de la structure. Dans une caisse, le jeu tire la rareté selon ses poids et sa garantie habituels, puis choisit parmi onze lots équiprobables pour chaque rareté ordinaire. La canne exclusive garde sa garantie Divine. Le pourcentage de collection tient compte des nouveaux lots éligibles, les paliers déjà payés restent acquis.
+Les 18 objets de survie du moulin apparaissent dans les deux systèmes. La pose du contrôleur est réservée à la génération de la structure. Dans une caisse, le jeu tire la rareté selon ses poids et sa garantie habituels, puis choisit parmi treize lots équiprobables pour chaque rareté ordinaire. La canne exclusive garde sa garantie Divine. Le pourcentage de collection tient compte des nouveaux lots éligibles, les paliers déjà payés restent acquis.
 
 | Rareté du lot | Quantité | Objets |
 |---|---:|---|
@@ -104,11 +108,13 @@ Les 18 objets de survie du moulin apparaissent dans les deux systèmes. La pose 
 | Mythique | 1 | Engrenage en fer, meule, huile mécanique |
 | Divine | 1 | Axe mécanique, kit de réparation, plan du moulin |
 
+Deux objets du village complètent chaque rareté dans l’ordre suivant. Les paires sont plan de construction et contrat, pièces et farine enchantée, sceau et cristal, marteau et bannière, rune et engrenage, cœur et coffre de prospérité.
+
 ## Lucky Blocks
 
 `/lucky` regroupe huit raretés principales, quatre éditions saisonnières et huit variantes spéciales. Les douze premières variantes sont aussi générées sous terre. Les autres sources incluent boutique, quêtes, boss et pass. La chance de 0 à 100 dépend de l’équipe, de la maîtrise, des talents, du porte-bonheur et de l’élixir. Les 200 entrées configurables correspondent à 20 familles d’effets. Une série de cinq résultats négatifs déclenche par défaut une garantie positive.
 
-- Chaque résultat positif a une chance sur quatre de donner en plus un exemplaire de l’un des 18 objets du moulin. Les variantes Géant collectif et Guilde accordent leurs 1 000 $ au joueur seul, sans obligation d’équipe. Si l’inventaire est plein, les objets restent en attente.
+- Chaque résultat positif a une chance sur quatre de donner en plus un exemplaire de l’un des 30 objets du moulin et du village. Les variantes Géant collectif et Guilde accordent leurs 1 000 $ au joueur seul, sans obligation d’équipe. Si l’inventaire est plein, les objets restent en attente.
 - La relance scellée présente le premier lot. Les deux résultats sont fixés dans le monde solo. Conserver valide le premier. Confirmer une relance gratuite valide le second, même inférieur. Chaque bloc n’accorde qu’un résultat et une entrée d’historique. Fermer puis rouvrir le menu permet de reprendre le choix.
 - La maîtrise monte à 50. La fusion devient disponible au niveau 10, les ouvertures multiples au niveau 20 et la fabrication avancée au niveau 30. Les fragments et les quantités de blocs dépendent de la recette.
 - `/lucky stock` présente paliers, titres et lots en attente. L’historique conserve cent résultats. Les scores personnels portent sur la semaine, le mois ou l’ensemble des ouvertures.

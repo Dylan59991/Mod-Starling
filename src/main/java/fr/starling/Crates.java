@@ -118,6 +118,8 @@ class Crates {
   }
 
   static int rank(int id) {
+    if (id >= MillLoot.FIRST + MillLoot.VILLAGE)
+      return (id - MillLoot.FIRST - MillLoot.VILLAGE) / MillLoot.VILLAGE_PER_RANK;
     return id < MillLoot.FIRST ? id / 8 : (id - MillLoot.FIRST) / MillLoot.PER_RANK;
   }
 
@@ -241,7 +243,14 @@ class Crates {
       r++;
     }
     if (r == 6) return 48;
-    int slot = rnd.nextInt(8 + MillLoot.PER_RANK);
+    int slot = rnd.nextInt(8 + MillLoot.PER_RANK + MillLoot.VILLAGE_PER_RANK);
+    if (slot >= 8 + MillLoot.PER_RANK)
+      return MillLoot.FIRST
+          + MillLoot.VILLAGE
+          + r * MillLoot.VILLAGE_PER_RANK
+          + slot
+          - 8
+          - MillLoot.PER_RANK;
     return slot < 8 ? r * 8 + slot : MillLoot.FIRST + r * MillLoot.PER_RANK + slot - 8;
   }
 

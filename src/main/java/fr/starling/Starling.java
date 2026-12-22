@@ -45,6 +45,8 @@ public class Starling {
     MillTreasure.register(bus);
     Pets.register(bus);
     Miller.register(bus);
+    TownHall.register(bus);
+    VillageItem.register();
     Santa.register(bus);
     Adventures.register();
     Relics.TYPES.register(bus);
