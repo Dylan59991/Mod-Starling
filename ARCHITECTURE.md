@@ -89,3 +89,11 @@ Répéter la procédure graphique dans une copie isolée pour chaque scénario, 
 
 - `verification/MillTest.java` vérifie les six étapes, les coûts, l’étude verrouillée, le plan, les capacités Forge, les neuf transformations, les vitesses, la maintenance, la persistance NBT et les deux licences. Attendre `MILL OK`, `MILL UI OK` et `PETS UI OK`.
 - `verification/WindmillWorldTest.java` utilise le monde standard de graine 9218 avec structures. Régler la distance d’affichage à cinq chunks pour la capture. Vérifier `NATURAL MILL OK` puis `run/windmill.png`. Le test localise une structure générée par Minecraft et vérifie son contrôleur.
+
+## Moulin arcanique 1.0
+
+- `MillSites` lit la pièce enregistrée par la génération du monde et applique sa rotation au masque des blocs du modèle NBT. Les événements Forge filtrent le minage, les pistons et les explosions. `mixin/MillProtection` intercepte la destruction et le remplacement sur le serveur intégré. Une réparation autorise uniquement la position en cours. Les zones vides restent libres.
+- `MillEngine.Target` associe emplacement, bloc d’origine, remplacement et coût. Le masque `Installed` du contrôleur conserve les poses manuelles de l’étape et transite par deux entiers courts du menu. Les coûts restants sont recalculés côté jeu.
+- `MillTreasure` définit l’entrée de butin `starling:mill_item`. Vanilla tire les lots, répartit les piles et conserve le résultat. `MillLootVersion` distingue les nouvelles structures et les anciennes réserves à traiter une fois. Le nom de la table est `starling:chests/windmill`.
+- `Pass.millBonus` ajoute une pile au lot du pass Gratuit. La simulation d’inventaire précède la validation du lot complet. Les identifiants des pistes et les marques de retrait restent stables.
+- `MillTest` exporte le registre actif dans `run/Loot-Moulin-1.0.csv`. Le comparer au fichier à la racine du dépôt. `WindmillWorldTest` vérifie la structure générée, la protection, la reprise des réserves et les réparations. `ClientTest` vérifie aussi l’aperçu au niveau 95. Exécuter chaque scénario dans une copie isolée avec un seul fichier de test à la fois.

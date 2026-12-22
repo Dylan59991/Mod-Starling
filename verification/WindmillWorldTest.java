@@ -16,6 +16,8 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = "starling", value = Dist.CLIENT)
 public class WindmillWorldTest {
+  static net.minecraft.core.BlockPos mill;
+  static net.minecraft.core.Direction face;
   static int stage = 0, tick = 0;
 
   @SubscribeEvent
@@ -88,7 +90,8 @@ public class WindmillWorldTest {
                         center.getZ());
                 var engine = (MillEngine) level.getBlockEntity(pos);
                 check(engine != null, "controller " + pos);
-                var face = engine.getBlockState().getValue(Mill.FACING);
+                mill = pos;
+                face = engine.getBlockState().getValue(Mill.FACING);
                 p.setGameMode(GameType.SPECTATOR);
                 var view = pos.relative(face, 32).relative(face.getClockWise(), 8).above(8);
                 p.teleportTo(
@@ -116,7 +119,160 @@ public class WindmillWorldTest {
       } else if (stage == 3 && tick > 280) {
         check(mc.screen == null, "no overlay");
         save(mc, "windmill");
-        mc.stop();
+        stage = 4;
+        server(
+            mc,
+            p -> {
+              var front = mill.relative(face, 6).below(6);
+              p.teleportTo(
+                  p.serverLevel(),
+                  front.getX() + .5,
+                  front.getY() + .05,
+                  front.getZ() + .5,
+                  face.getOpposite().toYRot(),
+                  0);
+              mc.execute(
+                  () -> {
+                    mc.options.hideGui = false;
+                    tick = 0;
+                    stage = 5;
+                  });
+            });
+      } else if (stage == 5 && tick > 35) {
+        save(mc, "mill-title");
+        stage = 6;
+        server(
+            mc,
+            p -> {
+              try {
+                var w = p.serverLevel();
+                var site = MillSites.at(w, mill);
+                check(site != null && site.anchor().equals(mill) && site.front() == face, "site");
+                check(MillSites.visits.containsKey(p), "title");
+                var wall = mill.relative(face, 6).below(5).relative(face.getClockWise(), 2);
+                var door = mill.relative(face, 6).below(5);
+                check(!w.destroyBlock(wall, true) && !w.removeBlock(mill, false), "protected");
+                check(
+                    w.setBlockAndUpdate(
+                            door, net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState())
+                        && w.destroyBlock(door, false),
+                    "player blocks");
+                var chestPos = mill.relative(face, 1).relative(face.getClockWise(), 2);
+                var chest =
+                    (net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity)
+                        w.getBlockEntity(chestPos);
+                check(!w.destroyBlock(chestPos, true), "protected chest");
+                var p2 = mill.relative(face, 3);
+                p.teleportTo(
+                    w,
+                    p2.getX() + .5,
+                    p2.getY() + .05,
+                    p2.getZ() + .5,
+                    face.getOpposite().toYRot(),
+                    5);
+                p.setGameMode(GameType.CREATIVE);
+                var pc =
+                    new net.minecraft.world.item.context.BlockPlaceContext(
+                        p,
+                        net.minecraft.world.InteractionHand.MAIN_HAND,
+                        new ItemStack(Mill.item("windmill")),
+                        new net.minecraft.world.phys.BlockHitResult(
+                            door.getCenter(), face, door, false));
+                check(Mill.BLOCK.get().getStateForPlacement(pc) == null, "no relocation");
+                var engine = (MillEngine) w.getBlockEntity(mill);
+                check(engine.act(p, 0), "cleanup");
+                check(engine.lootVersion == 1, "new template migration marker");
+                var oldPos = mill.relative(face, 1).relative(face.getCounterClockWise(), 2);
+                var old =
+                    (net.minecraft.world.level.block.entity.BarrelBlockEntity)
+                        w.getBlockEntity(oldPos);
+                old.unpackLootTable(p);
+                old.clearContent();
+                var occupied =
+                    (net.minecraft.world.level.block.entity.BarrelBlockEntity)
+                        w.getBlockEntity(oldPos.above(6));
+                occupied.unpackLootTable(p);
+                occupied.clearContent();
+                occupied.setItem(0, new ItemStack(Items.APPLE, 11));
+                check(occupied.getItem(1).isEmpty(), "fixture before migration");
+                engine.lootVersion = 0;
+                MillTreasure.migrate(engine, w);
+                check(occupied.getItem(1).isEmpty(), "fixture empty slot");
+                check(engine.lootVersion == 1, "migration marker");
+                check(old.saveWithoutMetadata().contains("LootTable"), "empty legacy barrel");
+                check(
+                    occupied.getItem(0).getCount() == 11 && occupied.getItem(1).isEmpty(),
+                    "occupied barrel remains intact");
+                System.out.println("MIGRATION OK");
+                check(
+                    w.getBlockState(mill.relative(face).relative(face.getClockWise())).isAir(),
+                    "clean web");
+                p.openMenu(chest);
+                System.out.println("SITE OK title, protection, placement, cleanup");
+                mc.execute(
+                    () -> {
+                      tick = 0;
+                      stage = 7;
+                    });
+              } catch (Throwable ex) {
+                ex.printStackTrace();
+                mc.execute(mc::stop);
+              }
+            });
+      } else if (stage == 7
+          && tick > 55
+          && mc.screen instanceof net.minecraft.client.gui.screens.inventory.ContainerScreen) {
+        save(mc, "mill-chest");
+        mc.player.closeContainer();
+        stage = 8;
+        server(mc, p -> p.openMenu((MillEngine) p.serverLevel().getBlockEntity(mill)));
+        tick = 0;
+      } else if (stage == 8 && tick > 20 && mc.screen instanceof MillScreen c) {
+        save(mc, "mill-repairs");
+        c.send(14);
+        mc.player.closeContainer();
+        stage = 9;
+        tick = 0;
+        server(
+            mc,
+            p -> {
+              var a = mill.relative(face).relative(face.getClockWise(), 2);
+              p.teleportTo(
+                  p.serverLevel(),
+                  a.getX() + .5,
+                  a.getY() + .05,
+                  a.getZ() + .5,
+                  face.getOpposite().toYRot(),
+                  22);
+              p.setItemInHand(
+                  net.minecraft.world.InteractionHand.MAIN_HAND,
+                  new ItemStack(Items.OAK_PLANKS, 3));
+            });
+      } else if (stage == 9 && tick > 85) {
+        save(mc, "mill-guide");
+        stage = 10;
+        server(
+            mc,
+            p -> {
+              try {
+                check(MillSites.guides.containsKey(p), "guide");
+                var engine = (MillEngine) p.serverLevel().getBlockEntity(mill);
+                var t = MillEngine.BUILDING.get(5);
+                check(engine.install(p, t.position(engine), p.getMainHandItem()), "manual");
+                check(engine.act(p, 1) && engine.stage == 2, "finish stage");
+                check(p.serverLevel().getBlockState(t.position(engine)).is(t.after()), "repair");
+                var repaired =
+                    (net.minecraft.world.level.block.entity.BarrelBlockEntity)
+                        p.serverLevel().getBlockEntity(mill.relative(face.getClockWise(), 3));
+                repaired.unpackLootTable(p);
+                for (int i = 0; i < 27; i++)
+                  check(!repaired.getItem(i).isEmpty(), "repaired barrel slot");
+                System.out.println("NATURAL GUIDE AND LOOT OK");
+              } catch (Throwable ex) {
+                ex.printStackTrace();
+              }
+              mc.execute(mc::stop);
+            });
       }
       if (tick > 4000) mc.stop();
     } catch (Throwable ex) {

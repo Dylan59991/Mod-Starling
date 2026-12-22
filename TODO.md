@@ -1,10 +1,10 @@
 # Travail restant et limites connues
 
-État de la version 0.23.0 en développement. Les points suivants sont à vérifier ou à traiter dans des tâches distinctes.
+État de la version 1.0.0. Les points suivants sont à vérifier ou à traiter dans des tâches distinctes.
 
 ## Vérifications prioritaires
 
-- [ ] Mesurer la densité des moulins sur plusieurs graines, tester les interactions simultanées et les protections de terrain. Vérifier les quatre talents en conditions réelles en survie solo.
+- [ ] Mesurer la densité des moulins sur plusieurs graines, vérifier les quatre rotations et les interactions avec les mods de terrain. Vérifier les quatre talents en conditions réelles en survie solo.
 - [ ] Charger une copie de monde 0.22.0 et comparer avant et après sauvegarde les licences, prestiges, quêtes, familiers, recettes, historiques, lots en attente et paramètres personnalisés.
 - [x] Rouvrir le monde avec un choix Lucky scellé et un lot de caisse en attente, inventaire plein. Vérifier la remise unique après libération des places.
 - [ ] Vérifier les cinq plans du Restaurateur sur plusieurs jours. Reproduire notamment le cas de deux positions de mêmes coordonnées dans deux dimensions après un changement de chantier. La clé de position locale et la clé de site terminé ont des formats différents. L’impact éventuel sur le crédit d’XP reste à établir.

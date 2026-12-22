@@ -1458,13 +1458,17 @@ public class ShopScreen extends Screen {
       var a = list(v, "items").getCompound(t * cap(v, t) + l - 1);
       var main = ItemStack.of(a);
       var extra = ItemStack.of(a.getCompound("extra"));
+      var bonus = ItemStack.of(a.getCompound("mill"));
       return new Lot(
-          main,
-          extra,
+          bonus.isEmpty() ? main : bonus,
+          bonus.isEmpty() ? extra : main,
           a.getInt("more"),
           a.getBoolean("got"),
           ready,
-          main.getHoverName().getString()
+          (bonus.isEmpty()
+                  ? ""
+                  : bonus.getHoverName().getString() + " ×" + bonus.getCount() + " + ")
+              + main.getHoverName().getString()
               + " ×"
               + main.getCount()
               + (extra.isEmpty()

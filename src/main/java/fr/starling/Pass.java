@@ -395,6 +395,14 @@ public class Pass {
     return Relics.goods.get((l * 13 + t * 7) % Relics.goods.size()).stack();
   }
 
+  // An additional stack every five levels. Keep every previously configured reward.
+  static ItemStack millBonus(int track, int level) {
+    if (track != 0 || level < 5 || level > 95 || level % 5 != 0) return ItemStack.EMPTY;
+    int i = level / 5 - 1;
+    return new ItemStack(
+        Mill.item(i == 18 ? MillTreasure.CRATE : MillLoot.ITEMS.get(i)), i < 12 ? 4 : 1);
+  }
+
   int claim(int first, int end) {
     int claimed = 0, lv = level(xp());
     long sum = 0;
@@ -402,6 +410,8 @@ public class Pass {
       int t = ix / 350, l = ix % 350 + 1;
       if (!owns(t) || lv < Math.max(l, num("unlock." + t)) || state.getBoolean(got(t, l))) continue;
       var bag = e.new Bag();
+      var bonus = millBonus(t, l);
+      if (!bonus.isEmpty() && !bag.move(bonus, bonus.getCount())) continue;
       var main = reward(t, l);
       var b = extra(t, l);
       if (!bag.move(main, main.getCount()) || (!b.isEmpty() && !bag.move(b, b.getCount())))
@@ -705,7 +715,9 @@ public class Pass {
         var b = extra(t, l);
         if (!b.isEmpty()) a.put("extra", stack(b));
         a.putInt("cash", money(t, l));
-        a.putInt("more", Integer.bitCount(bundles[t][l]));
+        var bonus = millBonus(t, l);
+        if (!bonus.isEmpty()) a.put("mill", stack(bonus));
+        a.putInt("more", Integer.bitCount(bundles[t][l]) + (bonus.isEmpty() ? 0 : 1));
         a.putString("virtual", virtual(t, l, null));
         list(v, "items").add(a);
       }

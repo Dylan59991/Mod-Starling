@@ -2,20 +2,26 @@
 
 **Starling** ajoute une économie, des pass de saison, des familiers, un arbre de fabrication et des événements à Minecraft Java. Cette version se joue uniquement en solo. La progression, les achats et les récompenses restent dans la sauvegarde locale.
 
-## Télécharger Starling 0.23.0 en préversion
+## Télécharger Starling 1.0
 
-**[Télécharger le mod au format JAR](https://raw.githubusercontent.com/Dylan59991/Mod-Starling/refs/tags/fichiers-0.23.0-pre.1/starling-1.20.1-0.23.0.jar)** · [ZIP avec notice en français](https://raw.githubusercontent.com/Dylan59991/Mod-Starling/refs/tags/fichiers-0.23.0-pre.1/Starling-0.23.0-Forge-1.20.1.zip) · [Page de téléchargement](https://github.com/Dylan59991/Mod-Starling/releases/tag/v0.23.0-pre.1)
+**[Télécharger le mod au format JAR](https://raw.githubusercontent.com/Dylan59991/Mod-Starling/refs/tags/fichiers-1.0.0/starling-1.20.1-1.0.0.jar)** · [ZIP avec notice en français](https://raw.githubusercontent.com/Dylan59991/Mod-Starling/refs/tags/fichiers-1.0.0/Starling-1.0.0-Forge-1.20.1.zip) · [Page de téléchargement](https://github.com/Dylan59991/Mod-Starling/releases/tag/v1.0.0)
 
 Choisir un seul format. Avec le ZIP, extraire le JAR avant installation. Déposer uniquement le fichier `.jar` intact dans le dossier `mods` du profil **Minecraft Java 1.20.1 avec Forge 47.3.0**. Le bouton GitHub **Code → Download ZIP** télécharge les sources du projet.
 
 | Référence | Valeur |
 |---|---|
 | Code de référence | [Dylan59991/Mod-Starling, branche main](https://github.com/Dylan59991/Mod-Starling/tree/main) |
-| Version à télécharger | 0.23.0 en préversion solo |
+| Version à télécharger | 1.0.0 solo |
 | Environnement | Minecraft Java 1.20.1, Forge 47.3.0, JDK 17 |
 | Compilation | Gradle 8.8 et ForgeGradle 6.0.36 |
 | Identifiant | `starling` |
 | Licence déclarée | All Rights Reserved |
+
+## Moulin arcanique
+
+![Interface en jeu du moulin mécanique](docs/images/mill0.png)
+
+Le titre apparaît à l’entrée. Ouvre le contrôleur à l’étage, puis choisis **Guide** pendant la réparation du bâtiment ou des pales. Le [guide du moulin](MOULIN.md) détaille les réparations et la protection du bâtiment. Les huit coffres et tonneaux d’origine offrent 216 cases de butin. [Table JSON](src/main/resources/data/starling/loot_tables/chests/windmill.json) · [Liste des récompenses](Loot-Moulin-1.0.csv)
 
 ![Première page des pass dans la partie de test](docs/images/list23.png)
 
@@ -52,7 +58,7 @@ python3 tools/verify_snapshot.py
 python3 check22.py
 ```
 
-Sous Windows, utiliser `gradlew.bat` et `py -3`. Le résultat de cette version est `build/libs/starling-1.20.1-0.23.0.jar`. Lancer `./gradlew runClient` pour tester la partie solo. Les contrôles Python utilisent la bibliothèque standard.
+Sous Windows, utiliser `gradlew.bat` et `py -3`. Le résultat de cette version est `build/libs/starling-1.20.1-1.0.0.jar`. Lancer `./gradlew runClient` pour tester la partie solo. Les contrôles Python utilisent la bibliothèque standard.
 
 Pour tester l’intégration graphique, suivre [la procédure de test](ARCHITECTURE.md#vérification). Les textures, modèles et données générés sont déjà versionnés. Les outils artistiques sont facultatifs.
 

@@ -1,5 +1,14 @@
 # Historique de Starling
 
+## 1.0.0 — Moulin arcanique
+
+- [Version solo pour Forge 47.3.0](https://github.com/Dylan59991/Mod-Starling/releases/tag/v1.0.0). Le JAR et le ZIP avec notice, table JSON et catalogue CSV se trouvent sous l’étiquette `fichiers-1.0.0`.
+- Titre à chaque entrée dans un moulin naturel, protection du bâtiment et installation du contrôleur réservée à la génération. Les espaces libres restent aménageables.
+- [Interface du moulin](MOULIN.md) avec tiroir d’inventaire et guide de pose. Les réparations manuelles et automatiques partagent le même décompte de matériaux.
+- Huit contenants de 27 cases et un tonneau supplémentaire après réparation. Tirages indépendants avec Lucky Blocks, œufs et caisses du meunier. Reprise des anciens tonneaux vides une seule fois.
+- Dix-neuf bonus du pass gratuit du niveau 5 au niveau 95. Les récompenses déjà récupérées restent acquises, sans second tirage.
+- Compilation Java 17, audits et essais dans le client Forge. Le monde de test a permis de vérifier une structure naturelle, la protection, le guide et les coffres. La reprise des anciens tonneaux a été simulée sur ce monde.
+
 ## 0.23.0 — Préversion solo 1
 
 - Distribution du JAR Forge et du ZIP avec notice française depuis [GitHub](https://github.com/Dylan59991/Mod-Starling/releases/tag/v0.23.0-pre.1). Le contenu de jeu reste celui de la compilation solo vérifiée.

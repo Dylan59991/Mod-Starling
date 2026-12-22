@@ -103,9 +103,89 @@ public class MillTest {
                         "coal_powder",
                         "cocoa_powder",
                         "dough")) check(CraftMastery.nodes.containsKey("starling:" + id), id);
+                var catalogs = new java.util.ArrayList<String>();
+                catalogs.add("Identifiant;Maximum par case;Groupe garanti supplémentaire");
+                for (var item : MillTreasure.available(level)) {
+                  String id =
+                      net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(item).toString();
+                  String group =
+                      id.startsWith("starling:lucky_")
+                          ? "Lucky Block"
+                          : id.equals("starling:windmill_crate") ? "Caisse" : "";
+                  for (int index : Crates.eggs)
+                    if (item == Mill.item(Pets.ids[index])) group = "Œuf de familier";
+                  catalogs.add(
+                      id + ";" + Math.min(64, new ItemStack(item).getMaxStackSize()) + ";" + group);
+                }
+                java.nio.file.Files.write(java.nio.file.Path.of("Loot-Moulin-1.0.csv"), catalogs);
+                var pools = new java.util.HashSet<String>();
+                for (int y : new int[] {-6, 0, 6, 12})
+                  for (int x : new int[] {-2, 2}) {
+                    var chest =
+                        (net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity)
+                            level.getBlockEntity(pos.offset(x, y, -1));
+                    chest.unpackLootTable(p);
+                    boolean crate = false, lucky = false, egg = false;
+                    var summary = new StringBuilder();
+                    for (int slot = 0; slot < 27; slot++) {
+                      var stack = chest.getItem(slot);
+                      check(
+                          !stack.isEmpty()
+                              && stack.getCount() <= stack.getMaxStackSize()
+                              && stack.getCount() <= 64,
+                          "legal stack " + slot);
+                      summary.append(stack.toString());
+                      crate |= stack.is(Mill.item(MillTreasure.CRATE));
+                      for (int i = 0; i < 20; i++)
+                        lucky |= stack.is(LuckyContent.block(i).getItem());
+                      for (int index : Crates.eggs) egg |= stack.is(Mill.item(Pets.ids[index]));
+                    }
+                    check(
+                        crate && lucky && egg && pools.add(summary.toString()),
+                        "unique and guaranteed loot");
+                    chest.removeItemNoUpdate(0);
+                    chest.unpackLootTable(p);
+                    check(chest.getItem(0).isEmpty(), "no refill");
+                  }
+                System.out.println(
+                    "LOOT OK " + (catalogs.size() - 1) + " items, 216 stacks, 8 unique containers");
+                var bonuses = new java.util.HashSet<Item>();
+                for (int i = 5; i <= 95; i += 5) bonuses.add(Pass.millBonus(0, i).getItem());
+                check(bonuses.size() == 19, "free bonus");
+                var extraPass = new Pass(eco);
+                extraPass.set(Pass.goal(5));
+                var input = new ItemStack(Mill.item("corn"));
+                int before = Lucky.count(p, input);
+                for (int i = 0; i < 36; i++)
+                  p.getInventory().items.set(i, new ItemStack(Items.DIRT, 64));
+                check(extraPass.claim(4, 5) == 0, "claim blocked");
+                p.getInventory().clearContent();
+                check(
+                    extraPass.claim(4, 5) == 1
+                        && extraPass.claim(4, 5) == 0
+                        && Lucky.count(p, input) == before + 4,
+                    "bonus once");
+                p.getInventory().clearContent();
+                System.out.println("PASS OK 19, full bag, one grant");
                 for (int j = 0; j < 6; j++) {
                   if (j == 1) check(!engine.act(p, 1), "missing cost");
-                  for (var s : MillEngine.bill(j, 0)) p.getInventory().add(s.copy());
+                  if (j == 1 || j == 3) {
+                    var target = MillEngine.targets(j).get(0);
+                    var stack = new ItemStack(target.material(), target.count());
+                    check(
+                        engine.install(p, target.position(engine), stack) && stack.isEmpty(),
+                        "manual");
+                    engine.load(engine.saveWithFullMetadata());
+                    check(
+                        engine.installed == 1
+                            && !engine.install(
+                                p,
+                                target.position(engine),
+                                new ItemStack(target.material(), target.count())),
+                        "manual persistence");
+                  }
+                  for (var s : MillEngine.remaining(j, 0, engine.installed))
+                    p.getInventory().add(s.copy());
                   check(engine.act(p, j) && !engine.act(p, j), "stage " + j);
                 }
                 check(
@@ -219,6 +299,16 @@ public class MillTest {
                   a.putBoolean("on", false);
                 }
                 pets.refresh();
+                var keys = Crates.bank(eco);
+                int initial = 0;
+                for (int i = 0; i < 8; i++) initial += keys.getInt("k" + i);
+                var crate = new ItemStack(Mill.item(MillTreasure.CRATE), 2);
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, crate);
+                crate.use(level, p, net.minecraft.world.InteractionHand.MAIN_HAND);
+                int after = 0;
+                for (int i = 0; i < 8; i++) after += keys.getInt("k" + i);
+                check(after == initial + 1 && crate.getCount() == 1, "crate redeemed once");
+                System.out.println("CRATE KEY OK");
                 System.out.println("MILL OK");
                 Mill.BLOCK
                     .get()
@@ -239,7 +329,25 @@ public class MillTest {
           tick = -20;
           mc.options.hideGui = true;
         }
-        if (stage >= 8 && stage % 3 == 2) {
+        if (stage == 5) {
+          double x = c.getGuiLeft() + 46 * c.zoom, y = c.getGuiTop() + 163 * c.zoom;
+          c.mouseClicked(x, y, 0);
+          c.mouseReleased(x, y, 0);
+          check(c.getMenu().inventory, "drawer click");
+        }
+        if (stage == 8) save(mc, "mill-inventory");
+        if (stage == 10 || stage == 13) {
+          double x = c.getGuiLeft() + 106 * c.zoom, y = c.getGuiTop() + 215 * c.zoom;
+          c.mouseClicked(x, y, 0);
+          c.mouseReleased(x, y, 0);
+          if (stage == 10)
+            check(c.getMenu().getCarried().is(Mill.item(MillTreasure.CRATE)), "grab stack");
+          else check(c.getMenu().getCarried().isEmpty(), "put stack back");
+        }
+        if (stage == 16) {
+          c.getMenu().inventory = false;
+        }
+        if (stage >= 20 && stage % 3 == 2) {
           save(mc, "mill" + c.getMenu().tab);
           if (c.getMenu().tab == 4) {
             System.out.println("MILL UI OK");
@@ -249,10 +357,10 @@ public class MillTest {
         }
         stage++;
       }
-      if (mc.screen instanceof PetScreen pets) {
+      if (mc.screen instanceof PetScreen pets && !(mc.screen instanceof CrateScreen)) {
         pets.page = 7;
         pets.atlas = 120;
-        if (++stage > 28) {
+        if (++stage > 37) {
           save(mc, "fieldpets");
           System.out.println("PETS UI OK");
           mc.stop();

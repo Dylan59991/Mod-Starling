@@ -352,8 +352,18 @@ public class ClientTest {
           case 21:
             save(mc, "lots23bis");
             c.selectTrack(1);
+            c.first = 89;
+            delay = 2;
             break;
           case 22:
+            check(
+                c.lot(c.data.getCompound("pass"), 0, 95).main().is(Mill.item(MillTreasure.CRATE)),
+                "mill pass preview");
+            save(mc, "mill-pass");
+            c.first = 14;
+            delay = 2;
+            break;
+          case 23:
             save(mc, "classic23");
             c.go("licenses");
             break;

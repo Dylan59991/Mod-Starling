@@ -10,9 +10,10 @@ public final class MillMenu extends AbstractContainerMenu {
   final ContainerData data;
   final Container machine;
   int tab, page;
+  boolean inventory;
 
   MillMenu(int id, Inventory inv) {
-    this(id, inv, new SimpleContainer(63), new SimpleContainerData(14));
+    this(id, inv, new SimpleContainer(63), new SimpleContainerData(16));
   }
 
   MillMenu(int id, Inventory inv, Container machine, ContainerData data) {
@@ -23,7 +24,7 @@ public final class MillMenu extends AbstractContainerMenu {
     for (int i = 0; i < 63; i++) {
       int index = i;
       addSlot(
-          new Slot(machine, i, (i < 9 ? 90 : 240) + 18 * (i % 3), 42 + 18 * (i % 9 / 3)) {
+          new Slot(machine, i, (i < 9 ? 104 : 278) + 18 * (i % 3), 78 + 18 * (i % 9 / 3)) {
             public boolean mayPlace(ItemStack s) {
               if (index >= 9 || data.get(0) < 6) return false;
               return Milling.recipes(inv.player.level()).stream().anyMatch(r -> r.accepts(s));
@@ -39,7 +40,12 @@ public final class MillMenu extends AbstractContainerMenu {
           });
     }
     for (int i = 0; i < 36; i++)
-      addSlot(new Slot(inv, (i + 9) % 36, 76 + i % 9 * 18, 153 + i / 9 * 18 + (i >= 27 ? 4 : 0)));
+      addSlot(
+          new Slot(inv, (i + 9) % 36, 99 + i % 9 * 18, 150 + i / 9 * 18 + (i >= 27 ? 4 : 0)) {
+            public boolean isActive() {
+              return inventory;
+            }
+          });
   }
 
   public boolean stillValid(Player p) {
@@ -49,6 +55,15 @@ public final class MillMenu extends AbstractContainerMenu {
   public boolean clickMenuButton(Player p, int id) {
     if (!(p instanceof ServerPlayer server) || !(machine instanceof MillEngine engine))
       return false;
+    if (id == 14
+        && engine.stillValid(p)
+        && !p.isSpectator()
+        && !MillEngine.targets(engine.stage).isEmpty()) {
+      var pos = engine.getBlockPos();
+      if (pos.equals(MillSites.guides.get(server))) MillSites.guides.remove(server);
+      else MillSites.guides.put(server, pos);
+      return true;
+    }
     if (id >= 20 && id <= 23) return id == 20 + engine.tier && engine.act(server, 6);
     return id != 6 && engine.act(server, id);
   }

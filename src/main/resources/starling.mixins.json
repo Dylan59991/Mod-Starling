@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "fr.starling.mixin",
   "compatibilityLevel": "JAVA_17",
-  "mixins": ["MenuLock", "GridLock", "DispenserLock", "MachineTick", "MachineRecipe"],
+  "mixins": ["MenuLock", "GridLock", "DispenserLock", "MachineTick", "MachineRecipe", "MillProtection"],
   "client": ["SoloGame", "LocalWorld", "LocalConnection"],
   "injectors": { "defaultRequire": 1 }
 }

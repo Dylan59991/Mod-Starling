@@ -6,11 +6,36 @@
 
 Explore des **chunks encore jamais générés** dans les plaines, les plaines de tournesols, les plaines enneigées, les prairies ou les savanes. Les moulins peuvent apparaître près des villages. Ils ne dépendent pas de la présence d’un village. Une tentative par région de 24 × 24 chunks, avec une séparation réglée à 10 chunks, limite leur densité. Le biome peut faire échouer une tentative.
 
-Entre par le tapis violet et monte l’échelle jusqu’au deuxième niveau. Fais un **clic droit sur le bloc lumineux marqué de pales**. Le plan du moulin (papier, engrenage et poche d’encre) ouvre aussi un contrôleur à huit blocs maximum par clic droit en main. Le contrôleur lui-même se découvre dans la structure. Il ne se fabrique pas et ne se récupère pas en survie.
+Entre par le tapis violet et monte l’échelle jusqu’au deuxième niveau. Fais un **clic droit sur le bloc lumineux marqué de pales**. Le plan du moulin (papier, engrenage et poche d’encre) ouvre aussi un contrôleur à huit blocs maximum par clic droit en main. Le contrôleur lui-même se découvre dans la structure. Il ne se fabrique pas. Même si tu trouves son objet parmi les récompenses, seule la génération du moulin installe la machine.
 
 Les [18 objets de survie du moulin](FONCTIONNALITES.md#objets-du-moulin-dans-les-tirages) se trouvent aussi parmi les récompenses Lucky et les caisses. Les règles de déblocage de `/craft` restent applicables.
 
 ![Pièces mécaniques, récoltes, ingrédients et contrôleur](docs/images/objets-moulin.png)
+
+## Découverte et protection
+
+Le titre **Moulin arcanique** apparaît quand tu entres dans la zone de la structure. Il peut revenir après une sortie et une nouvelle visite. Les blocs du plan sont protégés, y compris les pales, les rangements et le contrôleur. Tu peux toujours ouvrir les coffres et retirer les blocs que tu as placés dans les espaces libres.
+
+![Titre de découverte](docs/images/mill-title.png)
+
+## Butin
+
+Chaque étage abrite un coffre et un tonneau. Le tonneau restauré à l’étape 2 s’ajoute à ces huit réserves. Chaque contenant tire indépendamment ses 27 piles au premier accès. Le vider et le rouvrir ne relance aucun tirage. Les mêmes objets peuvent apparaître dans plusieurs tirages.
+
+| Cases par contenant | Sélection | Quantité par pile |
+|---:|---|---:|
+| 1 | Un des 20 Lucky Blocks | 1 à 8 |
+| 1 | Caisse du meunier | 1 à 4 |
+| 1 | Une des 13 variantes d’œuf de familier | 1 à 8 |
+| 24 | Tous les objets actifs enregistrés par Minecraft, Starling et les autres mods, sauf l’air | 1 à 64 dans la limite de l’objet |
+
+Un clic droit sur la **Caisse du meunier** consomme une caisse, crédite une clé aléatoire parmi les huit types et ouvre le menu des caisses. Les règles de déblocage de `/craft` restent applicables aux objets trouvés.
+
+La [table JSON](src/main/resources/data/starling/loot_tables/chests/windmill.json) règle les tirages. Le [catalogue CSV](Loot-Moulin-1.0.csv) recense les 1 447 objets actifs de la partie de test. L’installation d’autres mods peut modifier la liste. La sélection générale inclut les objets techniques. Elle ne garantit ni enchantements ni données particulières des objets.
+
+![Coffre du moulin](docs/images/mill-chest.png)
+
+Pour les anciens moulins naturels, les tonneaux vides aux positions d’origine reçoivent la table une seule fois au chargement. Les réserves déjà utilisées avec du contenu sont préservées. Les anciens tonneaux gardent leur apparence.
 
 ## Remettre le moulin en service
 
@@ -25,13 +50,21 @@ Consulte **Maintenance** pour le diagnostic et **Production** pour fournir les m
 | 5. Broyage | 2 meules en pierre |
 | 6. Démarrage | Activer et effectuer un premier broyage pour autoriser les améliorations |
 
-Les changements du décor portent sur les pièces endommagées d’origine. La machine conserve sa progression même si le bâtiment est ensuite modifié. Les pales extérieures sont statiques.
+Aux étapes 2 et 4, utilise **Guide** pour faire apparaître des particules cyan puis fais un clic droit sur un bloc signalé avec le matériau indiqué en main. La barre d’action précise sa position et la quantité à tenir. Le guide privilégie le matériau tenu. Le bouton désactive aussi le guidage si tu le sélectionnes à nouveau. Il s’arrête en fin d’étape ou à 36 blocs du contrôleur.
+
+- Chaque mur fissuré demande 4 briques de pierre. Chacune des deux poutres et chacune des deux parties du toit demandent 3 planches de chêne.
+- Utilise un coffre sur le composteur endommagé et une laine blanche sur chaque panneau gris des pales.
+- Pour les endroits difficiles à atteindre, retourne au contrôleur et choisis **Installer**. Seuls les matériaux restants seront débités. Les autres étapes se valident au contrôleur.
+
+![Guide de pose](docs/images/mill-guide.png)
+
+Les pales extérieures restent statiques.
 
 ## Produire
 
 ![Production et stockage](docs/images/mill0.png)
 
-Le moulin fonctionne sans combustible dans les chunks actifs. Charge les neuf cases de gauche ou utilise un entonnoir au-dessus ou sur un côté. Les produits sortent en dessous. Les flèches changent la page de stockage. En cas de verrou, étudie le produit et sa matière première, puis choisis **Statistiques → Utiliser mes déblocages** pour désigner le joueur dont les connaissances pilotent cette machine partagée.
+Le moulin fonctionne sans combustible dans les chunks actifs. Ouvre **Inventaire** pour afficher tes objets. Charge les neuf cases de gauche ou utilise un entonnoir au-dessus ou sur un côté. Les produits sortent en dessous. Les flèches changent la page de stockage. En cas de verrou, étudie le produit et sa matière première, puis choisis **Statistiques → Utiliser mes déblocages** pour désigner le joueur dont les connaissances pilotent cette machine partagée.
 
 Chaque broyage prend une unité. Ces durées supposent le niveau artisanal, un vent normal et des pièces entretenues.
 

@@ -50,13 +50,14 @@ final class MillEngine extends RandomizableContainerBlockEntity implements World
   };
   static final String[] NAMES = {"Artisanal", "Renforcé", "Mécanique", "Industriel", "Magistral"};
   NonNullList<ItemStack> contents = NonNullList.withSize(63, ItemStack.EMPTY);
-  int stage, tier, wind, status, oil, work, total;
+  int lootVersion = 1;
+  int installed, stage, tier, wind, status, oil, work, total;
   String job = "";
   int[] life = MAX.clone();
   final ContainerData data =
       new ContainerData() {
         public int getCount() {
-          return 14;
+          return 16;
         }
 
         public int get(int i) {
@@ -71,6 +72,8 @@ final class MillEngine extends RandomizableContainerBlockEntity implements World
             case 10 -> total & 65535;
             case 11 -> total >>> 16;
             case 12 -> duration;
+            case 14 -> installed & 65535;
+            case 15 -> installed >>> 16;
             default -> health();
           };
         }
@@ -107,7 +110,9 @@ final class MillEngine extends RandomizableContainerBlockEntity implements World
     super.load(n);
     contents = NonNullList.withSize(63, ItemStack.EMPTY);
     ContainerHelper.loadAllItems(n, contents);
+    lootVersion = n.getInt("MillLootVersion");
     stage = n.getInt("Stage");
+    installed = n.getInt("Installed");
     tier = n.getInt("Tier");
     work = n.getInt("Work");
     oil = n.getInt("Oil");
@@ -120,7 +125,9 @@ final class MillEngine extends RandomizableContainerBlockEntity implements World
   protected void saveAdditional(CompoundTag n) {
     super.saveAdditional(n);
     ContainerHelper.saveAllItems(n, contents);
+    n.putInt("MillLootVersion", lootVersion);
     n.putInt("Stage", stage);
+    n.putInt("Installed", installed);
     n.putInt("Tier", tier);
     n.putInt("Work", work);
     n.putInt("Oil", oil);
@@ -209,7 +216,7 @@ final class MillEngine extends RandomizableContainerBlockEntity implements World
         || action == 8 && Arrays.equals(life, MAX)
         || action >= 9 && action <= 12 && life[action - 9] == MAX[action - 9]) return false;
     var bag = p.getInventory();
-    var costs = bill(action, tier);
+    var costs = remaining(action, tier, installed);
     for (ItemStack cost : costs) {
       if (CraftMastery.warn(p, cost)) return false;
       if (!p.isCreative()
@@ -233,6 +240,7 @@ final class MillEngine extends RandomizableContainerBlockEntity implements World
       }
     if (action < 6) {
       restore(action);
+      installed = 0;
       stage++;
     } else if (action == 6) tier++;
     else if (action == 7) oil = 500;
@@ -252,7 +260,7 @@ final class MillEngine extends RandomizableContainerBlockEntity implements World
     if (level.hasChunkAt(pos)
         && level.getBlockState(pos).is(before)
         && level.getBlockEntity(pos) == null)
-      level.setBlockAndUpdate(pos, after.defaultBlockState());
+      MillSites.patch((net.minecraft.server.level.ServerLevel) level, pos, after);
   }
 
   void restore(int step) {
@@ -260,27 +268,153 @@ final class MillEngine extends RandomizableContainerBlockEntity implements World
       case 0 -> {
         for (int x : new int[] {-1, 1}) patch(x, 0, 1, Blocks.COBWEB, Blocks.AIR);
       }
-      case 1 -> {
-        for (int x : new int[] {-2, 2}) {
-          patch(x, -5, 6, Blocks.CRACKED_STONE_BRICKS, Blocks.STONE_BRICKS);
-          patch(x, 18, 2, Blocks.MOSSY_COBBLESTONE, Blocks.DARK_OAK_PLANKS);
-          patch(x, 0, -2, Blocks.STRIPPED_OAK_LOG, Blocks.DARK_OAK_LOG);
-        }
-        patch(3, 0, 0, Blocks.COMPOSTER, Blocks.BARREL);
+      case 1, 3 -> {
+        for (var t : targets(step)) patch(t.x, t.y, t.z, t.before, t.after);
       }
       case 2 -> patch(0, 12, 6, Blocks.EXPOSED_COPPER, Blocks.COPPER_BLOCK);
-      case 3 -> {
-        for (int a : new int[] {-1, 1})
-          for (int b : new int[] {-1, 1})
-            for (int k = 3; k <= 8; k++)
-              patch(a * k, 12 + b * k, 7, Blocks.LIGHT_GRAY_WOOL, Blocks.WHITE_WOOL);
-      }
       case 4 -> {
         for (int x : new int[] {-1, 1})
           patch(x, 6, 0, Blocks.CRACKED_STONE_BRICKS, Blocks.CHISELED_STONE_BRICKS);
       }
       case 5 -> patch(0, 12, 7, Blocks.AMETHYST_BLOCK, Blocks.SEA_LANTERN);
     }
+  }
+
+  // Structure costs are split across the physical locations, so manual and
+  // controller installation can be mixed without charging twice.
+  record Target(int x, int y, int z, Block before, Block after, Item material, int count) {
+    BlockPos position(MillEngine engine) {
+      Direction front = engine.getBlockState().getValue(Mill.FACING);
+      return engine.worldPosition.relative(front.getClockWise(), x).above(y).relative(front, z);
+    }
+  }
+
+  static final List<Target> BUILDING = new ArrayList<>(), BLADES = new ArrayList<>();
+
+  static {
+    for (int x : new int[] {-2, 2}) {
+      BUILDING.add(
+          new Target(
+              x, -5, 6, Blocks.CRACKED_STONE_BRICKS, Blocks.STONE_BRICKS, Items.STONE_BRICKS, 4));
+      BUILDING.add(
+          new Target(
+              x, 18, 2, Blocks.MOSSY_COBBLESTONE, Blocks.DARK_OAK_PLANKS, Items.OAK_PLANKS, 3));
+      BUILDING.add(
+          new Target(x, 0, -2, Blocks.STRIPPED_OAK_LOG, Blocks.DARK_OAK_LOG, Items.OAK_PLANKS, 3));
+    }
+    BUILDING.add(new Target(3, 0, 0, Blocks.COMPOSTER, Blocks.BARREL, Items.CHEST, 1));
+    for (int a : new int[] {-1, 1})
+      for (int b : new int[] {-1, 1})
+        for (int k = 3; k <= 8; k++)
+          BLADES.add(
+              new Target(
+                  a * k,
+                  12 + b * k,
+                  7,
+                  Blocks.LIGHT_GRAY_WOOL,
+                  Blocks.WHITE_WOOL,
+                  Items.WHITE_WOOL,
+                  1));
+  }
+
+  static List<Target> targets(int step) {
+    return step == 1 ? BUILDING : step == 3 ? BLADES : List.of();
+  }
+
+  static List<ItemStack> remaining(int action, int tier, int mask) {
+    var costs = bill(action, tier);
+    var list = targets(action);
+    for (int i = 0; i < list.size(); i++)
+      if ((mask & (1 << i)) != 0) {
+        var target = list.get(i);
+        for (var s : costs) if (s.is(target.material)) s.shrink(target.count);
+      }
+    return costs.stream().filter(s -> !s.isEmpty()).toList();
+  }
+
+  boolean install(ServerPlayer p, BlockPos pos, ItemStack held) {
+    var list = targets(stage);
+    for (int i = 0; i < list.size(); i++) {
+      var t = list.get(i);
+      if (!pos.equals(t.position(this)) || (installed & (1 << i)) != 0) continue;
+      if (!held.is(t.material) || !p.isCreative() && held.getCount() < t.count) {
+        hint(p, t);
+        return true;
+      }
+      if (CraftMastery.warn(p, held)) return true;
+      if (!level.getBlockState(pos).is(t.before)
+          || !MillSites.patch((net.minecraft.server.level.ServerLevel) level, pos, t.after))
+        return true;
+      if (!p.isCreative()) held.shrink(t.count);
+      installed |= 1 << i;
+      if (Integer.bitCount(installed) == list.size()) {
+        stage++;
+        installed = 0;
+        p.displayClientMessage(
+            Component.literal("§aÉtape terminée • Retourne au contrôleur"), true);
+      }
+      level.playSound(null, pos, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, .5f, 1.3f);
+      setChanged();
+      return true;
+    }
+    return false;
+  }
+
+  void hint(ServerPlayer p, Target t) {
+    var pos = t.position(this);
+    String piece =
+        t.before == Blocks.MOSSY_COBBLESTONE
+            ? "Toit"
+            : t.material == Items.WHITE_WOOL
+                ? "Pale"
+                : t.material == Items.CHEST
+                    ? "Stockage"
+                    : t.material == Items.OAK_PLANKS ? "Poutre" : "Mur";
+    p.displayClientMessage(
+        Component.literal("§b" + piece + " • Clic droit avec " + t.count + " × ")
+            .append(t.material.getDescription())
+            .append(" §e• " + pos.toShortString()),
+        true);
+  }
+
+  boolean showGuide(ServerPlayer p) {
+    var list = targets(stage);
+    Target nearest = null;
+    var hand = p.getMainHandItem();
+    boolean holdingMaterial = false;
+    for (int i = 0; i < list.size(); i++)
+      if ((installed & (1 << i)) == 0 && hand.is(list.get(i).material)) holdingMaterial = true;
+    double best = Double.MAX_VALUE;
+    for (int i = 0; i < list.size(); i++) {
+      if ((installed & (1 << i)) != 0) continue;
+      var t = list.get(i);
+      var pos = t.position(this);
+      if (holdingMaterial && !hand.is(t.material)) continue;
+      double distance = p.distanceToSqr(pos.getCenter());
+      if (distance < best) {
+        best = distance;
+        nearest = t;
+      }
+      if (distance > 144) continue;
+      // Trace a luminous cube around each unresolved position.
+      var dust =
+          new net.minecraft.core.particles.DustParticleOptions(
+              new org.joml.Vector3f(.05f, .95f, 1f), .85f);
+      double f = (p.tickCount % 40) / 35.0;
+      for (double a : new double[] {-.045, 1.045})
+        for (double b : new double[] {-.045, 1.045}) {
+          var w = p.serverLevel();
+          w.sendParticles(
+              p, dust, true, pos.getX() + f, pos.getY() + a, pos.getZ() + b, 1, 0, 0, 0, 0);
+          w.sendParticles(
+              p, dust, true, pos.getX() + a, pos.getY() + f, pos.getZ() + b, 1, 0, 0, 0, 0);
+          w.sendParticles(
+              p, dust, true, pos.getX() + a, pos.getY() + b, pos.getZ() + f, 1, 0, 0, 0, 0);
+        }
+    }
+    if (nearest == null) return false;
+    if (p.tickCount % 20 == 0) hint(p, nearest);
+    return true;
   }
 
   int weather() {
@@ -301,6 +435,8 @@ final class MillEngine extends RandomizableContainerBlockEntity implements World
   }
 
   void tick() {
+    if (lootVersion == 0 && level.getGameTime() % 20 == 0)
+      MillTreasure.migrate(this, (net.minecraft.server.level.ServerLevel) level);
     if (level.getGameTime() % 20 == 0) wind = weather();
     if (stage != 6) {
       status = 0;
