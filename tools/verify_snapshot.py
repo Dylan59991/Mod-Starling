@@ -76,6 +76,18 @@ for part in controller["elements"]:
         require(face["texture"] == "#icon" and all(0 <= u <= 16 for u in face["uv"]),
                 "texture du contrôleur")
 
+# Le bandeau du meunier réserve un titre et trois lignes par sujet.
+guide = (src / "java/fr/starling/MillerWelcome.java").read_text(encoding="utf-8")
+topics = re.findall(r'"([a-z_]+)"', guide.split("TOPICS = {", 1)[1].split("}", 1)[0])
+require(topics and len(set(topics)) == len(topics), "liste des sujets du meunier")
+for locale in ("fr_fr", "en_us"):
+    lang = json.loads((assets / f"lang/{locale}.json").read_text(encoding="utf-8"))
+    for topic in topics:
+        lines = lang.get(f"starling.miller.tour.{topic}", "").split("\n")
+        require(len(lines) == 4 and all(line.strip() for line in lines), f"{locale} • {topic}")
+    for key in ("controls", "paused"):
+        require(lang.get(f"starling.miller.{key}"), f"{locale} • {key}")
+
 roster = (res / "companions.txt").read_text(encoding="utf-8").splitlines()
 require(len(roster) == len(json.loads((assets / "companions.json").read_text(encoding="utf-8"))),
         "liste et modèles des familiers désynchronisés")

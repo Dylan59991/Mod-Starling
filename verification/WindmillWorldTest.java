@@ -1,5 +1,7 @@
 package fr.starling;
 
+import static org.lwjgl.glfw.GLFW.*;
+
 import java.io.File;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.screens.*;
@@ -10,6 +12,7 @@ import net.minecraft.world.level.*;
 import net.minecraft.world.level.levelgen.*;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -21,6 +24,20 @@ public class WindmillWorldTest {
   static int stage = 0, tick = 0;
   static final String WORLD = "Test" + System.currentTimeMillis();
   static int next, coins;
+
+  static void press(int key) {
+    net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(
+        new InputEvent.Key(key, 0, GLFW_PRESS, 0));
+  }
+
+  static void showTopic(String name) {
+    for (int i = 0; i < MillerWelcome.TOPICS.length; i++) {
+      if (MillerWelcome.TOPICS[MillerWelcome.page].equals(name)) return;
+      press(GLFW_KEY_RIGHT);
+    }
+    throw new AssertionError("missing topic " + name);
+  }
+
   static net.minecraft.world.phys.Vec3 station;
 
   @SubscribeEvent
@@ -331,7 +348,41 @@ public class WindmillWorldTest {
         save(mc, "miller-welcome");
         stage = 112;
       } else if (stage == 112 && tick > 185) {
-        check(MillerWelcome.remaining == 0, "no repeated greeting while nearby");
+        check(MillerWelcome.page == 1 && MillerWelcome.remaining > 0, "automatic tour");
+        for (String topic : MillerWelcome.TOPICS) {
+          String[] lines =
+              net.minecraft.client.resources.language.I18n.get("starling.miller.tour." + topic)
+                  .split("\n");
+          check(lines.length == 4, "translated topic " + topic);
+          for (String line : lines)
+            check(!line.isBlank() && mc.font.width(line) < 330, "line length " + topic);
+        }
+        press(GLFW_KEY_LEFT);
+        check(MillerWelcome.page == 0, "previous page");
+        press(GLFW_KEY_UP);
+        showTopic("wind");
+        stage = 1121;
+        tick = 0;
+      } else if (stage == 1121 && tick > 25) {
+        check(MillerWelcome.paused && MillerWelcome.remaining == MillerWelcome.DURATION, "pause");
+        save(mc, "miller-tour-wind");
+        showTopic("quests");
+        press(GLFW_KEY_UP);
+        stage = 1122;
+        tick = 0;
+      } else if (stage == 1122 && tick > 20) {
+        check(MillerWelcome.remaining < MillerWelcome.DURATION, "resume");
+        save(mc, "miller-tour-quests");
+        showTopic("pass");
+        MillerWelcome.remaining = 1;
+        stage = 1123;
+        tick = 0;
+      } else if (stage == 1123 && tick > 20) {
+        check(MillerWelcome.remaining == 0, "tour ends without repeating");
+        System.out.println(
+            "MILLER TOUR OK "
+                + MillerWelcome.TOPICS.length
+                + " topics, auto, controls, pause and end");
         mc.options.hideGui = true;
         stage = 113;
         tick = 0;
@@ -350,7 +401,22 @@ public class WindmillWorldTest {
         stage = 12;
         tick = 0;
       } else if (stage == 12 && tick > 35) {
-        check(MillerWelcome.remaining > 0, "new visit");
+        check(MillerWelcome.remaining > 0 && MillerWelcome.page == 0, "new visit");
+        press(GLFW_KEY_DOWN);
+        check(MillerWelcome.remaining == 0, "dismiss");
+        stage = 121;
+        tick = 0;
+      } else if (stage == 121 && tick > 20) {
+        check(MillerWelcome.remaining == 0, "no restart after dismiss");
+        server(mc, p -> approach(p, false));
+        stage = 122;
+        tick = 0;
+      } else if (stage == 122 && tick > 25) {
+        server(mc, p -> approach(p, true));
+        stage = 123;
+        tick = 0;
+      } else if (stage == 123 && tick > 30) {
+        check(MillerWelcome.remaining > 0, "tour visible before interaction");
         System.out.println(
             "MILLER INTRO OK discreet corner, same floor, once per approach, visit reset");
         stage = 13;

@@ -58,7 +58,7 @@ Une nouvelle position créditée rapporte 100 XP de base. Terminer un plan ajout
 
 ## Moulin en marche
 
-Le [guide du moulin](MOULIN.md) décrit les réparations, les cultures et la production. Le plan du moulin, les pièces, les consommables et les produits de broyage sont intégrés aux études de fabrication.
+Au deuxième niveau, le [Meunier Arcaniste](MOULIN.md#meunier-arcaniste) explique le fonctionnement du moulin en 35 fiches avant toute interaction. Le [guide du moulin](MOULIN.md) décrit les réparations, les cultures et la production. Le plan du moulin, les pièces, les consommables et les produits de broyage sont intégrés aux études de fabrication.
 
 ## Craft et équipements
 

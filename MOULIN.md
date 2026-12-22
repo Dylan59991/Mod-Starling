@@ -24,11 +24,24 @@ Les [18 objets de survie du moulin](FONCTIONNALITES.md#objets-du-moulin-dans-les
 
 Au deuxième niveau, cherche le meunier dans le coin près du tonneau. Si ce coin est occupé lors de sa première apparition, il choisit un autre coin libre. Il se tourne vers toi et reste à sa place. Les poussées et les pistons ne le déplacent pas. Le contrôleur mémorise son coin. Si celui-ci est bloqué au rechargement, dégage les deux blocs de hauteur à cet endroit.
 
-Approche-toi à cinq blocs ou moins, sans obstacle entre vous. Le meunier présente son moulin pendant huit secondes. Pour revoir son accueil, change d’étage ou éloigne-toi de plus de neuf blocs, puis reviens. Un **clic droit sur lui** ouvre immédiatement le comptoir et met fin au message.
+Approche-toi à cinq blocs ou moins, sans obstacle entre vous. Le meunier commence sa visite par écrit. Un **clic droit sur lui** ouvre immédiatement le comptoir et met fin à la visite. Tu peux donc lui parler sans attendre la dernière fiche. Lire les explications ne lance aucune quête.
+
+Les 35 fiches avancent toutes les huit secondes. **← et →** changent de sujet, même en pause. **↑** suspend ou reprend la lecture. **↓** ferme le bandeau. Pour accéder rapidement aux échanges, pars de la première fiche et appuie trois fois sur **←**. Si tu ouvres l’inventaire ou masques l’interface, le compte à rebours se suspend.
+
+| Fiches | Ce que le meunier te montre |
+|---|---|
+| 1 à 6 | Visite du bâtiment protégé, butin, caisse, contrôleur et plan |
+| 7 à 11 | Restauration, repères de pose, matériaux et mise en marche |
+| 12 à 16 | Déblocages, stockage, entonnoirs, [vent](docs/images/miller-tour-wind.png) et météo |
+| 17 à 21 | Semis, neuf recettes de broyage, cuisine et vente |
+| 22 à 28 | Niveaux, coûts, statistiques, usure, huile, pannes et réparation |
+| 29 à 35 | [Quêtes](docs/images/miller-tour-quests.png), livraisons, réputation, pièces, échanges, plans et pass |
+
+La visite se termine à la dernière fiche ou si tu t’éloignes. Pour la revoir depuis le début, change d’étage ou éloigne-toi de plus de neuf blocs, puis reviens.
 
 ![Présentation à l’approche du meunier](docs/images/miller-welcome.png)
 
-Les moulins naturels déjà découverts conservent leurs offres, leur réputation et leurs contrats. À la première visite en 1.1.1, le meunier quitte son ancien poste près du contrôleur pour s’installer dans un coin libre. Il peut mettre deux secondes à apparaître.
+Les moulins naturels déjà découverts conservent leurs offres, leur réputation et leurs contrats. À la première visite depuis la mise à jour 1.1.1, le meunier quitte son ancien poste près du contrôleur pour s’installer dans un coin libre. Il peut mettre deux secondes à apparaître.
 
 ### Cinq contrats à la fois
 
