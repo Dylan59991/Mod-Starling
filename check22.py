@@ -64,3 +64,18 @@ assert sum(group == "Lucky Block" for _, _, group in rewards) == 20
 assert sum(group == "Œuf de familier" for _, _, group in rewards) == 13
 assert ("starling:windmill_crate", "64", "Caisse") in map(tuple, rewards)
 print("Butin du moulin", len(rewards), "objets, 27 cases par conteneur")
+
+# Contrats du meunier exportés dans le client Forge.
+assert ("starling:exchange_coin", "64", "") in map(tuple, rewards)
+with Path("Quetes-Meunier.csv").open(encoding="utf-8-sig") as file:
+    contracts = list(csv.reader(file, delimiter=";"))[1:]
+assert [int(q[0]) for q in contracts] == list(range(1, 1501))
+assert len({(q[1], q[3], q[5]) for q in contracts}) == 1500
+families = {q[1] for q in contracts}
+assert len(families) == 5 and all(sum(q[1] == f for q in contracts) == 300 for f in families)
+registry = {row[0] for row in rewards}
+for row in contracts:
+    assert row[3] in registry or row[3] == "Toutes les recettes"
+    assert row[5] in registry and row[3] != row[5]
+    assert 1 <= int(row[4]) <= 64 and 1 <= int(row[6]) <= 64 and 4 <= int(row[7]) <= 12
+print("Meunier", len(contracts), "quêtes distinctes dans", len(families), "familles")

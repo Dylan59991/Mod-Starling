@@ -1311,6 +1311,7 @@ starling:eternal_snow;64;
 starling:ether_block;64;
 starling:ether_legs;1;
 starling:ether_trident;1;
+starling:exchange_coin;64;
 starling:feather;1;
 starling:fine_salt;64;
 starling:flake;64;

@@ -18,6 +18,42 @@ Les [18 objets de survie du moulin](FONCTIONNALITES.md#objets-du-moulin-dans-les
 
 ![Pièces mécaniques, récoltes, ingrédients et contrôleur](docs/images/objets-moulin.png)
 
+## Meunier Arcaniste
+
+![Le meunier au deuxième niveau](docs/images/miller-npc.png)
+
+Depuis la 1.1.0, un meunier se tient près du contrôleur de chaque moulin naturel, même avant sa restauration. Il apparaît dans les deux secondes qui suivent ton arrivée si l’un de ses emplacements est dégagé. Fais un **clic droit sur lui** pour ouvrir sa boutique. Les moulins existants qui possèdent encore leur contrôleur sont compatibles.
+
+Le meunier reste à sa place et se tourne vers toi. Les poussées et les pistons ne le déplacent pas. Le contrôleur mémorise son premier emplacement. Si cet espace est occupé lors du rechargement du moulin, dégage les deux blocs de hauteur à cet endroit pour le faire revenir.
+
+### Cinq contrats à la fois
+
+Le premier dialogue lance cinq quêtes, une par famille. Les [1 500 contrats du meunier](Quetes-Meunier.csv) associent chacun un objectif à une livraison complémentaire. Les deux premières familles demandent de donner les deux piles. Pour les trois autres, accomplis l’objectif puis apporte uniquement la fourniture indiquée sur la deuxième ligne.
+
+| Famille | Objectif | Variantes |
+|---|---|---:|
+| Les greniers | Livrer des vivres et une fourniture | 300 |
+| La charpente | Livrer des matériaux et une fourniture | 300 |
+| L’atelier | Fabriquer un objet puis livrer une fourniture | 300 |
+| La carrière | Extraire un type de bloc puis livrer une fourniture | 300 |
+| Les meules | Produire dans ce moulin puis livrer une fourniture | 300 |
+
+Les fabrications et les extractions utilisent tes statistiques Minecraft depuis l’activation du contrat. Pour les meules, la production automatique compte aussi. L’icône de meule indique que toutes les recettes conviennent. Rouvre le dialogue pour actualiser les compteurs. Place les livraisons dans ton inventaire principal ou dans ta barre rapide. Laisse de la place pour les pièces.
+
+Survole les icônes de l’objectif pour lire les détails. **Valider** donne 4 à 12 pièces et 10 points de réputation locale, jusqu’à 1 000 points. Seule la ligne validée change. Chaque famille parcourt ses 300 contrats avant de recommencer. Chaque moulin conserve son ordre et sa progression dans la sauvegarde. Un même contrat peut revenir dans un autre moulin.
+
+![Contrats locaux](docs/images/miller-1.png)
+
+### Pièces et comptoir
+
+Une **pièce d’échange** est un objet physique empilable par 64. Elle est valable chez tous les meuniers. Elle rejoint aussi le tirage général des coffres du moulin, qui inclut tous les objets actifs.
+
+- [Échanger](docs/images/miller-0.png) propose trois articles Starling, une variante de Lucky Block et une caisse du meunier. Le clic droit sur cette caisse donne toujours une clé aléatoire.
+- [Plans](docs/images/miller-3.png) vend le plan du moulin et quatre composants ou consommables mécaniques.
+- [Améliorations](docs/images/miller-2.png) accède au contrôleur, à l’entretien et à la montée de niveau. Ces opérations utilisent les matériaux habituels du moulin.
+
+Les sélections et les tarifs sont propres à chaque lieu et stables après rechargement. Des articles peuvent être communs à plusieurs sites. Un achat ne modifie pas les règles de déblocage de l’artisanat.
+
 ## Découverte et protection
 
 Le titre **Moulin arcanique** apparaît quand tu entres dans la zone de la structure. Il peut revenir après une sortie et une nouvelle visite. Les blocs du plan sont protégés, y compris les pales, les rangements et le contrôleur. Tu peux toujours ouvrir les coffres et retirer les blocs que tu as placés dans les espaces libres.
@@ -37,7 +73,7 @@ Chaque étage abrite un coffre et un tonneau. Le tonneau restauré à l’étape
 
 Un clic droit sur la **Caisse du meunier** consomme une caisse, crédite une clé aléatoire parmi les huit types et ouvre le menu des caisses. Les règles de déblocage de `/craft` restent applicables aux objets trouvés.
 
-La [table JSON](src/main/resources/data/starling/loot_tables/chests/windmill.json) règle les tirages. Le [catalogue CSV](Loot-Moulin-1.0.csv) recense les 1 447 objets actifs de la partie de test. L’installation d’autres mods peut modifier la liste. La sélection générale inclut les objets techniques. Elle ne garantit ni enchantements ni données particulières des objets.
+La [table JSON](src/main/resources/data/starling/loot_tables/chests/windmill.json) règle les tirages. Le [catalogue CSV](Loot-Moulin-1.0.csv) recense les 1 448 objets actifs de la partie de test. L’installation d’autres mods peut modifier la liste. La sélection générale inclut les objets techniques. Elle ne garantit ni enchantements ni données particulières des objets.
 
 ![Coffre du moulin](docs/images/mill-chest.png)
 

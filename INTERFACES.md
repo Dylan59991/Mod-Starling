@@ -1,6 +1,6 @@
 # Interfaces de Starling
 
-Les captures de cette page proviennent du client Forge de vérification (0.23.0 et 1.0.0). Les soldes et les progressions sont des valeurs de test. Les [règles de progression](FONCTIONNALITES.md) et les [instructions de reproduction](ARCHITECTURE.md#vérification) complètent ces vues.
+Les captures de cette page proviennent du client Forge de vérification (0.23.0, 1.0.0 et 1.1.0). Les soldes et les progressions sont des valeurs de test. Les [règles de progression](FONCTIONNALITES.md) et les [instructions de reproduction](ARCHITECTURE.md#vérification) complètent ces vues.
 
 ## Boutique et pass
 
@@ -64,3 +64,7 @@ La dernière page de [l’encyclopédie](docs/images/fieldpets.png) regroupe les
 ## Objets du moulin
 
 Les [19 icônes](docs/images/objets-moulin.png) ont une texture individuelle de 256 × 256 pixels. La dernière représente le contrôleur en inventaire. Dans les caisses, ouvrir **Récompenses**, choisir le filtre des objets et parcourir les pages. Voir [le kit dans la caisse de Noël](docs/images/crate23.png).
+
+## Meunier Arcaniste
+
+Le clic droit sur le [PNJ et sa pièce](docs/images/miller-coin.png) ouvre un écran indépendant. Les quatre onglets sont [Échanger](docs/images/miller-0.png), [Quêtes](docs/images/miller-1.png), [Améliorations](docs/images/miller-2.png) et [Plans](docs/images/miller-3.png). Les prix sont exprimés en pièces. La barre du bas affiche le solde de l’inventaire et la réputation du site. La croix et Échap ferment le dialogue.

@@ -1,0 +1,1501 @@
+Nº;Famille;Action;Cible;Quantité cible;Livraison;Quantité livrée;Pièces
+1;Les greniers;Livrer;minecraft:wheat;4;minecraft:wheat_seeds;1;4
+2;Les greniers;Livrer;minecraft:wheat;16;minecraft:pumpkin_seeds;2;7
+3;Les greniers;Livrer;minecraft:wheat;8;minecraft:melon_seeds;3;5
+4;Les greniers;Livrer;minecraft:wheat;20;minecraft:beetroot_seeds;4;8
+5;Les greniers;Livrer;minecraft:wheat;12;minecraft:bone_meal;1;6
+6;Les greniers;Livrer;minecraft:wheat;4;minecraft:sugar;2;4
+7;Les greniers;Livrer;minecraft:wheat;16;minecraft:string;3;7
+8;Les greniers;Livrer;minecraft:wheat;8;minecraft:leather;4;5
+9;Les greniers;Livrer;minecraft:wheat;20;minecraft:white_wool;1;8
+10;Les greniers;Livrer;minecraft:wheat;12;minecraft:stick;2;6
+11;Les greniers;Livrer;minecraft:wheat;4;minecraft:flint;3;4
+12;Les greniers;Livrer;minecraft:wheat;16;minecraft:paper;4;7
+13;Les greniers;Livrer;minecraft:wheat;8;minecraft:copper_ingot;1;5
+14;Les greniers;Livrer;minecraft:wheat;20;minecraft:iron_nugget;2;8
+15;Les greniers;Livrer;minecraft:wheat;12;minecraft:gold_nugget;3;6
+16;Les greniers;Livrer;minecraft:wheat;4;minecraft:charcoal;4;4
+17;Les greniers;Livrer;minecraft:wheat;16;minecraft:redstone;1;7
+18;Les greniers;Livrer;minecraft:wheat;8;minecraft:brick;2;5
+19;Les greniers;Livrer;minecraft:wheat;20;minecraft:glass_bottle;3;8
+20;Les greniers;Livrer;minecraft:wheat;12;minecraft:feather;4;6
+21;Les greniers;Livrer;minecraft:carrot;12;minecraft:wheat_seeds;2;6
+22;Les greniers;Livrer;minecraft:carrot;4;minecraft:pumpkin_seeds;3;4
+23;Les greniers;Livrer;minecraft:carrot;16;minecraft:melon_seeds;4;7
+24;Les greniers;Livrer;minecraft:carrot;8;minecraft:beetroot_seeds;1;5
+25;Les greniers;Livrer;minecraft:carrot;20;minecraft:bone_meal;2;8
+26;Les greniers;Livrer;minecraft:carrot;12;minecraft:sugar;3;6
+27;Les greniers;Livrer;minecraft:carrot;4;minecraft:string;4;4
+28;Les greniers;Livrer;minecraft:carrot;16;minecraft:leather;1;7
+29;Les greniers;Livrer;minecraft:carrot;8;minecraft:white_wool;2;5
+30;Les greniers;Livrer;minecraft:carrot;20;minecraft:stick;3;8
+31;Les greniers;Livrer;minecraft:carrot;12;minecraft:flint;4;6
+32;Les greniers;Livrer;minecraft:carrot;4;minecraft:paper;1;4
+33;Les greniers;Livrer;minecraft:carrot;16;minecraft:copper_ingot;2;7
+34;Les greniers;Livrer;minecraft:carrot;8;minecraft:iron_nugget;3;5
+35;Les greniers;Livrer;minecraft:carrot;20;minecraft:gold_nugget;4;8
+36;Les greniers;Livrer;minecraft:carrot;12;minecraft:charcoal;1;6
+37;Les greniers;Livrer;minecraft:carrot;4;minecraft:redstone;2;4
+38;Les greniers;Livrer;minecraft:carrot;16;minecraft:brick;3;7
+39;Les greniers;Livrer;minecraft:carrot;8;minecraft:glass_bottle;4;5
+40;Les greniers;Livrer;minecraft:carrot;20;minecraft:feather;1;8
+41;Les greniers;Livrer;minecraft:potato;20;minecraft:wheat_seeds;3;8
+42;Les greniers;Livrer;minecraft:potato;12;minecraft:pumpkin_seeds;4;6
+43;Les greniers;Livrer;minecraft:potato;4;minecraft:melon_seeds;1;4
+44;Les greniers;Livrer;minecraft:potato;16;minecraft:beetroot_seeds;2;7
+45;Les greniers;Livrer;minecraft:potato;8;minecraft:bone_meal;3;5
+46;Les greniers;Livrer;minecraft:potato;20;minecraft:sugar;4;8
+47;Les greniers;Livrer;minecraft:potato;12;minecraft:string;1;6
+48;Les greniers;Livrer;minecraft:potato;4;minecraft:leather;2;4
+49;Les greniers;Livrer;minecraft:potato;16;minecraft:white_wool;3;7
+50;Les greniers;Livrer;minecraft:potato;8;minecraft:stick;4;5
+51;Les greniers;Livrer;minecraft:potato;20;minecraft:flint;1;8
+52;Les greniers;Livrer;minecraft:potato;12;minecraft:paper;2;6
+53;Les greniers;Livrer;minecraft:potato;4;minecraft:copper_ingot;3;4
+54;Les greniers;Livrer;minecraft:potato;16;minecraft:iron_nugget;4;7
+55;Les greniers;Livrer;minecraft:potato;8;minecraft:gold_nugget;1;5
+56;Les greniers;Livrer;minecraft:potato;20;minecraft:charcoal;2;8
+57;Les greniers;Livrer;minecraft:potato;12;minecraft:redstone;3;6
+58;Les greniers;Livrer;minecraft:potato;4;minecraft:brick;4;4
+59;Les greniers;Livrer;minecraft:potato;16;minecraft:glass_bottle;1;7
+60;Les greniers;Livrer;minecraft:potato;8;minecraft:feather;2;5
+61;Les greniers;Livrer;minecraft:beetroot;8;minecraft:wheat_seeds;4;5
+62;Les greniers;Livrer;minecraft:beetroot;20;minecraft:pumpkin_seeds;1;8
+63;Les greniers;Livrer;minecraft:beetroot;12;minecraft:melon_seeds;2;6
+64;Les greniers;Livrer;minecraft:beetroot;4;minecraft:beetroot_seeds;3;4
+65;Les greniers;Livrer;minecraft:beetroot;16;minecraft:bone_meal;4;7
+66;Les greniers;Livrer;minecraft:beetroot;8;minecraft:sugar;1;5
+67;Les greniers;Livrer;minecraft:beetroot;20;minecraft:string;2;8
+68;Les greniers;Livrer;minecraft:beetroot;12;minecraft:leather;3;6
+69;Les greniers;Livrer;minecraft:beetroot;4;minecraft:white_wool;4;4
+70;Les greniers;Livrer;minecraft:beetroot;16;minecraft:stick;1;7
+71;Les greniers;Livrer;minecraft:beetroot;8;minecraft:flint;2;5
+72;Les greniers;Livrer;minecraft:beetroot;20;minecraft:paper;3;8
+73;Les greniers;Livrer;minecraft:beetroot;12;minecraft:copper_ingot;4;6
+74;Les greniers;Livrer;minecraft:beetroot;4;minecraft:iron_nugget;1;4
+75;Les greniers;Livrer;minecraft:beetroot;16;minecraft:gold_nugget;2;7
+76;Les greniers;Livrer;minecraft:beetroot;8;minecraft:charcoal;3;5
+77;Les greniers;Livrer;minecraft:beetroot;20;minecraft:redstone;4;8
+78;Les greniers;Livrer;minecraft:beetroot;12;minecraft:brick;1;6
+79;Les greniers;Livrer;minecraft:beetroot;4;minecraft:glass_bottle;2;4
+80;Les greniers;Livrer;minecraft:beetroot;16;minecraft:feather;3;7
+81;Les greniers;Livrer;minecraft:bread;16;minecraft:wheat_seeds;1;7
+82;Les greniers;Livrer;minecraft:bread;8;minecraft:pumpkin_seeds;2;5
+83;Les greniers;Livrer;minecraft:bread;20;minecraft:melon_seeds;3;8
+84;Les greniers;Livrer;minecraft:bread;12;minecraft:beetroot_seeds;4;6
+85;Les greniers;Livrer;minecraft:bread;4;minecraft:bone_meal;1;4
+86;Les greniers;Livrer;minecraft:bread;16;minecraft:sugar;2;7
+87;Les greniers;Livrer;minecraft:bread;8;minecraft:string;3;5
+88;Les greniers;Livrer;minecraft:bread;20;minecraft:leather;4;8
+89;Les greniers;Livrer;minecraft:bread;12;minecraft:white_wool;1;6
+90;Les greniers;Livrer;minecraft:bread;4;minecraft:stick;2;4
+91;Les greniers;Livrer;minecraft:bread;16;minecraft:flint;3;7
+92;Les greniers;Livrer;minecraft:bread;8;minecraft:paper;4;5
+93;Les greniers;Livrer;minecraft:bread;20;minecraft:copper_ingot;1;8
+94;Les greniers;Livrer;minecraft:bread;12;minecraft:iron_nugget;2;6
+95;Les greniers;Livrer;minecraft:bread;4;minecraft:gold_nugget;3;4
+96;Les greniers;Livrer;minecraft:bread;16;minecraft:charcoal;4;7
+97;Les greniers;Livrer;minecraft:bread;8;minecraft:redstone;1;5
+98;Les greniers;Livrer;minecraft:bread;20;minecraft:brick;2;8
+99;Les greniers;Livrer;minecraft:bread;12;minecraft:glass_bottle;3;6
+100;Les greniers;Livrer;minecraft:bread;4;minecraft:feather;4;4
+101;Les greniers;Livrer;minecraft:apple;4;minecraft:wheat_seeds;2;4
+102;Les greniers;Livrer;minecraft:apple;16;minecraft:pumpkin_seeds;3;7
+103;Les greniers;Livrer;minecraft:apple;8;minecraft:melon_seeds;4;5
+104;Les greniers;Livrer;minecraft:apple;20;minecraft:beetroot_seeds;1;8
+105;Les greniers;Livrer;minecraft:apple;12;minecraft:bone_meal;2;6
+106;Les greniers;Livrer;minecraft:apple;4;minecraft:sugar;3;4
+107;Les greniers;Livrer;minecraft:apple;16;minecraft:string;4;7
+108;Les greniers;Livrer;minecraft:apple;8;minecraft:leather;1;5
+109;Les greniers;Livrer;minecraft:apple;20;minecraft:white_wool;2;8
+110;Les greniers;Livrer;minecraft:apple;12;minecraft:stick;3;6
+111;Les greniers;Livrer;minecraft:apple;4;minecraft:flint;4;4
+112;Les greniers;Livrer;minecraft:apple;16;minecraft:paper;1;7
+113;Les greniers;Livrer;minecraft:apple;8;minecraft:copper_ingot;2;5
+114;Les greniers;Livrer;minecraft:apple;20;minecraft:iron_nugget;3;8
+115;Les greniers;Livrer;minecraft:apple;12;minecraft:gold_nugget;4;6
+116;Les greniers;Livrer;minecraft:apple;4;minecraft:charcoal;1;4
+117;Les greniers;Livrer;minecraft:apple;16;minecraft:redstone;2;7
+118;Les greniers;Livrer;minecraft:apple;8;minecraft:brick;3;5
+119;Les greniers;Livrer;minecraft:apple;20;minecraft:glass_bottle;4;8
+120;Les greniers;Livrer;minecraft:apple;12;minecraft:feather;1;6
+121;Les greniers;Livrer;minecraft:melon_slice;12;minecraft:wheat_seeds;3;6
+122;Les greniers;Livrer;minecraft:melon_slice;4;minecraft:pumpkin_seeds;4;4
+123;Les greniers;Livrer;minecraft:melon_slice;16;minecraft:melon_seeds;1;7
+124;Les greniers;Livrer;minecraft:melon_slice;8;minecraft:beetroot_seeds;2;5
+125;Les greniers;Livrer;minecraft:melon_slice;20;minecraft:bone_meal;3;8
+126;Les greniers;Livrer;minecraft:melon_slice;12;minecraft:sugar;4;6
+127;Les greniers;Livrer;minecraft:melon_slice;4;minecraft:string;1;4
+128;Les greniers;Livrer;minecraft:melon_slice;16;minecraft:leather;2;7
+129;Les greniers;Livrer;minecraft:melon_slice;8;minecraft:white_wool;3;5
+130;Les greniers;Livrer;minecraft:melon_slice;20;minecraft:stick;4;8
+131;Les greniers;Livrer;minecraft:melon_slice;12;minecraft:flint;1;6
+132;Les greniers;Livrer;minecraft:melon_slice;4;minecraft:paper;2;4
+133;Les greniers;Livrer;minecraft:melon_slice;16;minecraft:copper_ingot;3;7
+134;Les greniers;Livrer;minecraft:melon_slice;8;minecraft:iron_nugget;4;5
+135;Les greniers;Livrer;minecraft:melon_slice;20;minecraft:gold_nugget;1;8
+136;Les greniers;Livrer;minecraft:melon_slice;12;minecraft:charcoal;2;6
+137;Les greniers;Livrer;minecraft:melon_slice;4;minecraft:redstone;3;4
+138;Les greniers;Livrer;minecraft:melon_slice;16;minecraft:brick;4;7
+139;Les greniers;Livrer;minecraft:melon_slice;8;minecraft:glass_bottle;1;5
+140;Les greniers;Livrer;minecraft:melon_slice;20;minecraft:feather;2;8
+141;Les greniers;Livrer;minecraft:pumpkin;20;minecraft:wheat_seeds;4;8
+142;Les greniers;Livrer;minecraft:pumpkin;12;minecraft:pumpkin_seeds;1;6
+143;Les greniers;Livrer;minecraft:pumpkin;4;minecraft:melon_seeds;2;4
+144;Les greniers;Livrer;minecraft:pumpkin;16;minecraft:beetroot_seeds;3;7
+145;Les greniers;Livrer;minecraft:pumpkin;8;minecraft:bone_meal;4;5
+146;Les greniers;Livrer;minecraft:pumpkin;20;minecraft:sugar;1;8
+147;Les greniers;Livrer;minecraft:pumpkin;12;minecraft:string;2;6
+148;Les greniers;Livrer;minecraft:pumpkin;4;minecraft:leather;3;4
+149;Les greniers;Livrer;minecraft:pumpkin;16;minecraft:white_wool;4;7
+150;Les greniers;Livrer;minecraft:pumpkin;8;minecraft:stick;1;5
+151;Les greniers;Livrer;minecraft:pumpkin;20;minecraft:flint;2;8
+152;Les greniers;Livrer;minecraft:pumpkin;12;minecraft:paper;3;6
+153;Les greniers;Livrer;minecraft:pumpkin;4;minecraft:copper_ingot;4;4
+154;Les greniers;Livrer;minecraft:pumpkin;16;minecraft:iron_nugget;1;7
+155;Les greniers;Livrer;minecraft:pumpkin;8;minecraft:gold_nugget;2;5
+156;Les greniers;Livrer;minecraft:pumpkin;20;minecraft:charcoal;3;8
+157;Les greniers;Livrer;minecraft:pumpkin;12;minecraft:redstone;4;6
+158;Les greniers;Livrer;minecraft:pumpkin;4;minecraft:brick;1;4
+159;Les greniers;Livrer;minecraft:pumpkin;16;minecraft:glass_bottle;2;7
+160;Les greniers;Livrer;minecraft:pumpkin;8;minecraft:feather;3;5
+161;Les greniers;Livrer;minecraft:sweet_berries;8;minecraft:wheat_seeds;1;5
+162;Les greniers;Livrer;minecraft:sweet_berries;20;minecraft:pumpkin_seeds;2;8
+163;Les greniers;Livrer;minecraft:sweet_berries;12;minecraft:melon_seeds;3;6
+164;Les greniers;Livrer;minecraft:sweet_berries;4;minecraft:beetroot_seeds;4;4
+165;Les greniers;Livrer;minecraft:sweet_berries;16;minecraft:bone_meal;1;7
+166;Les greniers;Livrer;minecraft:sweet_berries;8;minecraft:sugar;2;5
+167;Les greniers;Livrer;minecraft:sweet_berries;20;minecraft:string;3;8
+168;Les greniers;Livrer;minecraft:sweet_berries;12;minecraft:leather;4;6
+169;Les greniers;Livrer;minecraft:sweet_berries;4;minecraft:white_wool;1;4
+170;Les greniers;Livrer;minecraft:sweet_berries;16;minecraft:stick;2;7
+171;Les greniers;Livrer;minecraft:sweet_berries;8;minecraft:flint;3;5
+172;Les greniers;Livrer;minecraft:sweet_berries;20;minecraft:paper;4;8
+173;Les greniers;Livrer;minecraft:sweet_berries;12;minecraft:copper_ingot;1;6
+174;Les greniers;Livrer;minecraft:sweet_berries;4;minecraft:iron_nugget;2;4
+175;Les greniers;Livrer;minecraft:sweet_berries;16;minecraft:gold_nugget;3;7
+176;Les greniers;Livrer;minecraft:sweet_berries;8;minecraft:charcoal;4;5
+177;Les greniers;Livrer;minecraft:sweet_berries;20;minecraft:redstone;1;8
+178;Les greniers;Livrer;minecraft:sweet_berries;12;minecraft:brick;2;6
+179;Les greniers;Livrer;minecraft:sweet_berries;4;minecraft:glass_bottle;3;4
+180;Les greniers;Livrer;minecraft:sweet_berries;16;minecraft:feather;4;7
+181;Les greniers;Livrer;minecraft:cocoa_beans;16;minecraft:wheat_seeds;2;7
+182;Les greniers;Livrer;minecraft:cocoa_beans;8;minecraft:pumpkin_seeds;3;5
+183;Les greniers;Livrer;minecraft:cocoa_beans;20;minecraft:melon_seeds;4;8
+184;Les greniers;Livrer;minecraft:cocoa_beans;12;minecraft:beetroot_seeds;1;6
+185;Les greniers;Livrer;minecraft:cocoa_beans;4;minecraft:bone_meal;2;4
+186;Les greniers;Livrer;minecraft:cocoa_beans;16;minecraft:sugar;3;7
+187;Les greniers;Livrer;minecraft:cocoa_beans;8;minecraft:string;4;5
+188;Les greniers;Livrer;minecraft:cocoa_beans;20;minecraft:leather;1;8
+189;Les greniers;Livrer;minecraft:cocoa_beans;12;minecraft:white_wool;2;6
+190;Les greniers;Livrer;minecraft:cocoa_beans;4;minecraft:stick;3;4
+191;Les greniers;Livrer;minecraft:cocoa_beans;16;minecraft:flint;4;7
+192;Les greniers;Livrer;minecraft:cocoa_beans;8;minecraft:paper;1;5
+193;Les greniers;Livrer;minecraft:cocoa_beans;20;minecraft:copper_ingot;2;8
+194;Les greniers;Livrer;minecraft:cocoa_beans;12;minecraft:iron_nugget;3;6
+195;Les greniers;Livrer;minecraft:cocoa_beans;4;minecraft:gold_nugget;4;4
+196;Les greniers;Livrer;minecraft:cocoa_beans;16;minecraft:charcoal;1;7
+197;Les greniers;Livrer;minecraft:cocoa_beans;8;minecraft:redstone;2;5
+198;Les greniers;Livrer;minecraft:cocoa_beans;20;minecraft:brick;3;8
+199;Les greniers;Livrer;minecraft:cocoa_beans;12;minecraft:glass_bottle;4;6
+200;Les greniers;Livrer;minecraft:cocoa_beans;4;minecraft:feather;1;4
+201;Les greniers;Livrer;minecraft:sugar_cane;4;minecraft:wheat_seeds;3;4
+202;Les greniers;Livrer;minecraft:sugar_cane;16;minecraft:pumpkin_seeds;4;7
+203;Les greniers;Livrer;minecraft:sugar_cane;8;minecraft:melon_seeds;1;5
+204;Les greniers;Livrer;minecraft:sugar_cane;20;minecraft:beetroot_seeds;2;8
+205;Les greniers;Livrer;minecraft:sugar_cane;12;minecraft:bone_meal;3;6
+206;Les greniers;Livrer;minecraft:sugar_cane;4;minecraft:sugar;4;4
+207;Les greniers;Livrer;minecraft:sugar_cane;16;minecraft:string;1;7
+208;Les greniers;Livrer;minecraft:sugar_cane;8;minecraft:leather;2;5
+209;Les greniers;Livrer;minecraft:sugar_cane;20;minecraft:white_wool;3;8
+210;Les greniers;Livrer;minecraft:sugar_cane;12;minecraft:stick;4;6
+211;Les greniers;Livrer;minecraft:sugar_cane;4;minecraft:flint;1;4
+212;Les greniers;Livrer;minecraft:sugar_cane;16;minecraft:paper;2;7
+213;Les greniers;Livrer;minecraft:sugar_cane;8;minecraft:copper_ingot;3;5
+214;Les greniers;Livrer;minecraft:sugar_cane;20;minecraft:iron_nugget;4;8
+215;Les greniers;Livrer;minecraft:sugar_cane;12;minecraft:gold_nugget;1;6
+216;Les greniers;Livrer;minecraft:sugar_cane;4;minecraft:charcoal;2;4
+217;Les greniers;Livrer;minecraft:sugar_cane;16;minecraft:redstone;3;7
+218;Les greniers;Livrer;minecraft:sugar_cane;8;minecraft:brick;4;5
+219;Les greniers;Livrer;minecraft:sugar_cane;20;minecraft:glass_bottle;1;8
+220;Les greniers;Livrer;minecraft:sugar_cane;12;minecraft:feather;2;6
+221;Les greniers;Livrer;minecraft:egg;12;minecraft:wheat_seeds;4;6
+222;Les greniers;Livrer;minecraft:egg;4;minecraft:pumpkin_seeds;1;4
+223;Les greniers;Livrer;minecraft:egg;16;minecraft:melon_seeds;2;7
+224;Les greniers;Livrer;minecraft:egg;8;minecraft:beetroot_seeds;3;5
+225;Les greniers;Livrer;minecraft:egg;20;minecraft:bone_meal;4;8
+226;Les greniers;Livrer;minecraft:egg;12;minecraft:sugar;1;6
+227;Les greniers;Livrer;minecraft:egg;4;minecraft:string;2;4
+228;Les greniers;Livrer;minecraft:egg;16;minecraft:leather;3;7
+229;Les greniers;Livrer;minecraft:egg;8;minecraft:white_wool;4;5
+230;Les greniers;Livrer;minecraft:egg;20;minecraft:stick;1;8
+231;Les greniers;Livrer;minecraft:egg;12;minecraft:flint;2;6
+232;Les greniers;Livrer;minecraft:egg;4;minecraft:paper;3;4
+233;Les greniers;Livrer;minecraft:egg;16;minecraft:copper_ingot;4;7
+234;Les greniers;Livrer;minecraft:egg;8;minecraft:iron_nugget;1;5
+235;Les greniers;Livrer;minecraft:egg;20;minecraft:gold_nugget;2;8
+236;Les greniers;Livrer;minecraft:egg;12;minecraft:charcoal;3;6
+237;Les greniers;Livrer;minecraft:egg;4;minecraft:redstone;4;4
+238;Les greniers;Livrer;minecraft:egg;16;minecraft:brick;1;7
+239;Les greniers;Livrer;minecraft:egg;8;minecraft:glass_bottle;2;5
+240;Les greniers;Livrer;minecraft:egg;20;minecraft:feather;3;8
+241;Les greniers;Livrer;minecraft:baked_potato;20;minecraft:wheat_seeds;1;8
+242;Les greniers;Livrer;minecraft:baked_potato;12;minecraft:pumpkin_seeds;2;6
+243;Les greniers;Livrer;minecraft:baked_potato;4;minecraft:melon_seeds;3;4
+244;Les greniers;Livrer;minecraft:baked_potato;16;minecraft:beetroot_seeds;4;7
+245;Les greniers;Livrer;minecraft:baked_potato;8;minecraft:bone_meal;1;5
+246;Les greniers;Livrer;minecraft:baked_potato;20;minecraft:sugar;2;8
+247;Les greniers;Livrer;minecraft:baked_potato;12;minecraft:string;3;6
+248;Les greniers;Livrer;minecraft:baked_potato;4;minecraft:leather;4;4
+249;Les greniers;Livrer;minecraft:baked_potato;16;minecraft:white_wool;1;7
+250;Les greniers;Livrer;minecraft:baked_potato;8;minecraft:stick;2;5
+251;Les greniers;Livrer;minecraft:baked_potato;20;minecraft:flint;3;8
+252;Les greniers;Livrer;minecraft:baked_potato;12;minecraft:paper;4;6
+253;Les greniers;Livrer;minecraft:baked_potato;4;minecraft:copper_ingot;1;4
+254;Les greniers;Livrer;minecraft:baked_potato;16;minecraft:iron_nugget;2;7
+255;Les greniers;Livrer;minecraft:baked_potato;8;minecraft:gold_nugget;3;5
+256;Les greniers;Livrer;minecraft:baked_potato;20;minecraft:charcoal;4;8
+257;Les greniers;Livrer;minecraft:baked_potato;12;minecraft:redstone;1;6
+258;Les greniers;Livrer;minecraft:baked_potato;4;minecraft:brick;2;4
+259;Les greniers;Livrer;minecraft:baked_potato;16;minecraft:glass_bottle;3;7
+260;Les greniers;Livrer;minecraft:baked_potato;8;minecraft:feather;4;5
+261;Les greniers;Livrer;minecraft:cookie;8;minecraft:wheat_seeds;2;5
+262;Les greniers;Livrer;minecraft:cookie;20;minecraft:pumpkin_seeds;3;8
+263;Les greniers;Livrer;minecraft:cookie;12;minecraft:melon_seeds;4;6
+264;Les greniers;Livrer;minecraft:cookie;4;minecraft:beetroot_seeds;1;4
+265;Les greniers;Livrer;minecraft:cookie;16;minecraft:bone_meal;2;7
+266;Les greniers;Livrer;minecraft:cookie;8;minecraft:sugar;3;5
+267;Les greniers;Livrer;minecraft:cookie;20;minecraft:string;4;8
+268;Les greniers;Livrer;minecraft:cookie;12;minecraft:leather;1;6
+269;Les greniers;Livrer;minecraft:cookie;4;minecraft:white_wool;2;4
+270;Les greniers;Livrer;minecraft:cookie;16;minecraft:stick;3;7
+271;Les greniers;Livrer;minecraft:cookie;8;minecraft:flint;4;5
+272;Les greniers;Livrer;minecraft:cookie;20;minecraft:paper;1;8
+273;Les greniers;Livrer;minecraft:cookie;12;minecraft:copper_ingot;2;6
+274;Les greniers;Livrer;minecraft:cookie;4;minecraft:iron_nugget;3;4
+275;Les greniers;Livrer;minecraft:cookie;16;minecraft:gold_nugget;4;7
+276;Les greniers;Livrer;minecraft:cookie;8;minecraft:charcoal;1;5
+277;Les greniers;Livrer;minecraft:cookie;20;minecraft:redstone;2;8
+278;Les greniers;Livrer;minecraft:cookie;12;minecraft:brick;3;6
+279;Les greniers;Livrer;minecraft:cookie;4;minecraft:glass_bottle;4;4
+280;Les greniers;Livrer;minecraft:cookie;16;minecraft:feather;1;7
+281;Les greniers;Livrer;minecraft:dried_kelp;16;minecraft:wheat_seeds;3;7
+282;Les greniers;Livrer;minecraft:dried_kelp;8;minecraft:pumpkin_seeds;4;5
+283;Les greniers;Livrer;minecraft:dried_kelp;20;minecraft:melon_seeds;1;8
+284;Les greniers;Livrer;minecraft:dried_kelp;12;minecraft:beetroot_seeds;2;6
+285;Les greniers;Livrer;minecraft:dried_kelp;4;minecraft:bone_meal;3;4
+286;Les greniers;Livrer;minecraft:dried_kelp;16;minecraft:sugar;4;7
+287;Les greniers;Livrer;minecraft:dried_kelp;8;minecraft:string;1;5
+288;Les greniers;Livrer;minecraft:dried_kelp;20;minecraft:leather;2;8
+289;Les greniers;Livrer;minecraft:dried_kelp;12;minecraft:white_wool;3;6
+290;Les greniers;Livrer;minecraft:dried_kelp;4;minecraft:stick;4;4
+291;Les greniers;Livrer;minecraft:dried_kelp;16;minecraft:flint;1;7
+292;Les greniers;Livrer;minecraft:dried_kelp;8;minecraft:paper;2;5
+293;Les greniers;Livrer;minecraft:dried_kelp;20;minecraft:copper_ingot;3;8
+294;Les greniers;Livrer;minecraft:dried_kelp;12;minecraft:iron_nugget;4;6
+295;Les greniers;Livrer;minecraft:dried_kelp;4;minecraft:gold_nugget;1;4
+296;Les greniers;Livrer;minecraft:dried_kelp;16;minecraft:charcoal;2;7
+297;Les greniers;Livrer;minecraft:dried_kelp;8;minecraft:redstone;3;5
+298;Les greniers;Livrer;minecraft:dried_kelp;20;minecraft:brick;4;8
+299;Les greniers;Livrer;minecraft:dried_kelp;12;minecraft:glass_bottle;1;6
+300;Les greniers;Livrer;minecraft:dried_kelp;4;minecraft:feather;2;4
+301;La charpente;Livrer;minecraft:oak_log;4;minecraft:wheat_seeds;1;5
+302;La charpente;Livrer;minecraft:oak_log;16;minecraft:pumpkin_seeds;2;8
+303;La charpente;Livrer;minecraft:oak_log;8;minecraft:melon_seeds;3;6
+304;La charpente;Livrer;minecraft:oak_log;20;minecraft:beetroot_seeds;4;9
+305;La charpente;Livrer;minecraft:oak_log;12;minecraft:bone_meal;1;7
+306;La charpente;Livrer;minecraft:oak_log;4;minecraft:sugar;2;5
+307;La charpente;Livrer;minecraft:oak_log;16;minecraft:string;3;8
+308;La charpente;Livrer;minecraft:oak_log;8;minecraft:leather;4;6
+309;La charpente;Livrer;minecraft:oak_log;20;minecraft:white_wool;1;9
+310;La charpente;Livrer;minecraft:oak_log;12;minecraft:stick;2;7
+311;La charpente;Livrer;minecraft:oak_log;4;minecraft:flint;3;5
+312;La charpente;Livrer;minecraft:oak_log;16;minecraft:paper;4;8
+313;La charpente;Livrer;minecraft:oak_log;8;minecraft:copper_ingot;1;6
+314;La charpente;Livrer;minecraft:oak_log;20;minecraft:iron_nugget;2;9
+315;La charpente;Livrer;minecraft:oak_log;12;minecraft:gold_nugget;3;7
+316;La charpente;Livrer;minecraft:oak_log;4;minecraft:charcoal;4;5
+317;La charpente;Livrer;minecraft:oak_log;16;minecraft:redstone;1;8
+318;La charpente;Livrer;minecraft:oak_log;8;minecraft:brick;2;6
+319;La charpente;Livrer;minecraft:oak_log;20;minecraft:glass_bottle;3;9
+320;La charpente;Livrer;minecraft:oak_log;12;minecraft:feather;4;7
+321;La charpente;Livrer;minecraft:spruce_log;12;minecraft:wheat_seeds;2;7
+322;La charpente;Livrer;minecraft:spruce_log;4;minecraft:pumpkin_seeds;3;5
+323;La charpente;Livrer;minecraft:spruce_log;16;minecraft:melon_seeds;4;8
+324;La charpente;Livrer;minecraft:spruce_log;8;minecraft:beetroot_seeds;1;6
+325;La charpente;Livrer;minecraft:spruce_log;20;minecraft:bone_meal;2;9
+326;La charpente;Livrer;minecraft:spruce_log;12;minecraft:sugar;3;7
+327;La charpente;Livrer;minecraft:spruce_log;4;minecraft:string;4;5
+328;La charpente;Livrer;minecraft:spruce_log;16;minecraft:leather;1;8
+329;La charpente;Livrer;minecraft:spruce_log;8;minecraft:white_wool;2;6
+330;La charpente;Livrer;minecraft:spruce_log;20;minecraft:stick;3;9
+331;La charpente;Livrer;minecraft:spruce_log;12;minecraft:flint;4;7
+332;La charpente;Livrer;minecraft:spruce_log;4;minecraft:paper;1;5
+333;La charpente;Livrer;minecraft:spruce_log;16;minecraft:copper_ingot;2;8
+334;La charpente;Livrer;minecraft:spruce_log;8;minecraft:iron_nugget;3;6
+335;La charpente;Livrer;minecraft:spruce_log;20;minecraft:gold_nugget;4;9
+336;La charpente;Livrer;minecraft:spruce_log;12;minecraft:charcoal;1;7
+337;La charpente;Livrer;minecraft:spruce_log;4;minecraft:redstone;2;5
+338;La charpente;Livrer;minecraft:spruce_log;16;minecraft:brick;3;8
+339;La charpente;Livrer;minecraft:spruce_log;8;minecraft:glass_bottle;4;6
+340;La charpente;Livrer;minecraft:spruce_log;20;minecraft:feather;1;9
+341;La charpente;Livrer;minecraft:birch_log;20;minecraft:wheat_seeds;3;9
+342;La charpente;Livrer;minecraft:birch_log;12;minecraft:pumpkin_seeds;4;7
+343;La charpente;Livrer;minecraft:birch_log;4;minecraft:melon_seeds;1;5
+344;La charpente;Livrer;minecraft:birch_log;16;minecraft:beetroot_seeds;2;8
+345;La charpente;Livrer;minecraft:birch_log;8;minecraft:bone_meal;3;6
+346;La charpente;Livrer;minecraft:birch_log;20;minecraft:sugar;4;9
+347;La charpente;Livrer;minecraft:birch_log;12;minecraft:string;1;7
+348;La charpente;Livrer;minecraft:birch_log;4;minecraft:leather;2;5
+349;La charpente;Livrer;minecraft:birch_log;16;minecraft:white_wool;3;8
+350;La charpente;Livrer;minecraft:birch_log;8;minecraft:stick;4;6
+351;La charpente;Livrer;minecraft:birch_log;20;minecraft:flint;1;9
+352;La charpente;Livrer;minecraft:birch_log;12;minecraft:paper;2;7
+353;La charpente;Livrer;minecraft:birch_log;4;minecraft:copper_ingot;3;5
+354;La charpente;Livrer;minecraft:birch_log;16;minecraft:iron_nugget;4;8
+355;La charpente;Livrer;minecraft:birch_log;8;minecraft:gold_nugget;1;6
+356;La charpente;Livrer;minecraft:birch_log;20;minecraft:charcoal;2;9
+357;La charpente;Livrer;minecraft:birch_log;12;minecraft:redstone;3;7
+358;La charpente;Livrer;minecraft:birch_log;4;minecraft:brick;4;5
+359;La charpente;Livrer;minecraft:birch_log;16;minecraft:glass_bottle;1;8
+360;La charpente;Livrer;minecraft:birch_log;8;minecraft:feather;2;6
+361;La charpente;Livrer;minecraft:dark_oak_log;8;minecraft:wheat_seeds;4;6
+362;La charpente;Livrer;minecraft:dark_oak_log;20;minecraft:pumpkin_seeds;1;9
+363;La charpente;Livrer;minecraft:dark_oak_log;12;minecraft:melon_seeds;2;7
+364;La charpente;Livrer;minecraft:dark_oak_log;4;minecraft:beetroot_seeds;3;5
+365;La charpente;Livrer;minecraft:dark_oak_log;16;minecraft:bone_meal;4;8
+366;La charpente;Livrer;minecraft:dark_oak_log;8;minecraft:sugar;1;6
+367;La charpente;Livrer;minecraft:dark_oak_log;20;minecraft:string;2;9
+368;La charpente;Livrer;minecraft:dark_oak_log;12;minecraft:leather;3;7
+369;La charpente;Livrer;minecraft:dark_oak_log;4;minecraft:white_wool;4;5
+370;La charpente;Livrer;minecraft:dark_oak_log;16;minecraft:stick;1;8
+371;La charpente;Livrer;minecraft:dark_oak_log;8;minecraft:flint;2;6
+372;La charpente;Livrer;minecraft:dark_oak_log;20;minecraft:paper;3;9
+373;La charpente;Livrer;minecraft:dark_oak_log;12;minecraft:copper_ingot;4;7
+374;La charpente;Livrer;minecraft:dark_oak_log;4;minecraft:iron_nugget;1;5
+375;La charpente;Livrer;minecraft:dark_oak_log;16;minecraft:gold_nugget;2;8
+376;La charpente;Livrer;minecraft:dark_oak_log;8;minecraft:charcoal;3;6
+377;La charpente;Livrer;minecraft:dark_oak_log;20;minecraft:redstone;4;9
+378;La charpente;Livrer;minecraft:dark_oak_log;12;minecraft:brick;1;7
+379;La charpente;Livrer;minecraft:dark_oak_log;4;minecraft:glass_bottle;2;5
+380;La charpente;Livrer;minecraft:dark_oak_log;16;minecraft:feather;3;8
+381;La charpente;Livrer;minecraft:cobblestone;16;minecraft:wheat_seeds;1;8
+382;La charpente;Livrer;minecraft:cobblestone;8;minecraft:pumpkin_seeds;2;6
+383;La charpente;Livrer;minecraft:cobblestone;20;minecraft:melon_seeds;3;9
+384;La charpente;Livrer;minecraft:cobblestone;12;minecraft:beetroot_seeds;4;7
+385;La charpente;Livrer;minecraft:cobblestone;4;minecraft:bone_meal;1;5
+386;La charpente;Livrer;minecraft:cobblestone;16;minecraft:sugar;2;8
+387;La charpente;Livrer;minecraft:cobblestone;8;minecraft:string;3;6
+388;La charpente;Livrer;minecraft:cobblestone;20;minecraft:leather;4;9
+389;La charpente;Livrer;minecraft:cobblestone;12;minecraft:white_wool;1;7
+390;La charpente;Livrer;minecraft:cobblestone;4;minecraft:stick;2;5
+391;La charpente;Livrer;minecraft:cobblestone;16;minecraft:flint;3;8
+392;La charpente;Livrer;minecraft:cobblestone;8;minecraft:paper;4;6
+393;La charpente;Livrer;minecraft:cobblestone;20;minecraft:copper_ingot;1;9
+394;La charpente;Livrer;minecraft:cobblestone;12;minecraft:iron_nugget;2;7
+395;La charpente;Livrer;minecraft:cobblestone;4;minecraft:gold_nugget;3;5
+396;La charpente;Livrer;minecraft:cobblestone;16;minecraft:charcoal;4;8
+397;La charpente;Livrer;minecraft:cobblestone;8;minecraft:redstone;1;6
+398;La charpente;Livrer;minecraft:cobblestone;20;minecraft:brick;2;9
+399;La charpente;Livrer;minecraft:cobblestone;12;minecraft:glass_bottle;3;7
+400;La charpente;Livrer;minecraft:cobblestone;4;minecraft:feather;4;5
+401;La charpente;Livrer;minecraft:andesite;4;minecraft:wheat_seeds;2;5
+402;La charpente;Livrer;minecraft:andesite;16;minecraft:pumpkin_seeds;3;8
+403;La charpente;Livrer;minecraft:andesite;8;minecraft:melon_seeds;4;6
+404;La charpente;Livrer;minecraft:andesite;20;minecraft:beetroot_seeds;1;9
+405;La charpente;Livrer;minecraft:andesite;12;minecraft:bone_meal;2;7
+406;La charpente;Livrer;minecraft:andesite;4;minecraft:sugar;3;5
+407;La charpente;Livrer;minecraft:andesite;16;minecraft:string;4;8
+408;La charpente;Livrer;minecraft:andesite;8;minecraft:leather;1;6
+409;La charpente;Livrer;minecraft:andesite;20;minecraft:white_wool;2;9
+410;La charpente;Livrer;minecraft:andesite;12;minecraft:stick;3;7
+411;La charpente;Livrer;minecraft:andesite;4;minecraft:flint;4;5
+412;La charpente;Livrer;minecraft:andesite;16;minecraft:paper;1;8
+413;La charpente;Livrer;minecraft:andesite;8;minecraft:copper_ingot;2;6
+414;La charpente;Livrer;minecraft:andesite;20;minecraft:iron_nugget;3;9
+415;La charpente;Livrer;minecraft:andesite;12;minecraft:gold_nugget;4;7
+416;La charpente;Livrer;minecraft:andesite;4;minecraft:charcoal;1;5
+417;La charpente;Livrer;minecraft:andesite;16;minecraft:redstone;2;8
+418;La charpente;Livrer;minecraft:andesite;8;minecraft:brick;3;6
+419;La charpente;Livrer;minecraft:andesite;20;minecraft:glass_bottle;4;9
+420;La charpente;Livrer;minecraft:andesite;12;minecraft:feather;1;7
+421;La charpente;Livrer;minecraft:granite;12;minecraft:wheat_seeds;3;7
+422;La charpente;Livrer;minecraft:granite;4;minecraft:pumpkin_seeds;4;5
+423;La charpente;Livrer;minecraft:granite;16;minecraft:melon_seeds;1;8
+424;La charpente;Livrer;minecraft:granite;8;minecraft:beetroot_seeds;2;6
+425;La charpente;Livrer;minecraft:granite;20;minecraft:bone_meal;3;9
+426;La charpente;Livrer;minecraft:granite;12;minecraft:sugar;4;7
+427;La charpente;Livrer;minecraft:granite;4;minecraft:string;1;5
+428;La charpente;Livrer;minecraft:granite;16;minecraft:leather;2;8
+429;La charpente;Livrer;minecraft:granite;8;minecraft:white_wool;3;6
+430;La charpente;Livrer;minecraft:granite;20;minecraft:stick;4;9
+431;La charpente;Livrer;minecraft:granite;12;minecraft:flint;1;7
+432;La charpente;Livrer;minecraft:granite;4;minecraft:paper;2;5
+433;La charpente;Livrer;minecraft:granite;16;minecraft:copper_ingot;3;8
+434;La charpente;Livrer;minecraft:granite;8;minecraft:iron_nugget;4;6
+435;La charpente;Livrer;minecraft:granite;20;minecraft:gold_nugget;1;9
+436;La charpente;Livrer;minecraft:granite;12;minecraft:charcoal;2;7
+437;La charpente;Livrer;minecraft:granite;4;minecraft:redstone;3;5
+438;La charpente;Livrer;minecraft:granite;16;minecraft:brick;4;8
+439;La charpente;Livrer;minecraft:granite;8;minecraft:glass_bottle;1;6
+440;La charpente;Livrer;minecraft:granite;20;minecraft:feather;2;9
+441;La charpente;Livrer;minecraft:diorite;20;minecraft:wheat_seeds;4;9
+442;La charpente;Livrer;minecraft:diorite;12;minecraft:pumpkin_seeds;1;7
+443;La charpente;Livrer;minecraft:diorite;4;minecraft:melon_seeds;2;5
+444;La charpente;Livrer;minecraft:diorite;16;minecraft:beetroot_seeds;3;8
+445;La charpente;Livrer;minecraft:diorite;8;minecraft:bone_meal;4;6
+446;La charpente;Livrer;minecraft:diorite;20;minecraft:sugar;1;9
+447;La charpente;Livrer;minecraft:diorite;12;minecraft:string;2;7
+448;La charpente;Livrer;minecraft:diorite;4;minecraft:leather;3;5
+449;La charpente;Livrer;minecraft:diorite;16;minecraft:white_wool;4;8
+450;La charpente;Livrer;minecraft:diorite;8;minecraft:stick;1;6
+451;La charpente;Livrer;minecraft:diorite;20;minecraft:flint;2;9
+452;La charpente;Livrer;minecraft:diorite;12;minecraft:paper;3;7
+453;La charpente;Livrer;minecraft:diorite;4;minecraft:copper_ingot;4;5
+454;La charpente;Livrer;minecraft:diorite;16;minecraft:iron_nugget;1;8
+455;La charpente;Livrer;minecraft:diorite;8;minecraft:gold_nugget;2;6
+456;La charpente;Livrer;minecraft:diorite;20;minecraft:charcoal;3;9
+457;La charpente;Livrer;minecraft:diorite;12;minecraft:redstone;4;7
+458;La charpente;Livrer;minecraft:diorite;4;minecraft:brick;1;5
+459;La charpente;Livrer;minecraft:diorite;16;minecraft:glass_bottle;2;8
+460;La charpente;Livrer;minecraft:diorite;8;minecraft:feather;3;6
+461;La charpente;Livrer;minecraft:stone_bricks;8;minecraft:wheat_seeds;1;6
+462;La charpente;Livrer;minecraft:stone_bricks;20;minecraft:pumpkin_seeds;2;9
+463;La charpente;Livrer;minecraft:stone_bricks;12;minecraft:melon_seeds;3;7
+464;La charpente;Livrer;minecraft:stone_bricks;4;minecraft:beetroot_seeds;4;5
+465;La charpente;Livrer;minecraft:stone_bricks;16;minecraft:bone_meal;1;8
+466;La charpente;Livrer;minecraft:stone_bricks;8;minecraft:sugar;2;6
+467;La charpente;Livrer;minecraft:stone_bricks;20;minecraft:string;3;9
+468;La charpente;Livrer;minecraft:stone_bricks;12;minecraft:leather;4;7
+469;La charpente;Livrer;minecraft:stone_bricks;4;minecraft:white_wool;1;5
+470;La charpente;Livrer;minecraft:stone_bricks;16;minecraft:stick;2;8
+471;La charpente;Livrer;minecraft:stone_bricks;8;minecraft:flint;3;6
+472;La charpente;Livrer;minecraft:stone_bricks;20;minecraft:paper;4;9
+473;La charpente;Livrer;minecraft:stone_bricks;12;minecraft:copper_ingot;1;7
+474;La charpente;Livrer;minecraft:stone_bricks;4;minecraft:iron_nugget;2;5
+475;La charpente;Livrer;minecraft:stone_bricks;16;minecraft:gold_nugget;3;8
+476;La charpente;Livrer;minecraft:stone_bricks;8;minecraft:charcoal;4;6
+477;La charpente;Livrer;minecraft:stone_bricks;20;minecraft:redstone;1;9
+478;La charpente;Livrer;minecraft:stone_bricks;12;minecraft:brick;2;7
+479;La charpente;Livrer;minecraft:stone_bricks;4;minecraft:glass_bottle;3;5
+480;La charpente;Livrer;minecraft:stone_bricks;16;minecraft:feather;4;8
+481;La charpente;Livrer;minecraft:mud_bricks;16;minecraft:wheat_seeds;2;8
+482;La charpente;Livrer;minecraft:mud_bricks;8;minecraft:pumpkin_seeds;3;6
+483;La charpente;Livrer;minecraft:mud_bricks;20;minecraft:melon_seeds;4;9
+484;La charpente;Livrer;minecraft:mud_bricks;12;minecraft:beetroot_seeds;1;7
+485;La charpente;Livrer;minecraft:mud_bricks;4;minecraft:bone_meal;2;5
+486;La charpente;Livrer;minecraft:mud_bricks;16;minecraft:sugar;3;8
+487;La charpente;Livrer;minecraft:mud_bricks;8;minecraft:string;4;6
+488;La charpente;Livrer;minecraft:mud_bricks;20;minecraft:leather;1;9
+489;La charpente;Livrer;minecraft:mud_bricks;12;minecraft:white_wool;2;7
+490;La charpente;Livrer;minecraft:mud_bricks;4;minecraft:stick;3;5
+491;La charpente;Livrer;minecraft:mud_bricks;16;minecraft:flint;4;8
+492;La charpente;Livrer;minecraft:mud_bricks;8;minecraft:paper;1;6
+493;La charpente;Livrer;minecraft:mud_bricks;20;minecraft:copper_ingot;2;9
+494;La charpente;Livrer;minecraft:mud_bricks;12;minecraft:iron_nugget;3;7
+495;La charpente;Livrer;minecraft:mud_bricks;4;minecraft:gold_nugget;4;5
+496;La charpente;Livrer;minecraft:mud_bricks;16;minecraft:charcoal;1;8
+497;La charpente;Livrer;minecraft:mud_bricks;8;minecraft:redstone;2;6
+498;La charpente;Livrer;minecraft:mud_bricks;20;minecraft:brick;3;9
+499;La charpente;Livrer;minecraft:mud_bricks;12;minecraft:glass_bottle;4;7
+500;La charpente;Livrer;minecraft:mud_bricks;4;minecraft:feather;1;5
+501;La charpente;Livrer;minecraft:cobbled_deepslate;4;minecraft:wheat_seeds;3;5
+502;La charpente;Livrer;minecraft:cobbled_deepslate;16;minecraft:pumpkin_seeds;4;8
+503;La charpente;Livrer;minecraft:cobbled_deepslate;8;minecraft:melon_seeds;1;6
+504;La charpente;Livrer;minecraft:cobbled_deepslate;20;minecraft:beetroot_seeds;2;9
+505;La charpente;Livrer;minecraft:cobbled_deepslate;12;minecraft:bone_meal;3;7
+506;La charpente;Livrer;minecraft:cobbled_deepslate;4;minecraft:sugar;4;5
+507;La charpente;Livrer;minecraft:cobbled_deepslate;16;minecraft:string;1;8
+508;La charpente;Livrer;minecraft:cobbled_deepslate;8;minecraft:leather;2;6
+509;La charpente;Livrer;minecraft:cobbled_deepslate;20;minecraft:white_wool;3;9
+510;La charpente;Livrer;minecraft:cobbled_deepslate;12;minecraft:stick;4;7
+511;La charpente;Livrer;minecraft:cobbled_deepslate;4;minecraft:flint;1;5
+512;La charpente;Livrer;minecraft:cobbled_deepslate;16;minecraft:paper;2;8
+513;La charpente;Livrer;minecraft:cobbled_deepslate;8;minecraft:copper_ingot;3;6
+514;La charpente;Livrer;minecraft:cobbled_deepslate;20;minecraft:iron_nugget;4;9
+515;La charpente;Livrer;minecraft:cobbled_deepslate;12;minecraft:gold_nugget;1;7
+516;La charpente;Livrer;minecraft:cobbled_deepslate;4;minecraft:charcoal;2;5
+517;La charpente;Livrer;minecraft:cobbled_deepslate;16;minecraft:redstone;3;8
+518;La charpente;Livrer;minecraft:cobbled_deepslate;8;minecraft:brick;4;6
+519;La charpente;Livrer;minecraft:cobbled_deepslate;20;minecraft:glass_bottle;1;9
+520;La charpente;Livrer;minecraft:cobbled_deepslate;12;minecraft:feather;2;7
+521;La charpente;Livrer;minecraft:glass;12;minecraft:wheat_seeds;4;7
+522;La charpente;Livrer;minecraft:glass;4;minecraft:pumpkin_seeds;1;5
+523;La charpente;Livrer;minecraft:glass;16;minecraft:melon_seeds;2;8
+524;La charpente;Livrer;minecraft:glass;8;minecraft:beetroot_seeds;3;6
+525;La charpente;Livrer;minecraft:glass;20;minecraft:bone_meal;4;9
+526;La charpente;Livrer;minecraft:glass;12;minecraft:sugar;1;7
+527;La charpente;Livrer;minecraft:glass;4;minecraft:string;2;5
+528;La charpente;Livrer;minecraft:glass;16;minecraft:leather;3;8
+529;La charpente;Livrer;minecraft:glass;8;minecraft:white_wool;4;6
+530;La charpente;Livrer;minecraft:glass;20;minecraft:stick;1;9
+531;La charpente;Livrer;minecraft:glass;12;minecraft:flint;2;7
+532;La charpente;Livrer;minecraft:glass;4;minecraft:paper;3;5
+533;La charpente;Livrer;minecraft:glass;16;minecraft:copper_ingot;4;8
+534;La charpente;Livrer;minecraft:glass;8;minecraft:iron_nugget;1;6
+535;La charpente;Livrer;minecraft:glass;20;minecraft:gold_nugget;2;9
+536;La charpente;Livrer;minecraft:glass;12;minecraft:charcoal;3;7
+537;La charpente;Livrer;minecraft:glass;4;minecraft:redstone;4;5
+538;La charpente;Livrer;minecraft:glass;16;minecraft:brick;1;8
+539;La charpente;Livrer;minecraft:glass;8;minecraft:glass_bottle;2;6
+540;La charpente;Livrer;minecraft:glass;20;minecraft:feather;3;9
+541;La charpente;Livrer;minecraft:tuff;20;minecraft:wheat_seeds;1;9
+542;La charpente;Livrer;minecraft:tuff;12;minecraft:pumpkin_seeds;2;7
+543;La charpente;Livrer;minecraft:tuff;4;minecraft:melon_seeds;3;5
+544;La charpente;Livrer;minecraft:tuff;16;minecraft:beetroot_seeds;4;8
+545;La charpente;Livrer;minecraft:tuff;8;minecraft:bone_meal;1;6
+546;La charpente;Livrer;minecraft:tuff;20;minecraft:sugar;2;9
+547;La charpente;Livrer;minecraft:tuff;12;minecraft:string;3;7
+548;La charpente;Livrer;minecraft:tuff;4;minecraft:leather;4;5
+549;La charpente;Livrer;minecraft:tuff;16;minecraft:white_wool;1;8
+550;La charpente;Livrer;minecraft:tuff;8;minecraft:stick;2;6
+551;La charpente;Livrer;minecraft:tuff;20;minecraft:flint;3;9
+552;La charpente;Livrer;minecraft:tuff;12;minecraft:paper;4;7
+553;La charpente;Livrer;minecraft:tuff;4;minecraft:copper_ingot;1;5
+554;La charpente;Livrer;minecraft:tuff;16;minecraft:iron_nugget;2;8
+555;La charpente;Livrer;minecraft:tuff;8;minecraft:gold_nugget;3;6
+556;La charpente;Livrer;minecraft:tuff;20;minecraft:charcoal;4;9
+557;La charpente;Livrer;minecraft:tuff;12;minecraft:redstone;1;7
+558;La charpente;Livrer;minecraft:tuff;4;minecraft:brick;2;5
+559;La charpente;Livrer;minecraft:tuff;16;minecraft:glass_bottle;3;8
+560;La charpente;Livrer;minecraft:tuff;8;minecraft:feather;4;6
+561;La charpente;Livrer;minecraft:smooth_stone;8;minecraft:wheat_seeds;2;6
+562;La charpente;Livrer;minecraft:smooth_stone;20;minecraft:pumpkin_seeds;3;9
+563;La charpente;Livrer;minecraft:smooth_stone;12;minecraft:melon_seeds;4;7
+564;La charpente;Livrer;minecraft:smooth_stone;4;minecraft:beetroot_seeds;1;5
+565;La charpente;Livrer;minecraft:smooth_stone;16;minecraft:bone_meal;2;8
+566;La charpente;Livrer;minecraft:smooth_stone;8;minecraft:sugar;3;6
+567;La charpente;Livrer;minecraft:smooth_stone;20;minecraft:string;4;9
+568;La charpente;Livrer;minecraft:smooth_stone;12;minecraft:leather;1;7
+569;La charpente;Livrer;minecraft:smooth_stone;4;minecraft:white_wool;2;5
+570;La charpente;Livrer;minecraft:smooth_stone;16;minecraft:stick;3;8
+571;La charpente;Livrer;minecraft:smooth_stone;8;minecraft:flint;4;6
+572;La charpente;Livrer;minecraft:smooth_stone;20;minecraft:paper;1;9
+573;La charpente;Livrer;minecraft:smooth_stone;12;minecraft:copper_ingot;2;7
+574;La charpente;Livrer;minecraft:smooth_stone;4;minecraft:iron_nugget;3;5
+575;La charpente;Livrer;minecraft:smooth_stone;16;minecraft:gold_nugget;4;8
+576;La charpente;Livrer;minecraft:smooth_stone;8;minecraft:charcoal;1;6
+577;La charpente;Livrer;minecraft:smooth_stone;20;minecraft:redstone;2;9
+578;La charpente;Livrer;minecraft:smooth_stone;12;minecraft:brick;3;7
+579;La charpente;Livrer;minecraft:smooth_stone;4;minecraft:glass_bottle;4;5
+580;La charpente;Livrer;minecraft:smooth_stone;16;minecraft:feather;1;8
+581;La charpente;Livrer;minecraft:bricks;16;minecraft:wheat_seeds;3;8
+582;La charpente;Livrer;minecraft:bricks;8;minecraft:pumpkin_seeds;4;6
+583;La charpente;Livrer;minecraft:bricks;20;minecraft:melon_seeds;1;9
+584;La charpente;Livrer;minecraft:bricks;12;minecraft:beetroot_seeds;2;7
+585;La charpente;Livrer;minecraft:bricks;4;minecraft:bone_meal;3;5
+586;La charpente;Livrer;minecraft:bricks;16;minecraft:sugar;4;8
+587;La charpente;Livrer;minecraft:bricks;8;minecraft:string;1;6
+588;La charpente;Livrer;minecraft:bricks;20;minecraft:leather;2;9
+589;La charpente;Livrer;minecraft:bricks;12;minecraft:white_wool;3;7
+590;La charpente;Livrer;minecraft:bricks;4;minecraft:stick;4;5
+591;La charpente;Livrer;minecraft:bricks;16;minecraft:flint;1;8
+592;La charpente;Livrer;minecraft:bricks;8;minecraft:paper;2;6
+593;La charpente;Livrer;minecraft:bricks;20;minecraft:copper_ingot;3;9
+594;La charpente;Livrer;minecraft:bricks;12;minecraft:iron_nugget;4;7
+595;La charpente;Livrer;minecraft:bricks;4;minecraft:gold_nugget;1;5
+596;La charpente;Livrer;minecraft:bricks;16;minecraft:charcoal;2;8
+597;La charpente;Livrer;minecraft:bricks;8;minecraft:redstone;3;6
+598;La charpente;Livrer;minecraft:bricks;20;minecraft:brick;4;9
+599;La charpente;Livrer;minecraft:bricks;12;minecraft:glass_bottle;1;7
+600;La charpente;Livrer;minecraft:bricks;4;minecraft:feather;2;5
+601;L’atelier;Fabriquer;minecraft:barrel;1;minecraft:wheat_seeds;1;6
+602;L’atelier;Fabriquer;minecraft:barrel;4;minecraft:pumpkin_seeds;2;9
+603;L’atelier;Fabriquer;minecraft:barrel;2;minecraft:melon_seeds;3;7
+604;L’atelier;Fabriquer;minecraft:barrel;5;minecraft:beetroot_seeds;4;10
+605;L’atelier;Fabriquer;minecraft:barrel;3;minecraft:bone_meal;1;8
+606;L’atelier;Fabriquer;minecraft:barrel;1;minecraft:sugar;2;6
+607;L’atelier;Fabriquer;minecraft:barrel;4;minecraft:string;3;9
+608;L’atelier;Fabriquer;minecraft:barrel;2;minecraft:leather;4;7
+609;L’atelier;Fabriquer;minecraft:barrel;5;minecraft:white_wool;1;10
+610;L’atelier;Fabriquer;minecraft:barrel;3;minecraft:stick;2;8
+611;L’atelier;Fabriquer;minecraft:barrel;1;minecraft:flint;3;6
+612;L’atelier;Fabriquer;minecraft:barrel;4;minecraft:paper;4;9
+613;L’atelier;Fabriquer;minecraft:barrel;2;minecraft:copper_ingot;1;7
+614;L’atelier;Fabriquer;minecraft:barrel;5;minecraft:iron_nugget;2;10
+615;L’atelier;Fabriquer;minecraft:barrel;3;minecraft:gold_nugget;3;8
+616;L’atelier;Fabriquer;minecraft:barrel;1;minecraft:charcoal;4;6
+617;L’atelier;Fabriquer;minecraft:barrel;4;minecraft:redstone;1;9
+618;L’atelier;Fabriquer;minecraft:barrel;2;minecraft:brick;2;7
+619;L’atelier;Fabriquer;minecraft:barrel;5;minecraft:glass_bottle;3;10
+620;L’atelier;Fabriquer;minecraft:barrel;3;minecraft:feather;4;8
+621;L’atelier;Fabriquer;minecraft:chest;3;minecraft:wheat_seeds;2;8
+622;L’atelier;Fabriquer;minecraft:chest;1;minecraft:pumpkin_seeds;3;6
+623;L’atelier;Fabriquer;minecraft:chest;4;minecraft:melon_seeds;4;9
+624;L’atelier;Fabriquer;minecraft:chest;2;minecraft:beetroot_seeds;1;7
+625;L’atelier;Fabriquer;minecraft:chest;5;minecraft:bone_meal;2;10
+626;L’atelier;Fabriquer;minecraft:chest;3;minecraft:sugar;3;8
+627;L’atelier;Fabriquer;minecraft:chest;1;minecraft:string;4;6
+628;L’atelier;Fabriquer;minecraft:chest;4;minecraft:leather;1;9
+629;L’atelier;Fabriquer;minecraft:chest;2;minecraft:white_wool;2;7
+630;L’atelier;Fabriquer;minecraft:chest;5;minecraft:stick;3;10
+631;L’atelier;Fabriquer;minecraft:chest;3;minecraft:flint;4;8
+632;L’atelier;Fabriquer;minecraft:chest;1;minecraft:paper;1;6
+633;L’atelier;Fabriquer;minecraft:chest;4;minecraft:copper_ingot;2;9
+634;L’atelier;Fabriquer;minecraft:chest;2;minecraft:iron_nugget;3;7
+635;L’atelier;Fabriquer;minecraft:chest;5;minecraft:gold_nugget;4;10
+636;L’atelier;Fabriquer;minecraft:chest;3;minecraft:charcoal;1;8
+637;L’atelier;Fabriquer;minecraft:chest;1;minecraft:redstone;2;6
+638;L’atelier;Fabriquer;minecraft:chest;4;minecraft:brick;3;9
+639;L’atelier;Fabriquer;minecraft:chest;2;minecraft:glass_bottle;4;7
+640;L’atelier;Fabriquer;minecraft:chest;5;minecraft:feather;1;10
+641;L’atelier;Fabriquer;minecraft:ladder;5;minecraft:wheat_seeds;3;10
+642;L’atelier;Fabriquer;minecraft:ladder;3;minecraft:pumpkin_seeds;4;8
+643;L’atelier;Fabriquer;minecraft:ladder;1;minecraft:melon_seeds;1;6
+644;L’atelier;Fabriquer;minecraft:ladder;4;minecraft:beetroot_seeds;2;9
+645;L’atelier;Fabriquer;minecraft:ladder;2;minecraft:bone_meal;3;7
+646;L’atelier;Fabriquer;minecraft:ladder;5;minecraft:sugar;4;10
+647;L’atelier;Fabriquer;minecraft:ladder;3;minecraft:string;1;8
+648;L’atelier;Fabriquer;minecraft:ladder;1;minecraft:leather;2;6
+649;L’atelier;Fabriquer;minecraft:ladder;4;minecraft:white_wool;3;9
+650;L’atelier;Fabriquer;minecraft:ladder;2;minecraft:stick;4;7
+651;L’atelier;Fabriquer;minecraft:ladder;5;minecraft:flint;1;10
+652;L’atelier;Fabriquer;minecraft:ladder;3;minecraft:paper;2;8
+653;L’atelier;Fabriquer;minecraft:ladder;1;minecraft:copper_ingot;3;6
+654;L’atelier;Fabriquer;minecraft:ladder;4;minecraft:iron_nugget;4;9
+655;L’atelier;Fabriquer;minecraft:ladder;2;minecraft:gold_nugget;1;7
+656;L’atelier;Fabriquer;minecraft:ladder;5;minecraft:charcoal;2;10
+657;L’atelier;Fabriquer;minecraft:ladder;3;minecraft:redstone;3;8
+658;L’atelier;Fabriquer;minecraft:ladder;1;minecraft:brick;4;6
+659;L’atelier;Fabriquer;minecraft:ladder;4;minecraft:glass_bottle;1;9
+660;L’atelier;Fabriquer;minecraft:ladder;2;minecraft:feather;2;7
+661;L’atelier;Fabriquer;minecraft:oak_fence;2;minecraft:wheat_seeds;4;7
+662;L’atelier;Fabriquer;minecraft:oak_fence;5;minecraft:pumpkin_seeds;1;10
+663;L’atelier;Fabriquer;minecraft:oak_fence;3;minecraft:melon_seeds;2;8
+664;L’atelier;Fabriquer;minecraft:oak_fence;1;minecraft:beetroot_seeds;3;6
+665;L’atelier;Fabriquer;minecraft:oak_fence;4;minecraft:bone_meal;4;9
+666;L’atelier;Fabriquer;minecraft:oak_fence;2;minecraft:sugar;1;7
+667;L’atelier;Fabriquer;minecraft:oak_fence;5;minecraft:string;2;10
+668;L’atelier;Fabriquer;minecraft:oak_fence;3;minecraft:leather;3;8
+669;L’atelier;Fabriquer;minecraft:oak_fence;1;minecraft:white_wool;4;6
+670;L’atelier;Fabriquer;minecraft:oak_fence;4;minecraft:stick;1;9
+671;L’atelier;Fabriquer;minecraft:oak_fence;2;minecraft:flint;2;7
+672;L’atelier;Fabriquer;minecraft:oak_fence;5;minecraft:paper;3;10
+673;L’atelier;Fabriquer;minecraft:oak_fence;3;minecraft:copper_ingot;4;8
+674;L’atelier;Fabriquer;minecraft:oak_fence;1;minecraft:iron_nugget;1;6
+675;L’atelier;Fabriquer;minecraft:oak_fence;4;minecraft:gold_nugget;2;9
+676;L’atelier;Fabriquer;minecraft:oak_fence;2;minecraft:charcoal;3;7
+677;L’atelier;Fabriquer;minecraft:oak_fence;5;minecraft:redstone;4;10
+678;L’atelier;Fabriquer;minecraft:oak_fence;3;minecraft:brick;1;8
+679;L’atelier;Fabriquer;minecraft:oak_fence;1;minecraft:glass_bottle;2;6
+680;L’atelier;Fabriquer;minecraft:oak_fence;4;minecraft:feather;3;9
+681;L’atelier;Fabriquer;minecraft:oak_slab;4;minecraft:wheat_seeds;1;9
+682;L’atelier;Fabriquer;minecraft:oak_slab;2;minecraft:pumpkin_seeds;2;7
+683;L’atelier;Fabriquer;minecraft:oak_slab;5;minecraft:melon_seeds;3;10
+684;L’atelier;Fabriquer;minecraft:oak_slab;3;minecraft:beetroot_seeds;4;8
+685;L’atelier;Fabriquer;minecraft:oak_slab;1;minecraft:bone_meal;1;6
+686;L’atelier;Fabriquer;minecraft:oak_slab;4;minecraft:sugar;2;9
+687;L’atelier;Fabriquer;minecraft:oak_slab;2;minecraft:string;3;7
+688;L’atelier;Fabriquer;minecraft:oak_slab;5;minecraft:leather;4;10
+689;L’atelier;Fabriquer;minecraft:oak_slab;3;minecraft:white_wool;1;8
+690;L’atelier;Fabriquer;minecraft:oak_slab;1;minecraft:stick;2;6
+691;L’atelier;Fabriquer;minecraft:oak_slab;4;minecraft:flint;3;9
+692;L’atelier;Fabriquer;minecraft:oak_slab;2;minecraft:paper;4;7
+693;L’atelier;Fabriquer;minecraft:oak_slab;5;minecraft:copper_ingot;1;10
+694;L’atelier;Fabriquer;minecraft:oak_slab;3;minecraft:iron_nugget;2;8
+695;L’atelier;Fabriquer;minecraft:oak_slab;1;minecraft:gold_nugget;3;6
+696;L’atelier;Fabriquer;minecraft:oak_slab;4;minecraft:charcoal;4;9
+697;L’atelier;Fabriquer;minecraft:oak_slab;2;minecraft:redstone;1;7
+698;L’atelier;Fabriquer;minecraft:oak_slab;5;minecraft:brick;2;10
+699;L’atelier;Fabriquer;minecraft:oak_slab;3;minecraft:glass_bottle;3;8
+700;L’atelier;Fabriquer;minecraft:oak_slab;1;minecraft:feather;4;6
+701;L’atelier;Fabriquer;minecraft:stone_slab;1;minecraft:wheat_seeds;2;6
+702;L’atelier;Fabriquer;minecraft:stone_slab;4;minecraft:pumpkin_seeds;3;9
+703;L’atelier;Fabriquer;minecraft:stone_slab;2;minecraft:melon_seeds;4;7
+704;L’atelier;Fabriquer;minecraft:stone_slab;5;minecraft:beetroot_seeds;1;10
+705;L’atelier;Fabriquer;minecraft:stone_slab;3;minecraft:bone_meal;2;8
+706;L’atelier;Fabriquer;minecraft:stone_slab;1;minecraft:sugar;3;6
+707;L’atelier;Fabriquer;minecraft:stone_slab;4;minecraft:string;4;9
+708;L’atelier;Fabriquer;minecraft:stone_slab;2;minecraft:leather;1;7
+709;L’atelier;Fabriquer;minecraft:stone_slab;5;minecraft:white_wool;2;10
+710;L’atelier;Fabriquer;minecraft:stone_slab;3;minecraft:stick;3;8
+711;L’atelier;Fabriquer;minecraft:stone_slab;1;minecraft:flint;4;6
+712;L’atelier;Fabriquer;minecraft:stone_slab;4;minecraft:paper;1;9
+713;L’atelier;Fabriquer;minecraft:stone_slab;2;minecraft:copper_ingot;2;7
+714;L’atelier;Fabriquer;minecraft:stone_slab;5;minecraft:iron_nugget;3;10
+715;L’atelier;Fabriquer;minecraft:stone_slab;3;minecraft:gold_nugget;4;8
+716;L’atelier;Fabriquer;minecraft:stone_slab;1;minecraft:charcoal;1;6
+717;L’atelier;Fabriquer;minecraft:stone_slab;4;minecraft:redstone;2;9
+718;L’atelier;Fabriquer;minecraft:stone_slab;2;minecraft:brick;3;7
+719;L’atelier;Fabriquer;minecraft:stone_slab;5;minecraft:glass_bottle;4;10
+720;L’atelier;Fabriquer;minecraft:stone_slab;3;minecraft:feather;1;8
+721;L’atelier;Fabriquer;minecraft:lantern;3;minecraft:wheat_seeds;3;8
+722;L’atelier;Fabriquer;minecraft:lantern;1;minecraft:pumpkin_seeds;4;6
+723;L’atelier;Fabriquer;minecraft:lantern;4;minecraft:melon_seeds;1;9
+724;L’atelier;Fabriquer;minecraft:lantern;2;minecraft:beetroot_seeds;2;7
+725;L’atelier;Fabriquer;minecraft:lantern;5;minecraft:bone_meal;3;10
+726;L’atelier;Fabriquer;minecraft:lantern;3;minecraft:sugar;4;8
+727;L’atelier;Fabriquer;minecraft:lantern;1;minecraft:string;1;6
+728;L’atelier;Fabriquer;minecraft:lantern;4;minecraft:leather;2;9
+729;L’atelier;Fabriquer;minecraft:lantern;2;minecraft:white_wool;3;7
+730;L’atelier;Fabriquer;minecraft:lantern;5;minecraft:stick;4;10
+731;L’atelier;Fabriquer;minecraft:lantern;3;minecraft:flint;1;8
+732;L’atelier;Fabriquer;minecraft:lantern;1;minecraft:paper;2;6
+733;L’atelier;Fabriquer;minecraft:lantern;4;minecraft:copper_ingot;3;9
+734;L’atelier;Fabriquer;minecraft:lantern;2;minecraft:iron_nugget;4;7
+735;L’atelier;Fabriquer;minecraft:lantern;5;minecraft:gold_nugget;1;10
+736;L’atelier;Fabriquer;minecraft:lantern;3;minecraft:charcoal;2;8
+737;L’atelier;Fabriquer;minecraft:lantern;1;minecraft:redstone;3;6
+738;L’atelier;Fabriquer;minecraft:lantern;4;minecraft:brick;4;9
+739;L’atelier;Fabriquer;minecraft:lantern;2;minecraft:glass_bottle;1;7
+740;L’atelier;Fabriquer;minecraft:lantern;5;minecraft:feather;2;10
+741;L’atelier;Fabriquer;minecraft:crafting_table;5;minecraft:wheat_seeds;4;10
+742;L’atelier;Fabriquer;minecraft:crafting_table;3;minecraft:pumpkin_seeds;1;8
+743;L’atelier;Fabriquer;minecraft:crafting_table;1;minecraft:melon_seeds;2;6
+744;L’atelier;Fabriquer;minecraft:crafting_table;4;minecraft:beetroot_seeds;3;9
+745;L’atelier;Fabriquer;minecraft:crafting_table;2;minecraft:bone_meal;4;7
+746;L’atelier;Fabriquer;minecraft:crafting_table;5;minecraft:sugar;1;10
+747;L’atelier;Fabriquer;minecraft:crafting_table;3;minecraft:string;2;8
+748;L’atelier;Fabriquer;minecraft:crafting_table;1;minecraft:leather;3;6
+749;L’atelier;Fabriquer;minecraft:crafting_table;4;minecraft:white_wool;4;9
+750;L’atelier;Fabriquer;minecraft:crafting_table;2;minecraft:stick;1;7
+751;L’atelier;Fabriquer;minecraft:crafting_table;5;minecraft:flint;2;10
+752;L’atelier;Fabriquer;minecraft:crafting_table;3;minecraft:paper;3;8
+753;L’atelier;Fabriquer;minecraft:crafting_table;1;minecraft:copper_ingot;4;6
+754;L’atelier;Fabriquer;minecraft:crafting_table;4;minecraft:iron_nugget;1;9
+755;L’atelier;Fabriquer;minecraft:crafting_table;2;minecraft:gold_nugget;2;7
+756;L’atelier;Fabriquer;minecraft:crafting_table;5;minecraft:charcoal;3;10
+757;L’atelier;Fabriquer;minecraft:crafting_table;3;minecraft:redstone;4;8
+758;L’atelier;Fabriquer;minecraft:crafting_table;1;minecraft:brick;1;6
+759;L’atelier;Fabriquer;minecraft:crafting_table;4;minecraft:glass_bottle;2;9
+760;L’atelier;Fabriquer;minecraft:crafting_table;2;minecraft:feather;3;7
+761;L’atelier;Fabriquer;minecraft:furnace;2;minecraft:wheat_seeds;1;7
+762;L’atelier;Fabriquer;minecraft:furnace;5;minecraft:pumpkin_seeds;2;10
+763;L’atelier;Fabriquer;minecraft:furnace;3;minecraft:melon_seeds;3;8
+764;L’atelier;Fabriquer;minecraft:furnace;1;minecraft:beetroot_seeds;4;6
+765;L’atelier;Fabriquer;minecraft:furnace;4;minecraft:bone_meal;1;9
+766;L’atelier;Fabriquer;minecraft:furnace;2;minecraft:sugar;2;7
+767;L’atelier;Fabriquer;minecraft:furnace;5;minecraft:string;3;10
+768;L’atelier;Fabriquer;minecraft:furnace;3;minecraft:leather;4;8
+769;L’atelier;Fabriquer;minecraft:furnace;1;minecraft:white_wool;1;6
+770;L’atelier;Fabriquer;minecraft:furnace;4;minecraft:stick;2;9
+771;L’atelier;Fabriquer;minecraft:furnace;2;minecraft:flint;3;7
+772;L’atelier;Fabriquer;minecraft:furnace;5;minecraft:paper;4;10
+773;L’atelier;Fabriquer;minecraft:furnace;3;minecraft:copper_ingot;1;8
+774;L’atelier;Fabriquer;minecraft:furnace;1;minecraft:iron_nugget;2;6
+775;L’atelier;Fabriquer;minecraft:furnace;4;minecraft:gold_nugget;3;9
+776;L’atelier;Fabriquer;minecraft:furnace;2;minecraft:charcoal;4;7
+777;L’atelier;Fabriquer;minecraft:furnace;5;minecraft:redstone;1;10
+778;L’atelier;Fabriquer;minecraft:furnace;3;minecraft:brick;2;8
+779;L’atelier;Fabriquer;minecraft:furnace;1;minecraft:glass_bottle;3;6
+780;L’atelier;Fabriquer;minecraft:furnace;4;minecraft:feather;4;9
+781;L’atelier;Fabriquer;minecraft:lever;4;minecraft:wheat_seeds;2;9
+782;L’atelier;Fabriquer;minecraft:lever;2;minecraft:pumpkin_seeds;3;7
+783;L’atelier;Fabriquer;minecraft:lever;5;minecraft:melon_seeds;4;10
+784;L’atelier;Fabriquer;minecraft:lever;3;minecraft:beetroot_seeds;1;8
+785;L’atelier;Fabriquer;minecraft:lever;1;minecraft:bone_meal;2;6
+786;L’atelier;Fabriquer;minecraft:lever;4;minecraft:sugar;3;9
+787;L’atelier;Fabriquer;minecraft:lever;2;minecraft:string;4;7
+788;L’atelier;Fabriquer;minecraft:lever;5;minecraft:leather;1;10
+789;L’atelier;Fabriquer;minecraft:lever;3;minecraft:white_wool;2;8
+790;L’atelier;Fabriquer;minecraft:lever;1;minecraft:stick;3;6
+791;L’atelier;Fabriquer;minecraft:lever;4;minecraft:flint;4;9
+792;L’atelier;Fabriquer;minecraft:lever;2;minecraft:paper;1;7
+793;L’atelier;Fabriquer;minecraft:lever;5;minecraft:copper_ingot;2;10
+794;L’atelier;Fabriquer;minecraft:lever;3;minecraft:iron_nugget;3;8
+795;L’atelier;Fabriquer;minecraft:lever;1;minecraft:gold_nugget;4;6
+796;L’atelier;Fabriquer;minecraft:lever;4;minecraft:charcoal;1;9
+797;L’atelier;Fabriquer;minecraft:lever;2;minecraft:redstone;2;7
+798;L’atelier;Fabriquer;minecraft:lever;5;minecraft:brick;3;10
+799;L’atelier;Fabriquer;minecraft:lever;3;minecraft:glass_bottle;4;8
+800;L’atelier;Fabriquer;minecraft:lever;1;minecraft:feather;1;6
+801;L’atelier;Fabriquer;minecraft:oak_door;1;minecraft:wheat_seeds;3;6
+802;L’atelier;Fabriquer;minecraft:oak_door;4;minecraft:pumpkin_seeds;4;9
+803;L’atelier;Fabriquer;minecraft:oak_door;2;minecraft:melon_seeds;1;7
+804;L’atelier;Fabriquer;minecraft:oak_door;5;minecraft:beetroot_seeds;2;10
+805;L’atelier;Fabriquer;minecraft:oak_door;3;minecraft:bone_meal;3;8
+806;L’atelier;Fabriquer;minecraft:oak_door;1;minecraft:sugar;4;6
+807;L’atelier;Fabriquer;minecraft:oak_door;4;minecraft:string;1;9
+808;L’atelier;Fabriquer;minecraft:oak_door;2;minecraft:leather;2;7
+809;L’atelier;Fabriquer;minecraft:oak_door;5;minecraft:white_wool;3;10
+810;L’atelier;Fabriquer;minecraft:oak_door;3;minecraft:stick;4;8
+811;L’atelier;Fabriquer;minecraft:oak_door;1;minecraft:flint;1;6
+812;L’atelier;Fabriquer;minecraft:oak_door;4;minecraft:paper;2;9
+813;L’atelier;Fabriquer;minecraft:oak_door;2;minecraft:copper_ingot;3;7
+814;L’atelier;Fabriquer;minecraft:oak_door;5;minecraft:iron_nugget;4;10
+815;L’atelier;Fabriquer;minecraft:oak_door;3;minecraft:gold_nugget;1;8
+816;L’atelier;Fabriquer;minecraft:oak_door;1;minecraft:charcoal;2;6
+817;L’atelier;Fabriquer;minecraft:oak_door;4;minecraft:redstone;3;9
+818;L’atelier;Fabriquer;minecraft:oak_door;2;minecraft:brick;4;7
+819;L’atelier;Fabriquer;minecraft:oak_door;5;minecraft:glass_bottle;1;10
+820;L’atelier;Fabriquer;minecraft:oak_door;3;minecraft:feather;2;8
+821;L’atelier;Fabriquer;minecraft:composter;3;minecraft:wheat_seeds;4;8
+822;L’atelier;Fabriquer;minecraft:composter;1;minecraft:pumpkin_seeds;1;6
+823;L’atelier;Fabriquer;minecraft:composter;4;minecraft:melon_seeds;2;9
+824;L’atelier;Fabriquer;minecraft:composter;2;minecraft:beetroot_seeds;3;7
+825;L’atelier;Fabriquer;minecraft:composter;5;minecraft:bone_meal;4;10
+826;L’atelier;Fabriquer;minecraft:composter;3;minecraft:sugar;1;8
+827;L’atelier;Fabriquer;minecraft:composter;1;minecraft:string;2;6
+828;L’atelier;Fabriquer;minecraft:composter;4;minecraft:leather;3;9
+829;L’atelier;Fabriquer;minecraft:composter;2;minecraft:white_wool;4;7
+830;L’atelier;Fabriquer;minecraft:composter;5;minecraft:stick;1;10
+831;L’atelier;Fabriquer;minecraft:composter;3;minecraft:flint;2;8
+832;L’atelier;Fabriquer;minecraft:composter;1;minecraft:paper;3;6
+833;L’atelier;Fabriquer;minecraft:composter;4;minecraft:copper_ingot;4;9
+834;L’atelier;Fabriquer;minecraft:composter;2;minecraft:iron_nugget;1;7
+835;L’atelier;Fabriquer;minecraft:composter;5;minecraft:gold_nugget;2;10
+836;L’atelier;Fabriquer;minecraft:composter;3;minecraft:charcoal;3;8
+837;L’atelier;Fabriquer;minecraft:composter;1;minecraft:redstone;4;6
+838;L’atelier;Fabriquer;minecraft:composter;4;minecraft:brick;1;9
+839;L’atelier;Fabriquer;minecraft:composter;2;minecraft:glass_bottle;2;7
+840;L’atelier;Fabriquer;minecraft:composter;5;minecraft:feather;3;10
+841;L’atelier;Fabriquer;minecraft:oak_trapdoor;5;minecraft:wheat_seeds;1;10
+842;L’atelier;Fabriquer;minecraft:oak_trapdoor;3;minecraft:pumpkin_seeds;2;8
+843;L’atelier;Fabriquer;minecraft:oak_trapdoor;1;minecraft:melon_seeds;3;6
+844;L’atelier;Fabriquer;minecraft:oak_trapdoor;4;minecraft:beetroot_seeds;4;9
+845;L’atelier;Fabriquer;minecraft:oak_trapdoor;2;minecraft:bone_meal;1;7
+846;L’atelier;Fabriquer;minecraft:oak_trapdoor;5;minecraft:sugar;2;10
+847;L’atelier;Fabriquer;minecraft:oak_trapdoor;3;minecraft:string;3;8
+848;L’atelier;Fabriquer;minecraft:oak_trapdoor;1;minecraft:leather;4;6
+849;L’atelier;Fabriquer;minecraft:oak_trapdoor;4;minecraft:white_wool;1;9
+850;L’atelier;Fabriquer;minecraft:oak_trapdoor;2;minecraft:stick;2;7
+851;L’atelier;Fabriquer;minecraft:oak_trapdoor;5;minecraft:flint;3;10
+852;L’atelier;Fabriquer;minecraft:oak_trapdoor;3;minecraft:paper;4;8
+853;L’atelier;Fabriquer;minecraft:oak_trapdoor;1;minecraft:copper_ingot;1;6
+854;L’atelier;Fabriquer;minecraft:oak_trapdoor;4;minecraft:iron_nugget;2;9
+855;L’atelier;Fabriquer;minecraft:oak_trapdoor;2;minecraft:gold_nugget;3;7
+856;L’atelier;Fabriquer;minecraft:oak_trapdoor;5;minecraft:charcoal;4;10
+857;L’atelier;Fabriquer;minecraft:oak_trapdoor;3;minecraft:redstone;1;8
+858;L’atelier;Fabriquer;minecraft:oak_trapdoor;1;minecraft:brick;2;6
+859;L’atelier;Fabriquer;minecraft:oak_trapdoor;4;minecraft:glass_bottle;3;9
+860;L’atelier;Fabriquer;minecraft:oak_trapdoor;2;minecraft:feather;4;7
+861;L’atelier;Fabriquer;minecraft:torch;2;minecraft:wheat_seeds;2;7
+862;L’atelier;Fabriquer;minecraft:torch;5;minecraft:pumpkin_seeds;3;10
+863;L’atelier;Fabriquer;minecraft:torch;3;minecraft:melon_seeds;4;8
+864;L’atelier;Fabriquer;minecraft:torch;1;minecraft:beetroot_seeds;1;6
+865;L’atelier;Fabriquer;minecraft:torch;4;minecraft:bone_meal;2;9
+866;L’atelier;Fabriquer;minecraft:torch;2;minecraft:sugar;3;7
+867;L’atelier;Fabriquer;minecraft:torch;5;minecraft:string;4;10
+868;L’atelier;Fabriquer;minecraft:torch;3;minecraft:leather;1;8
+869;L’atelier;Fabriquer;minecraft:torch;1;minecraft:white_wool;2;6
+870;L’atelier;Fabriquer;minecraft:torch;4;minecraft:stick;3;9
+871;L’atelier;Fabriquer;minecraft:torch;2;minecraft:flint;4;7
+872;L’atelier;Fabriquer;minecraft:torch;5;minecraft:paper;1;10
+873;L’atelier;Fabriquer;minecraft:torch;3;minecraft:copper_ingot;2;8
+874;L’atelier;Fabriquer;minecraft:torch;1;minecraft:iron_nugget;3;6
+875;L’atelier;Fabriquer;minecraft:torch;4;minecraft:gold_nugget;4;9
+876;L’atelier;Fabriquer;minecraft:torch;2;minecraft:charcoal;1;7
+877;L’atelier;Fabriquer;minecraft:torch;5;minecraft:redstone;2;10
+878;L’atelier;Fabriquer;minecraft:torch;3;minecraft:brick;3;8
+879;L’atelier;Fabriquer;minecraft:torch;1;minecraft:glass_bottle;4;6
+880;L’atelier;Fabriquer;minecraft:torch;4;minecraft:feather;1;9
+881;L’atelier;Fabriquer;minecraft:oak_stairs;4;minecraft:wheat_seeds;3;9
+882;L’atelier;Fabriquer;minecraft:oak_stairs;2;minecraft:pumpkin_seeds;4;7
+883;L’atelier;Fabriquer;minecraft:oak_stairs;5;minecraft:melon_seeds;1;10
+884;L’atelier;Fabriquer;minecraft:oak_stairs;3;minecraft:beetroot_seeds;2;8
+885;L’atelier;Fabriquer;minecraft:oak_stairs;1;minecraft:bone_meal;3;6
+886;L’atelier;Fabriquer;minecraft:oak_stairs;4;minecraft:sugar;4;9
+887;L’atelier;Fabriquer;minecraft:oak_stairs;2;minecraft:string;1;7
+888;L’atelier;Fabriquer;minecraft:oak_stairs;5;minecraft:leather;2;10
+889;L’atelier;Fabriquer;minecraft:oak_stairs;3;minecraft:white_wool;3;8
+890;L’atelier;Fabriquer;minecraft:oak_stairs;1;minecraft:stick;4;6
+891;L’atelier;Fabriquer;minecraft:oak_stairs;4;minecraft:flint;1;9
+892;L’atelier;Fabriquer;minecraft:oak_stairs;2;minecraft:paper;2;7
+893;L’atelier;Fabriquer;minecraft:oak_stairs;5;minecraft:copper_ingot;3;10
+894;L’atelier;Fabriquer;minecraft:oak_stairs;3;minecraft:iron_nugget;4;8
+895;L’atelier;Fabriquer;minecraft:oak_stairs;1;minecraft:gold_nugget;1;6
+896;L’atelier;Fabriquer;minecraft:oak_stairs;4;minecraft:charcoal;2;9
+897;L’atelier;Fabriquer;minecraft:oak_stairs;2;minecraft:redstone;3;7
+898;L’atelier;Fabriquer;minecraft:oak_stairs;5;minecraft:brick;4;10
+899;L’atelier;Fabriquer;minecraft:oak_stairs;3;minecraft:glass_bottle;1;8
+900;L’atelier;Fabriquer;minecraft:oak_stairs;1;minecraft:feather;2;6
+901;La carrière;Extraire;minecraft:stone;4;minecraft:wheat_seeds;1;7
+902;La carrière;Extraire;minecraft:stone;16;minecraft:pumpkin_seeds;2;10
+903;La carrière;Extraire;minecraft:stone;8;minecraft:melon_seeds;3;8
+904;La carrière;Extraire;minecraft:stone;20;minecraft:beetroot_seeds;4;11
+905;La carrière;Extraire;minecraft:stone;12;minecraft:bone_meal;1;9
+906;La carrière;Extraire;minecraft:stone;4;minecraft:sugar;2;7
+907;La carrière;Extraire;minecraft:stone;16;minecraft:string;3;10
+908;La carrière;Extraire;minecraft:stone;8;minecraft:leather;4;8
+909;La carrière;Extraire;minecraft:stone;20;minecraft:white_wool;1;11
+910;La carrière;Extraire;minecraft:stone;12;minecraft:stick;2;9
+911;La carrière;Extraire;minecraft:stone;4;minecraft:flint;3;7
+912;La carrière;Extraire;minecraft:stone;16;minecraft:paper;4;10
+913;La carrière;Extraire;minecraft:stone;8;minecraft:copper_ingot;1;8
+914;La carrière;Extraire;minecraft:stone;20;minecraft:iron_nugget;2;11
+915;La carrière;Extraire;minecraft:stone;12;minecraft:gold_nugget;3;9
+916;La carrière;Extraire;minecraft:stone;4;minecraft:charcoal;4;7
+917;La carrière;Extraire;minecraft:stone;16;minecraft:redstone;1;10
+918;La carrière;Extraire;minecraft:stone;8;minecraft:brick;2;8
+919;La carrière;Extraire;minecraft:stone;20;minecraft:glass_bottle;3;11
+920;La carrière;Extraire;minecraft:stone;12;minecraft:feather;4;9
+921;La carrière;Extraire;minecraft:andesite;12;minecraft:wheat_seeds;2;9
+922;La carrière;Extraire;minecraft:andesite;4;minecraft:pumpkin_seeds;3;7
+923;La carrière;Extraire;minecraft:andesite;16;minecraft:melon_seeds;4;10
+924;La carrière;Extraire;minecraft:andesite;8;minecraft:beetroot_seeds;1;8
+925;La carrière;Extraire;minecraft:andesite;20;minecraft:bone_meal;2;11
+926;La carrière;Extraire;minecraft:andesite;12;minecraft:sugar;3;9
+927;La carrière;Extraire;minecraft:andesite;4;minecraft:string;4;7
+928;La carrière;Extraire;minecraft:andesite;16;minecraft:leather;1;10
+929;La carrière;Extraire;minecraft:andesite;8;minecraft:white_wool;2;8
+930;La carrière;Extraire;minecraft:andesite;20;minecraft:stick;3;11
+931;La carrière;Extraire;minecraft:andesite;12;minecraft:flint;4;9
+932;La carrière;Extraire;minecraft:andesite;4;minecraft:paper;1;7
+933;La carrière;Extraire;minecraft:andesite;16;minecraft:copper_ingot;2;10
+934;La carrière;Extraire;minecraft:andesite;8;minecraft:iron_nugget;3;8
+935;La carrière;Extraire;minecraft:andesite;20;minecraft:gold_nugget;4;11
+936;La carrière;Extraire;minecraft:andesite;12;minecraft:charcoal;1;9
+937;La carrière;Extraire;minecraft:andesite;4;minecraft:redstone;2;7
+938;La carrière;Extraire;minecraft:andesite;16;minecraft:brick;3;10
+939;La carrière;Extraire;minecraft:andesite;8;minecraft:glass_bottle;4;8
+940;La carrière;Extraire;minecraft:andesite;20;minecraft:feather;1;11
+941;La carrière;Extraire;minecraft:granite;20;minecraft:wheat_seeds;3;11
+942;La carrière;Extraire;minecraft:granite;12;minecraft:pumpkin_seeds;4;9
+943;La carrière;Extraire;minecraft:granite;4;minecraft:melon_seeds;1;7
+944;La carrière;Extraire;minecraft:granite;16;minecraft:beetroot_seeds;2;10
+945;La carrière;Extraire;minecraft:granite;8;minecraft:bone_meal;3;8
+946;La carrière;Extraire;minecraft:granite;20;minecraft:sugar;4;11
+947;La carrière;Extraire;minecraft:granite;12;minecraft:string;1;9
+948;La carrière;Extraire;minecraft:granite;4;minecraft:leather;2;7
+949;La carrière;Extraire;minecraft:granite;16;minecraft:white_wool;3;10
+950;La carrière;Extraire;minecraft:granite;8;minecraft:stick;4;8
+951;La carrière;Extraire;minecraft:granite;20;minecraft:flint;1;11
+952;La carrière;Extraire;minecraft:granite;12;minecraft:paper;2;9
+953;La carrière;Extraire;minecraft:granite;4;minecraft:copper_ingot;3;7
+954;La carrière;Extraire;minecraft:granite;16;minecraft:iron_nugget;4;10
+955;La carrière;Extraire;minecraft:granite;8;minecraft:gold_nugget;1;8
+956;La carrière;Extraire;minecraft:granite;20;minecraft:charcoal;2;11
+957;La carrière;Extraire;minecraft:granite;12;minecraft:redstone;3;9
+958;La carrière;Extraire;minecraft:granite;4;minecraft:brick;4;7
+959;La carrière;Extraire;minecraft:granite;16;minecraft:glass_bottle;1;10
+960;La carrière;Extraire;minecraft:granite;8;minecraft:feather;2;8
+961;La carrière;Extraire;minecraft:diorite;8;minecraft:wheat_seeds;4;8
+962;La carrière;Extraire;minecraft:diorite;20;minecraft:pumpkin_seeds;1;11
+963;La carrière;Extraire;minecraft:diorite;12;minecraft:melon_seeds;2;9
+964;La carrière;Extraire;minecraft:diorite;4;minecraft:beetroot_seeds;3;7
+965;La carrière;Extraire;minecraft:diorite;16;minecraft:bone_meal;4;10
+966;La carrière;Extraire;minecraft:diorite;8;minecraft:sugar;1;8
+967;La carrière;Extraire;minecraft:diorite;20;minecraft:string;2;11
+968;La carrière;Extraire;minecraft:diorite;12;minecraft:leather;3;9
+969;La carrière;Extraire;minecraft:diorite;4;minecraft:white_wool;4;7
+970;La carrière;Extraire;minecraft:diorite;16;minecraft:stick;1;10
+971;La carrière;Extraire;minecraft:diorite;8;minecraft:flint;2;8
+972;La carrière;Extraire;minecraft:diorite;20;minecraft:paper;3;11
+973;La carrière;Extraire;minecraft:diorite;12;minecraft:copper_ingot;4;9
+974;La carrière;Extraire;minecraft:diorite;4;minecraft:iron_nugget;1;7
+975;La carrière;Extraire;minecraft:diorite;16;minecraft:gold_nugget;2;10
+976;La carrière;Extraire;minecraft:diorite;8;minecraft:charcoal;3;8
+977;La carrière;Extraire;minecraft:diorite;20;minecraft:redstone;4;11
+978;La carrière;Extraire;minecraft:diorite;12;minecraft:brick;1;9
+979;La carrière;Extraire;minecraft:diorite;4;minecraft:glass_bottle;2;7
+980;La carrière;Extraire;minecraft:diorite;16;minecraft:feather;3;10
+981;La carrière;Extraire;minecraft:deepslate;16;minecraft:wheat_seeds;1;10
+982;La carrière;Extraire;minecraft:deepslate;8;minecraft:pumpkin_seeds;2;8
+983;La carrière;Extraire;minecraft:deepslate;20;minecraft:melon_seeds;3;11
+984;La carrière;Extraire;minecraft:deepslate;12;minecraft:beetroot_seeds;4;9
+985;La carrière;Extraire;minecraft:deepslate;4;minecraft:bone_meal;1;7
+986;La carrière;Extraire;minecraft:deepslate;16;minecraft:sugar;2;10
+987;La carrière;Extraire;minecraft:deepslate;8;minecraft:string;3;8
+988;La carrière;Extraire;minecraft:deepslate;20;minecraft:leather;4;11
+989;La carrière;Extraire;minecraft:deepslate;12;minecraft:white_wool;1;9
+990;La carrière;Extraire;minecraft:deepslate;4;minecraft:stick;2;7
+991;La carrière;Extraire;minecraft:deepslate;16;minecraft:flint;3;10
+992;La carrière;Extraire;minecraft:deepslate;8;minecraft:paper;4;8
+993;La carrière;Extraire;minecraft:deepslate;20;minecraft:copper_ingot;1;11
+994;La carrière;Extraire;minecraft:deepslate;12;minecraft:iron_nugget;2;9
+995;La carrière;Extraire;minecraft:deepslate;4;minecraft:gold_nugget;3;7
+996;La carrière;Extraire;minecraft:deepslate;16;minecraft:charcoal;4;10
+997;La carrière;Extraire;minecraft:deepslate;8;minecraft:redstone;1;8
+998;La carrière;Extraire;minecraft:deepslate;20;minecraft:brick;2;11
+999;La carrière;Extraire;minecraft:deepslate;12;minecraft:glass_bottle;3;9
+1000;La carrière;Extraire;minecraft:deepslate;4;minecraft:feather;4;7
+1001;La carrière;Extraire;minecraft:coal_ore;1;minecraft:wheat_seeds;2;7
+1002;La carrière;Extraire;minecraft:coal_ore;4;minecraft:pumpkin_seeds;3;10
+1003;La carrière;Extraire;minecraft:coal_ore;2;minecraft:melon_seeds;4;8
+1004;La carrière;Extraire;minecraft:coal_ore;5;minecraft:beetroot_seeds;1;11
+1005;La carrière;Extraire;minecraft:coal_ore;3;minecraft:bone_meal;2;9
+1006;La carrière;Extraire;minecraft:coal_ore;1;minecraft:sugar;3;7
+1007;La carrière;Extraire;minecraft:coal_ore;4;minecraft:string;4;10
+1008;La carrière;Extraire;minecraft:coal_ore;2;minecraft:leather;1;8
+1009;La carrière;Extraire;minecraft:coal_ore;5;minecraft:white_wool;2;11
+1010;La carrière;Extraire;minecraft:coal_ore;3;minecraft:stick;3;9
+1011;La carrière;Extraire;minecraft:coal_ore;1;minecraft:flint;4;7
+1012;La carrière;Extraire;minecraft:coal_ore;4;minecraft:paper;1;10
+1013;La carrière;Extraire;minecraft:coal_ore;2;minecraft:copper_ingot;2;8
+1014;La carrière;Extraire;minecraft:coal_ore;5;minecraft:iron_nugget;3;11
+1015;La carrière;Extraire;minecraft:coal_ore;3;minecraft:gold_nugget;4;9
+1016;La carrière;Extraire;minecraft:coal_ore;1;minecraft:charcoal;1;7
+1017;La carrière;Extraire;minecraft:coal_ore;4;minecraft:redstone;2;10
+1018;La carrière;Extraire;minecraft:coal_ore;2;minecraft:brick;3;8
+1019;La carrière;Extraire;minecraft:coal_ore;5;minecraft:glass_bottle;4;11
+1020;La carrière;Extraire;minecraft:coal_ore;3;minecraft:feather;1;9
+1021;La carrière;Extraire;minecraft:iron_ore;3;minecraft:wheat_seeds;3;9
+1022;La carrière;Extraire;minecraft:iron_ore;1;minecraft:pumpkin_seeds;4;7
+1023;La carrière;Extraire;minecraft:iron_ore;4;minecraft:melon_seeds;1;10
+1024;La carrière;Extraire;minecraft:iron_ore;2;minecraft:beetroot_seeds;2;8
+1025;La carrière;Extraire;minecraft:iron_ore;5;minecraft:bone_meal;3;11
+1026;La carrière;Extraire;minecraft:iron_ore;3;minecraft:sugar;4;9
+1027;La carrière;Extraire;minecraft:iron_ore;1;minecraft:string;1;7
+1028;La carrière;Extraire;minecraft:iron_ore;4;minecraft:leather;2;10
+1029;La carrière;Extraire;minecraft:iron_ore;2;minecraft:white_wool;3;8
+1030;La carrière;Extraire;minecraft:iron_ore;5;minecraft:stick;4;11
+1031;La carrière;Extraire;minecraft:iron_ore;3;minecraft:flint;1;9
+1032;La carrière;Extraire;minecraft:iron_ore;1;minecraft:paper;2;7
+1033;La carrière;Extraire;minecraft:iron_ore;4;minecraft:copper_ingot;3;10
+1034;La carrière;Extraire;minecraft:iron_ore;2;minecraft:iron_nugget;4;8
+1035;La carrière;Extraire;minecraft:iron_ore;5;minecraft:gold_nugget;1;11
+1036;La carrière;Extraire;minecraft:iron_ore;3;minecraft:charcoal;2;9
+1037;La carrière;Extraire;minecraft:iron_ore;1;minecraft:redstone;3;7
+1038;La carrière;Extraire;minecraft:iron_ore;4;minecraft:brick;4;10
+1039;La carrière;Extraire;minecraft:iron_ore;2;minecraft:glass_bottle;1;8
+1040;La carrière;Extraire;minecraft:iron_ore;5;minecraft:feather;2;11
+1041;La carrière;Extraire;minecraft:copper_ore;5;minecraft:wheat_seeds;4;11
+1042;La carrière;Extraire;minecraft:copper_ore;3;minecraft:pumpkin_seeds;1;9
+1043;La carrière;Extraire;minecraft:copper_ore;1;minecraft:melon_seeds;2;7
+1044;La carrière;Extraire;minecraft:copper_ore;4;minecraft:beetroot_seeds;3;10
+1045;La carrière;Extraire;minecraft:copper_ore;2;minecraft:bone_meal;4;8
+1046;La carrière;Extraire;minecraft:copper_ore;5;minecraft:sugar;1;11
+1047;La carrière;Extraire;minecraft:copper_ore;3;minecraft:string;2;9
+1048;La carrière;Extraire;minecraft:copper_ore;1;minecraft:leather;3;7
+1049;La carrière;Extraire;minecraft:copper_ore;4;minecraft:white_wool;4;10
+1050;La carrière;Extraire;minecraft:copper_ore;2;minecraft:stick;1;8
+1051;La carrière;Extraire;minecraft:copper_ore;5;minecraft:flint;2;11
+1052;La carrière;Extraire;minecraft:copper_ore;3;minecraft:paper;3;9
+1053;La carrière;Extraire;minecraft:copper_ore;1;minecraft:copper_ingot;4;7
+1054;La carrière;Extraire;minecraft:copper_ore;4;minecraft:iron_nugget;1;10
+1055;La carrière;Extraire;minecraft:copper_ore;2;minecraft:gold_nugget;2;8
+1056;La carrière;Extraire;minecraft:copper_ore;5;minecraft:charcoal;3;11
+1057;La carrière;Extraire;minecraft:copper_ore;3;minecraft:redstone;4;9
+1058;La carrière;Extraire;minecraft:copper_ore;1;minecraft:brick;1;7
+1059;La carrière;Extraire;minecraft:copper_ore;4;minecraft:glass_bottle;2;10
+1060;La carrière;Extraire;minecraft:copper_ore;2;minecraft:feather;3;8
+1061;La carrière;Extraire;minecraft:gravel;8;minecraft:wheat_seeds;1;8
+1062;La carrière;Extraire;minecraft:gravel;20;minecraft:pumpkin_seeds;2;11
+1063;La carrière;Extraire;minecraft:gravel;12;minecraft:melon_seeds;3;9
+1064;La carrière;Extraire;minecraft:gravel;4;minecraft:beetroot_seeds;4;7
+1065;La carrière;Extraire;minecraft:gravel;16;minecraft:bone_meal;1;10
+1066;La carrière;Extraire;minecraft:gravel;8;minecraft:sugar;2;8
+1067;La carrière;Extraire;minecraft:gravel;20;minecraft:string;3;11
+1068;La carrière;Extraire;minecraft:gravel;12;minecraft:leather;4;9
+1069;La carrière;Extraire;minecraft:gravel;4;minecraft:white_wool;1;7
+1070;La carrière;Extraire;minecraft:gravel;16;minecraft:stick;2;10
+1071;La carrière;Extraire;minecraft:gravel;8;minecraft:flint;3;8
+1072;La carrière;Extraire;minecraft:gravel;20;minecraft:paper;4;11
+1073;La carrière;Extraire;minecraft:gravel;12;minecraft:copper_ingot;1;9
+1074;La carrière;Extraire;minecraft:gravel;4;minecraft:iron_nugget;2;7
+1075;La carrière;Extraire;minecraft:gravel;16;minecraft:gold_nugget;3;10
+1076;La carrière;Extraire;minecraft:gravel;8;minecraft:charcoal;4;8
+1077;La carrière;Extraire;minecraft:gravel;20;minecraft:redstone;1;11
+1078;La carrière;Extraire;minecraft:gravel;12;minecraft:brick;2;9
+1079;La carrière;Extraire;minecraft:gravel;4;minecraft:glass_bottle;3;7
+1080;La carrière;Extraire;minecraft:gravel;16;minecraft:feather;4;10
+1081;La carrière;Extraire;minecraft:clay;16;minecraft:wheat_seeds;2;10
+1082;La carrière;Extraire;minecraft:clay;8;minecraft:pumpkin_seeds;3;8
+1083;La carrière;Extraire;minecraft:clay;20;minecraft:melon_seeds;4;11
+1084;La carrière;Extraire;minecraft:clay;12;minecraft:beetroot_seeds;1;9
+1085;La carrière;Extraire;minecraft:clay;4;minecraft:bone_meal;2;7
+1086;La carrière;Extraire;minecraft:clay;16;minecraft:sugar;3;10
+1087;La carrière;Extraire;minecraft:clay;8;minecraft:string;4;8
+1088;La carrière;Extraire;minecraft:clay;20;minecraft:leather;1;11
+1089;La carrière;Extraire;minecraft:clay;12;minecraft:white_wool;2;9
+1090;La carrière;Extraire;minecraft:clay;4;minecraft:stick;3;7
+1091;La carrière;Extraire;minecraft:clay;16;minecraft:flint;4;10
+1092;La carrière;Extraire;minecraft:clay;8;minecraft:paper;1;8
+1093;La carrière;Extraire;minecraft:clay;20;minecraft:copper_ingot;2;11
+1094;La carrière;Extraire;minecraft:clay;12;minecraft:iron_nugget;3;9
+1095;La carrière;Extraire;minecraft:clay;4;minecraft:gold_nugget;4;7
+1096;La carrière;Extraire;minecraft:clay;16;minecraft:charcoal;1;10
+1097;La carrière;Extraire;minecraft:clay;8;minecraft:redstone;2;8
+1098;La carrière;Extraire;minecraft:clay;20;minecraft:brick;3;11
+1099;La carrière;Extraire;minecraft:clay;12;minecraft:glass_bottle;4;9
+1100;La carrière;Extraire;minecraft:clay;4;minecraft:feather;1;7
+1101;La carrière;Extraire;minecraft:sand;4;minecraft:wheat_seeds;3;7
+1102;La carrière;Extraire;minecraft:sand;16;minecraft:pumpkin_seeds;4;10
+1103;La carrière;Extraire;minecraft:sand;8;minecraft:melon_seeds;1;8
+1104;La carrière;Extraire;minecraft:sand;20;minecraft:beetroot_seeds;2;11
+1105;La carrière;Extraire;minecraft:sand;12;minecraft:bone_meal;3;9
+1106;La carrière;Extraire;minecraft:sand;4;minecraft:sugar;4;7
+1107;La carrière;Extraire;minecraft:sand;16;minecraft:string;1;10
+1108;La carrière;Extraire;minecraft:sand;8;minecraft:leather;2;8
+1109;La carrière;Extraire;minecraft:sand;20;minecraft:white_wool;3;11
+1110;La carrière;Extraire;minecraft:sand;12;minecraft:stick;4;9
+1111;La carrière;Extraire;minecraft:sand;4;minecraft:flint;1;7
+1112;La carrière;Extraire;minecraft:sand;16;minecraft:paper;2;10
+1113;La carrière;Extraire;minecraft:sand;8;minecraft:copper_ingot;3;8
+1114;La carrière;Extraire;minecraft:sand;20;minecraft:iron_nugget;4;11
+1115;La carrière;Extraire;minecraft:sand;12;minecraft:gold_nugget;1;9
+1116;La carrière;Extraire;minecraft:sand;4;minecraft:charcoal;2;7
+1117;La carrière;Extraire;minecraft:sand;16;minecraft:redstone;3;10
+1118;La carrière;Extraire;minecraft:sand;8;minecraft:brick;4;8
+1119;La carrière;Extraire;minecraft:sand;20;minecraft:glass_bottle;1;11
+1120;La carrière;Extraire;minecraft:sand;12;minecraft:feather;2;9
+1121;La carrière;Extraire;minecraft:sandstone;12;minecraft:wheat_seeds;4;9
+1122;La carrière;Extraire;minecraft:sandstone;4;minecraft:pumpkin_seeds;1;7
+1123;La carrière;Extraire;minecraft:sandstone;16;minecraft:melon_seeds;2;10
+1124;La carrière;Extraire;minecraft:sandstone;8;minecraft:beetroot_seeds;3;8
+1125;La carrière;Extraire;minecraft:sandstone;20;minecraft:bone_meal;4;11
+1126;La carrière;Extraire;minecraft:sandstone;12;minecraft:sugar;1;9
+1127;La carrière;Extraire;minecraft:sandstone;4;minecraft:string;2;7
+1128;La carrière;Extraire;minecraft:sandstone;16;minecraft:leather;3;10
+1129;La carrière;Extraire;minecraft:sandstone;8;minecraft:white_wool;4;8
+1130;La carrière;Extraire;minecraft:sandstone;20;minecraft:stick;1;11
+1131;La carrière;Extraire;minecraft:sandstone;12;minecraft:flint;2;9
+1132;La carrière;Extraire;minecraft:sandstone;4;minecraft:paper;3;7
+1133;La carrière;Extraire;minecraft:sandstone;16;minecraft:copper_ingot;4;10
+1134;La carrière;Extraire;minecraft:sandstone;8;minecraft:iron_nugget;1;8
+1135;La carrière;Extraire;minecraft:sandstone;20;minecraft:gold_nugget;2;11
+1136;La carrière;Extraire;minecraft:sandstone;12;minecraft:charcoal;3;9
+1137;La carrière;Extraire;minecraft:sandstone;4;minecraft:redstone;4;7
+1138;La carrière;Extraire;minecraft:sandstone;16;minecraft:brick;1;10
+1139;La carrière;Extraire;minecraft:sandstone;8;minecraft:glass_bottle;2;8
+1140;La carrière;Extraire;minecraft:sandstone;20;minecraft:feather;3;11
+1141;La carrière;Extraire;minecraft:calcite;20;minecraft:wheat_seeds;1;11
+1142;La carrière;Extraire;minecraft:calcite;12;minecraft:pumpkin_seeds;2;9
+1143;La carrière;Extraire;minecraft:calcite;4;minecraft:melon_seeds;3;7
+1144;La carrière;Extraire;minecraft:calcite;16;minecraft:beetroot_seeds;4;10
+1145;La carrière;Extraire;minecraft:calcite;8;minecraft:bone_meal;1;8
+1146;La carrière;Extraire;minecraft:calcite;20;minecraft:sugar;2;11
+1147;La carrière;Extraire;minecraft:calcite;12;minecraft:string;3;9
+1148;La carrière;Extraire;minecraft:calcite;4;minecraft:leather;4;7
+1149;La carrière;Extraire;minecraft:calcite;16;minecraft:white_wool;1;10
+1150;La carrière;Extraire;minecraft:calcite;8;minecraft:stick;2;8
+1151;La carrière;Extraire;minecraft:calcite;20;minecraft:flint;3;11
+1152;La carrière;Extraire;minecraft:calcite;12;minecraft:paper;4;9
+1153;La carrière;Extraire;minecraft:calcite;4;minecraft:copper_ingot;1;7
+1154;La carrière;Extraire;minecraft:calcite;16;minecraft:iron_nugget;2;10
+1155;La carrière;Extraire;minecraft:calcite;8;minecraft:gold_nugget;3;8
+1156;La carrière;Extraire;minecraft:calcite;20;minecraft:charcoal;4;11
+1157;La carrière;Extraire;minecraft:calcite;12;minecraft:redstone;1;9
+1158;La carrière;Extraire;minecraft:calcite;4;minecraft:brick;2;7
+1159;La carrière;Extraire;minecraft:calcite;16;minecraft:glass_bottle;3;10
+1160;La carrière;Extraire;minecraft:calcite;8;minecraft:feather;4;8
+1161;La carrière;Extraire;minecraft:tuff;8;minecraft:wheat_seeds;2;8
+1162;La carrière;Extraire;minecraft:tuff;20;minecraft:pumpkin_seeds;3;11
+1163;La carrière;Extraire;minecraft:tuff;12;minecraft:melon_seeds;4;9
+1164;La carrière;Extraire;minecraft:tuff;4;minecraft:beetroot_seeds;1;7
+1165;La carrière;Extraire;minecraft:tuff;16;minecraft:bone_meal;2;10
+1166;La carrière;Extraire;minecraft:tuff;8;minecraft:sugar;3;8
+1167;La carrière;Extraire;minecraft:tuff;20;minecraft:string;4;11
+1168;La carrière;Extraire;minecraft:tuff;12;minecraft:leather;1;9
+1169;La carrière;Extraire;minecraft:tuff;4;minecraft:white_wool;2;7
+1170;La carrière;Extraire;minecraft:tuff;16;minecraft:stick;3;10
+1171;La carrière;Extraire;minecraft:tuff;8;minecraft:flint;4;8
+1172;La carrière;Extraire;minecraft:tuff;20;minecraft:paper;1;11
+1173;La carrière;Extraire;minecraft:tuff;12;minecraft:copper_ingot;2;9
+1174;La carrière;Extraire;minecraft:tuff;4;minecraft:iron_nugget;3;7
+1175;La carrière;Extraire;minecraft:tuff;16;minecraft:gold_nugget;4;10
+1176;La carrière;Extraire;minecraft:tuff;8;minecraft:charcoal;1;8
+1177;La carrière;Extraire;minecraft:tuff;20;minecraft:redstone;2;11
+1178;La carrière;Extraire;minecraft:tuff;12;minecraft:brick;3;9
+1179;La carrière;Extraire;minecraft:tuff;4;minecraft:glass_bottle;4;7
+1180;La carrière;Extraire;minecraft:tuff;16;minecraft:feather;1;10
+1181;La carrière;Extraire;minecraft:netherrack;16;minecraft:wheat_seeds;3;10
+1182;La carrière;Extraire;minecraft:netherrack;8;minecraft:pumpkin_seeds;4;8
+1183;La carrière;Extraire;minecraft:netherrack;20;minecraft:melon_seeds;1;11
+1184;La carrière;Extraire;minecraft:netherrack;12;minecraft:beetroot_seeds;2;9
+1185;La carrière;Extraire;minecraft:netherrack;4;minecraft:bone_meal;3;7
+1186;La carrière;Extraire;minecraft:netherrack;16;minecraft:sugar;4;10
+1187;La carrière;Extraire;minecraft:netherrack;8;minecraft:string;1;8
+1188;La carrière;Extraire;minecraft:netherrack;20;minecraft:leather;2;11
+1189;La carrière;Extraire;minecraft:netherrack;12;minecraft:white_wool;3;9
+1190;La carrière;Extraire;minecraft:netherrack;4;minecraft:stick;4;7
+1191;La carrière;Extraire;minecraft:netherrack;16;minecraft:flint;1;10
+1192;La carrière;Extraire;minecraft:netherrack;8;minecraft:paper;2;8
+1193;La carrière;Extraire;minecraft:netherrack;20;minecraft:copper_ingot;3;11
+1194;La carrière;Extraire;minecraft:netherrack;12;minecraft:iron_nugget;4;9
+1195;La carrière;Extraire;minecraft:netherrack;4;minecraft:gold_nugget;1;7
+1196;La carrière;Extraire;minecraft:netherrack;16;minecraft:charcoal;2;10
+1197;La carrière;Extraire;minecraft:netherrack;8;minecraft:redstone;3;8
+1198;La carrière;Extraire;minecraft:netherrack;20;minecraft:brick;4;11
+1199;La carrière;Extraire;minecraft:netherrack;12;minecraft:glass_bottle;1;9
+1200;La carrière;Extraire;minecraft:netherrack;4;minecraft:feather;2;7
+1201;Les meules;Produire ici;starling:wheat_flour;2;minecraft:wheat_seeds;1;8
+1202;Les meules;Produire ici;starling:wheat_flour;8;minecraft:pumpkin_seeds;2;11
+1203;Les meules;Produire ici;starling:wheat_flour;4;minecraft:melon_seeds;3;9
+1204;Les meules;Produire ici;starling:wheat_flour;10;minecraft:beetroot_seeds;4;12
+1205;Les meules;Produire ici;starling:wheat_flour;6;minecraft:bone_meal;1;10
+1206;Les meules;Produire ici;starling:wheat_flour;2;minecraft:sugar;2;8
+1207;Les meules;Produire ici;starling:wheat_flour;8;minecraft:string;3;11
+1208;Les meules;Produire ici;starling:wheat_flour;4;minecraft:leather;4;9
+1209;Les meules;Produire ici;starling:wheat_flour;10;minecraft:white_wool;1;12
+1210;Les meules;Produire ici;starling:wheat_flour;6;minecraft:stick;2;10
+1211;Les meules;Produire ici;starling:wheat_flour;2;minecraft:flint;3;8
+1212;Les meules;Produire ici;starling:wheat_flour;8;minecraft:paper;4;11
+1213;Les meules;Produire ici;starling:wheat_flour;4;minecraft:copper_ingot;1;9
+1214;Les meules;Produire ici;starling:wheat_flour;10;minecraft:iron_nugget;2;12
+1215;Les meules;Produire ici;starling:wheat_flour;6;minecraft:gold_nugget;3;10
+1216;Les meules;Produire ici;starling:wheat_flour;2;minecraft:charcoal;4;8
+1217;Les meules;Produire ici;starling:wheat_flour;8;minecraft:redstone;1;11
+1218;Les meules;Produire ici;starling:wheat_flour;4;minecraft:brick;2;9
+1219;Les meules;Produire ici;starling:wheat_flour;10;minecraft:glass_bottle;3;12
+1220;Les meules;Produire ici;starling:wheat_flour;6;minecraft:feather;4;10
+1221;Les meules;Produire ici;starling:wheat_flour;2;minecraft:hay_block;1;8
+1222;Les meules;Produire ici;starling:wheat_flour;8;minecraft:honeycomb;2;11
+1223;Les meules;Produire ici;starling:wheat_flour;4;minecraft:oak_sapling;3;9
+1224;Les meules;Produire ici;starling:wheat_flour;10;minecraft:spruce_sapling;4;12
+1225;Les meules;Produire ici;starling:wheat_flour;6;minecraft:birch_sapling;1;10
+1226;Les meules;Produire ici;starling:wheat_flour;2;minecraft:bamboo;2;8
+1227;Les meules;Produire ici;starling:wheat_flour;8;minecraft:kelp;3;11
+1228;Les meules;Produire ici;starling:wheat_flour;4;minecraft:coal;4;9
+1229;Les meules;Produire ici;starling:wheat_flour;10;minecraft:clay_ball;1;12
+1230;Les meules;Produire ici;starling:wheat_flour;6;minecraft:ink_sac;2;10
+1231;Les meules;Produire ici;starling:corn_flour;6;minecraft:wheat_seeds;2;10
+1232;Les meules;Produire ici;starling:corn_flour;2;minecraft:pumpkin_seeds;3;8
+1233;Les meules;Produire ici;starling:corn_flour;8;minecraft:melon_seeds;4;11
+1234;Les meules;Produire ici;starling:corn_flour;4;minecraft:beetroot_seeds;1;9
+1235;Les meules;Produire ici;starling:corn_flour;10;minecraft:bone_meal;2;12
+1236;Les meules;Produire ici;starling:corn_flour;6;minecraft:sugar;3;10
+1237;Les meules;Produire ici;starling:corn_flour;2;minecraft:string;4;8
+1238;Les meules;Produire ici;starling:corn_flour;8;minecraft:leather;1;11
+1239;Les meules;Produire ici;starling:corn_flour;4;minecraft:white_wool;2;9
+1240;Les meules;Produire ici;starling:corn_flour;10;minecraft:stick;3;12
+1241;Les meules;Produire ici;starling:corn_flour;6;minecraft:flint;4;10
+1242;Les meules;Produire ici;starling:corn_flour;2;minecraft:paper;1;8
+1243;Les meules;Produire ici;starling:corn_flour;8;minecraft:copper_ingot;2;11
+1244;Les meules;Produire ici;starling:corn_flour;4;minecraft:iron_nugget;3;9
+1245;Les meules;Produire ici;starling:corn_flour;10;minecraft:gold_nugget;4;12
+1246;Les meules;Produire ici;starling:corn_flour;6;minecraft:charcoal;1;10
+1247;Les meules;Produire ici;starling:corn_flour;2;minecraft:redstone;2;8
+1248;Les meules;Produire ici;starling:corn_flour;8;minecraft:brick;3;11
+1249;Les meules;Produire ici;starling:corn_flour;4;minecraft:glass_bottle;4;9
+1250;Les meules;Produire ici;starling:corn_flour;10;minecraft:feather;1;12
+1251;Les meules;Produire ici;starling:corn_flour;6;minecraft:hay_block;2;10
+1252;Les meules;Produire ici;starling:corn_flour;2;minecraft:honeycomb;3;8
+1253;Les meules;Produire ici;starling:corn_flour;8;minecraft:oak_sapling;4;11
+1254;Les meules;Produire ici;starling:corn_flour;4;minecraft:spruce_sapling;1;9
+1255;Les meules;Produire ici;starling:corn_flour;10;minecraft:birch_sapling;2;12
+1256;Les meules;Produire ici;starling:corn_flour;6;minecraft:bamboo;3;10
+1257;Les meules;Produire ici;starling:corn_flour;2;minecraft:kelp;4;8
+1258;Les meules;Produire ici;starling:corn_flour;8;minecraft:coal;1;11
+1259;Les meules;Produire ici;starling:corn_flour;4;minecraft:clay_ball;2;9
+1260;Les meules;Produire ici;starling:corn_flour;10;minecraft:ink_sac;3;12
+1261;Les meules;Produire ici;starling:barley_flour;10;minecraft:wheat_seeds;3;12
+1262;Les meules;Produire ici;starling:barley_flour;6;minecraft:pumpkin_seeds;4;10
+1263;Les meules;Produire ici;starling:barley_flour;2;minecraft:melon_seeds;1;8
+1264;Les meules;Produire ici;starling:barley_flour;8;minecraft:beetroot_seeds;2;11
+1265;Les meules;Produire ici;starling:barley_flour;4;minecraft:bone_meal;3;9
+1266;Les meules;Produire ici;starling:barley_flour;10;minecraft:sugar;4;12
+1267;Les meules;Produire ici;starling:barley_flour;6;minecraft:string;1;10
+1268;Les meules;Produire ici;starling:barley_flour;2;minecraft:leather;2;8
+1269;Les meules;Produire ici;starling:barley_flour;8;minecraft:white_wool;3;11
+1270;Les meules;Produire ici;starling:barley_flour;4;minecraft:stick;4;9
+1271;Les meules;Produire ici;starling:barley_flour;10;minecraft:flint;1;12
+1272;Les meules;Produire ici;starling:barley_flour;6;minecraft:paper;2;10
+1273;Les meules;Produire ici;starling:barley_flour;2;minecraft:copper_ingot;3;8
+1274;Les meules;Produire ici;starling:barley_flour;8;minecraft:iron_nugget;4;11
+1275;Les meules;Produire ici;starling:barley_flour;4;minecraft:gold_nugget;1;9
+1276;Les meules;Produire ici;starling:barley_flour;10;minecraft:charcoal;2;12
+1277;Les meules;Produire ici;starling:barley_flour;6;minecraft:redstone;3;10
+1278;Les meules;Produire ici;starling:barley_flour;2;minecraft:brick;4;8
+1279;Les meules;Produire ici;starling:barley_flour;8;minecraft:glass_bottle;1;11
+1280;Les meules;Produire ici;starling:barley_flour;4;minecraft:feather;2;9
+1281;Les meules;Produire ici;starling:barley_flour;10;minecraft:hay_block;3;12
+1282;Les meules;Produire ici;starling:barley_flour;6;minecraft:honeycomb;4;10
+1283;Les meules;Produire ici;starling:barley_flour;2;minecraft:oak_sapling;1;8
+1284;Les meules;Produire ici;starling:barley_flour;8;minecraft:spruce_sapling;2;11
+1285;Les meules;Produire ici;starling:barley_flour;4;minecraft:birch_sapling;3;9
+1286;Les meules;Produire ici;starling:barley_flour;10;minecraft:bamboo;4;12
+1287;Les meules;Produire ici;starling:barley_flour;6;minecraft:kelp;1;10
+1288;Les meules;Produire ici;starling:barley_flour;2;minecraft:coal;2;8
+1289;Les meules;Produire ici;starling:barley_flour;8;minecraft:clay_ball;3;11
+1290;Les meules;Produire ici;starling:barley_flour;4;minecraft:ink_sac;4;9
+1291;Les meules;Produire ici;starling:rice_flour;4;minecraft:wheat_seeds;4;9
+1292;Les meules;Produire ici;starling:rice_flour;10;minecraft:pumpkin_seeds;1;12
+1293;Les meules;Produire ici;starling:rice_flour;6;minecraft:melon_seeds;2;10
+1294;Les meules;Produire ici;starling:rice_flour;2;minecraft:beetroot_seeds;3;8
+1295;Les meules;Produire ici;starling:rice_flour;8;minecraft:bone_meal;4;11
+1296;Les meules;Produire ici;starling:rice_flour;4;minecraft:sugar;1;9
+1297;Les meules;Produire ici;starling:rice_flour;10;minecraft:string;2;12
+1298;Les meules;Produire ici;starling:rice_flour;6;minecraft:leather;3;10
+1299;Les meules;Produire ici;starling:rice_flour;2;minecraft:white_wool;4;8
+1300;Les meules;Produire ici;starling:rice_flour;8;minecraft:stick;1;11
+1301;Les meules;Produire ici;starling:rice_flour;4;minecraft:flint;2;9
+1302;Les meules;Produire ici;starling:rice_flour;10;minecraft:paper;3;12
+1303;Les meules;Produire ici;starling:rice_flour;6;minecraft:copper_ingot;4;10
+1304;Les meules;Produire ici;starling:rice_flour;2;minecraft:iron_nugget;1;8
+1305;Les meules;Produire ici;starling:rice_flour;8;minecraft:gold_nugget;2;11
+1306;Les meules;Produire ici;starling:rice_flour;4;minecraft:charcoal;3;9
+1307;Les meules;Produire ici;starling:rice_flour;10;minecraft:redstone;4;12
+1308;Les meules;Produire ici;starling:rice_flour;6;minecraft:brick;1;10
+1309;Les meules;Produire ici;starling:rice_flour;2;minecraft:glass_bottle;2;8
+1310;Les meules;Produire ici;starling:rice_flour;8;minecraft:feather;3;11
+1311;Les meules;Produire ici;starling:rice_flour;4;minecraft:hay_block;4;9
+1312;Les meules;Produire ici;starling:rice_flour;10;minecraft:honeycomb;1;12
+1313;Les meules;Produire ici;starling:rice_flour;6;minecraft:oak_sapling;2;10
+1314;Les meules;Produire ici;starling:rice_flour;2;minecraft:spruce_sapling;3;8
+1315;Les meules;Produire ici;starling:rice_flour;8;minecraft:birch_sapling;4;11
+1316;Les meules;Produire ici;starling:rice_flour;4;minecraft:bamboo;1;9
+1317;Les meules;Produire ici;starling:rice_flour;10;minecraft:kelp;2;12
+1318;Les meules;Produire ici;starling:rice_flour;6;minecraft:coal;3;10
+1319;Les meules;Produire ici;starling:rice_flour;2;minecraft:clay_ball;4;8
+1320;Les meules;Produire ici;starling:rice_flour;8;minecraft:ink_sac;1;11
+1321;Les meules;Produire ici;starling:cocoa_powder;8;minecraft:wheat_seeds;1;11
+1322;Les meules;Produire ici;starling:cocoa_powder;4;minecraft:pumpkin_seeds;2;9
+1323;Les meules;Produire ici;starling:cocoa_powder;10;minecraft:melon_seeds;3;12
+1324;Les meules;Produire ici;starling:cocoa_powder;6;minecraft:beetroot_seeds;4;10
+1325;Les meules;Produire ici;starling:cocoa_powder;2;minecraft:bone_meal;1;8
+1326;Les meules;Produire ici;starling:cocoa_powder;8;minecraft:sugar;2;11
+1327;Les meules;Produire ici;starling:cocoa_powder;4;minecraft:string;3;9
+1328;Les meules;Produire ici;starling:cocoa_powder;10;minecraft:leather;4;12
+1329;Les meules;Produire ici;starling:cocoa_powder;6;minecraft:white_wool;1;10
+1330;Les meules;Produire ici;starling:cocoa_powder;2;minecraft:stick;2;8
+1331;Les meules;Produire ici;starling:cocoa_powder;8;minecraft:flint;3;11
+1332;Les meules;Produire ici;starling:cocoa_powder;4;minecraft:paper;4;9
+1333;Les meules;Produire ici;starling:cocoa_powder;10;minecraft:copper_ingot;1;12
+1334;Les meules;Produire ici;starling:cocoa_powder;6;minecraft:iron_nugget;2;10
+1335;Les meules;Produire ici;starling:cocoa_powder;2;minecraft:gold_nugget;3;8
+1336;Les meules;Produire ici;starling:cocoa_powder;8;minecraft:charcoal;4;11
+1337;Les meules;Produire ici;starling:cocoa_powder;4;minecraft:redstone;1;9
+1338;Les meules;Produire ici;starling:cocoa_powder;10;minecraft:brick;2;12
+1339;Les meules;Produire ici;starling:cocoa_powder;6;minecraft:glass_bottle;3;10
+1340;Les meules;Produire ici;starling:cocoa_powder;2;minecraft:feather;4;8
+1341;Les meules;Produire ici;starling:cocoa_powder;8;minecraft:hay_block;1;11
+1342;Les meules;Produire ici;starling:cocoa_powder;4;minecraft:honeycomb;2;9
+1343;Les meules;Produire ici;starling:cocoa_powder;10;minecraft:oak_sapling;3;12
+1344;Les meules;Produire ici;starling:cocoa_powder;6;minecraft:spruce_sapling;4;10
+1345;Les meules;Produire ici;starling:cocoa_powder;2;minecraft:birch_sapling;1;8
+1346;Les meules;Produire ici;starling:cocoa_powder;8;minecraft:bamboo;2;11
+1347;Les meules;Produire ici;starling:cocoa_powder;4;minecraft:kelp;3;9
+1348;Les meules;Produire ici;starling:cocoa_powder;10;minecraft:coal;4;12
+1349;Les meules;Produire ici;starling:cocoa_powder;6;minecraft:clay_ball;1;10
+1350;Les meules;Produire ici;starling:cocoa_powder;2;minecraft:ink_sac;2;8
+1351;Les meules;Produire ici;starling:coal_powder;2;minecraft:wheat_seeds;2;8
+1352;Les meules;Produire ici;starling:coal_powder;8;minecraft:pumpkin_seeds;3;11
+1353;Les meules;Produire ici;starling:coal_powder;4;minecraft:melon_seeds;4;9
+1354;Les meules;Produire ici;starling:coal_powder;10;minecraft:beetroot_seeds;1;12
+1355;Les meules;Produire ici;starling:coal_powder;6;minecraft:bone_meal;2;10
+1356;Les meules;Produire ici;starling:coal_powder;2;minecraft:sugar;3;8
+1357;Les meules;Produire ici;starling:coal_powder;8;minecraft:string;4;11
+1358;Les meules;Produire ici;starling:coal_powder;4;minecraft:leather;1;9
+1359;Les meules;Produire ici;starling:coal_powder;10;minecraft:white_wool;2;12
+1360;Les meules;Produire ici;starling:coal_powder;6;minecraft:stick;3;10
+1361;Les meules;Produire ici;starling:coal_powder;2;minecraft:flint;4;8
+1362;Les meules;Produire ici;starling:coal_powder;8;minecraft:paper;1;11
+1363;Les meules;Produire ici;starling:coal_powder;4;minecraft:copper_ingot;2;9
+1364;Les meules;Produire ici;starling:coal_powder;10;minecraft:iron_nugget;3;12
+1365;Les meules;Produire ici;starling:coal_powder;6;minecraft:gold_nugget;4;10
+1366;Les meules;Produire ici;starling:coal_powder;2;minecraft:charcoal;1;8
+1367;Les meules;Produire ici;starling:coal_powder;8;minecraft:redstone;2;11
+1368;Les meules;Produire ici;starling:coal_powder;4;minecraft:brick;3;9
+1369;Les meules;Produire ici;starling:coal_powder;10;minecraft:glass_bottle;4;12
+1370;Les meules;Produire ici;starling:coal_powder;6;minecraft:feather;1;10
+1371;Les meules;Produire ici;starling:coal_powder;2;minecraft:hay_block;2;8
+1372;Les meules;Produire ici;starling:coal_powder;8;minecraft:honeycomb;3;11
+1373;Les meules;Produire ici;starling:coal_powder;4;minecraft:oak_sapling;4;9
+1374;Les meules;Produire ici;starling:coal_powder;10;minecraft:spruce_sapling;1;12
+1375;Les meules;Produire ici;starling:coal_powder;6;minecraft:birch_sapling;2;10
+1376;Les meules;Produire ici;starling:coal_powder;2;minecraft:bamboo;3;8
+1377;Les meules;Produire ici;starling:coal_powder;8;minecraft:kelp;4;11
+1378;Les meules;Produire ici;starling:coal_powder;4;minecraft:coal;1;9
+1379;Les meules;Produire ici;starling:coal_powder;10;minecraft:clay_ball;2;12
+1380;Les meules;Produire ici;starling:coal_powder;6;minecraft:ink_sac;3;10
+1381;Les meules;Produire ici;starling:fine_salt;6;minecraft:wheat_seeds;3;10
+1382;Les meules;Produire ici;starling:fine_salt;2;minecraft:pumpkin_seeds;4;8
+1383;Les meules;Produire ici;starling:fine_salt;8;minecraft:melon_seeds;1;11
+1384;Les meules;Produire ici;starling:fine_salt;4;minecraft:beetroot_seeds;2;9
+1385;Les meules;Produire ici;starling:fine_salt;10;minecraft:bone_meal;3;12
+1386;Les meules;Produire ici;starling:fine_salt;6;minecraft:sugar;4;10
+1387;Les meules;Produire ici;starling:fine_salt;2;minecraft:string;1;8
+1388;Les meules;Produire ici;starling:fine_salt;8;minecraft:leather;2;11
+1389;Les meules;Produire ici;starling:fine_salt;4;minecraft:white_wool;3;9
+1390;Les meules;Produire ici;starling:fine_salt;10;minecraft:stick;4;12
+1391;Les meules;Produire ici;starling:fine_salt;6;minecraft:flint;1;10
+1392;Les meules;Produire ici;starling:fine_salt;2;minecraft:paper;2;8
+1393;Les meules;Produire ici;starling:fine_salt;8;minecraft:copper_ingot;3;11
+1394;Les meules;Produire ici;starling:fine_salt;4;minecraft:iron_nugget;4;9
+1395;Les meules;Produire ici;starling:fine_salt;10;minecraft:gold_nugget;1;12
+1396;Les meules;Produire ici;starling:fine_salt;6;minecraft:charcoal;2;10
+1397;Les meules;Produire ici;starling:fine_salt;2;minecraft:redstone;3;8
+1398;Les meules;Produire ici;starling:fine_salt;8;minecraft:brick;4;11
+1399;Les meules;Produire ici;starling:fine_salt;4;minecraft:glass_bottle;1;9
+1400;Les meules;Produire ici;starling:fine_salt;10;minecraft:feather;2;12
+1401;Les meules;Produire ici;starling:fine_salt;6;minecraft:hay_block;3;10
+1402;Les meules;Produire ici;starling:fine_salt;2;minecraft:honeycomb;4;8
+1403;Les meules;Produire ici;starling:fine_salt;8;minecraft:oak_sapling;1;11
+1404;Les meules;Produire ici;starling:fine_salt;4;minecraft:spruce_sapling;2;9
+1405;Les meules;Produire ici;starling:fine_salt;10;minecraft:birch_sapling;3;12
+1406;Les meules;Produire ici;starling:fine_salt;6;minecraft:bamboo;4;10
+1407;Les meules;Produire ici;starling:fine_salt;2;minecraft:kelp;1;8
+1408;Les meules;Produire ici;starling:fine_salt;8;minecraft:coal;2;11
+1409;Les meules;Produire ici;starling:fine_salt;4;minecraft:clay_ball;3;9
+1410;Les meules;Produire ici;starling:fine_salt;10;minecraft:ink_sac;4;12
+1411;Les meules;Produire ici;minecraft:bone_meal;10;minecraft:wheat_seeds;4;12
+1412;Les meules;Produire ici;minecraft:bone_meal;6;minecraft:pumpkin_seeds;1;10
+1413;Les meules;Produire ici;minecraft:bone_meal;2;minecraft:melon_seeds;2;8
+1414;Les meules;Produire ici;minecraft:bone_meal;8;minecraft:beetroot_seeds;3;11
+1415;Les meules;Produire ici;minecraft:bone_meal;4;minecraft:wheat;4;9
+1416;Les meules;Produire ici;minecraft:bone_meal;10;minecraft:sugar;1;12
+1417;Les meules;Produire ici;minecraft:bone_meal;6;minecraft:string;2;10
+1418;Les meules;Produire ici;minecraft:bone_meal;2;minecraft:leather;3;8
+1419;Les meules;Produire ici;minecraft:bone_meal;8;minecraft:white_wool;4;11
+1420;Les meules;Produire ici;minecraft:bone_meal;4;minecraft:stick;1;9
+1421;Les meules;Produire ici;minecraft:bone_meal;10;minecraft:flint;2;12
+1422;Les meules;Produire ici;minecraft:bone_meal;6;minecraft:paper;3;10
+1423;Les meules;Produire ici;minecraft:bone_meal;2;minecraft:copper_ingot;4;8
+1424;Les meules;Produire ici;minecraft:bone_meal;8;minecraft:iron_nugget;1;11
+1425;Les meules;Produire ici;minecraft:bone_meal;4;minecraft:gold_nugget;2;9
+1426;Les meules;Produire ici;minecraft:bone_meal;10;minecraft:charcoal;3;12
+1427;Les meules;Produire ici;minecraft:bone_meal;6;minecraft:redstone;4;10
+1428;Les meules;Produire ici;minecraft:bone_meal;2;minecraft:brick;1;8
+1429;Les meules;Produire ici;minecraft:bone_meal;8;minecraft:glass_bottle;2;11
+1430;Les meules;Produire ici;minecraft:bone_meal;4;minecraft:feather;3;9
+1431;Les meules;Produire ici;minecraft:bone_meal;10;minecraft:hay_block;4;12
+1432;Les meules;Produire ici;minecraft:bone_meal;6;minecraft:honeycomb;1;10
+1433;Les meules;Produire ici;minecraft:bone_meal;2;minecraft:oak_sapling;2;8
+1434;Les meules;Produire ici;minecraft:bone_meal;8;minecraft:spruce_sapling;3;11
+1435;Les meules;Produire ici;minecraft:bone_meal;4;minecraft:birch_sapling;4;9
+1436;Les meules;Produire ici;minecraft:bone_meal;10;minecraft:bamboo;1;12
+1437;Les meules;Produire ici;minecraft:bone_meal;6;minecraft:kelp;2;10
+1438;Les meules;Produire ici;minecraft:bone_meal;2;minecraft:coal;3;8
+1439;Les meules;Produire ici;minecraft:bone_meal;8;minecraft:clay_ball;4;11
+1440;Les meules;Produire ici;minecraft:bone_meal;4;minecraft:ink_sac;1;9
+1441;Les meules;Produire ici;minecraft:sugar;4;minecraft:wheat_seeds;1;9
+1442;Les meules;Produire ici;minecraft:sugar;10;minecraft:pumpkin_seeds;2;12
+1443;Les meules;Produire ici;minecraft:sugar;6;minecraft:melon_seeds;3;10
+1444;Les meules;Produire ici;minecraft:sugar;2;minecraft:beetroot_seeds;4;8
+1445;Les meules;Produire ici;minecraft:sugar;8;minecraft:bone_meal;1;11
+1446;Les meules;Produire ici;minecraft:sugar;4;minecraft:wheat;2;9
+1447;Les meules;Produire ici;minecraft:sugar;10;minecraft:string;3;12
+1448;Les meules;Produire ici;minecraft:sugar;6;minecraft:leather;4;10
+1449;Les meules;Produire ici;minecraft:sugar;2;minecraft:white_wool;1;8
+1450;Les meules;Produire ici;minecraft:sugar;8;minecraft:stick;2;11
+1451;Les meules;Produire ici;minecraft:sugar;4;minecraft:flint;3;9
+1452;Les meules;Produire ici;minecraft:sugar;10;minecraft:paper;4;12
+1453;Les meules;Produire ici;minecraft:sugar;6;minecraft:copper_ingot;1;10
+1454;Les meules;Produire ici;minecraft:sugar;2;minecraft:iron_nugget;2;8
+1455;Les meules;Produire ici;minecraft:sugar;8;minecraft:gold_nugget;3;11
+1456;Les meules;Produire ici;minecraft:sugar;4;minecraft:charcoal;4;9
+1457;Les meules;Produire ici;minecraft:sugar;10;minecraft:redstone;1;12
+1458;Les meules;Produire ici;minecraft:sugar;6;minecraft:brick;2;10
+1459;Les meules;Produire ici;minecraft:sugar;2;minecraft:glass_bottle;3;8
+1460;Les meules;Produire ici;minecraft:sugar;8;minecraft:feather;4;11
+1461;Les meules;Produire ici;minecraft:sugar;4;minecraft:hay_block;1;9
+1462;Les meules;Produire ici;minecraft:sugar;10;minecraft:honeycomb;2;12
+1463;Les meules;Produire ici;minecraft:sugar;6;minecraft:oak_sapling;3;10
+1464;Les meules;Produire ici;minecraft:sugar;2;minecraft:spruce_sapling;4;8
+1465;Les meules;Produire ici;minecraft:sugar;8;minecraft:birch_sapling;1;11
+1466;Les meules;Produire ici;minecraft:sugar;4;minecraft:bamboo;2;9
+1467;Les meules;Produire ici;minecraft:sugar;10;minecraft:kelp;3;12
+1468;Les meules;Produire ici;minecraft:sugar;6;minecraft:coal;4;10
+1469;Les meules;Produire ici;minecraft:sugar;2;minecraft:clay_ball;1;8
+1470;Les meules;Produire ici;minecraft:sugar;8;minecraft:ink_sac;2;11
+1471;Les meules;Produire ici;Toutes les recettes;8;minecraft:wheat_seeds;2;11
+1472;Les meules;Produire ici;Toutes les recettes;4;minecraft:pumpkin_seeds;3;9
+1473;Les meules;Produire ici;Toutes les recettes;10;minecraft:melon_seeds;4;12
+1474;Les meules;Produire ici;Toutes les recettes;6;minecraft:beetroot_seeds;1;10
+1475;Les meules;Produire ici;Toutes les recettes;2;minecraft:bone_meal;2;8
+1476;Les meules;Produire ici;Toutes les recettes;8;minecraft:sugar;3;11
+1477;Les meules;Produire ici;Toutes les recettes;4;minecraft:string;4;9
+1478;Les meules;Produire ici;Toutes les recettes;10;minecraft:leather;1;12
+1479;Les meules;Produire ici;Toutes les recettes;6;minecraft:white_wool;2;10
+1480;Les meules;Produire ici;Toutes les recettes;2;minecraft:stick;3;8
+1481;Les meules;Produire ici;Toutes les recettes;8;minecraft:flint;4;11
+1482;Les meules;Produire ici;Toutes les recettes;4;minecraft:paper;1;9
+1483;Les meules;Produire ici;Toutes les recettes;10;minecraft:copper_ingot;2;12
+1484;Les meules;Produire ici;Toutes les recettes;6;minecraft:iron_nugget;3;10
+1485;Les meules;Produire ici;Toutes les recettes;2;minecraft:gold_nugget;4;8
+1486;Les meules;Produire ici;Toutes les recettes;8;minecraft:charcoal;1;11
+1487;Les meules;Produire ici;Toutes les recettes;4;minecraft:redstone;2;9
+1488;Les meules;Produire ici;Toutes les recettes;10;minecraft:brick;3;12
+1489;Les meules;Produire ici;Toutes les recettes;6;minecraft:glass_bottle;4;10
+1490;Les meules;Produire ici;Toutes les recettes;2;minecraft:feather;1;8
+1491;Les meules;Produire ici;Toutes les recettes;8;minecraft:hay_block;2;11
+1492;Les meules;Produire ici;Toutes les recettes;4;minecraft:honeycomb;3;9
+1493;Les meules;Produire ici;Toutes les recettes;10;minecraft:oak_sapling;4;12
+1494;Les meules;Produire ici;Toutes les recettes;6;minecraft:spruce_sapling;1;10
+1495;Les meules;Produire ici;Toutes les recettes;2;minecraft:birch_sapling;2;8
+1496;Les meules;Produire ici;Toutes les recettes;8;minecraft:bamboo;3;11
+1497;Les meules;Produire ici;Toutes les recettes;4;minecraft:kelp;4;9
+1498;Les meules;Produire ici;Toutes les recettes;10;minecraft:coal;1;12
+1499;Les meules;Produire ici;Toutes les recettes;6;minecraft:clay_ball;2;10
+1500;Les meules;Produire ici;Toutes les recettes;2;minecraft:ink_sac;3;8
