@@ -19,6 +19,8 @@ Choisir un seul format. Avec le ZIP, extraire le JAR avant installation. Dépose
 
 ## Moulin arcanique
 
+Le correctif 1.0.1 de la branche principale ajoute un [contrôleur en relief assorti à l’objet en main](docs/images/controller-hand.png). Les téléchargements de la 1.0.0 conservent l’ancien cube.
+
 ![Interface en jeu du moulin mécanique](docs/images/mill0.png)
 
 Le titre apparaît à l’entrée. Ouvre le contrôleur à l’étage, puis choisis **Guide** pendant la réparation du bâtiment ou des pales. Le [guide du moulin](MOULIN.md) détaille les réparations et la protection du bâtiment. Les huit coffres et tonneaux d’origine offrent 216 cases de butin. [Table JSON](src/main/resources/data/starling/loot_tables/chests/windmill.json) · [Liste des récompenses](Loot-Moulin-1.0.csv)
@@ -58,7 +60,7 @@ python3 tools/verify_snapshot.py
 python3 check22.py
 ```
 
-Sous Windows, utiliser `gradlew.bat` et `py -3`. Le résultat de cette version est `build/libs/starling-1.20.1-1.0.0.jar`. Lancer `./gradlew runClient` pour tester la partie solo. Les contrôles Python utilisent la bibliothèque standard.
+Sous Windows, utiliser `gradlew.bat` et `py -3`. La compilation de la branche actuelle produit `build/libs/starling-1.20.1-1.0.1.jar`. Lancer `./gradlew runClient` pour tester la partie solo. Les contrôles Python utilisent la bibliothèque standard.
 
 Pour tester l’intégration graphique, suivre [la procédure de test](ARCHITECTURE.md#vérification). Les textures, modèles et données générés sont déjà versionnés. Les outils artistiques sont facultatifs.
 

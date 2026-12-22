@@ -8,6 +8,12 @@ Explore des **chunks encore jamais générés** dans les plaines, les plaines de
 
 Entre par le tapis violet et monte l’échelle jusqu’au deuxième niveau. Fais un **clic droit sur le bloc lumineux marqué de pales**. Le plan du moulin (papier, engrenage et poche d’encre) ouvre aussi un contrôleur à huit blocs maximum par clic droit en main. Le contrôleur lui-même se découvre dans la structure. Il ne se fabrique pas. Même si tu trouves son objet parmi les récompenses, seule la génération du moulin installe la machine.
 
+Depuis la 1.0.1, le contrôleur installé reprend le bois, les renforts violets, les pales dorées ajourées et le cristal bleu de l’objet en main. Le changement est visible dans les moulins déjà générés dès le chargement du monde.
+
+![Contrôleur installé et objet en main dans le client Forge](docs/images/controller-hand.png)
+
+[Voir de face](docs/images/controller-front.png) · [Voir de trois quarts](docs/images/controller-angle.png)
+
 Les [18 objets de survie du moulin](FONCTIONNALITES.md#objets-du-moulin-dans-les-tirages) se trouvent aussi parmi les récompenses Lucky et les caisses. Les règles de déblocage de `/craft` restent applicables.
 
 ![Pièces mécaniques, récoltes, ingrédients et contrôleur](docs/images/objets-moulin.png)

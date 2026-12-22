@@ -1,7 +1,8 @@
 {
   "variants": {
-    "": {
-      "model": "starling:block/windmill"
-    }
+    "facing=north": { "model": "starling:block/windmill" },
+    "facing=east": { "model": "starling:block/windmill", "y": 90 },
+    "facing=south": { "model": "starling:block/windmill", "y": 180 },
+    "facing=west": { "model": "starling:block/windmill", "y": 270 }
   }
 }

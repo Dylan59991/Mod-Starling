@@ -326,6 +326,36 @@ public class MillTest {
             });
       } else if (mc.screen instanceof MillScreen c) {
         if (stage == 2) {
+          for (var face : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            var state = Mill.BLOCK.get().defaultBlockState().setValue(Mill.FACING, face);
+            var model = mc.getBlockRenderer().getBlockModel(state);
+            var quads = model.getQuads(state, null, net.minecraft.util.RandomSource.create(0));
+            check(quads.size() > 6, "3D controller " + face);
+            check(
+                quads.stream()
+                    .allMatch(
+                        q ->
+                            q.getSprite()
+                                .contents()
+                                .name()
+                                .toString()
+                                .equals("starling:item/windmill")),
+                "controller matches held item " + face);
+            // The crystal projects farther than any rivet on the front.
+            int axis = face.getStepX() == 0 ? 2 : 0;
+            check(
+                quads.stream()
+                    .anyMatch(
+                        q -> {
+                          float position = Float.intBitsToFloat(q.getVertices()[axis]);
+                          return q.getDirection() == face
+                              && (face.getStepX() + face.getStepZ() > 0
+                                  ? position > .99f
+                                  : position < .01f);
+                        }),
+                "controller crystal facing " + face);
+          }
+          System.out.println("CONTROLLER MODEL OK 4 directions");
           tick = -20;
           mc.options.hideGui = true;
         }

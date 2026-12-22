@@ -1,5 +1,11 @@
 # Historique de Starling
 
+## 1.0.1 — Correctif du contrôleur en jeu
+
+- [Le contrôleur installé et l’objet en main](docs/images/controller-hand.png) utilisent désormais la même illustration. Le modèle en relief reprend les quatre pales dorées, le cristal turquoise, les coins rivetés et les axes latéraux.
+- La façade suit les quatre orientations de la structure. Les moulins existants bénéficient du nouveau rendu sans migration. Les caisses, l’interface et la restriction de pose restent inchangées.
+- Compilation Java 17 et vérifications des ressources. Essais de rendu sous Forge 47.3.0 et captures de face et de trois quarts. La version publique 1.0.0 conserve le modèle précédent.
+
 ## 1.0.0 — Moulin arcanique
 
 - [Version solo pour Forge 47.3.0](https://github.com/Dylan59991/Mod-Starling/releases/tag/v1.0.0). Le JAR et le ZIP avec notice, table JSON et catalogue CSV se trouvent sous l’étiquette `fichiers-1.0.0`.
