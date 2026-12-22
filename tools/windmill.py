@@ -119,7 +119,10 @@ for y in [1, 7, 13, 19]:
     for x in [-2, 2]:
         put(x, y, 1, "dark_oak_planks")
         put(x, y + 1, 1, "lantern")
-        put(x, y, -1, "barrel", facing="up")
+        if x == -2:
+            put(x, y, -1, "barrel", facing="up")
+        else:
+            put(x, y, -1, "chest", facing="west")
 for x in [-2, 2]:
     put(x, 2, -6, "cracked_stone_bricks")
     put(x, 25, -2, "mossy_cobblestone")
@@ -203,7 +206,9 @@ for (x, y, z), (name, props) in sorted(grid.items(), key=lambda entry: entry[0][
         palette.append(state)
     row = Compound(pos=List[Int]([x + 10, y, z + 10]), state=Int(palette.index(state)))
     if name == "starling:windmill":
-        row["nbt"] = Compound(id=String(name))
+        row["nbt"] = Compound(id=String(name), MillLootVersion=Int(1))
+    if name in ("chest", "barrel"):
+        row["nbt"] = Compound(id=String("minecraft:" + name), LootTable=String("starling:chests/windmill"))
     blocks.append(row)
 (root / "structures").mkdir(exist_ok=True)
 File(

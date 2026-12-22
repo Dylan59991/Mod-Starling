@@ -1,6 +1,6 @@
 # Interfaces de Starling
 
-Les captures de cette page proviennent du client Forge de vérification 0.23.0. Les soldes et les progressions sont des valeurs de test. Les [règles de progression](FONCTIONNALITES.md) et les [instructions de reproduction](ARCHITECTURE.md#vérification) complètent ces vues.
+Les captures de cette page proviennent du client Forge de vérification (0.23.0 et 1.0.0). Les soldes et les progressions sont des valeurs de test. Les [règles de progression](FONCTIONNALITES.md) et les [instructions de reproduction](ARCHITECTURE.md#vérification) complètent ces vues.
 
 ## Boutique et pass
 
@@ -55,9 +55,11 @@ Vérifier l’alignement des zones cliquables et des textes à plusieurs échell
 
 ## Moulin et nouveaux compagnons
 
+Dans la 1.0, le [titre du moulin](docs/images/mill-title.png) signale la découverte. Le [panneau de restauration](docs/images/mill-repairs.png) présente les coûts restants. **Guide** ferme la fenêtre pour montrer les [blocs à réparer](docs/images/mill-guide.png). Le bouton [Inventaire](docs/images/mill-inventory.png) laisse les entrées et sorties visibles. Les [bonus du pass gratuit](docs/images/mill-pass.png) sont affichés dans les cases existantes.
+
 Clic droit sur le contrôleur ou sur le plan à proximité. [Production](docs/images/mill0.png) permet de restaurer la machine puis de gérer les piles. Les flèches sous la sortie parcourent les pages de neuf cases. [Recettes](docs/images/mill1.png) affiche la durée de base. [Améliorations](docs/images/mill2.png) indique le prochain coût ou le niveau maximal. [Maintenance](docs/images/mill3.png) affiche les dégâts puis l’usure des pièces. [Statistiques](docs/images/mill4.png) indique la production cumulée et permet de changer d’opérateur.
 
-La dernière page de [l’encyclopédie](docs/images/fieldpets.png) regroupe les quatre nouveaux familiers. Le panneau de droite précise le talent de l’espèce sélectionnée.
+La dernière page de [l’encyclopédie](docs/images/fieldpets.png) regroupe les quatre nouveaux familiers.
 
 ## Objets du moulin
 

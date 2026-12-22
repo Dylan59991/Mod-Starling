@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "name": "lucky_blocks",
+      "rolls": 1,
+      "entries": [{"type":"starling:mill_item","group":"lucky_blocks","min":1,"max":8}]
+    },
+    {
+      "name": "crates",
+      "rolls": 1,
+      "entries": [{"type":"starling:mill_item","group":"crates","min":1,"max":4}]
+    },
+    {
+      "name": "pet_eggs",
+      "rolls": 1,
+      "entries": [{"type":"starling:mill_item","group":"pet_eggs","min":1,"max":8}]
+    },
+    {
+      "name": "all_registered_items",
+      "rolls": 24,
+      "entries": [{"type":"starling:mill_item","group":"all","min":1,"max":64}]
+    }
+  ]
+}

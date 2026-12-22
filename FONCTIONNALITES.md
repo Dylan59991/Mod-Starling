@@ -26,6 +26,14 @@ Les quatorze pistes sont réunies dans `/pass` → **Tous les pass**. L’achat 
 | Cuisinier | `/pass cuisinier` • 22 000 pièces par défaut. Fabriquer un aliment ou le récupérer en sortie de cuisson rapporte 500 XP de base par aliment distinct. |
 | Cartographe | `/pass cartographe` • 24 000 pièces par défaut. Tenir une carte remplie et modifiable couvrant sa position dans la bonne dimension rapporte 1 000 XP de base par biome distinct. |
 
+Le [pass Gratuit](docs/images/mill-pass.png) conserve les lots existants et ajoute un bonus tous les cinq niveaux, sans réinitialiser les paliers déjà réclamés. Si le sac est plein, libérer de la place puis réessayer.
+
+| Niveaux par pas de cinq | Bonus dans l’ordre |
+|---|---|
+| 5 à 30 | Maïs, orge, riz, sel brut, farine de blé, farine de maïs, par quatre |
+| 35 à 60 | Farines d’orge et de riz, sel raffiné, poudres de cacao et de charbon, pâte, par quatre |
+| 65 à 95 | Engrenage, meule, huile, axe, kit, plan, caisse du meunier, à l’unité |
+
 Les deux nouvelles pistes comptent 100 niveaux de 1 000 XP et dix découvertes distinctes par jour chacune. La carte est contrôlée toutes les cinq secondes. La progression démarre avant l’achat, la licence permet de réclamer les lots. Chaque niveau rapporte dix fois son numéro en pièces et huit carottes dorées ou huit papiers selon le métier. Chaque dixième niveau remplace ce lot d’objets par deux pommes dorées ou deux perles de l’Ender avec une clé commune.
 
 Les sept pistes classiques commencent avec 100 niveaux, puis cinq prestiges de 50 niveaux permettent d’atteindre 350 niveaux. Les lots comprennent notamment objets, argent, clés, œufs et boosters. Le pass dispose d’un atelier pour les boosters et recharges. Le doublement d’XP intervient au moment de la validation de la quête.
@@ -85,7 +93,7 @@ Le Père Noël utilise un modèle et des textures dédiés. L’œuf du boss fon
 
 ### Objets du moulin dans les tirages
 
-Les 18 objets de survie du moulin apparaissent dans les deux systèmes. Le contrôleur indestructible reste lié à la structure et au mode créatif. Dans une caisse, le jeu tire la rareté selon ses poids et sa garantie habituels, puis choisit parmi onze lots équiprobables pour chaque rareté ordinaire. La canne exclusive garde sa garantie Divine. Le pourcentage de collection tient compte des nouveaux lots éligibles, les paliers déjà payés restent acquis.
+Les 18 objets de survie du moulin apparaissent dans les deux systèmes. La pose du contrôleur est réservée à la génération de la structure. Dans une caisse, le jeu tire la rareté selon ses poids et sa garantie habituels, puis choisit parmi onze lots équiprobables pour chaque rareté ordinaire. La canne exclusive garde sa garantie Divine. Le pourcentage de collection tient compte des nouveaux lots éligibles, les paliers déjà payés restent acquis.
 
 | Rareté du lot | Quantité | Objets |
 |---|---:|---|

@@ -42,6 +42,7 @@ public class Starling {
     CollectionIndex.load();
     LuckyContent.register();
     Mill.register(bus);
+    MillTreasure.register(bus);
     Pets.register(bus);
     Santa.register(bus);
     Adventures.register();

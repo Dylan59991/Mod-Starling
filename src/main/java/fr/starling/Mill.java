@@ -117,6 +117,15 @@ public class Mill extends HorizontalDirectionalBlock implements EntityBlock {
     builder.add(FACING);
   }
 
+  @Override
+  public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext ctx) {
+    // The template installs the controller. No portable copies, including in creative.
+    if (ctx.getPlayer() instanceof ServerPlayer p)
+      p.displayClientMessage(
+          Component.literal("§6Le contrôleur est fixé au moulin arcanique."), true);
+    return null;
+  }
+
   public BlockState rotate(BlockState state, Rotation rotation) {
     return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
   }

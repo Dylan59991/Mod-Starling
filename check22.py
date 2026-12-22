@@ -49,3 +49,18 @@ assert {r["ingredient"]["item"]: (r["result"]["item"], r["result"]["count"], r["
     "starling:raw_salt": ("starling:fine_salt", 2, 10),
 }
 print("Moulin", len(recipes), "recettes dont", len(grinding), "broyages")
+
+# Les valeurs sont vérifiées dans le client Forge lors de l'export.
+loot = json.loads((mill.parents[1] / "loot_tables/chests/windmill.json").read_text())
+assert sum(pool["rolls"] for pool in loot["pools"]) == 27
+assert {pool["entries"][0]["group"]: pool["rolls"] for pool in loot["pools"]} == {
+    "lucky_blocks": 1, "crates": 1, "pet_eggs": 1, "all": 24
+}
+with Path("Loot-Moulin-1.0.csv").open(encoding="utf-8-sig") as file:
+    rewards = list(csv.reader(file, delimiter=";"))[1:]
+assert len(rewards) == len({row[0] for row in rewards})
+assert all(1 <= int(maximum) <= 64 for _, maximum, _ in rewards)
+assert sum(group == "Lucky Block" for _, _, group in rewards) == 20
+assert sum(group == "Œuf de familier" for _, _, group in rewards) == 13
+assert ("starling:windmill_crate", "64", "Caisse") in map(tuple, rewards)
+print("Butin du moulin", len(rewards), "objets, 27 cases par conteneur")
