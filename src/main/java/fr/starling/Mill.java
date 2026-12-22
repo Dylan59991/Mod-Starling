@@ -109,6 +109,7 @@ public class Mill extends HorizontalDirectionalBlock implements EntityBlock {
         BlockBehaviour.Properties.copy(Blocks.REINFORCED_DEEPSLATE)
             .strength(-1, 3600000)
             .noLootTable()
+            .noOcclusion()
             .lightLevel(s -> 10));
     registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
   }

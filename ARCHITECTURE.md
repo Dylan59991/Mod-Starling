@@ -97,3 +97,9 @@ Répéter la procédure graphique dans une copie isolée pour chaque scénario, 
 - `MillTreasure` définit l’entrée de butin `starling:mill_item`. Vanilla tire les lots, répartit les piles et conserve le résultat. `MillLootVersion` distingue les nouvelles structures et les anciennes réserves à traiter une fois. Le nom de la table est `starling:chests/windmill`.
 - `Pass.millBonus` ajoute une pile au lot du pass Gratuit. La simulation d’inventaire précède la validation du lot complet. Les identifiants des pistes et les marques de retrait restent stables.
 - `MillTest` exporte le registre actif dans `run/Loot-Moulin-1.0.csv`. Le comparer au fichier à la racine du dépôt. `WindmillWorldTest` vérifie la structure générée, la protection, la reprise des réserves et les réparations. `ClientTest` vérifie aussi l’aperçu au niveau 95. Exécuter chaque scénario dans une copie isolée avec un seul fichier de test à la fois.
+
+## Modèle du contrôleur 1.0.1
+
+Le bloc utilise un modèle JSON orienté vers le nord. Les variantes de `blockstates/windmill.json` suivent la propriété `Mill.FACING`. Le modèle utilise les coordonnées UV de `textures/item/windmill.png` pour ses pièces. La texture historique du bloc reste celle des particules. La géométrie visuelle laisse apparaître les blocs voisins grâce à `noOcclusion()`. La collision, le clic droit et les données de sauvegarde sont inchangés.
+
+Pour modifier les pièces, éditer `tools/mill_controller.py` puis lancer `python3 tools/mill_controller.py`. Le script écrit uniquement le modèle du bloc. Les rectangles de texture du script sont exprimés en pixels de l’illustration 256 × 256. `verification/MillTest.java` contrôle dans Forge la texture et la position du cristal pour chaque orientation.

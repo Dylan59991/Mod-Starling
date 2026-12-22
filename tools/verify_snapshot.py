@@ -60,6 +60,22 @@ for p in (assets / "models").rglob("*.json"):
     if parent.startswith("starling:"):
         require((assets / "models" / (parent[9:] + ".json")).is_file(), f"{p} → {parent}")
 
+# La façade du contrôleur doit tourner avec la structure et reprendre le dessin en main.
+variants = json.loads((assets / "blockstates/windmill.json").read_text())["variants"]
+for angle, direction in enumerate(("north", "east", "south", "west")):
+    variant = variants["facing=" + direction]
+    require(variant["model"] == "starling:block/windmill" and variant.get("y", 0) == angle * 90,
+            f"orientation du moulin • {direction}")
+controller = json.loads((assets / "models/block/windmill.json").read_text())
+icon = json.loads((assets / "models/item/windmill.json").read_text())["textures"]["layer0"]
+require(controller["textures"]["icon"] == icon and len(controller["elements"]) > 1,
+        "modèle 3D du contrôleur")
+for part in controller["elements"]:
+    require(all(0 <= a < b <= 16 for a, b in zip(part["from"], part["to"])), "volume du contrôleur")
+    for face in part["faces"].values():
+        require(face["texture"] == "#icon" and all(0 <= u <= 16 for u in face["uv"]),
+                "texture du contrôleur")
+
 roster = (res / "companions.txt").read_text(encoding="utf-8").splitlines()
 require(len(roster) == len(json.loads((assets / "companions.json").read_text(encoding="utf-8"))),
         "liste et modèles des familiers désynchronisés")
