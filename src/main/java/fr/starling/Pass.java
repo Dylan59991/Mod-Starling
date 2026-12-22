@@ -397,6 +397,8 @@ public class Pass {
 
   // An additional stack every five levels. Keep every previously configured reward.
   static ItemStack millBonus(int track, int level) {
+    if (track == 0 && level >= 8 && level <= 63 && (level - 8) % 5 == 0)
+      return new ItemStack(Mill.item(MillLoot.ITEMS.get(MillLoot.VILLAGE + (level - 8) / 5)));
     if (track != 0 || level < 5 || level > 95 || level % 5 != 0) return ItemStack.EMPTY;
     int i = level / 5 - 1;
     return new ItemStack(

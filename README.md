@@ -17,7 +17,17 @@ Choisir un seul format. Avec le ZIP, extraire le JAR avant installation. Dépose
 | Identifiant | `starling` |
 | Licence déclarée | All Rights Reserved |
 
-## Meunier Arcaniste • version 1.1.2 de la branche principale
+## Village évolutif • version 1.2.0 de la branche principale
+
+Explore les plaines, les prairies et les savanes encore vierges. Dans le village en ruine, fais un clic droit sur Aldric ou sur la table entre les deux lanternes. La première mission demande quatre planches de chêne. Il en faut huit autres et huit blocs de pierre pour restaurer la mairie.
+
+[Guide du village](VILLAGE.md) · [Les 15 spécialistes](docs/images/village-tab-2.png) · [Les 12 objets](docs/images/village-tab-11.png) · [Les 4 boss](docs/images/village-tab-5.png)
+
+![Gestion du village](docs/images/village-tab-0.png)
+
+La version 1.2.0 se compile depuis les sources de la branche principale. Les téléchargements de la 1.0.0 ci-dessus sont antérieurs au village.
+
+## Meunier Arcaniste • depuis la version 1.1.2
 
 Monte au deuxième niveau et cherche le meunier dans le coin près du tonneau. À ton approche, il [présente son moulin](docs/images/miller-welcome.png) en 35 fiches, du premier dépannage aux échanges. Utilise **← et →** pour feuilleter, **↑** pour mettre en pause ou reprendre, **↓** pour fermer. Fais un clic droit sur lui pour ouvrir son comptoir. Ses cinq contrats donnent des pièces utilisables dans tous les moulins. Les prix et les articles dépendent du lieu. [Guide du meunier](MOULIN.md#meunier-arcaniste) · [Liste des 1 500 quêtes](Quetes-Meunier.csv)
 
@@ -66,7 +76,7 @@ python3 tools/verify_snapshot.py
 python3 check22.py
 ```
 
-Sous Windows, utiliser `gradlew.bat` et `py -3`. La compilation de la branche actuelle produit `build/libs/starling-1.20.1-1.1.2.jar`. Lancer `./gradlew runClient` pour tester la partie solo. Les contrôles Python utilisent la bibliothèque standard.
+Sous Windows, utiliser `gradlew.bat` et `py -3`. La compilation de la branche actuelle produit `build/libs/starling-1.20.1-1.2.0.jar`. Lancer `./gradlew runClient` pour tester la partie solo. Les contrôles Python utilisent la bibliothèque standard.
 
 Pour tester l’intégration graphique, suivre [la procédure de test](ARCHITECTURE.md#vérification). Les textures, modèles et données générés sont déjà versionnés. Les outils artistiques sont facultatifs.
 

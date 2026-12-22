@@ -35,4 +35,18 @@
 "starling.miller.tour.plans": "Les plans\nSous Plans, je vends mon plan et de quoi\nentretenir le moulin. Ailleurs, les prix et les\narticles peuvent changer. Ici, ils restent fixes.",
 "starling.miller.tour.pass": "Un dernier conseil\nCherche aussi mes objets dans les caisses,\nles Lucky Blocks et le pass gratuit, tous les\n5 niveaux du 5 au 95. Bon vent, voyageur !",
 "starling.miller.controls": "← → Pages    ↑ Pause    ↓ Fermer    Clic droit → Comptoir",
-"starling.miller.paused": "← → Pages    ↑ Reprendre    ↓ Fermer    Clic droit → Comptoir"}
+"starling.miller.paused": "← → Pages    ↑ Reprendre    ↓ Fermer    Clic droit → Comptoir",
+"block.starling.town_hall": "Mairie", "entity.starling.townsfolk": "Habitant de Starling", "entity.starling.siege_lord": "Seigneur de siège",
+  "item.starling.construction_plan": "Plan de construction",
+  "item.starling.royal_seal": "Sceau royal",
+  "item.starling.mana_crystal": "Cristal de mana",
+  "item.starling.builder_hammer": "Marteau du bâtisseur",
+  "item.starling.starling_coins": "Pièces de Starling",
+  "item.starling.village_heart": "Cœur du village",
+  "item.starling.prosperity_rune": "Rune de prospérité",
+  "item.starling.royal_banner": "Bannière royale",
+  "item.starling.prosperity_chest": "Coffre de prospérité",
+  "item.starling.enchanted_flour": "Farine enchantée",
+  "item.starling.village_contract": "Contrat de village",
+  "item.starling.arcane_gear": "Engrenage arcanique"
+}

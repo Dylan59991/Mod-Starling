@@ -3,10 +3,12 @@ package fr.starling;
 import java.util.List;
 import net.minecraft.util.RandomSource;
 
-/** Stable crate IDs after the exclusive rod. Three entries per ordinary rarity. */
+/** Preserve IDs 49–66 for the mill, then append two village items per rarity. */
 final class MillLoot {
   static final int FIRST = 49;
   static final int PER_RANK = 3;
+  static final int VILLAGE = 18;
+  static final int VILLAGE_PER_RANK = 2;
   static final List<String> ITEMS =
       List.of(
           "corn",
@@ -26,7 +28,19 @@ final class MillLoot {
           "machine_oil",
           "drive_shaft",
           "repair_kit",
-          "mill_plan");
+          "mill_plan",
+          "construction_plan",
+          "village_contract",
+          "starling_coins",
+          "enchanted_flour",
+          "royal_seal",
+          "mana_crystal",
+          "builder_hammer",
+          "royal_banner",
+          "prosperity_rune",
+          "arcane_gear",
+          "village_heart",
+          "prosperity_chest");
 
   static String lucky(RandomSource random) {
     return "starling:" + ITEMS.get(random.nextInt(ITEMS.size()));

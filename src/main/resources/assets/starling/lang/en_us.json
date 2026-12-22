@@ -35,4 +35,18 @@
 "starling.miller.tour.plans": "Blueprints\nUnder Plans, I sell my blueprint and supplies\nfor the mill. Other mills may have different\ngoods and prices. Mine stay the same here.",
 "starling.miller.tour.pass": "One last tip\nLook for mill items in crates, Lucky Blocks\nand the free pass every 5 levels from 5 to 95.\nMay the wind be with you, traveler!",
 "starling.miller.controls": "← → Pages    ↑ Pause    ↓ Close    Right-click → Shop",
-"starling.miller.paused": "← → Pages    ↑ Resume    ↓ Close    Right-click → Shop"}
+"starling.miller.paused": "← → Pages    ↑ Resume    ↓ Close    Right-click → Shop",
+"block.starling.town_hall": "Town hall", "entity.starling.townsfolk": "Starling resident", "entity.starling.siege_lord": "Siege lord",
+  "item.starling.construction_plan": "Construction blueprint",
+  "item.starling.royal_seal": "Royal seal",
+  "item.starling.mana_crystal": "Mana crystal",
+  "item.starling.builder_hammer": "Builder’s hammer",
+  "item.starling.starling_coins": "Starling coins",
+  "item.starling.village_heart": "Village heart",
+  "item.starling.prosperity_rune": "Prosperity rune",
+  "item.starling.royal_banner": "Royal banner",
+  "item.starling.prosperity_chest": "Prosperity chest",
+  "item.starling.enchanted_flour": "Enchanted flour",
+  "item.starling.village_contract": "Village contract",
+  "item.starling.arcane_gear": "Arcane gear"
+}

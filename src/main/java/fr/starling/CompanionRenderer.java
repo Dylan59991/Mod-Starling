@@ -52,6 +52,8 @@ public class CompanionRenderer extends EntityRenderer<Companion> {
       e.registerEntityRenderer(t.get(), SantaRenderer::new);
     e.registerEntityRenderer(Pets.type.get(), CompanionRenderer::new);
     e.registerEntityRenderer(Miller.TYPE.get(), MillerRenderer::new);
+    e.registerEntityRenderer(Townsfolk.TYPE.get(), VillageRenderer::new);
+    e.registerEntityRenderer(SiegeLord.TYPE.get(), SiegeRenderer::new);
   }
 
   CompanionRenderer(EntityRendererProvider.Context c) {

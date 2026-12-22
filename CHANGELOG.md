@@ -1,6 +1,13 @@
 # Historique de Starling
 
-## 1.1.2 — Visite guidée du moulin, branche principale
+## 1.2.0 — Village évolutif, branche principale
+
+- [Village en ruine](docs/images/village-ruins.png) généré dans les nouvelles régions. Les huit réserves comportent chacune 27 cases de butin. Trente bâtiments sur parcelles fixes, cinq rangs et dix étapes de développement.
+- [Gestion](VILLAGE.md) par clic droit sur la mairie ou Aldric. Quinze spécialistes, livraisons, échanges, bonheur, production, 24 recherches, sièges et quatre boss.
+- [Douze objets](docs/images/village-tab-11.png) avec recettes, usages, tirages Lucky et caisses. Bonus sur le pass gratuit du niveau 8 au niveau 63. Conservation des anciens indices et du moulin indépendant.
+- Équilibrage retenu pour les valeurs manquantes du tableau initial, 20 habitants au niveau 4 et 5 000 XP au niveau 5. La version publique 1.0.0 reste disponible séparément.
+
+## 1.1.2 — Visite guidée du moulin
 
 - Le [Meunier Arcaniste](docs/images/miller-welcome.png) présente le moulin en 35 fiches en français et en anglais, de la découverte du bâtiment aux [contrats](docs/images/miller-tour-quests.png).
 - Les flèches permettent de feuilleter, de [suspendre la lecture](docs/images/miller-tour-wind.png), de la reprendre ou de fermer la visite. Le clic droit sur le meunier ouvre le comptoir à tout moment.

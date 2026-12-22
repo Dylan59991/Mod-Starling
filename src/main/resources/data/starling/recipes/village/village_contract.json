@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "starling:royal_seal"
+    }
+  ],
+  "result": {
+    "item": "starling:village_contract"
+  }
+}

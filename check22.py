@@ -79,3 +79,22 @@ for row in contracts:
     assert row[5] in registry and row[3] != row[5]
     assert 1 <= int(row[4]) <= 64 and 1 <= int(row[6]) <= 64 and 4 <= int(row[7]) <= 12
 print("Meunier", len(contracts), "quêtes distinctes dans", len(families), "familles")
+
+# Les identifiants historiques 49 à 66 restent réservés au moulin.
+village = mill.parent / "village"
+items = {p.stem for p in village.glob("*.json")}
+assert len(items) == 12
+assets = Path("src/main/resources/assets/starling")
+labels = [json.loads((assets / f"lang/{key}.json").read_text()) for key in ("fr_fr","en_us")]
+for name in items:
+    recipe = json.loads((village / (name + ".json")).read_text())
+    assert recipe["result"]["item"] == "starling:" + name
+    assert 1 <= len(recipe["ingredients"]) <= 9
+    assert all(lang.get("item.starling." + name) for lang in labels)
+    assert (assets / f"textures/item/{name}.png").is_file()
+    assert (assets / f"models/item/{name}.json").is_file()
+table = json.loads((village.parents[1] / "loot_tables/chests/lost_village.json").read_text())
+assert {pool["entries"][0]["group"]:pool["rolls"] for pool in table["pools"]} == {
+    "lucky_blocks":1, "crates":1, "pet_eggs":1, "village":4, "all":20
+}
+print("Village", len(items), "objets et crafts, 27 cases par contenant")

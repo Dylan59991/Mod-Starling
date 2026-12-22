@@ -620,7 +620,10 @@ class CrateScreen extends PetScreen {
     mid(r == 6 ? "Exclusive" : types[r], 876, 432, 113, 12, hue[r]);
     boolean pity = d.getInt("p" + t) + 1 >= limit[t];
     double chance =
-        100d * weight(t, r, pity) / total(t, pity) / (r == 6 ? 1 : 8 + MillLoot.PER_RANK);
+        100d
+            * weight(t, r, pity)
+            / total(t, pity)
+            / (r == 6 ? 1 : 8 + MillLoot.PER_RANK + MillLoot.VILLAGE_PER_RANK);
     mid("Prochaine ouverture", 842, 467, 182, 12, DIM);
     mid(String.format(Locale.FRANCE, "%.3f %%", chance), 842, 492, 180, 15, GOLD);
   }

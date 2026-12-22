@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "starling:wheat_flour"
+    },
+    {
+      "item": "starling:mana_crystal"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "item": "starling:enchanted_flour"
+  }
+}

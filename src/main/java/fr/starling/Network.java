@@ -50,6 +50,7 @@ class Network {
               var s = sessions.get(p);
               if (s != null && s.token == r.session && p.isAlive() && !p.isSpectator()) {
                 if (r.op.equals("close")) sessions.remove(p);
+                else if (s.theme.equals("village")) Town.handle(p, s, r);
                 else if (s.theme.equals("miller")) Miller.handle(p, s, r);
                 else if (s.theme.equals("lucky")) Lucky.handle(p, r);
                 else if (r.op.equals("lucky")) Lucky.open(p, 0, 7);
