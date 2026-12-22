@@ -103,12 +103,13 @@ final class Miller extends PathfinderMob {
         .getEntitiesOfClass(Miller.class, new AABB(pos).inflate(5), m -> pos.equals(m.home))
         .isEmpty()) return;
     var side = site.front().getClockWise();
+    // By the barrel first, then the opposite corner and the two rear corners.
     var spots =
         List.of(
-            pos.relative(side),
-            pos.relative(side.getOpposite()),
-            pos.relative(site.front(), 2).relative(side),
-            pos.relative(site.front(), 2).relative(side.getOpposite()));
+            pos.relative(site.front(), 2).relative(side.getOpposite(), 3),
+            pos.relative(site.front(), 2).relative(side, 3),
+            pos.relative(site.front().getOpposite(), 2).relative(side.getOpposite(), 3),
+            pos.relative(site.front().getOpposite(), 2).relative(side, 3));
     for (int i = 0; i < spots.size(); i++) {
       if (engine.ledger.station != 0 && engine.ledger.station != i + 1) continue;
       var spot = spots.get(i);

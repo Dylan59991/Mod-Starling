@@ -288,21 +288,28 @@ public class WindmillWorldTest {
                     vendor.position().equals(station) && vendor.getDeltaMovement().lengthSqr() == 0,
                     "no push or piston drift");
                 vendor.setPos(station.add(.25, 0, .25));
-                var pos = mill.relative(face.getClockWise()).relative(face, 3);
-                p.teleportTo(
-                    p.serverLevel(),
-                    pos.getX() + .5,
-                    pos.getY(),
-                    pos.getZ() + .5,
-                    face.getOpposite().toYRot(),
-                    8);
+                var expected = mill.relative(face, 2).relative(face.getCounterClockWise(), 3);
+                check(
+                    net.minecraft.core.BlockPos.containing(station).equals(expected),
+                    "discreet corner by barrel");
+                check(!engine.ledger.active, "no contracts on approach");
+                var oldBook = engine.ledger.save();
+                oldBook.remove("Corner");
+                oldBook.putInt("Station", 3);
+                oldBook.putIntArray("Completed", new int[] {1, 2, 3, 4, 5});
+                var legacy = new MillerLedger();
+                legacy.load(oldBook);
+                check(
+                    legacy.station == 0 && legacy.reputation() == 150,
+                    "old position retired, progress kept");
+                approach(p, false);
                 p.getInventory().clearContent();
                 p.setItemInHand(
                     net.minecraft.world.InteractionHand.MAIN_HAND, MillerLedger.coin(56));
                 mc.execute(
                     () -> {
                       mc.options.hideGui = true;
-                      mc.options.fov().set(54);
+                      mc.options.fov().set(60);
                       tick = 0;
                       stage = 11;
                     });
@@ -312,12 +319,40 @@ public class WindmillWorldTest {
               }
             });
       } else if (stage == 11 && tick > 75) {
+        check(MillerWelcome.remaining == 0, "no greeting through floor");
+        mc.options.hideGui = false;
+        server(mc, p -> approach(p, true));
+        stage = 111;
+        tick = 0;
+      } else if (stage == 111 && tick > 30) {
+        check(
+            mc.screen == null && MillerWelcome.remaining > 0,
+            "automatic introduction before interaction");
+        save(mc, "miller-welcome");
+        stage = 112;
+      } else if (stage == 112 && tick > 185) {
+        check(MillerWelcome.remaining == 0, "no repeated greeting while nearby");
+        mc.options.hideGui = true;
+        stage = 113;
+        tick = 0;
+      } else if (stage == 113 && tick > 15) {
         save(mc, "miller-npc");
         mc.options.hideGui = false;
+        stage = 114;
+        tick = 0;
+      } else if (stage == 114 && tick > 15) {
+        save(mc, "miller-coin");
+        server(mc, p -> approach(p, false));
+        stage = 115;
+        tick = 0;
+      } else if (stage == 115 && tick > 25) {
+        server(mc, p -> approach(p, true));
         stage = 12;
         tick = 0;
-      } else if (stage == 12 && tick > 25) {
-        save(mc, "miller-coin");
+      } else if (stage == 12 && tick > 35) {
+        check(MillerWelcome.remaining > 0, "new visit");
+        System.out.println(
+            "MILLER INTRO OK discreet corner, same floor, once per approach, visit reset");
         stage = 13;
         server(
             mc,
@@ -328,6 +363,7 @@ public class WindmillWorldTest {
                 System.out.println("MILLER ANCHOR OK push, piston, velocity and displacement");
                 var controller = (MillEngine) p.serverLevel().getBlockEntity(mill);
                 var ledger = controller.ledger;
+                check(!ledger.active, "intro does not start quests");
                 ledger.start(Miller.seed(controller), p);
                 var q = ledger.current(0);
                 p.getInventory().add(q.target().copy());
@@ -348,6 +384,7 @@ public class WindmillWorldTest {
           && stage <= 16
           && tick > 30
           && mc.screen instanceof MillerScreen screen) {
+        check(MillerWelcome.remaining == 0, "interaction dismisses greeting");
         check(Economy.list(screen.data, "quests").size() == 5, "five tasks");
         check(screen.tab == stage - 13, "tab");
         save(mc, "miller-" + screen.tab);
@@ -432,6 +469,17 @@ public class WindmillWorldTest {
       ex.printStackTrace();
       mc.stop();
     }
+  }
+
+  static void approach(net.minecraft.server.level.ServerPlayer p, boolean upstairs) {
+    var pos = mill.relative(face, 3).below(upstairs ? 0 : 6);
+    p.teleportTo(
+        p.serverLevel(),
+        pos.getX() + .5,
+        pos.getY() + .05,
+        pos.getZ() + .5,
+        face.getOpposite().toYRot() + 57,
+        8);
   }
 
   static Miller unique(net.minecraft.server.level.ServerPlayer p) {

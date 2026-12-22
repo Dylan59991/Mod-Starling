@@ -22,13 +22,17 @@ Les [18 objets de survie du moulin](FONCTIONNALITES.md#objets-du-moulin-dans-les
 
 ![Le meunier au deuxième niveau](docs/images/miller-npc.png)
 
-Depuis la 1.1.0, un meunier se tient près du contrôleur de chaque moulin naturel, même avant sa restauration. Il apparaît dans les deux secondes qui suivent ton arrivée si l’un de ses emplacements est dégagé. Fais un **clic droit sur lui** pour ouvrir sa boutique. Les moulins existants qui possèdent encore leur contrôleur sont compatibles.
+Au deuxième niveau, cherche le meunier dans le coin près du tonneau. Si ce coin est occupé lors de sa première apparition, il choisit un autre coin libre. Il se tourne vers toi et reste à sa place. Les poussées et les pistons ne le déplacent pas. Le contrôleur mémorise son coin. Si celui-ci est bloqué au rechargement, dégage les deux blocs de hauteur à cet endroit.
 
-Le meunier reste à sa place et se tourne vers toi. Les poussées et les pistons ne le déplacent pas. Le contrôleur mémorise son premier emplacement. Si cet espace est occupé lors du rechargement du moulin, dégage les deux blocs de hauteur à cet endroit pour le faire revenir.
+Approche-toi à cinq blocs ou moins, sans obstacle entre vous. Le meunier présente son moulin pendant huit secondes. Pour revoir son accueil, change d’étage ou éloigne-toi de plus de neuf blocs, puis reviens. Un **clic droit sur lui** ouvre immédiatement le comptoir et met fin au message.
+
+![Présentation à l’approche du meunier](docs/images/miller-welcome.png)
+
+Les moulins naturels déjà découverts conservent leurs offres, leur réputation et leurs contrats. À la première visite en 1.1.1, le meunier quitte son ancien poste près du contrôleur pour s’installer dans un coin libre. Il peut mettre deux secondes à apparaître.
 
 ### Cinq contrats à la fois
 
-Le premier dialogue lance cinq quêtes, une par famille. Les [1 500 contrats du meunier](Quetes-Meunier.csv) associent chacun un objectif à une livraison complémentaire. Les deux premières familles demandent de donner les deux piles. Pour les trois autres, accomplis l’objectif puis apporte uniquement la fourniture indiquée sur la deuxième ligne.
+Le premier clic droit lance cinq quêtes, une par famille. Les [1 500 contrats du meunier](Quetes-Meunier.csv) associent chacun un objectif à une livraison complémentaire. Les deux premières familles demandent de donner les deux piles. Pour les trois autres, accomplis l’objectif puis apporte uniquement la fourniture indiquée sur la deuxième ligne.
 
 | Famille | Objectif | Variantes |
 |---|---|---:|
