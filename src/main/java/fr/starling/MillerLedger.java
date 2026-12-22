@@ -309,7 +309,7 @@ final class MillerLedger {
 
   CompoundTag save() {
     var n = new CompoundTag();
-    n.putInt("Station", station);
+    n.putInt("Corner", station);
     n.putBoolean("Active", active);
     n.putIntArray("Completed", completed.clone());
     n.putInt("Craft", craftedBase);
@@ -319,7 +319,8 @@ final class MillerLedger {
   }
 
   void load(CompoundTag n) {
-    station = n.getInt("Station");
+    // The old Station index described spots beside the controller. Pick a free corner once.
+    station = n.getInt("Corner");
     active = n.getBoolean("Active");
     int[] counts = n.getIntArray("Completed");
     if (counts.length == 5) System.arraycopy(counts, 0, completed, 0, 5);

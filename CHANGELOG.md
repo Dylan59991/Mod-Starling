@@ -1,6 +1,11 @@
 # Historique de Starling
 
-## 1.1.0 — Meunier Arcaniste, branche principale
+## 1.1.1 — Accueil du meunier, branche principale
+
+- Le [meunier](docs/images/miller-npc.png) s’installe désormais dans un coin du deuxième niveau, en priorité près du tonneau. L’emplacement reste fixe après rechargement.
+- À l’approche, une [courte présentation du moulin](docs/images/miller-welcome.png) précède le clic droit. Le comptoir, les quêtes, les prix et la réputation restent inchangés.
+
+## 1.1.0 — Meunier Arcaniste
 
 - [PNJ au deuxième niveau](docs/images/miller-npc.png) des moulins naturels. Le contrôleur enregistre son emplacement fixe. Le clic droit ouvre le [comptoir](docs/images/miller-0.png).
 - [1 500 quêtes](Quetes-Meunier.csv) réparties en cinq familles. Chaque moulin présente une quête par famille et garde ses contrats, ses statistiques de broyage et sa réputation.
