@@ -51,6 +51,7 @@ public class CompanionRenderer extends EntityRenderer<Companion> {
     for (var t : List.of(Santa.type, Santa.elf, Santa.deer, Santa.gift))
       e.registerEntityRenderer(t.get(), SantaRenderer::new);
     e.registerEntityRenderer(Pets.type.get(), CompanionRenderer::new);
+    e.registerEntityRenderer(Miller.TYPE.get(), MillerRenderer::new);
   }
 
   CompanionRenderer(EntityRendererProvider.Context c) {

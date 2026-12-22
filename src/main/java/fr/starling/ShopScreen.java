@@ -30,6 +30,10 @@ public class ShopScreen extends Screen {
   static long until;
 
   static void receive(CompoundTag v) {
+    if (v.getBoolean("miller")) {
+      MillerScreen.receive(v);
+      return;
+    }
     if (v.getBoolean("lucky") || v.contains("scroll")) {
       LuckyScreen.show(v);
       return;

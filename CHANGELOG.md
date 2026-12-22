@@ -1,5 +1,12 @@
 # Historique de Starling
 
+## 1.1.0 — Meunier Arcaniste, branche principale
+
+- [PNJ au deuxième niveau](docs/images/miller-npc.png) des moulins naturels. Le contrôleur enregistre son emplacement fixe. Le clic droit ouvre le [comptoir](docs/images/miller-0.png).
+- [1 500 quêtes](Quetes-Meunier.csv) réparties en cinq familles. Chaque moulin présente une quête par famille et garde ses contrats, ses statistiques de broyage et sa réputation.
+- Pièce d’échange, trois articles Starling, une variante de Lucky Block et la caisse du meunier existante. Les tarifs et la sélection dépendent du moulin. Accès aux plans, aux composants, à l’entretien et aux améliorations.
+- Le mode solo et les anciennes sauvegardes restent pris en charge. La version publique 1.0.0 ne contient pas ces nouveautés.
+
 ## 1.0.1 — Correctif du contrôleur en jeu
 
 - [Le contrôleur installé et l’objet en main](docs/images/controller-hand.png) utilisent désormais la même illustration. Le modèle en relief reprend les quatre pales dorées, le cristal turquoise, les coins rivetés et les axes latéraux.

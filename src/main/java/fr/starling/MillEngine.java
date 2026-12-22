@@ -51,6 +51,7 @@ final class MillEngine extends RandomizableContainerBlockEntity implements World
   static final String[] NAMES = {"Artisanal", "Renforcé", "Mécanique", "Industriel", "Magistral"};
   NonNullList<ItemStack> contents = NonNullList.withSize(63, ItemStack.EMPTY);
   int lootVersion = 1;
+  final MillerLedger ledger = new MillerLedger();
   int installed, stage, tier, wind, status, oil, work, total;
   String job = "";
   int[] life = MAX.clone();
@@ -111,6 +112,7 @@ final class MillEngine extends RandomizableContainerBlockEntity implements World
     contents = NonNullList.withSize(63, ItemStack.EMPTY);
     ContainerHelper.loadAllItems(n, contents);
     lootVersion = n.getInt("MillLootVersion");
+    ledger.load(n.getCompound("Miller"));
     stage = n.getInt("Stage");
     installed = n.getInt("Installed");
     tier = n.getInt("Tier");
@@ -126,6 +128,7 @@ final class MillEngine extends RandomizableContainerBlockEntity implements World
     super.saveAdditional(n);
     ContainerHelper.saveAllItems(n, contents);
     n.putInt("MillLootVersion", lootVersion);
+    n.put("Miller", ledger.save());
     n.putInt("Stage", stage);
     n.putInt("Installed", installed);
     n.putInt("Tier", tier);
@@ -435,6 +438,7 @@ final class MillEngine extends RandomizableContainerBlockEntity implements World
   }
 
   void tick() {
+    if ((level.getGameTime() + worldPosition.asLong()) % 40 == 0) Miller.attend(this);
     if (lootVersion == 0 && level.getGameTime() % 20 == 0)
       MillTreasure.migrate(this, (net.minecraft.server.level.ServerLevel) level);
     if (level.getGameTime() % 20 == 0) wind = weather();
@@ -498,6 +502,7 @@ final class MillEngine extends RandomizableContainerBlockEntity implements World
         if (left == 0) break;
       }
       total += out.getCount();
+      if (ledger.active) ledger.produced(out, Miller.seed(this));
       int wear = wind == 4 ? 3 : 1;
       if (oil > 0) {
         oil--;

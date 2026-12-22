@@ -19,6 +19,9 @@ public class WindmillWorldTest {
   static net.minecraft.core.BlockPos mill;
   static net.minecraft.core.Direction face;
   static int stage = 0, tick = 0;
+  static final String WORLD = "Test" + System.currentTimeMillis();
+  static int next, coins;
+  static net.minecraft.world.phys.Vec3 station;
 
   @SubscribeEvent
   public static void onTick(TickEvent.ClientTickEvent e) {
@@ -31,7 +34,7 @@ public class WindmillWorldTest {
         stage++;
         mc.createWorldOpenFlows()
             .createFreshLevel(
-                "Test" + System.currentTimeMillis(),
+                WORLD,
                 new LevelSettings(
                     "Vérification",
                     GameType.SURVIVAL,
@@ -224,6 +227,9 @@ public class WindmillWorldTest {
           && mc.screen instanceof net.minecraft.client.gui.screens.inventory.ContainerScreen) {
         save(mc, "mill-chest");
         mc.player.closeContainer();
+        stage = 70;
+        tick = 0;
+      } else if (stage == 70 && tick > 10 && mc.screen == null) {
         stage = 8;
         server(mc, p -> p.openMenu((MillEngine) p.serverLevel().getBlockEntity(mill)));
         tick = 0;
@@ -231,6 +237,9 @@ public class WindmillWorldTest {
         save(mc, "mill-repairs");
         c.send(14);
         mc.player.closeContainer();
+        stage = 80;
+        tick = 0;
+      } else if (stage == 80 && tick > 15 && mc.screen == null) {
         stage = 9;
         tick = 0;
         server(
@@ -268,6 +277,150 @@ public class WindmillWorldTest {
                 for (int i = 0; i < 27; i++)
                   check(!repaired.getItem(i).isEmpty(), "repaired barrel slot");
                 System.out.println("NATURAL GUIDE AND LOOT OK");
+                var vendor = unique(p);
+                station = vendor.position();
+                vendor.push(1, 1, 1);
+                vendor.setDeltaMovement(new net.minecraft.world.phys.Vec3(1, .5, 1));
+                vendor.move(
+                    net.minecraft.world.entity.MoverType.PISTON,
+                    new net.minecraft.world.phys.Vec3(1, 0, 0));
+                check(
+                    vendor.position().equals(station) && vendor.getDeltaMovement().lengthSqr() == 0,
+                    "no push or piston drift");
+                vendor.setPos(station.add(.25, 0, .25));
+                var pos = mill.relative(face.getClockWise()).relative(face, 3);
+                p.teleportTo(
+                    p.serverLevel(),
+                    pos.getX() + .5,
+                    pos.getY(),
+                    pos.getZ() + .5,
+                    face.getOpposite().toYRot(),
+                    8);
+                p.getInventory().clearContent();
+                p.setItemInHand(
+                    net.minecraft.world.InteractionHand.MAIN_HAND, MillerLedger.coin(56));
+                mc.execute(
+                    () -> {
+                      mc.options.hideGui = true;
+                      mc.options.fov().set(54);
+                      tick = 0;
+                      stage = 11;
+                    });
+              } catch (Throwable ex) {
+                ex.printStackTrace();
+                mc.execute(mc::stop);
+              }
+            });
+      } else if (stage == 11 && tick > 75) {
+        save(mc, "miller-npc");
+        mc.options.hideGui = false;
+        stage = 12;
+        tick = 0;
+      } else if (stage == 12 && tick > 25) {
+        save(mc, "miller-coin");
+        stage = 13;
+        server(
+            mc,
+            p -> {
+              try {
+                var shopkeeper = unique(p);
+                check(shopkeeper.position().equals(station), "anchor restored");
+                System.out.println("MILLER ANCHOR OK push, piston, velocity and displacement");
+                var controller = (MillEngine) p.serverLevel().getBlockEntity(mill);
+                var ledger = controller.ledger;
+                ledger.start(Miller.seed(controller), p);
+                var q = ledger.current(0);
+                p.getInventory().add(q.target().copy());
+                p.getInventory().add(q.delivery().copy());
+                check(
+                    shopkeeper
+                        .interact(p, net.minecraft.world.InteractionHand.MAIN_HAND)
+                        .consumesAction(),
+                    "NPC interaction");
+                System.out.println("MILLER INTERACTION OK");
+              } catch (Throwable ex) {
+                ex.printStackTrace();
+                mc.execute(mc::stop);
+              }
+            });
+        tick = 0;
+      } else if (stage >= 13
+          && stage <= 16
+          && tick > 30
+          && mc.screen instanceof MillerScreen screen) {
+        check(Economy.list(screen.data, "quests").size() == 5, "five tasks");
+        check(screen.tab == stage - 13, "tab");
+        save(mc, "miller-" + screen.tab);
+        int x = new int[] {250, 325, 403, 250}[stage - 13];
+        check(
+            screen.mouseClicked(screen.ox + x * screen.zoom, screen.oy + 78 * screen.zoom, 0),
+            "tab hit");
+        stage++;
+        tick = 0;
+      } else if (stage == 17 && tick > 20 && mc.screen instanceof MillerScreen screen) {
+        int reward =
+            MillerLedger.quest(Economy.list(screen.data, "quests").getCompound(0).getInt("id"))
+                .reward();
+        coins = 56 + reward;
+        check(
+            screen.mouseClicked(screen.ox + 345 * screen.zoom, screen.oy + 108 * screen.zoom, 0),
+            "quest click");
+        stage++;
+        tick = 0;
+      } else if (stage == 18 && tick > 25 && mc.screen instanceof MillerScreen screen) {
+        check(
+            screen.data.getInt("coins") == coins && screen.data.getInt("reputation") == 10, "paid");
+        next = Economy.list(screen.data, "quests").getCompound(0).getInt("id");
+        save(mc, "miller-paid");
+        screen.mouseClicked(screen.ox + 180 * screen.zoom, screen.oy + 78 * screen.zoom, 0);
+        stage++;
+        tick = 0;
+      } else if (stage == 19 && tick > 15 && mc.screen instanceof MillerScreen screen) {
+        coins -= Economy.list(screen.data, "deals").getCompound(3).getInt("price");
+        var repeat = new Network.Request(screen.data.getLong("session"), "buy", 3, 0, "");
+        check(
+            screen.mouseClicked(screen.ox + 303 * screen.zoom, screen.oy + 205 * screen.zoom, 0),
+            "Lucky trade");
+        Network.NET.sendToServer(repeat);
+        stage++;
+        tick = 0;
+      } else if (stage == 20 && tick > 25 && mc.screen instanceof MillerScreen screen) {
+        check(screen.data.getInt("coins") == coins, "trade balance");
+        screen.send("control", 0, 0);
+        stage = 30;
+        tick = 0;
+      } else if (stage == 30 && tick > 10 && mc.screen instanceof MillScreen) {
+        System.out.println("MILLER CONTROL AND DOUBLE CLICK OK");
+        mc.player.closeContainer();
+        stage = 21;
+        tick = 0;
+      } else if (stage == 21 && tick > 20) {
+        mc.level.disconnect();
+        var title = new TitleScreen();
+        mc.clearLevel(title);
+        mc.createWorldOpenFlows().loadLevel(title, WORLD);
+        stage++;
+        tick = 0;
+      } else if (stage == 22 && mc.player != null && mc.screen == null && tick > 95) {
+        stage++;
+        server(
+            mc,
+            p -> {
+              try {
+                var npc = unique(p);
+                check(npc.position().equals(station), "same position after reload");
+                var engine = (MillEngine) p.serverLevel().getBlockEntity(mill);
+                engine.ledger.start(Miller.seed(engine), p);
+                check(
+                    engine.ledger.current(0).id() == next && engine.ledger.reputation() == 10,
+                    "quests persist");
+                check(
+                    MillerLedger.count(p, MillerLedger.coin(1)) == coins, "coin balance persists");
+                check(
+                    MillerLedger.count(p, engine.ledger.shop().get(3).item()) == 1,
+                    "Lucky persists");
+                System.out.println(
+                    "MILLER RELOAD OK one NPC, five quests, reputation, coins and purchase");
               } catch (Throwable ex) {
                 ex.printStackTrace();
               }
@@ -281,7 +434,13 @@ public class WindmillWorldTest {
     }
   }
 
-  static boolean shot;
+  static Miller unique(net.minecraft.server.level.ServerPlayer p) {
+    var npcs =
+        p.serverLevel()
+            .getEntitiesOfClass(Miller.class, new net.minecraft.world.phys.AABB(mill).inflate(5));
+    check(npcs.size() == 1, "unique miller " + npcs.size());
+    return npcs.get(0);
+  }
 
   static void server(
       Minecraft mc, java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> fn) {

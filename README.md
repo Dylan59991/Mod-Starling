@@ -17,6 +17,12 @@ Choisir un seul format. Avec le ZIP, extraire le JAR avant installation. Dépose
 | Identifiant | `starling` |
 | Licence déclarée | All Rights Reserved |
 
+## Meunier Arcaniste • version 1.1.0 de la branche principale
+
+Monte au deuxième niveau d’un moulin naturel et fais un clic droit sur le meunier. Ses cinq contrats donnent des pièces utilisables dans tous les moulins. Les prix et les articles dépendent du lieu. [Guide du meunier](MOULIN.md#meunier-arcaniste) · [Liste des 1 500 quêtes](Quetes-Meunier.csv)
+
+![Marché du Meunier Arcaniste](docs/images/miller-0.png)
+
 ## Moulin arcanique
 
 Le correctif 1.0.1 de la branche principale ajoute un [contrôleur en relief assorti à l’objet en main](docs/images/controller-hand.png). Les téléchargements de la 1.0.0 conservent l’ancien cube.
@@ -60,7 +66,7 @@ python3 tools/verify_snapshot.py
 python3 check22.py
 ```
 
-Sous Windows, utiliser `gradlew.bat` et `py -3`. La compilation de la branche actuelle produit `build/libs/starling-1.20.1-1.0.1.jar`. Lancer `./gradlew runClient` pour tester la partie solo. Les contrôles Python utilisent la bibliothèque standard.
+Sous Windows, utiliser `gradlew.bat` et `py -3`. La compilation de la branche actuelle produit `build/libs/starling-1.20.1-1.1.0.jar`. Lancer `./gradlew runClient` pour tester la partie solo. Les contrôles Python utilisent la bibliothèque standard.
 
 Pour tester l’intégration graphique, suivre [la procédure de test](ARCHITECTURE.md#vérification). Les textures, modèles et données générés sont déjà versionnés. Les outils artistiques sont facultatifs.
 

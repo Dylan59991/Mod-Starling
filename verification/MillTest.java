@@ -149,6 +149,7 @@ public class MillTest {
                   }
                 System.out.println(
                     "LOOT OK " + (catalogs.size() - 1) + " items, 216 stacks, 8 unique containers");
+                contracts(p, engine);
                 var bonuses = new java.util.HashSet<Item>();
                 for (int i = 5; i <= 95; i += 5) bonuses.add(Pass.millBonus(0, i).getItem());
                 check(bonuses.size() == 19, "free bonus");
@@ -403,7 +404,135 @@ public class MillTest {
     }
   }
 
-  static boolean shot;
+  static void contracts(net.minecraft.server.level.ServerPlayer p, MillEngine engine)
+      throws Exception {
+    var book = engine.ledger;
+    long seed = Miller.seed(engine);
+    book.start(seed, p);
+    var other = new MillerLedger();
+    other.start(seed ^ net.minecraft.util.Mth.getSeed(engine.getBlockPos().offset(400, 0, 100)), p);
+    var unique = new java.util.HashSet<String>();
+    var ids = new java.util.HashSet<Integer>();
+    var table = new java.util.ArrayList<String>();
+    table.add("Nº;Famille;Action;Cible;Quantité cible;Livraison;Quantité livrée;Pièces");
+    for (int id = 0; id < 1500; id++) {
+      var q = MillerLedger.quest(id);
+      String target =
+          q.target().is(Mill.item("millstone"))
+              ? "Toutes les recettes"
+              : net.minecraftforge.registries.ForgeRegistries.ITEMS
+                  .getKey(q.target().getItem())
+                  .toString();
+      String extra =
+          net.minecraftforge.registries.ForgeRegistries.ITEMS
+              .getKey(q.delivery().getItem())
+              .toString();
+      check(
+          !q.target().isEmpty()
+              && !q.delivery().isEmpty()
+              && q.reward() > 0
+              && !q.target().is(q.delivery().getItem()),
+          "quest items " + id);
+      check(unique.add(q.lane() + ";" + target + ";" + extra), "duplicate objective " + id);
+      table.add(
+          (id + 1)
+              + ";"
+              + MillerLedger.TITLES[q.lane()]
+              + ";"
+              + MillerLedger.VERBS[q.lane()]
+              + ";"
+              + target
+              + ";"
+              + q.target().getCount()
+              + ";"
+              + extra
+              + ";"
+              + q.delivery().getCount()
+              + ";"
+              + q.reward());
+    }
+    java.nio.file.Files.write(java.nio.file.Path.of("Quetes-Meunier.csv"), table);
+    for (int lane = 0; lane < 5; lane++) {
+      check(book.current(lane).id() != other.current(lane).id(), "site quest " + lane);
+      for (int n = 0; n < 300; n++) {
+        book.completed[lane] = n;
+        check(ids.add(book.current(lane).id()), "deck duplicate");
+      }
+      book.completed[lane] = 0;
+    }
+    check(!book.shop().toString().equals(other.shop().toString()), "site stock");
+    check(book.shop().get(4).item().is(Mill.item(MillTreasure.CRATE)), "crate");
+    var q = book.current(0);
+    p.getInventory().clearContent();
+    for (int i = 0; i < 36; i++) p.getInventory().items.set(i, new ItemStack(Items.DIRT, 64));
+    p.getInventory().items.set(0, q.target().copyWithCount(64));
+    p.getInventory().items.set(1, q.delivery().copyWithCount(64));
+    check(
+        book.claim(p, 0).equals(MillerLedger.FULL)
+            && book.reputation() == 0
+            && book.progress(p, q) == 64,
+        "full bag quest");
+    p.getInventory().items.set(0, MillerLedger.coin(64));
+    check(
+        book.buy(p, 4).equals(MillerLedger.FULL)
+            && MillerLedger.count(p, MillerLedger.coin(1)) == 64,
+        "full bag purchase");
+    p.getInventory().clearContent();
+    book.buy(p, 4);
+    check(MillerLedger.count(p, book.shop().get(4).item()) == 0, "no credit");
+    p.getInventory().add(q.target().copy());
+    p.getInventory().add(q.delivery().copy());
+    book.claim(p, 0);
+    book.claim(p, 0);
+    check(
+        book.reputation() == 10 && MillerLedger.count(p, MillerLedger.coin(1)) == q.reward(),
+        "one payment");
+    for (int lane = 1; lane <= 4; lane++) {
+      var task = book.current(lane);
+      int amount = task.target().getCount();
+      if (lane == 1) p.getInventory().add(task.target().copy());
+      if (lane == 2)
+        p.awardStat(net.minecraft.stats.Stats.ITEM_CRAFTED.get(task.target().getItem()), amount);
+      if (lane == 3)
+        p.awardStat(
+            net.minecraft.stats.Stats.BLOCK_MINED.get(
+                net.minecraft.world.level.block.Block.byItem(task.target().getItem())),
+            amount);
+      if (lane == 4) {
+        book.produced(
+            task.target().is(Mill.item("millstone"))
+                ? new ItemStack(Items.SUGAR, amount)
+                : task.target(),
+            seed);
+        check(other.output == 0, "site output");
+      }
+      p.getInventory().add(task.delivery().copy());
+      book.claim(p, lane);
+      check(book.completed[lane] == 1, "quest family " + lane);
+    }
+    var copy = new MillerLedger();
+    copy.load(book.save());
+    copy.start(seed, p);
+    check(
+        copy.reputation() == 50
+            && copy.shop().toString().equals(book.shop().toString())
+            && copy.current(2).id() == book.current(2).id(),
+        "reload");
+    for (int i = 0; i < 10; i++) {
+      p.getInventory().clearContent();
+      p.getInventory().add(MillerLedger.coin(64));
+      book.buy(p, i);
+      check(
+          MillerLedger.count(p, MillerLedger.coin(1)) == 64 - book.shop().get(i).price()
+              && MillerLedger.count(p, book.shop().get(i).item())
+                  == book.shop().get(i).item().getCount(),
+          "trade " + i);
+    }
+    p.getInventory().clearContent();
+    System.out.println(
+        "MILLER OK 1500 unique quests, 5 families, 2 sites, 10 trades, no credit, full bag, one"
+            + " payment, reload");
+  }
 
   static void server(
       Minecraft mc, java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> fn) {
