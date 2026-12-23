@@ -98,7 +98,8 @@ final class Miller extends PathfinderMob {
     var pos = engine.getBlockPos();
     if (!world.hasNearbyAlivePlayer(pos.getX() + .5, pos.getY(), pos.getZ() + .5, 40)) return;
     var site = MillSites.at(world, pos);
-    if (site == null || !site.anchor().equals(pos)) return;
+    if (site == null) site = new MillSites.Site(pos, engine.getBlockState().getValue(Mill.FACING));
+    if (!site.anchor().equals(pos)) return;
     if (!world
         .getEntitiesOfClass(Miller.class, new AABB(pos).inflate(5), m -> pos.equals(m.home))
         .isEmpty()) return;
@@ -109,10 +110,14 @@ final class Miller extends PathfinderMob {
             pos.relative(site.front(), 2).relative(side.getOpposite(), 3),
             pos.relative(site.front(), 2).relative(side, 3),
             pos.relative(site.front().getOpposite(), 2).relative(side.getOpposite(), 3),
-            pos.relative(site.front().getOpposite(), 2).relative(side, 3));
+            pos.relative(site.front().getOpposite(), 2).relative(side, 3),
+            pos.relative(site.front()),
+            pos.relative(side),
+            pos.relative(side.getOpposite()),
+            pos.relative(site.front().getOpposite()));
     for (int i = 0; i < spots.size(); i++) {
-      if (engine.ledger.station != 0 && engine.ledger.station != i + 1) continue;
-      var spot = spots.get(i);
+      int index = (Math.max(0, engine.ledger.station - 1) + i) % spots.size();
+      var spot = spots.get(index);
       if (!world.hasChunkAt(spot)
           || !world.getBlockState(spot).getCollisionShape(world, spot).isEmpty()
           || !world.getBlockState(spot.above()).getCollisionShape(world, spot.above()).isEmpty())
@@ -121,8 +126,8 @@ final class Miller extends PathfinderMob {
       npc.home = pos;
       npc.moveTo(spot.getX() + .5, spot.getY(), spot.getZ() + .5, site.front().toYRot(), 0);
       npc.anchor = npc.position();
-      if (world.addFreshEntity(npc) && engine.ledger.station == 0) {
-        engine.ledger.station = i + 1;
+      if (world.addFreshEntity(npc) && engine.ledger.station != index + 1) {
+        engine.ledger.station = index + 1;
         engine.setChanged();
       }
       return;

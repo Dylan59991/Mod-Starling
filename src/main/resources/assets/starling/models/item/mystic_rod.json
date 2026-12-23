@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/handheld_rod",
-  "textures": {
-    "layer0": "starling:item/mystic_rod"
-  }
-}
+{"parent":"minecraft:item/handheld_rod","textures":{"layer0":"starling:item/mystic_rod"},"display":{"ground":{"rotation":[12,28,0],"translation":[0,3,0],"scale":[0.55,0.55,1.1549999999999998]},"gui":{"rotation":[-7,12,0],"translation":[0,0,0],"scale":[0.94,0.94,1.65]},"fixed":{"rotation":[0,180,0],"translation":[0,0,0],"scale":[1,1,1.65]}}}

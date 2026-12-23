@@ -58,7 +58,8 @@ class LuckyScreen extends PetScreen {
   int t, qty = 1, filter, bank, cycle;
   String hint = "", scroll;
   boolean confirm, risk;
-  long reveal;
+  long reveal, spin;
+  int serial;
 
   LuckyScreen(CompoundTag v) {
     super(v);
@@ -82,6 +83,11 @@ class LuckyScreen extends PetScreen {
     info = v;
     risk = false;
     if (d.contains("sealed")) {
+      int next = d.getCompound("sealed").getInt("serial");
+      if (serial != next) {
+        serial = next;
+        spin = System.currentTimeMillis();
+      }
       t = d.getCompound("sealed").getInt("type");
       bank = t / 8;
       tab = 0;
@@ -240,7 +246,22 @@ class LuckyScreen extends PetScreen {
     if (d.contains("sealed")) {
       hits.clear();
       button("×", 884, 24, 41, 33, false, this::onClose);
-      sealedChoice(d.getCompound("sealed"));
+      if (now - spin < 2100) {
+        panel(130, 100, 700, 322, "Ouverture • " + names[t]);
+        double time = (now - spin) / 2100d;
+        for (int i = -3; i <= 3; i++) {
+          double shift = 7 * Math.pow(1 - time, 2);
+          int xpos = 480 + (int) ((i + shift - Math.round(shift)) * 86);
+          sprite(block(Math.floorMod(t + i - (int) Math.round(shift), 20)), xpos, 320, 58);
+        }
+        mid("▼", 480, 273, 50, 21, GOLD);
+        g.pose().pushPose();
+        g.pose().translate(480, 202, 0);
+        g.pose().mulPose(com.mojang.math.Axis.ZP.rotation((float) (Math.PI * 4 * time)));
+        sprite(block(t), 0, 0, 100);
+        g.pose().popPose();
+        button("Passer", 411, 370, 138, 33, true, () -> spin = 0);
+      } else sealedChoice(d.getCompound("sealed"));
       g.pose().popPose();
       return;
     }

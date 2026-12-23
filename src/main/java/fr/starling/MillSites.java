@@ -169,8 +169,11 @@ public final class MillSites {
     if (!(e.getEntity() instanceof ServerPlayer p) || p.isSpectator()) return;
     var w = p.serverLevel();
     var site = at(w, e.getPos());
-    if (site != null
-        && w.getBlockEntity(site.anchor) instanceof MillEngine engine
+    var anchor = site == null ? guides.get(p) : site.anchor;
+    if (anchor != null
+        && w.hasChunkAt(anchor)
+        && anchor.closerThan(e.getPos(), 32)
+        && w.getBlockEntity(anchor) instanceof MillEngine engine
         && engine.install(p, e.getPos(), e.getItemStack())) {
       e.setCancellationResult(InteractionResult.SUCCESS);
       e.setCanceled(true);

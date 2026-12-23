@@ -619,11 +619,7 @@ class CrateScreen extends PetScreen {
     left("Rareté", 746, 432, 61, 11, DIM);
     mid(r == 6 ? "Exclusive" : types[r], 876, 432, 113, 12, hue[r]);
     boolean pity = d.getInt("p" + t) + 1 >= limit[t];
-    double chance =
-        100d
-            * weight(t, r, pity)
-            / total(t, pity)
-            / (r == 6 ? 1 : 8 + MillLoot.PER_RANK + MillLoot.VILLAGE_PER_RANK);
+    double chance = 100d * weight(t, r, pity) / total(t, pity) / (r == 6 ? 1 : MillLoot.slots(r));
     mid("Prochaine ouverture", 842, 467, 182, 12, DIM);
     mid(String.format(Locale.FRANCE, "%.3f %%", chance), 842, 492, 180, 15, GOLD);
   }
@@ -774,7 +770,7 @@ class CrateScreen extends PetScreen {
       mid("Crate " + types[t], 501, 123, 155, 15, GOLD);
       shine(480, 256, 308);
       int wobble = (int) (Math.sin(elapsed * .05) * Math.max(0, 6 - elapsed * .01));
-      chest(elapsed > 560 ? (t == 3 ? 8 : t + 9) : t, 375, 150 + wobble, 210, 171);
+      Opening.chest(g, t, elapsed, wobble);
       if (elapsed > 580) {
         art17("halo", 405, 195, 150, 87);
         art17("light", 363, 161, 240, 143);

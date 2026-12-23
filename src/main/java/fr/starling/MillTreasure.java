@@ -48,7 +48,6 @@ final class MillTreasure extends LootPoolSingletonContainer {
                       stack.shrink(1);
                       p.sendSystemMessage(
                           Component.literal("§6Caisse du meunier • +1 clé " + Crates.types[kind]));
-                      Crates.open(p, "crates");
                     }
                     return InteractionResultHolder.sidedSuccess(stack, world.isClientSide);
                   }
@@ -101,7 +100,7 @@ final class MillTreasure extends LootPoolSingletonContainer {
     if (min < 1
         || max < min
         || max > 64
-        || !Set.of("all", "lucky_blocks", "pet_eggs", "crates", "village").contains(group))
+        || !Set.of("all", "lucky_blocks", "pet_eggs", "crates").contains(group))
       throw new JsonSyntaxException("Invalid mill loot group or count: " + group);
   }
 
@@ -126,12 +125,6 @@ final class MillTreasure extends LootPoolSingletonContainer {
           case "lucky_blocks" -> LuckyContent.block(random.nextInt(20));
           case "pet_eggs" -> Pets.egg(Crates.eggs[random.nextInt(Crates.eggs.length)], 1);
           case "crates" -> new ItemStack(Mill.item(CRATE));
-          case "village" ->
-              new ItemStack(
-                  Mill.item(
-                      MillLoot.ITEMS.get(
-                          random.nextIntBetweenInclusive(
-                              MillLoot.VILLAGE, MillLoot.ITEMS.size() - 1))));
           default -> {
             if (pool == null || !context.getLevel().enabledFeatures().equals(features)) {
               pool = available(context.getLevel());

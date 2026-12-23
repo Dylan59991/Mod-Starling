@@ -35,7 +35,37 @@ class Crates {
   static final String[] actions = {"mine", "kill", "boss"};
 
   static CompoundTag bank(Economy e) {
-    return child(e.user, "crates");
+    var ledger = child(e.user, "crates");
+    if (!ledger.getBoolean("catalog130")) {
+      // 1.2 used 67..78. Keep both retained items and convert the other records to shards.
+      int[] moved = new int[12];
+      for (int j = 0; j < 12; j++)
+        moved[j] =
+            MillLoot.FIRST
+                + MillLoot.ITEMS.indexOf(
+                    j == 3 ? "enchanted_flour" : j == 5 ? "mana_crystal" : "stellar_shard");
+      for (int t = 0; t < types.length; t++) {
+        int[] old = new int[12];
+        String prefix = "found" + t + "_";
+        for (int j = 0; j < 12; j++) {
+          String key = prefix + (67 + j);
+          old[j] = ledger.getInt(key);
+          ledger.remove(key);
+        }
+        for (int j = 0; j < 12; j++) if (old[j] > 0) add(ledger, prefix + moved[j], old[j]);
+        int seen = 0;
+        for (int j = 0; j < size(t); j++) if (visible(t, j) && ledger.contains(prefix + j)) seen++;
+        ledger.putInt("seen" + t, seen);
+      }
+      var history = list(ledger, "history");
+      for (int j = 0; j < history.size(); j++) {
+        var record = history.getCompound(j);
+        int id = record.getInt("i");
+        if (id >= 67 && id < 79) record.putInt("i", moved[id - 67]);
+      }
+      ledger.putBoolean("catalog130", true);
+    }
+    return ledger;
   }
 
   static void key(Economy e, int t, int q) {
@@ -118,8 +148,7 @@ class Crates {
   }
 
   static int rank(int id) {
-    if (id >= MillLoot.FIRST + MillLoot.VILLAGE)
-      return (id - MillLoot.FIRST - MillLoot.VILLAGE) / MillLoot.VILLAGE_PER_RANK;
+    if (id >= MillLoot.NEXT) return (id - MillLoot.NEXT) % 6;
     return id < MillLoot.FIRST ? id / 8 : (id - MillLoot.FIRST) / MillLoot.PER_RANK;
   }
 
@@ -157,7 +186,7 @@ class Crates {
   }
 
   static int qty(int t, int i) {
-    if (i == 48) return 1;
+    if (i == 48 || i >= MillLoot.NEXT) return 1;
     if (i >= MillLoot.FIRST) return rank(i) < 4 ? 4 : 1;
     int m = (rank(i) + 1) * (t + 2);
     return switch (i % 8) {
@@ -243,14 +272,8 @@ class Crates {
       r++;
     }
     if (r == 6) return 48;
-    int slot = rnd.nextInt(8 + MillLoot.PER_RANK + MillLoot.VILLAGE_PER_RANK);
-    if (slot >= 8 + MillLoot.PER_RANK)
-      return MillLoot.FIRST
-          + MillLoot.VILLAGE
-          + r * MillLoot.VILLAGE_PER_RANK
-          + slot
-          - 8
-          - MillLoot.PER_RANK;
+    int slot = rnd.nextInt(MillLoot.slots(r));
+    if (slot >= 11) return MillLoot.NEXT + r + (slot - 11) * 6;
     return slot < 8 ? r * 8 + slot : MillLoot.FIRST + r * MillLoot.PER_RANK + slot - 8;
   }
 

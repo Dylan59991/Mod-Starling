@@ -583,7 +583,7 @@ public final class CraftMastery {
         if (node != null
             && known.getBoolean(id)
             && !ready.contains(id)
-            && node.prerequisites(catalog, ready)) {
+            && (known.getBoolean("scroll/" + id) || node.prerequisites(catalog, ready))) {
           ready.add(id);
           changed = true;
         }
@@ -737,6 +737,18 @@ public final class CraftMastery {
   @SubscribeEvent
   public static void use(PlayerInteractEvent e) {
     if (!e.isCancelable() || !(e.getEntity() instanceof ServerPlayer p)) return;
+    if (e instanceof PlayerInteractEvent.RightClickBlock click
+        && (p.level().getBlockEntity(click.getPos()) instanceof MillEngine
+            || p.level().getBlockEntity(click.getPos()) instanceof Syl.Post
+            || p.level().getBlockEntity(click.getPos()) instanceof SylGarden.Field)) return;
+    if ((e instanceof PlayerInteractEvent.RightClickItem
+            || e instanceof PlayerInteractEvent.RightClickBlock)
+        && Physical.transfer(e.getItemStack())
+        && !p.isShiftKeyDown()) return;
+    if (e instanceof PlayerInteractEvent.RightClickItem
+        && (e.getItemStack().getItem() instanceof Syl.Tool
+            || key(e.getItemStack().getItem()).matches("starling:(craft_scroll|scroll_.*)")))
+      return;
     boolean denied = warn(p, e.getItemStack());
     if (!denied
         && e instanceof PlayerInteractEvent.RightClickBlock click

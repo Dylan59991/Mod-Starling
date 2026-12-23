@@ -45,10 +45,11 @@ public class Starling {
     MillTreasure.register(bus);
     Pets.register(bus);
     Miller.register(bus);
-    TownHall.register(bus);
-    VillageItem.register();
     Santa.register(bus);
     Adventures.register();
+    Physical.register();
+    Syl.register(bus);
+    MillLoot.extend();
     Relics.TYPES.register(bus);
     TABS.register(
         "main",
@@ -68,6 +69,16 @@ public class Starling {
 
   static final Set<String> retired =
       Set.of(
+          "construction_plan",
+          "royal_seal",
+          "builder_hammer",
+          "starling_coins",
+          "village_heart",
+          "prosperity_rune",
+          "royal_banner",
+          "prosperity_chest",
+          "village_contract",
+          "arcane_gear",
           "star_stag_spawn_egg",
           "snow_hare_spawn_egg",
           "velvet_cat_spawn_egg",
@@ -83,8 +94,15 @@ public class Starling {
   static void retire(MissingMappingsEvent e) {
     for (var m : e.getMappings(Registries.ITEM, "starling"))
       if (retired.contains(m.getKey().getPath())) m.remap(items.get("stellar_shard").get());
+    for (var m : e.getMappings(Registries.BLOCK, "starling"))
+      if (m.getKey().getPath().equals("town_hall"))
+        m.remap(net.minecraft.world.level.block.Blocks.CHISELED_STONE_BRICKS);
+    for (var m : e.getMappings(Registries.BLOCK_ENTITY_TYPE, "starling"))
+      if (m.getKey().getPath().equals("town_hall")) m.ignore();
     for (var m : e.getMappings(Registries.ENTITY_TYPE, "starling"))
       if (Set.of(
+              "townsfolk",
+              "siege_lord",
               "star_stag",
               "snow_hare",
               "velvet_cat",

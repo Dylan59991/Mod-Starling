@@ -51,9 +51,11 @@ public class CompanionRenderer extends EntityRenderer<Companion> {
     for (var t : List.of(Santa.type, Santa.elf, Santa.deer, Santa.gift))
       e.registerEntityRenderer(t.get(), SantaRenderer::new);
     e.registerEntityRenderer(Pets.type.get(), CompanionRenderer::new);
+    for (var id : java.util.List.of(SylGuardian.TREE, SylGuardian.SPIDER, SylGuardian.DRAGON))
+      e.registerEntityRenderer(id.get(), SylGuardianRenderer::new);
+    e.registerEntityRenderer(Syl.ELF.get(), SylRenderer::new);
+    e.registerEntityRenderer(Sky.TYPE.get(), SkyRenderer::new);
     e.registerEntityRenderer(Miller.TYPE.get(), MillerRenderer::new);
-    e.registerEntityRenderer(Townsfolk.TYPE.get(), VillageRenderer::new);
-    e.registerEntityRenderer(SiegeLord.TYPE.get(), SiegeRenderer::new);
   }
 
   CompanionRenderer(EntityRendererProvider.Context c) {

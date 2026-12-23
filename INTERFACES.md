@@ -1,6 +1,19 @@
 # Interfaces de Starling
 
-Les captures de cette page proviennent du client Forge de vérification (0.23.0, 1.0.0, 1.1.0, 1.1.1, 1.1.2 et 1.2.0). Les soldes et les progressions sont des valeurs de test. Les [règles de progression](FONCTIONNALITES.md) et les [instructions de reproduction](ARCHITECTURE.md#vérification) complètent ces vues.
+## Sylvarëa et inventaires 1.3
+
+Ces captures viennent de mondes de vérification Forge. Les chiffres intégrés aux illustrations fournies sont des exemples. Le bandeau inférieur affiche les données de la partie.
+
+| Parcours | Aperçus |
+|---|---|
+| Royaume | [Plateformes](docs/images/syl-kingdom.png) · [Aelwyn et Thalion](docs/images/syl-queen.png) · [Accueil](docs/images/syl-8.png) |
+| Services | [Cultures](docs/images/syl-0.png) · [Talents](docs/images/syl-1.png) · [Sorts](docs/images/syl-2.png) · [Écurie](docs/images/syl-9.png) |
+| Monde de test | [Champ](docs/images/syl-garden.png) · [Vol](docs/images/syl-mount.png) · [Trois gardiens réunis pour la capture](docs/images/syl-guardians.png) |
+| Interfaces existantes | [Incubateurs](docs/images/syl-incubators.png) · [Maîtrise](docs/images/syl-mastery.png) · [Caisses](docs/images/syl-opening.png) · [Lucky](docs/images/syl-lucky-roll.png) |
+
+## Archives des interfaces
+
+Les captures de cette page proviennent du client Forge de vérification (0.23.0, 1.0.0, 1.1.0, 1.1.1 et 1.1.2). Les soldes et les progressions sont des valeurs de test. Les [règles de progression](FONCTIONNALITES.md) et les [instructions de reproduction](ARCHITECTURE.md#vérification) complètent ces vues.
 
 ## Boutique et pass
 
@@ -73,12 +86,7 @@ Le [bandeau du meunier](docs/images/miller-welcome.png) apparaît quand tu arriv
 
 Le clic droit sur le [PNJ et sa pièce](docs/images/miller-coin.png) ouvre un écran indépendant. Les quatre onglets sont [Échanger](docs/images/miller-0.png), [Quêtes](docs/images/miller-1.png), [Améliorations](docs/images/miller-2.png) et [Plans](docs/images/miller-3.png). Les prix sont exprimés en pièces. La barre du bas affiche le solde de l’inventaire et la réputation du site. La croix et Échap ferment le dialogue.
 
-## Village évolutif 1.2.0
+## Autres captures de la 1.3
 
-Un clic droit sur [Aldric](docs/images/village-chief.png) ou la mairie ouvre la gestion. Les boutons de gauche et les actions rapides ouvrent les pages. Le bouton Objets affiche les douze nouveautés. Un clic droit dans la fenêtre revient à l’accueil. La croix et Échap ferment le menu.
-
-[Vue d’ensemble](docs/images/village-tab-0.png) · [Bâtiments](docs/images/village-tab-1.png) · [Habitants](docs/images/village-tab-2.png) · [Ressources](docs/images/village-tab-3.png) · [Quêtes](docs/images/village-tab-4.png) · [Défenses](docs/images/village-tab-5.png) · [Magie et services](docs/images/village-tab-6.png) · [Commerce](docs/images/village-tab-7.png) · [Recherches](docs/images/village-tab-8.png) · [Évolution](docs/images/village-tab-9.png) · [Dialogue](docs/images/village-tab-10.png) · [Objets](docs/images/village-tab-11.png) · [Production](docs/images/village-tab-12.png)
-
-[Village abandonné](docs/images/village-ruins.png) · [Royaume](docs/images/village-kingdom.png) · [Gorzak](docs/images/village-boss-0.png) · [Malakar](docs/images/village-boss-1.png) · [Valthor](docs/images/village-boss-2.png) · [Aetherion](docs/images/village-boss.png) · [Guide](VILLAGE.md)
-
-[Les douze objets dans les caisses](docs/images/village-crate.png) · [Pièces de Starling au niveau 18 du pass](docs/images/village-pass.png)
+- [Vue aérienne de la canopée](docs/images/syl-canopy.png) · [Guide du moulin](docs/images/syl-mill-guide.png) · [Coin du meunier](docs/images/syl-miller-npc.png)
+- [Journal](docs/images/syl-3.png) · [Portraits](docs/images/syl-4.png) · [Habitations](docs/images/syl-5.png) · [Classe](docs/images/syl-6.png) · [Défis](docs/images/syl-7.png)

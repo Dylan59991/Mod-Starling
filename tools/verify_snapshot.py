@@ -67,7 +67,8 @@ for angle, direction in enumerate(("north", "east", "south", "west")):
     require(variant["model"] == "starling:block/windmill" and variant.get("y", 0) == angle * 90,
             f"orientation du moulin • {direction}")
 controller = json.loads((assets / "models/block/windmill.json").read_text())
-icon = json.loads((assets / "models/item/windmill.json").read_text())["textures"]["layer0"]
+require(json.loads((assets / "models/item/windmill.json").read_text())["parent"] == "starling:block/windmill", "modèle en main")
+icon = "starling:item/windmill"
 require(controller["textures"]["icon"] == icon and len(controller["elements"]) > 1,
         "modèle 3D du contrôleur")
 for part in controller["elements"]:

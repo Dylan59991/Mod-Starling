@@ -263,10 +263,12 @@ final class Lucky {
     if (t < 0 || t >= 6 || lv < 10 || !enabled(t) || !enabled(t + 1)) return "Fusion indisponible";
     var bag = e.new Bag();
     int fragments = fee(t, lv);
-    if (!bag.move(block(t), -get().inputs[t])
+    int used = Math.min(get().inputs[t], data(e).getInt("vault" + t));
+    if (used < get().inputs[t] && !bag.move(block(t), used - get().inputs[t])
         || fragments > 0 && !bag.move(stack("luck_fragment"), -fragments))
       return "Blocs ou fragments insuffisants";
     bag.commit();
+    add(data(e), "vault" + t, -used);
     add(data(e), "fusions", 1);
     gift(e, t + 1, 1);
     return "Fusion réussie • " + names[t + 1];
@@ -421,9 +423,11 @@ final class Lucky {
     if (!r.allowed(p)) return "Zone non autorisée";
     if (list(d, "inbox").size() > 500) return "Récupère tes lots en attente";
     var bag = e.new Bag();
-    if (!bag.move(block(t), -q)) return "Blocs insuffisants";
+    int used = Math.min(q, d.getInt("vault" + t));
+    if (used < q && !bag.move(block(t), used - q)) return "Blocs insuffisants";
     var seal = prepare(e, t, q, q);
     bag.commit();
+    add(d, "vault" + t, -used);
     d.put("sealed", seal);
     return "";
   }
@@ -654,7 +658,8 @@ final class Lucky {
       n.putInt("price", price(i));
       n.putInt("limit", stock(e, i, true));
       n.putInt("stock", stock(e, i, false));
-      n.putInt("owned", count(p, i == 20 ? stack("luck_fragment") : block(i)));
+      n.putInt(
+          "owned", d.getInt("vault" + i) + count(p, i == 20 ? stack("luck_fragment") : block(i)));
       n.putBoolean("active", i == 20 || enabled(i));
       if (i < 20) {
         int a = effective(i, d);

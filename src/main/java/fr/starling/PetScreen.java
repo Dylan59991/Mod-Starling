@@ -1220,6 +1220,11 @@ class PetScreen extends Screen {
     pic("gui/pets/lab", 6, 54, 751, 353);
     icon(eggIndex, 45, 66, 60);
     left("Incubateur de familiers", 112, 89, 581, 22, TEXT);
+    int page = cell / 4;
+    boolean owned = Wardrobe.unlocked(d, cell);
+    button("‹", 558, 62, 35, 29, page > 0, () -> cell = ((page + 5) % 6) * 4);
+    mid("Page " + (page + 1) + " / 6", 644, 77, 93, 13, GOLD);
+    button("›", 696, 62, 35, 29, page < 5, () -> cell = ((page + 1) % 6) * 4);
     int speed = d.getInt("speed" + cell);
     left(
         "N° " + (cell + 1) + "   •   " + Wardrobe.delay(d, cell) / 1000 + " s par œuf",
@@ -1234,9 +1239,9 @@ class PetScreen extends Screen {
         103,
         198,
         28,
-        speed < 3,
+        owned && speed < 3,
         () -> {
-          if (speed < 3) send("faster", cell, speed, "");
+          if (owned && speed < 3) send("faster", cell, speed, "");
         });
     button(
         d.getBoolean("muteEgg") ? "Alertes désactivées" : "Alertes activées",
@@ -1247,8 +1252,8 @@ class PetScreen extends Screen {
         !d.getBoolean("muteEgg"),
         () -> act("notifyEgg"));
     long server = now + deltaTime;
-    for (int i = 0; i < 4; i++) {
-      int k = i, x = 105 + i * 183, q = d.getInt("queue" + i), type = d.getInt("kind" + i);
+    for (int i = page * 4; i < page * 4 + 4; i++) {
+      int k = i, x = 105 + (i % 4) * 183, q = d.getInt("queue" + i), type = d.getInt("kind" + i);
       boolean lit = cell == i;
       if (lit) g.fill(x - 69, 393, x + 69, 396, 0xffeb9cff);
       mid("N° " + (i + 1), x, 166, 88, 12, lit ? GOLD : TEXT);
@@ -1277,8 +1282,14 @@ class PetScreen extends Screen {
             Wardrobe.delay(d, i),
             "");
       } else {
-        mid("+", x, 238, 93, 38, LILAC);
-        mid("Disponible", x, 309, 122, 12, TEXT);
+        mid(Wardrobe.unlocked(d, i) ? "+" : "×", x, 238, 93, 38, LILAC);
+        mid(
+            Wardrobe.unlocked(d, i) ? "Disponible" : "Verrouillé • " + Wardrobe.price(i) + " $",
+            x,
+            309,
+            122,
+            12,
+            TEXT);
       }
       hit(x - 80, 147, 160, 249, () -> cell = k);
     }
@@ -1321,14 +1332,17 @@ class PetScreen extends Screen {
     button("Historique", 585, 421, 155, 29, false, () -> go(8));
     boolean full = d.getInt("queue" + cell) > 0;
     button(
-        full ? "Occupé" : "Incuber • " + (cell + 1),
+        !owned
+            ? "Acheter • " + Wardrobe.price(cell) + " $"
+            : full ? "Occupé" : "Incuber • " + (cell + 1),
         406,
         464,
         139,
         44,
         !full,
         () -> {
-          if (!full) send("incubate", cell, batch, "" + eggIndex);
+          if (!owned) send("buyCell", cell, 1, "");
+          else if (!full) send("incubate", cell, batch, "" + eggIndex);
         });
     button(
         full ? "Éclore le prochain" : "Éclosion instantanée",

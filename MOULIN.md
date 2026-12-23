@@ -14,7 +14,7 @@ Depuis la 1.0.1, le contrôleur installé reprend le bois, les renforts violets,
 
 [Voir de face](docs/images/controller-front.png) · [Voir de trois quarts](docs/images/controller-angle.png)
 
-Les [18 objets de survie du moulin](FONCTIONNALITES.md#objets-du-moulin-dans-les-tirages) se trouvent aussi parmi les récompenses Lucky et les caisses. Les règles de déblocage de `/craft` restent applicables.
+Les [18 objets de survie du moulin](FONCTIONNALITES.md#objets-du-moulin-dans-les-tirages) se trouvent aussi parmi les récompenses Lucky et les caisses. Le contrôleur et les matériaux des six étapes de restauration sont utilisables directement. Les autres règles de `/craft` restent applicables.
 
 ![Pièces mécaniques, récoltes, ingrédients et contrôleur](docs/images/objets-moulin.png)
 
@@ -88,9 +88,9 @@ Chaque étage abrite un coffre et un tonneau. Le tonneau restauré à l’étape
 | 1 | Une des 13 variantes d’œuf de familier | 1 à 8 |
 | 24 | Tous les objets actifs enregistrés par Minecraft, Starling et les autres mods, sauf l’air | 1 à 64 dans la limite de l’objet |
 
-Un clic droit sur la **Caisse du meunier** consomme une caisse, crédite une clé aléatoire parmi les huit types et ouvre le menu des caisses. Les règles de déblocage de `/craft` restent applicables aux objets trouvés.
+Un clic droit sur la **Caisse du meunier** consomme une caisse, crédite une clé aléatoire parmi les huit types sans ouvrir de menu. Les règles de déblocage de `/craft` restent applicables aux objets trouvés.
 
-La [table JSON](src/main/resources/data/starling/loot_tables/chests/windmill.json) règle les tirages. Le [catalogue CSV](Loot-Moulin-1.0.csv) recense les 1 448 objets actifs de la partie de test. L’installation d’autres mods peut modifier la liste. La sélection générale inclut les objets techniques. Elle ne garantit ni enchantements ni données particulières des objets.
+La [table JSON](src/main/resources/data/starling/loot_tables/chests/windmill.json) règle les tirages. Le [catalogue CSV](Loot-Moulin-1.0.csv) recense les 1 512 objets actifs de la partie de test. L’installation d’autres mods peut modifier la liste. La sélection générale inclut les objets techniques. Elle ne garantit ni enchantements ni données particulières des objets.
 
 ![Coffre du moulin](docs/images/mill-chest.png)
 

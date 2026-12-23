@@ -222,7 +222,7 @@ final class MillerLedger {
     var result = new ArrayList<Deal>();
     for (int i = 0; i < 3; i++) {
       var id = stock.get(i);
-      boolean common = MillLoot.ITEMS.contains(id);
+      boolean common = MillLoot.ITEMS.subList(0, 18).contains(id);
       result.add(
           new Deal(
               new ItemStack(Mill.item(id), common ? 2 + r.nextInt(5) : 1),

@@ -30,10 +30,6 @@ public class ShopScreen extends Screen {
   static long until;
 
   static void receive(CompoundTag v) {
-    if (v.getBoolean("village")) {
-      VillageScreen.receive(v);
-      return;
-    }
     if (v.getBoolean("miller")) {
       MillerScreen.receive(v);
       return;

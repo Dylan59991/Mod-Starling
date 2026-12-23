@@ -131,6 +131,10 @@ class CraftScreen extends PetScreen {
     return 1;
   }
 
+  String progressText(int n, int max) {
+    return String.format(Locale.FRANCE, "%.2f", max == 0 ? 0 : 100d * n / max);
+  }
+
   int percent(int n, int max) {
     return max == 0 ? 0 : 100 * n / max;
   }
@@ -300,7 +304,7 @@ class CraftScreen extends PetScreen {
       mid("CRAFT " + tiers[i].toUpperCase(Locale.ROOT), center, 273, 268, 24, hue[i]);
       mid(text1[i], center, 304, 258, 16, TEXT);
       mid(text2[i], center, 326, 258, 16, TEXT);
-      mid(percent(done[i], total[i]) + " % débloqué", center, 355, 245, 15, TEXT);
+      mid(progressText(done[i], total[i]) + " % débloqué", center, 355, 245, 15, TEXT);
       bar(x + 33, 371, 230, 14, done[i], total[i], hue[i]);
       frame("btn", i, x + 34, 399, 228, 45);
       mid("ÉTUDIER", center, 422, 210, over ? 22 : 19, TEXT);
@@ -812,13 +816,13 @@ class CraftScreen extends PetScreen {
         int x = 147 + (int) (62 * Math.sin(q)), y = 169 - (int) (62 * Math.cos(q));
         g.fill(x - 5, y - 5, x + 5, y + 5, j < 3.6 * pc ? hue[0] : EDGE);
       }
-      mid(pc + " %", 147, 170, 103, 26, TEXT);
+      mid(progressText(completed, all.size()) + " %", 147, 170, 103, 26, TEXT);
       mid("Progression globale", 147, 266, 205, 15, TEXT);
       mid(completed + " / " + all.size() + " crafts", 147, 291, 190, 14, DIM);
       for (int i = 0; i < 3; i++) {
         int y = 116 + i * 69, k = i;
         left("Craft " + tiers[i], 274, y, 179, 17, TEXT);
-        mid(percent(done[i], total[i]) + " %", 533, y, 80, 16, hue[i]);
+        mid(progressText(done[i], total[i]) + " %", 533, y, 80, 16, hue[i]);
         bar(274, y + 17, 189, 15, done[i], total[i], hue[i]);
         mid(done[i] + " / " + total[i], 517, y + 25, 88, 14, DIM);
         hit(267, y - 13, 295, 54, () -> enter(k));
