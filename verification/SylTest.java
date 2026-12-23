@@ -176,16 +176,18 @@ public class SylTest {
       } else if (stage == 3 && tick < 160 && mc.screen instanceof LuckyScreen) {
         mc.setScreen(null);
       } else if (stage == 3 && tick >= 160) {
+        mc.options.hideGui = true;
         save(mc, "cimes");
         server(
             mc,
             p -> {
-              p.connection.teleport(-1.5, -43, 3.8, 180, 9);
+              p.connection.teleport(-1.42, -43, 2.64, 180, 12);
             });
         stage++;
         tick = 0;
       } else if (stage == 4 && tick >= 40) {
         save(mc, "queen");
+        mc.options.hideGui = false;
         server(
             mc,
             p -> {
@@ -198,8 +200,11 @@ public class SylTest {
         tick = 0;
       } else if (stage >= 5 && stage < 16 && mc.screen instanceof SylScreen s && tick >= 10) {
         save(mc, "syl-" + s.sheet);
-        if (stage < 15) s.openSheet(stage - 5);
-        else server(mc, p -> Pets.open(p, 12, 0));
+        if (stage < 15) {
+          int next = stage - 5;
+          s.mouseClicked(s.ox + (50 + 94 * ((next + 2) % 10)) * s.scale, s.oy + 81 * s.scale, 0);
+          check(s.sheet == next, "nav " + next);
+        } else server(mc, p -> Pets.open(p, 12, 0));
         stage++;
         tick = 0;
       } else if (stage == 16 && mc.screen instanceof PetScreen s && s.tab == 12) {
@@ -221,21 +226,37 @@ public class SylTest {
         server(
             mc,
             p -> {
-              Lucky.roll(new Economy(p, "market"), 0, 1);
               Lucky.open(p, 0, 0);
             });
         stage++;
         tick = 0;
       } else if (stage == 19
           && mc.screen instanceof LuckyScreen s
+          && !s.d.contains("sealed")
+          && tick == 15) {
+        save(mc, "lucky-home");
+        server(
+            mc,
+            p -> {
+              Lucky.roll(new Economy(p, "market"), 0, 1);
+              Lucky.open(p, 0, 0);
+            });
+      } else if (stage == 19
+          && mc.screen instanceof LuckyScreen s
           && s.d.contains("sealed")
-          && tick >= 22) {
+          && tick == 40) {
         save(mc, "lucky-roll");
+      } else if (stage == 19
+          && mc.screen instanceof LuckyScreen s
+          && s.d.contains("sealed")
+          && tick >= 90) {
+        save(mc, "lucky-choice");
         server(mc, p -> CraftMastery.open(p));
         tick = 0;
         stage++;
       } else if (stage == 20 && mc.screen instanceof CraftScreen && tick >= 32) {
         save(mc, "mastery");
+        mc.options.hideGui = true;
         System.out.println("SYL TEST interface OK");
         mc.setScreen(null);
         stage++;
@@ -243,7 +264,33 @@ public class SylTest {
         server(
             mc,
             p -> {
-              p.connection.teleport(0, 19, 20, 180, 4);
+              p.removeAllEffects();
+              for (var pos : net.minecraft.core.BlockPos.betweenClosed(-14, 17, 5, 14, 17, 23)) {
+                p.level()
+                    .setBlock(
+                        pos,
+                        net.minecraft.world.level.block.Blocks.MOSS_BLOCK.defaultBlockState(),
+                        2);
+                if (pos.getZ() == 5)
+                  for (int j = 1; j <= 8; j++)
+                    p.level()
+                        .setBlock(
+                            pos.above(j),
+                            (pos.getX() % 5 == 0
+                                ? (j == 4
+                                        ? net.minecraft.world.level.block.Blocks.OCHRE_FROGLIGHT
+                                        : net.minecraft.world.level.block.Blocks.DARK_OAK_LOG)
+                                    .defaultBlockState()
+                                : (j <= 2 || j >= 7
+                                        ? net.minecraft.world.level.block.Blocks.AZALEA_LEAVES
+                                        : net.minecraft.world.level.block.Blocks.OAK_LEAVES)
+                                    .defaultBlockState()
+                                    .setValue(
+                                        net.minecraft.world.level.block.LeavesBlock.PERSISTENT,
+                                        true)),
+                            2);
+              }
+              p.connection.teleport(-.7, 18.9, 20, 180, 3);
               for (int i = 0; i < 3; i++) {
                 var mob =
                     java.util.List.of(SylGuardian.TREE, SylGuardian.SPIDER, SylGuardian.DRAGON)
@@ -252,12 +299,22 @@ public class SylTest {
                         .create(p.level());
                 mob.setNoGravity(true);
                 mob.setNoAi(true);
-                mob.moveTo(6 - i * 6, 18, 10, 0, 0);
+                mob.getPersistentData().remove("sylBoss");
+                mob.moveTo(6 - i * 6, 18, 10, i == 2 ? -27 : 0, 0);
                 p.level().addFreshEntity(mob);
               }
             });
-      } else if (stage == 21 && tick > 80) {
+      } else if (stage == 21 && tick == 80) {
         save(mc, "guardians");
+        server(mc, p -> p.connection.teleport(6.7, 18.55, 14.7, 170, 0));
+      } else if (stage == 21 && tick == 100) {
+        save(mc, "malakar");
+        server(mc, p -> p.connection.teleport(1.05, 18.25, 14.1, 166, 13));
+      } else if (stage == 21 && tick == 120) {
+        save(mc, "arachne");
+        server(mc, p -> p.connection.teleport(-6.25, 18.75, 16, 181, 3));
+      } else if (stage == 21 && tick >= 140) {
+        save(mc, "vaelthar");
         stage++;
         tick = 0;
         server(
@@ -306,11 +363,56 @@ public class SylTest {
                   "cropTime", System.currentTimeMillis() - SylFarm.duration(f.d, 5) * 19 / 10);
               f.tick(System.currentTimeMillis());
               check(f.d.getInt("store5") > 0, "physical harvest");
-              p.connection.teleport(0, -57, 61, 180, 36);
+              for (int i = 0; i < 10; i++) {
+                for (int age = 0; age < 4; age++) {
+                  var pos = core.offset(5 - i, 0, 9 + age);
+                  world.setBlock(
+                      pos.below(),
+                      net.minecraft.world.level.block.Blocks.FARMLAND.defaultBlockState(),
+                      2);
+                  world.setBlock(
+                      pos,
+                      SylGarden.crops.get(i).get().defaultBlockState().setValue(SylGarden.AGE, age),
+                      2);
+                }
+                if (i < 6)
+                  world.setBlock(
+                      core.offset(3 - i, 0, 18),
+                      ((BlockItem) Mill.item("machine_" + i)).getBlock().defaultBlockState(),
+                      2);
+              }
+              p.connection.teleport(.9, -59.6, 70.1, 0, 27);
               System.out.println("SYL TEST actual farm OK");
             });
-      } else if (stage == 23 && tick > 100) {
+      } else if (stage == 23 && tick == 70) {
+        save(mc, "machines");
+        server(mc, p -> p.connection.teleport(1, -59.45, 71.9, 180, 20));
+      } else if (stage == 23 && tick == 100) {
+        save(mc, "crops");
+        server(mc, p -> p.connection.teleport(0, -57, 61, 180, 36));
+      } else if (stage == 23 && tick == 135) {
         save(mc, "garden");
+        server(
+            mc,
+            p -> {
+              var housing = new Economy(p, "market");
+              housing.money(housing.user, 2000000);
+              for (int i = 0; i < 6; i++) {
+                String result = SylFarm.house(housing, i);
+                check(Syl.data(housing).contains("home" + i), "house " + i + " " + result);
+                var home = net.minecraft.core.BlockPos.of(Syl.data(housing).getLong("home" + i));
+                check(
+                    p.level().isEmptyBlock(home.above()) && p.level().isEmptyBlock(home.above(2)),
+                    "home landing");
+              }
+              var home = net.minecraft.core.BlockPos.of(Syl.data(housing).getLong("home2"));
+              p.connection.teleport(home.getX() + 10, home.getY() + 8, home.getZ() + 19, 153, 15);
+              System.out.println("SYL TEST six houses OK");
+            });
+      } else if (stage == 23 && tick == 205) {
+        save(mc, "villa");
+        server(mc, p -> p.connection.teleport(0, -57, 61, 180, 36));
+      } else if (stage == 23 && tick >= 245) {
         mc.level.disconnect();
         var title = new TitleScreen();
         mc.clearLevel(title);

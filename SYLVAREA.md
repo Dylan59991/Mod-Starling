@@ -1,16 +1,16 @@
 # Sylvarëa, le Royaume des Cimes
 
-Starling 1.3.0 • Minecraft Java 1.20.1 • Forge 47.3.0 • Solo
+Starling 1.3.1 • Minecraft Java 1.20.1 • Forge 47.3.0 • Solo
 
 ## Avant de lancer
 
-Duplique ta sauvegarde. La 1.3 retire le village évolutif de la 1.2, ses menus, sa génération et ses entités. Les anciens blocs de mairie deviennent des pierres sculptées. Les objets propres au village deviennent des éclats stellaires. Le cristal de mana et la farine enchantée restent utilisables. Les bâtiments en blocs ordinaires restent dans les zones explorées. Le moulin arcanique et les villages de Minecraft restent disponibles.
+Duplique ta sauvegarde. Les royaumes déjà générés et les maisons déjà achetées gardent leurs blocs. Les nouveaux modèles des personnages et des machines s’affichent aussi dans tes anciennes zones. La 1.3 retire le village évolutif de la 1.2, ses menus, sa génération et ses entités. Les anciens blocs de mairie deviennent des pierres sculptées. Les objets propres au village deviennent des éclats stellaires. Le cristal de mana et la farine enchantée restent utilisables. Les bâtiments en blocs ordinaires restent dans les zones explorées. Le moulin arcanique et les villages de Minecraft restent disponibles.
 
 ## Trouver la reine
 
 Explore une forêt, un bosquet, une cerisaie, une prairie ou une jungle dans de nouveaux chunks. En créatif, la commande Minecraft `/locate structure starling:sylvarea` aide à trouver le royaume. L’accès aux services se fait par clic droit. Le sceau lumineux au pied du grand arbre central mène au palais. Reprends le même ascenseur pour descendre.
 
-Parle à Aelwyn. La première rencontre donne 100 de réputation, un sceptre et une rune de la nature. Chaque elfe garde son poste. Ouvre **Services** sur sa page d’accueil. Le bas de l’écran affiche les actions et les chiffres réels. Les planches de présentation intégrées comprennent aussi des textes, prix, personnages et chiffres d’exemple. Certains boutons dessinés illustrent le thème. Utilise le bandeau sous l’image pour passer d’un écran à l’autre.
+Parle à Aelwyn. La première rencontre donne 100 de réputation, un sceptre et une rune de la nature. Chaque elfe garde son poste. Choisis **Services** sur sa page d’accueil. Les dix onglets du haut permettent de consulter les autres métiers. Quand une opération est indisponible, le nom du spécialiste et le seuil de réputation apparaissent en haut à droite. Les actions de la sélection se trouvent sous les cartes.
 
 ## Journal de l’histoire
 
@@ -44,11 +44,11 @@ Atteins le niveau Minecraft 25 et le rang Allié à 1 500 de réputation. Remets
 
 Les éliminations de monstres rapportent 10 XP et celles des gardiens 100 XP. Chaque tranche de 100 XP donne un point. Une caisse mythique récompense chaque dizaine de niveaux. Après le niveau 100, les points continuent pour permettre l’accès aux 150 rangs de talents. Chez Sylwen, débloque d’abord le talent précédent de la branche. Un clic droit avec le sceptre lance le talent ou le sort équipé.
 
-Chez Eldarion, achète un kit de six runes, un catalyseur et un grimoire pour 750 $. Choisis une des douze cases. Les flèches du nom parcourent dix modèles de sort. Les commandes en bas modifient la combinaison. Puissance, portée et durée disposent de douze points au total. L’invocation et la renaissance exigent une aura. Un projectile ne peut pas soigner. Les sorts consomment le mana du joueur et partagent une recharge. Quatre invocations actives au maximum par joueur.
+Chez Eldarion, achète un kit de six runes, un catalyseur et un grimoire pour 750 $. Choisis une des douze cases. Les flèches sous le nom parcourent dix modèles de sort. Les boutons à droite modifient la combinaison. Un astérisque signale une case occupée. Puissance, portée et durée disposent de douze points au total. L’invocation et la renaissance exigent une aura. Un projectile ne peut pas soigner. Les sorts consomment le mana du joueur et partagent une recharge. Quatre invocations actives au maximum par joueur.
 
 ## Cultures et logement
 
-Chez Thalwen, clique sur les illustrations des six machines pour les installer sur place. Change de mode pour acheter un exemplaire à emporter. Le générateur est nécessaire. L’irrigateur et le récolteur permettent les cycles en série. Le coffre végétal augmente la capacité, l’accélérateur réduit les délais et l’autel ouvre les cultures rares. Les niveaux vont de 3 × 3 à 11 × 11. Les dix cycles de base durent de 5 à 120 minutes. Le calcul du temps passé hors connexion est limité à huit heures par actualisation.
+Chez Thalwen, clique sur le prix sous l’illustration d’une machine pour les installer sur place. Change de mode pour acheter un exemplaire à emporter. Le générateur est nécessaire. L’irrigateur et le récolteur permettent les cycles en série. Le coffre végétal augmente la capacité, l’accélérateur réduit les délais et l’autel ouvre les cultures rares. Les niveaux vont de 3 × 3 à 11 × 11. Les dix cycles de base durent de 5 à 120 minutes. Le calcul du temps passé hors connexion est limité à huit heures par actualisation.
 
 - **Sur place**. Sélectionne une culture, puis sème avec une graine de blé. Une nouvelle plantation remplace celle en cours. Les réserves se récupèrent par piles de 64.
 - **Chez toi**. Pose le générateur au milieu de terres labourées, à la hauteur des plants. Place les autres machines à deux blocs maximum. Une source d’eau à la même hauteur peut remplacer l’irrigateur. Agrandis la zone avec des cristaux de mana avant les semis. Clique sur le générateur avec une graine de blé ou un produit de Thalwen. Récolte à main vide. Quand la réserve est vide, accroupis-toi et clique à main vide pour arrêter. Les deux exploitations sont indépendantes.
@@ -61,4 +61,4 @@ Aethalion vend les œufs. Lance l’incubation puis repasse à l’écurie pour 
 
 ## Limites de cette version
 
-Les maquettes originales sont utilisées comme atlas interactif. Les rendus des constructions, des objets et des personnages en blocs sont des adaptations. Les maisons partagent une architecture. Les machines agricoles ont une réserve interne. Les familiers et créatures supplémentaires dessinés sur les planches n’ont pas tous une entité dédiée. Les spécialisations appliquent des bonus de jeu et partagent l’arbre druidique. Les sorts utilisent des effets communs selon leur forme. Les gardiens ont des modèles distincts et des attaques périodiques. Les valeurs de combat et les effets ne reproduisent pas chaque détail des fiches illustrées.
+Les portraits et vignettes sont extraits des illustrations. Les constructions et personnages en trois dimensions en sont des adaptations. Aethalion est représenté dans le menu par l’aigle des écuries. Les six logements ont un seul étage habitable. Les cascades décoratives du royaume sont en verre coloré. Les machines agricoles ont une réserve interne. Les familiers et créatures supplémentaires dessinés sur les planches n’ont pas tous une entité dédiée. Les spécialisations appliquent des bonus de jeu et partagent l’arbre druidique. Les sorts utilisent des effets communs selon leur forme. Les gardiens ont des modèles distincts et des attaques périodiques. Les valeurs de combat et les effets ne reproduisent pas chaque détail des fiches illustrées.

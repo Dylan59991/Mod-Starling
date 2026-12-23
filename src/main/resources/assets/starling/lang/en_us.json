@@ -328,5 +328,11 @@
   "item.starling.machine_4": "Accélérateur de croissance",
   "item.starling.machine_5": "Autel de mutation",
   "entity.starling.syl_elf": "Elfe des Cimes",
-  "entity.starling.sky_mount": "Monture céleste"
+  "entity.starling.sky_mount": "Monture céleste",
+  "block.starling.machine_0": "Générateur de Sylve",
+  "block.starling.machine_1": "Irrigateur runique",
+  "block.starling.machine_2": "Récolteur elfique",
+  "block.starling.machine_3": "Coffre végétal",
+  "block.starling.machine_4": "Accélérateur de croissance",
+  "block.starling.machine_5": "Autel de mutation"
 }

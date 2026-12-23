@@ -98,7 +98,7 @@ public class SylWorldTest {
                 }
                 check(posts == 16 && caches == 20, "natural placement " + posts + " / " + caches);
                 p.setGameMode(GameType.SPECTATOR);
-                p.teleportTo(level, pos.getX() + 8, pos.getY() + 9, pos.getZ() + 49, 170, 7);
+                p.teleportTo(level, pos.getX() + 6, pos.getY() + 12, pos.getZ() + 26, 167, -6);
                 level.setDayTime(11700);
                 System.out.println(
                     "SYL WORLD OK " + pos + " " + posts + " posts, " + caches + " caches");
@@ -133,7 +133,7 @@ public class SylWorldTest {
         () -> {
           var p = server.getPlayerList().getPlayers().get(0);
           p.serverLevel().setDayTime(1700);
-          p.connection.teleport(p.getX() + 5, p.getY() + 22, p.getZ() - 4, 164, 29);
+          p.connection.teleport(p.getX() + 18, p.getY() + 15, p.getZ() + 28, 156, 16);
         });
   }
 

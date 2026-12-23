@@ -1,15 +1,20 @@
 # Interfaces de Starling
 
-## Sylvarëa et inventaires 1.3
+## Sylvarëa et inventaires 1.3.1
 
-Ces captures viennent de mondes de vérification Forge. Les chiffres intégrés aux illustrations fournies sont des exemples. Le bandeau inférieur affiche les données de la partie.
+Captures en jeu dans des mondes de vérification Forge. La navigation se trouve en haut de l’écran. Les actions grisées sont consultables auprès du spécialiste indiqué. Les gardiens ont été immobilisés pour les captures. Les vues des cultures et des machines utilisent des rangées de démonstration.
 
 | Parcours | Aperçus |
 |---|---|
-| Royaume | [Plateformes](docs/images/syl-kingdom.png) · [Aelwyn et Thalion](docs/images/syl-queen.png) · [Accueil](docs/images/syl-8.png) |
+| Royaume | [Plateformes](docs/images/syl-kingdom.png) · [Aelwyn](docs/images/syl-queen.png) · [Accueil](docs/images/syl-8.png) |
 | Services | [Cultures](docs/images/syl-0.png) · [Talents](docs/images/syl-1.png) · [Sorts](docs/images/syl-2.png) · [Écurie](docs/images/syl-9.png) |
+| Progression | [Elfes](docs/images/syl-4.png) · [Quêtes](docs/images/syl-3.png) · [Classe](docs/images/syl-6.png) · [Défis](docs/images/syl-7.png) |
+| Architecture | [Cimes](docs/images/syl-canopy.png) · [Logements](docs/images/syl-5.png) · [Villa](docs/images/syl-villa.png) |
+| Gardiens | [Malakar](docs/images/syl-malakar.png) · [Arachnë](docs/images/syl-arachne.png) · [Vaelthar](docs/images/syl-vaelthar.png) |
+| Agriculture | [Machines](docs/images/syl-machines.png) · [Plantations](docs/images/syl-crops.png) |
+| Lucky Blocks | [Accueil](docs/images/syl-lucky-home.png) · [Animation](docs/images/syl-lucky-roll.png) · [Choix du lot](docs/images/syl-lucky-choice.png) |
 | Monde de test | [Champ](docs/images/syl-garden.png) · [Vol](docs/images/syl-mount.png) · [Trois gardiens réunis pour la capture](docs/images/syl-guardians.png) |
-| Interfaces existantes | [Incubateurs](docs/images/syl-incubators.png) · [Maîtrise](docs/images/syl-mastery.png) · [Caisses](docs/images/syl-opening.png) · [Lucky](docs/images/syl-lucky-roll.png) |
+| Interfaces existantes | [Incubateurs](docs/images/syl-incubators.png) · [Maîtrise](docs/images/syl-mastery.png) · [Caisses](docs/images/syl-opening.png) |
 
 ## Archives des interfaces
 
