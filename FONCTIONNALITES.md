@@ -1,5 +1,11 @@
 # Fonctionnalités
 
+## Présentation 1.3.1
+
+Les dix pages du royaume affichent les données de la partie. Les gardiens, les seize elfes, les six machines et les dix cultures ont de nouveaux modèles. Chaque culture traverse quatre stades visuels. Les pavillons, le palais et les habitations changent lors des nouvelles constructions.
+
+Dans Lucky Blocks, le bloc tourne sur le socle pendant le défilement des lots. **Passer** mène au choix entre conserver et relancer. La relance reste masquée jusqu’à sa confirmation. Les caisses retrouvent l’animation illustrée avec le coffre doré et le défilement classique.
+
 ## Changements 1.3
 
 Consulter le [guide de Sylvarëa](SYLVAREA.md) pour le royaume, les gardiens, les services, les coûts et la migration.

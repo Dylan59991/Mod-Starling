@@ -5,7 +5,8 @@
 - [ ] Tester sur une copie de monde 1.2 possédant plusieurs mairies, des coffres déjà ouverts et des inventaires de mods tiers.
 - [ ] Terminer les quinze quêtes en survie sans accélération. Vérifier la lisibilité des repères sous la neige et sur les terrains très accidentés.
 - [ ] Mesurer les temps réels d’incubation jusqu’à 72 heures et vérifier l’équilibrage des six spécialisations.
-- [ ] Remplacer davantage de textes imprimés des planches par des valeurs interactives, différencier les habitations et affiner les modèles en jeu.
+- [x] Séparer les illustrations des commandes des dix écrans et différencier les silhouettes des trois gardiens et des habitations.
+- [ ] Évaluer les performances de plusieurs jardins de 11 × 11 à maturité et la visibilité des ailes du dragon près des façades.
 
 Suivi antérieur de la version 1.1.2. Les points suivants sont à vérifier ou à traiter dans des tâches distinctes.
 

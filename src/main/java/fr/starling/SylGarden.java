@@ -27,8 +27,26 @@ final class SylGarden extends Block implements EntityBlock {
 
   static class Plant extends Block {
     Plant() {
-      super(BlockBehaviour.Properties.copy(Blocks.WHEAT).noLootTable());
+      super(
+          BlockBehaviour.Properties.copy(Blocks.WHEAT)
+              .noLootTable()
+              .noOcclusion()
+              .lightLevel(s -> s.getValue(AGE) * 3));
       registerDefaultState(defaultBlockState().setValue(AGE, 0));
+    }
+
+    @Override
+    public void animateTick(
+        BlockState state, Level level, BlockPos pos, net.minecraft.util.RandomSource random) {
+      if (state.getValue(AGE) == 3 && random.nextInt(14) == 0)
+        level.addParticle(
+            net.minecraft.core.particles.ParticleTypes.END_ROD,
+            pos.getX() + random.nextDouble(),
+            pos.getY() + .65,
+            pos.getZ() + random.nextDouble(),
+            0,
+            .012,
+            0);
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
@@ -47,14 +65,16 @@ final class SylGarden extends Block implements EntityBlock {
                   id,
                   () ->
                       new Block(
-                          BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).lightLevel(s -> 8)));
+                          BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)
+                              .noOcclusion()
+                              .lightLevel(s -> 8)));
       Starling.items.put(
           id, Starling.ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties())));
     }
   }
 
   SylGarden() {
-    super(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).lightLevel(s -> 13));
+    super(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).noOcclusion().lightLevel(s -> 13));
   }
 
   public BlockEntity newBlockEntity(BlockPos pos, BlockState s) {

@@ -1,5 +1,12 @@
 # Historique de Starling
 
+## 1.3.1 — Refonte visuelle de Sylvarëa, version de développement
+
+- Nouveaux modèles animés pour Malakar, Arachnë, Vaelthar et les elfes. Les six machines et les dix plantes sont modélisées en volume.
+- Palais, pavillons, passerelles et logements retravaillés. Les 59 repères restent à leur place. Les constructions existantes restent intactes.
+- Dix écrans de services illustrés avec les données de la partie. Ouverture Lucky avec bloc en rotation et défilement des lots. Retour à l’ouverture illustrée des caisses.
+- Même format de sauvegarde que la 1.3.0. [Aperçus Forge](INTERFACES.md). Aucune nouvelle publication GitHub Releases.
+
 ## 1.3.0 — Sylvarëa, version de développement solo
 
 - Retrait du village évolutif. Conservation du moulin arcanique et des villages Minecraft. [Précautions et migration](SYLVAREA.md#avant-de-lancer).

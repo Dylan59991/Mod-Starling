@@ -770,7 +770,7 @@ class CrateScreen extends PetScreen {
       mid("Crate " + types[t], 501, 123, 155, 15, GOLD);
       shine(480, 256, 308);
       int wobble = (int) (Math.sin(elapsed * .05) * Math.max(0, 6 - elapsed * .01));
-      Opening.chest(g, t, elapsed, wobble);
+      chest(elapsed > 560 ? (t == 3 ? 8 : t + 9) : t, 375, 150 + wobble, 210, 171);
       if (elapsed > 580) {
         art17("halo", 405, 195, 150, 87);
         art17("light", 363, 161, 240, 143);

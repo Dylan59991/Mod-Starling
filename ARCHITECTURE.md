@@ -1,5 +1,12 @@
 # Architecture de Starling
 
+## Rendu de Sylvarëa en 1.3.1
+
+- Les faces de `SylMesh` sont préparées une seule fois par modèle. `SylRenderer` et `SylGuardianRenderer` animent des sous-ensembles autour de pivots locaux. La tête et les accessoires suivent les mouvements des elfes. Le dragon ne dépend plus du modèle des montures.
+- `SylScreen` prélève les portraits et vignettes dans les planches d’origine sur une grille de 960 unités de large. Les onglets, prix et boutons partagent le même repère que les clics. `Syl.action` continue de vérifier le service, la réputation et les coûts.
+- `LuckyScreen` anime le modèle de bloc et des exemples de lots. Seul le premier résultat scellé alimente la case finale. Fermer ou passer la séquence ne valide aucun tirage. `CrateScreen` réutilise les vues du coffre fermé et ouvert.
+- `tools/syl_garden_models.py` produit les six modèles de machines et les quarante stades de culture. Il est appelé par le générateur général. Travailler dans une copie isolée pour les régénérations. Comparer les 59 positions de repères du gabarit avant remplacement.
+
 ## Royaume des Cimes et migration 1.3
 
 - Le gabarit `sylvarea.nbt` contient 59 repères persistants. `Syl.Post` recrée les elfes à proximité et mémorise les trésors ouverts. Les sessions de dialogue contrôlent la distance, le PNJ et le jeton à chaque requête.

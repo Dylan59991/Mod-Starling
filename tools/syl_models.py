@@ -333,14 +333,13 @@ for i, (id, n) in enumerate(items.items()):
             (7, 5, 2, 2, 3, 1, light),
         ]
     elif id.startswith("machine_"):
-        parts = [
-            (1, 0, 1, 14, 3, 14, wood),
-            (2, 3, 2, 12, 8, 12, c),
-            (1, 11, 1, 14, 2, 14, gold),
-            (5, 13, 5, 6, 3, 6, light),
-            (5, 4, 1, 6, 6, 1, wood),
-            (6, 5, 0, 4, 4, 1, g),
-        ]
+        lang["item.starling." + id] = n
+        lang["block.starling." + id] = n
+        write("models/item/" + id, {"parent": "starling:block/" + id})
+        write(
+            "blockstates/" + id, {"variants": {"": {"model": "starling:block/" + id}}}
+        )
+        continue
     elif "rune" in id or id.startswith("gear"):
         parts = [
             (3, 2, 6, 10, 12, 4, wood),
@@ -424,13 +423,6 @@ for locale in ["fr_fr", "en_us"]:
     path.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
 for i in range(6):
     id = "machine_" + str(i)
-    block = json.loads((base / f"models/item/{id}.json").read_text())
-    if "elements" in block:
-        write("models/block/" + id, block)
-        write(
-            "blockstates/" + id, {"variants": {"": {"model": "starling:block/" + id}}}
-        )
-        write("models/item/" + id, {"parent": "starling:block/" + id})
     path = Path("src/main/resources/data/starling/loot_tables/blocks") / (id + ".json")
     path.write_text(
         json.dumps(
@@ -449,30 +441,19 @@ for i in range(6):
         )
         + "\n"
     )
-for i, flower in enumerate(
-    [
-        "wheat_stage7",
-        "sweet_berry_bush_stage3",
-        "allium",
-        "red_mushroom",
-        "carrots_stage3",
-        "pink_tulip",
-        "fern",
-        "blue_orchid",
-        "oak_sapling",
-        "torchflower",
-    ]
-):
-    variants = {}
-    for j, tex in enumerate(["wheat_stage0", "wheat_stage2", "wheat_stage4", flower]):
-        id = f"syl_plant_{i}_{j}"
-        write(
-            "models/block/" + id,
-            {
-                "parent": "minecraft:block/cross",
-                "render_type": "minecraft:cutout",
-                "textures": {"cross": "minecraft:block/" + tex},
-            },
-        )
-        variants[f"age={j}"] = {"model": "starling:block/" + id}
-    write("blockstates/syl_plant_" + str(i), {"variants": variants})
+from syl_garden_models import machine, plant
+
+for i in range(6):
+    machine(i)
+for i in range(10):
+    for j in range(4):
+        plant(i, j)
+    write(
+        "blockstates/syl_plant_" + str(i),
+        {
+            "variants": {
+                f"age={j}": {"model": f"starling:block/syl_plant_{i}_{j}"}
+                for j in range(4)
+            }
+        },
+    )

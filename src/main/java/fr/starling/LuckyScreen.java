@@ -137,9 +137,120 @@ class LuckyScreen extends PetScreen {
     if (inside(x - size / 2, y - size / 2, size, size)) hint = s.getHoverName().getString();
   }
 
+  // Render the baked block itself with depth, independently of the flat inventory sprite.
+  void cube(int x, int y, float size, float angle) {
+    var pose = g.pose();
+    g.flush();
+    pose.pushPose();
+    pose.translate(x, y, 180);
+    pose.scale(size, -size, size);
+    pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(22));
+    pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(angle));
+    var buffers = minecraft.renderBuffers().bufferSource();
+    minecraft
+        .getItemRenderer()
+        .renderStatic(
+            block(t),
+            ItemDisplayContext.NONE,
+            net.minecraft.client.renderer.LightTexture.FULL_BRIGHT,
+            net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY,
+            pose,
+            buffers,
+            minecraft.level,
+            0);
+    buffers.endBatch();
+    pose.popPose();
+  }
+
+  private ItemStack prizeIcon(CompoundTag seal) {
+    var n = seal.getCompound("first");
+    String key = n.getString("reward");
+    if (key.equals("none"))
+      return new ItemStack(n.getInt("effect") >= 14 ? Items.SKELETON_SKULL : Items.ENDER_PEARL);
+    if (key.equals("egg") && seal.getInt("tier") >= 8) return stack("mythic_egg");
+    return example(key);
+  }
+
+  int lastClick = -1;
+
+  void animateSeal(CompoundTag seal) {
+    double p = Math.max(0, Math.min(1, (now - spin) / 3000d));
+    double remaining = Math.pow(1 - Math.min(1, p / .88), 3);
+    int open = seal.getInt("total") - seal.getInt("left") + 1;
+    pic("gui/keep", 0, -29, 960, 569);
+    pic("gui/gold/reel", 0, 0, 960, 540);
+    pic("gui/gold/wide1", 290, 24, 380, 58);
+    mid("Lucky Block  •  " + names[t], 480, 53, 332, 21, GOLD);
+    mid("Ouverture " + open + " / " + seal.getInt("total"), 480, 100, 390, 15, TEXT);
+    pic("gui/luck_glow", 205, 98, 550, 264);
+    pic("gui/gold/halo", 327, 96, 306, 268);
+    pic("gui/gold/light", 309, 111, 342, 216);
+    double burst = Math.max(0, (p - .66) / .34);
+    for (int j = 0; j < 52; j++) {
+      double a = j * 2.4 + 5 * p, radius = 104 + 24 * Math.sin(j + 12 * p) + burst * 162;
+      int x = 480 + (int) (radius * Math.cos(a)), y = 228 + (int) (.7 * radius * Math.sin(a));
+      int c = j % 3 == 0 ? hue[t] : GOLD, w = j % 4 == 0 ? 4 : 2;
+      g.fill(x - w, y, x + w + 1, y + 1, c);
+      g.fill(x, y - w, x + 1, y + w + 1, c);
+    }
+    int y = 226 - (int) (18 * Math.sin(Math.PI * p));
+    if (p < .79)
+      cube(
+          480,
+          y,
+          (float) (96 + 14 * Math.sin(Math.PI * p) - Math.max(0, p - .68) * 770),
+          (float) (32 + 720 * remaining));
+    else sprite(prizeIcon(seal), 480, y, 105);
+    if (p > .7 && p < .89) {
+      g.pose().pushPose();
+      g.pose().translate(0, 0, 360);
+      int r = (int) (176 * Math.sin((p - .7) * Math.PI / .19));
+      pic("gui/gold/halo", 480 - r, y - r, 2 * r, 2 * r);
+      g.pose().popPose();
+    }
+    // Only the first server-supplied result may land in the frame.
+    String[] pool = row(t).getString("preview").split(" ");
+    double shift = 28 * remaining;
+    int tick = (int) Math.round(shift);
+    if (lastClick != tick) {
+      lastClick = tick;
+      minecraft
+          .getSoundManager()
+          .play(
+              net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
+                  tick == 0
+                      ? net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME
+                      : net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.get(),
+                  tick == 0 ? 1.2f : 1.55f,
+                  tick == 0 ? .9f : .18f));
+    }
+    for (int j = tick - 5; j <= tick + 5; j++) {
+      int x = 480 + (int) Math.round((j - shift) * 91);
+      if (x < 55 || x > 905) continue;
+      pic("gui/gold/tile" + (j == 0 ? 1 : 0), x - 43, 363, 86, 86);
+      sprite(
+          j == 0 ? prizeIcon(seal) : example(pool[Math.floorMod(j + serial, pool.length)]),
+          x,
+          406,
+          59);
+    }
+    pic("gui/gold/arrow", 458, 334, 44, 27);
+    g.renderOutline(435, 361, 90, 90, GOLD);
+    g.renderOutline(436, 362, 88, 88, 0xffffefaa);
+    gold("Passer", 394, 482, 172, 38, true, () -> spin = 0);
+  }
+
+  @Override
+  void pic(String name, int x, int y, int w, int h) {
+    com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+    com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
+    super.pic(name, x, y, w, h);
+    com.mojang.blaze3d.systems.RenderSystem.disableBlend();
+  }
+
   void panel(int x, int y, int w, int h, String title) {
-    box(x, y, w, h, 0xff865fa3, 0xfa241738, 0xf40c0918);
-    g.fill(x + 8, y + 34, x + w - 8, y + 35, 0xff71507a);
+    box(x, y, w, h, 0xffce9853, 0xf6291736, 0xf40c0918);
+    g.fill(x + 8, y + 34, x + w - 8, y + 35, 0xffb18043);
     mid(title, x + w / 2, y + 18, w - 19, 16, GOLD);
   }
 
@@ -226,13 +337,17 @@ class LuckyScreen extends PetScreen {
       g.pose().popPose();
       return;
     }
-    pic("gui/pass", 0, 0, 960, 540);
-    g.fill(0, 0, 960, 540, 0xc509041b);
-    pic("gui/craft/border", 0, 0, 960, 540);
-    mid("✦   STARLING MOD   ✦", 480, 31, 426, 24, GOLD);
-    mid("L U C K Y   B L O C K S", 480, 53, 275, 12, TEXT);
-    sprite(block(4), 295, 39, 48);
-    sprite(block(4), 665, 39, 48);
+    if (d.contains("sealed") && now - spin < 3000) {
+      animateSeal(d.getCompound("sealed"));
+      button("×", 884, 24, 41, 33, false, this::onClose);
+      g.pose().popPose();
+      return;
+    }
+    pic("gui/keep", 0, 0, 960, 540);
+    g.fill(0, 0, 960, 540, 0x86160626);
+    pic("gui/gold/reel", 0, 0, 960, 540);
+    pic("gui/gold/wide1", 300, 7, 360, 57);
+    mid("✦   LUCKY BLOCKS   ✦", 480, 36, 310, 21, GOLD);
     left("Solde   " + fmt(money) + " $", 35, 40, 194, 15, GOLD);
     button(
         "Lots en attente • " + info.getInt("queue"),
@@ -246,22 +361,7 @@ class LuckyScreen extends PetScreen {
     if (d.contains("sealed")) {
       hits.clear();
       button("×", 884, 24, 41, 33, false, this::onClose);
-      if (now - spin < 2100) {
-        panel(130, 100, 700, 322, "Ouverture • " + names[t]);
-        double time = (now - spin) / 2100d;
-        for (int i = -3; i <= 3; i++) {
-          double shift = 7 * Math.pow(1 - time, 2);
-          int xpos = 480 + (int) ((i + shift - Math.round(shift)) * 86);
-          sprite(block(Math.floorMod(t + i - (int) Math.round(shift), 20)), xpos, 320, 58);
-        }
-        mid("▼", 480, 273, 50, 21, GOLD);
-        g.pose().pushPose();
-        g.pose().translate(480, 202, 0);
-        g.pose().mulPose(com.mojang.math.Axis.ZP.rotation((float) (Math.PI * 4 * time)));
-        sprite(block(t), 0, 0, 100);
-        g.pose().popPose();
-        button("Passer", 411, 370, 138, 33, true, () -> spin = 0);
-      } else sealedChoice(d.getCompound("sealed"));
+      sealedChoice(d.getCompound("sealed"));
       g.pose().popPose();
       return;
     }
@@ -273,8 +373,8 @@ class LuckyScreen extends PetScreen {
           72,
           111,
           55,
-          on ? GOLD : 0xff725789,
-          on ? 0xffac5912 : 0xff423458,
+          on ? GOLD : inside(a, 72, 111, 55) ? 0xffffd796 : 0xff9f7545,
+          on ? 0xffae5912 : 0xff382440,
           on ? 0xff4a2106 : 0xff150f27);
       sprite(new ItemStack(icons[i]), a + 55, 89, 22);
       mid(tabs[i], a + 55, 113, 102, 13, on ? GOLD : TEXT);
@@ -384,7 +484,7 @@ class LuckyScreen extends PetScreen {
     box(494, 151, 391, 254, risk ? rose : 0xffba87ff, 0xff432363, 0xff120d29);
     pic("gui/keep", 78, 154, 385, 146);
     g.fill(78, 154, 463, 300, 0x91140424);
-    pic("gui/pass", 497, 154, 385, 146);
+    pic("gui/luck_stage", 497, 154, 385, 146);
     g.fill(497, 154, 882, 300, 0x95190434);
     mid(
         new String[] {"TIRAGE POSITIF", "TIRAGE NEUTRE", "TIRAGE NÉGATIF"}[group],
@@ -394,11 +494,7 @@ class LuckyScreen extends PetScreen {
         15,
         color);
     mid("SECOND TIRAGE", 689, 176, 355, 15, LILAC);
-    var icon =
-        key.equals("none")
-            ? new ItemStack(group == 2 ? Items.SKELETON_SKULL : Items.ENDER_PEARL)
-            : example(key);
-    if (key.equals("egg") && seal.getInt("tier") >= 8) icon = stack("mythic_egg");
+    var icon = prizeIcon(seal);
     sprite(icon, 270, 240, 83);
     sprite(block(type), 689, 240 + (int) (4 * Math.sin(now / 380d)), 92);
     mid(n.getString("label"), 270, 321, 364, 17, TEXT);
@@ -498,7 +594,8 @@ class LuckyScreen extends PetScreen {
     pic("gui/luck_stage", 257, 143, 439, 221);
     box(323, 149, 308, 32, hue[t], 0xff362041, 0xff160b21);
     mid("Lucky Block  " + names[t], 477, 165, 290, 17, hue[t]);
-    sprite(block(t), 477, 263 + (int) (4 * Math.sin(now / 420d)), 153);
+    cube(
+        477, 264 + (int) (4 * Math.sin(now / 420d)), 91, 32 + (float) (15 * Math.sin(now / 1500d)));
     for (int j = 0; j < 20; j++) {
       double a = now / 970d + j * 2.35;
       int xx = (int) (477 + 141 * Math.cos(a)), yy = (int) (291 + 31 * Math.sin(a));
