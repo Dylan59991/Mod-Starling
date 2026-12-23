@@ -221,7 +221,7 @@ final class MillEngine extends RandomizableContainerBlockEntity implements World
     var bag = p.getInventory();
     var costs = remaining(action, tier, installed);
     for (ItemStack cost : costs) {
-      if (CraftMastery.warn(p, cost)) return false;
+      if (action >= 6 && CraftMastery.warn(p, cost)) return false;
       if (!p.isCreative()
           && bag.items.stream()
                   .filter(s -> ItemStack.isSameItemSameTags(s, cost))
@@ -344,10 +344,12 @@ final class MillEngine extends RandomizableContainerBlockEntity implements World
         hint(p, t);
         return true;
       }
-      if (CraftMastery.warn(p, held)) return true;
       if (!level.getBlockState(pos).is(t.before)
-          || !MillSites.patch((net.minecraft.server.level.ServerLevel) level, pos, t.after))
+          || !MillSites.patch((net.minecraft.server.level.ServerLevel) level, pos, t.after)) {
+        p.sendSystemMessage(
+            Component.literal("§eEmplacement modifié. Termine cette étape au contrôleur."));
         return true;
+      }
       if (!p.isCreative()) held.shrink(t.count);
       installed |= 1 << i;
       if (Integer.bitCount(installed) == list.size()) {

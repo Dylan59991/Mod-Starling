@@ -80,21 +80,15 @@ for row in contracts:
     assert 1 <= int(row[4]) <= 64 and 1 <= int(row[6]) <= 64 and 4 <= int(row[7]) <= 12
 print("Meunier", len(contracts), "quêtes distinctes dans", len(families), "familles")
 
-# Les identifiants historiques 49 à 66 restent réservés au moulin.
-village = mill.parent / "village"
-items = {p.stem for p in village.glob("*.json")}
-assert len(items) == 12
+# Compare the active Starling catalog with the integrated client's export.
 assets = Path("src/main/resources/assets/starling")
-labels = [json.loads((assets / f"lang/{key}.json").read_text()) for key in ("fr_fr","en_us")]
-for name in items:
-    recipe = json.loads((village / (name + ".json")).read_text())
-    assert recipe["result"]["item"] == "starling:" + name
-    assert 1 <= len(recipe["ingredients"]) <= 9
-    assert all(lang.get("item.starling." + name) for lang in labels)
-    assert (assets / f"textures/item/{name}.png").is_file()
-    assert (assets / f"models/item/{name}.json").is_file()
-table = json.loads((village.parents[1] / "loot_tables/chests/lost_village.json").read_text())
-assert {pool["entries"][0]["group"]:pool["rolls"] for pool in table["pools"]} == {
-    "lucky_blocks":1, "crates":1, "pet_eggs":1, "village":4, "all":20
-}
-print("Village", len(items), "objets et crafts, 27 cases par contenant")
+registered = {item[9:] for item, _, _ in rewards if item.startswith("starling:")}
+models = {p.stem for p in (assets / "models/item").glob("*.json")}
+assert registered == models, (registered - models, models - registered)
+assert all(f"crate_{i}" in models for i in range(8))
+assert all(f"machine_{i}" in models for i in range(6))
+assert all(f"syl_decor_{i}" in models for i in range(15))
+assert all((assets / f"textures/gui/syl/{i}.png").is_file() for i in range(10))
+assert (mill.parents[1] / "structures/sylvarea.nbt").is_file()
+assert not (mill.parents[1] / "structures/lost_village.nbt").exists()
+print("Sylvarëa et tirages", len(registered), "modèles Starling")

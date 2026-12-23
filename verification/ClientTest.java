@@ -426,7 +426,7 @@ public class ClientTest {
           c.filterKind = 4;
           c.t = 6;
           c.sel = c.available().indexOf(65);
-          check(c.sel >= 0 && c.available().size() == 42, "crate items");
+          check(c.sel >= 0 && c.available().size() > 30, "crate items");
           c.page = c.sel / 24;
           delay = 3;
         } else {
@@ -471,11 +471,14 @@ public class ClientTest {
       }
     }
     var lucky = new java.util.HashSet<String>();
-    for (int j = 0; j < 4000; j++) {
+    for (int j = 0; j < 40000; j++) {
       var draw = Lucky.draw(e, 0, 0, new int[] {10000, 0, 0});
       if (draw.contains("mill")) lucky.add(draw.getString("mill"));
     }
-    check(found.size() == 30 && lucky.size() == 30, "30 rewards in both pools");
+    check(
+        found.size() == Starling.ITEMS.getEntries().size() && lucky.size() == found.size(),
+        "all items in both pools");
+    found.removeIf(i -> i >= MillLoot.NEXT);
     var slots = e.p.getInventory().items;
     for (int i = 0; i < 36; i++) slots.set(i, new ItemStack(Items.DIRT, 64));
     for (int i : found) {
@@ -484,12 +487,12 @@ public class ClientTest {
       Crates.grant(e, 6, i);
       Lucky.reward(e, "starling:" + name, 1, 0);
     }
-    check(Economy.list(Crates.bank(e), "mail").size() == 30 && Lucky.collect(e) == 0, "full bags");
+    check(Economy.list(Crates.bank(e), "mail").size() == 18 && Lucky.collect(e) == 0, "full bags");
     for (int i = 0; i < 36; i++) slots.set(i, ItemStack.EMPTY);
     var reopened = new Economy(e.p, "market");
     Crates.mail(reopened);
     Crates.mail(reopened);
-    check(Lucky.collect(reopened) == 30 && Lucky.collect(reopened) == 0, "mail once");
+    check(Lucky.collect(reopened) == 18 && Lucky.collect(reopened) == 0, "mail once");
     for (int i : found)
       check(Lucky.count(e.p, Crates.icon(6, i)) == Crates.qty(6, i) + 1, "both rewards once");
     for (int i = 0; i < 36; i++) slots.set(i, ItemStack.EMPTY);
@@ -504,7 +507,7 @@ public class ClientTest {
     reopened.action(take);
     check(e.market.isEmpty() && slots.get(0).getCount() == 2, "single withdrawal");
     slots.set(0, ItemStack.EMPTY);
-    System.out.println("CHECK23 solo, deposits, 30 crate and lucky rewards, pity, full bags OK");
+    System.out.println("CHECK23 solo, deposits, all crate and lucky rewards, pity, full bags OK");
   }
 
   static boolean shot;

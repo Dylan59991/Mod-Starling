@@ -50,7 +50,7 @@ class Network {
               var s = sessions.get(p);
               if (s != null && s.token == r.session && p.isAlive() && !p.isSpectator()) {
                 if (r.op.equals("close")) sessions.remove(p);
-                else if (s.theme.equals("village")) Town.handle(p, s, r);
+                else if (s.theme.equals("syl")) Syl.handle(p, s, r);
                 else if (s.theme.equals("miller")) Miller.handle(p, s, r);
                 else if (s.theme.equals("lucky")) Lucky.handle(p, r);
                 else if (r.op.equals("lucky")) Lucky.open(p, 0, 7);
@@ -68,7 +68,13 @@ class Network {
         .decoder(b -> new View(b.readNbt(new net.minecraft.nbt.NbtAccounter(16777216L))))
         .consumerMainThread(
             (v, c) ->
-                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ShopScreen.receive(v.data)))
+                DistExecutor.unsafeRunWhenOn(
+                    Dist.CLIENT,
+                    () ->
+                        () -> {
+                          if (v.data.getBoolean("syl")) SylScreen.receive(v.data);
+                          else ShopScreen.receive(v.data);
+                        }))
         .add();
     MinecraftForge.EVENT_BUS.addListener(Network::commands);
     MinecraftForge.EVENT_BUS.addListener(

@@ -1,5 +1,11 @@
 # Fonctionnalités
 
+## Changements 1.3
+
+Consulter le [guide de Sylvarëa](SYLVAREA.md) pour le royaume, les gardiens, les services, les coûts et la migration.
+
+Un clic droit transfère la pile de caisses, de Lucky Blocks ou d’œufs vers son solde. Une caisse physique donne une clé du même type. La caisse du meunier donne une clé aléatoire par clic. Maintenir la touche d’accroupissement pour poser un Lucky Block. Le stock virtuel est dépensé en premier lors des ouvertures et des fusions. L’animation de tirage peut être passée.
+
 ## Boutique et économie
 
 Le joueur ouvre `/boutique`, recherche un objet par son nom, filtre les catégories et trie les prix. Les écrans présentent le prix de référence, la réduction applicable, la quantité, les stocks et les conditions d’usage. Le panier, les favoris, la prévisualisation d’équipement et les alertes accompagnent les achats. La boutique gère les promotions, les codes, les prix variables, les réapprovisionnements et des articles sans limite de stock. Dans **Mes dépôts**, placer le lot en main ou reprendre un ancien lot personnel. Les achats en boutique font progresser les six anciennes quêtes de marché.
@@ -56,10 +62,6 @@ Le prix initial est de 26 000 pièces, paramètre `price.11`. Les objectifs peuv
 
 Une nouvelle position créditée rapporte 100 XP de base. Terminer un plan ajoute 2 000 XP. Le plafond est de quatre restaurations terminées par jour. Le plan suivant est révélé dans l’ordre du tableau. Recommencer ailleurs oublie le plan en cours et conserve l’XP. La validation repose sur les matériaux et leur position. Elle ne reconnaît pas la forme architecturale d’un bâtiment ni son état d’abandon.
 
-## Village évolutif
-
-Le [guide du village](VILLAGE.md) présente la restauration de la mairie, les 30 bâtiments, la simulation de population et de bonheur, les 24 technologies, les sièges et les 12 objets. Le pass gratuit donne un objet du village aux paliers 8, 13, 18, 23, 28, 33, 38, 43, 48, 53, 58 et 63.
-
 ## Moulin en marche
 
 Au deuxième niveau, le [Meunier Arcaniste](MOULIN.md#meunier-arcaniste) explique le fonctionnement du moulin en 35 fiches avant toute interaction. Le [guide du moulin](MOULIN.md) décrit les réparations, les cultures et la production. Le plan du moulin, les pièces, les consommables et les produits de broyage sont intégrés aux études de fabrication.
@@ -70,13 +72,13 @@ Au deuxième niveau, le [Meunier Arcaniste](MOULIN.md#meunier-arcaniste) expliqu
 
 Le joueur peut conserver un objet verrouillé. La fabrication, la pose, l’équipement, le combat, le minage et les machines prises en charge sont soumis aux contrôles. Le suivi affiche les manques pour l’étude puis les ingrédients du craft. `/craft stop` le désactive. Les paliers de maîtrise sont à 25, 50, 75 et 100 %.
 
-Le parchemin mixte choisit une recette accessible en pondérant les difficultés 60/30/10, renormalisées selon les choix disponibles. Trois versions ciblent une difficulté. Sans choix valide le parchemin est conservé. Un objet reçu seul ne débloque pas son étude.
+Le parchemin mixte choisit une recette accessible en pondérant les difficultés 60/30/10, renormalisées selon les choix disponibles. Les trois parchemins ciblés peuvent débloquer une recette de leur difficulté même si les prérequis manquent. Les pourcentages affichent deux décimales. Sans choix valide le parchemin est conservé. Un objet reçu seul ne débloque pas son étude.
 
 L’onglet créatif Starling regroupe les ajouts. Le catalogue comprend notamment minerais, lingots, blocs décoratifs, coffres, outils, armes, armures avec rendu porté, consommables, potions, ailes et reliques. Les nouvelles veines utilisent les fichiers de génération dans les nouveaux chunks.
 
 ## Familiers
 
-`/familiers`, `/familier` et `/pets` ouvrent une collection de 123 espèces. Les sept raretés vont de Commun à Divin. Les œufs incluent les séries saisonnières, Mystère, Mythique, Boss, Divin, Prisme et Prestige. Les ouvertures en série ont un historique et des animations. Quatre incubateurs acceptent des améliorations et préviennent le joueur à l’éclosion.
+`/familiers`, `/familier` et `/pets` ouvrent une collection de 123 espèces. Les sept raretés vont de Commun à Divin. Les œufs incluent les séries saisonnières, Mystère, Mythique, Boss, Divin, Prisme et Prestige. Les ouvertures en série ont un historique et des animations. Les 24 incubateurs se répartissent sur six pages. L’emplacement numéro N coûte 500 × N $. Les anciens emplacements utilisés ou améliorés restent débloqués. L’éclosion directe reste indépendante.
 
 Les familiers gagnent des niveaux et de l’affection. Le joueur peut les chercher, les renommer, les masquer, les nourrir, les protéger, les équiper et les envoyer en expédition. Les missions, les bonus d’équipe et l’encyclopédie récompensent la collection. La fusion de trois exemplaires admissibles de même espèce et de même grade fait progresser de Normal à Amélioré, Shiny, Rainbow puis Céleste. La garde-robe propose 16 accessoires, cinq emplacements, des favoris et des tenues enregistrées.
 
@@ -97,7 +99,7 @@ Le Père Noël utilise un modèle et des textures dédiés. L’œuf du boss fon
 
 ### Objets du moulin dans les tirages
 
-Les 18 objets de survie du moulin apparaissent dans les deux systèmes. La pose du contrôleur est réservée à la génération de la structure. Dans une caisse, le jeu tire la rareté selon ses poids et sa garantie habituels, puis choisit parmi treize lots équiprobables pour chaque rareté ordinaire. La canne exclusive garde sa garantie Divine. Le pourcentage de collection tient compte des nouveaux lots éligibles, les paliers déjà payés restent acquis.
+Les 258 objets de Starling apparaissent dans les deux systèmes, dont les 18 objets de survie du moulin détaillés ci-dessous. La pose du contrôleur est réservée à la génération de la structure. Dans une caisse, le jeu tire la rareté selon ses poids et sa garantie habituels, puis choisit parmi les lots équiprobables de cette rareté. La canne exclusive garde sa garantie Divine. Le pourcentage de collection tient compte des nouveaux lots éligibles, les paliers déjà payés restent acquis.
 
 | Rareté du lot | Quantité | Objets |
 |---|---:|---|
@@ -108,13 +110,11 @@ Les 18 objets de survie du moulin apparaissent dans les deux systèmes. La pose 
 | Mythique | 1 | Engrenage en fer, meule, huile mécanique |
 | Divine | 1 | Axe mécanique, kit de réparation, plan du moulin |
 
-Deux objets du village complètent chaque rareté dans l’ordre suivant. Les paires sont plan de construction et contrat, pièces et farine enchantée, sceau et cristal, marteau et bannière, rune et engrenage, cœur et coffre de prospérité.
-
 ## Lucky Blocks
 
 `/lucky` regroupe huit raretés principales, quatre éditions saisonnières et huit variantes spéciales. Les douze premières variantes sont aussi générées sous terre. Les autres sources incluent boutique, quêtes, boss et pass. La chance de 0 à 100 dépend de l’équipe, de la maîtrise, des talents, du porte-bonheur et de l’élixir. Les 200 entrées configurables correspondent à 20 familles d’effets. Une série de cinq résultats négatifs déclenche par défaut une garantie positive.
 
-- Chaque résultat positif a une chance sur quatre de donner en plus un exemplaire de l’un des 30 objets du moulin et du village. Les variantes Géant collectif et Guilde accordent leurs 1 000 $ au joueur seul, sans obligation d’équipe. Si l’inventaire est plein, les objets restent en attente.
+- Chaque résultat positif a une chance sur quatre de donner en plus un exemplaire de l’un des objets enregistrés par Starling. Les variantes Géant collectif et Guilde accordent leurs 1 000 $ au joueur seul, sans obligation d’équipe. Si l’inventaire est plein, les objets restent en attente.
 - La relance scellée présente le premier lot. Les deux résultats sont fixés dans le monde solo. Conserver valide le premier. Confirmer une relance gratuite valide le second, même inférieur. Chaque bloc n’accorde qu’un résultat et une entrée d’historique. Fermer puis rouvrir le menu permet de reprendre le choix.
 - La maîtrise monte à 50. La fusion devient disponible au niveau 10, les ouvertures multiples au niveau 20 et la fabrication avancée au niveau 30. Les fragments et les quantités de blocs dépendent de la recette.
 - `/lucky stock` présente paliers, titres et lots en attente. L’historique conserve cent résultats. Les scores personnels portent sur la semaine, le mois ou l’ensemble des ouvertures.

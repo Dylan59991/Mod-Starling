@@ -1,1 +1,1 @@
-{"parent":"starling:block/lucky_5"}
+{"parent":"starling:block/lucky_5","display":{"ground":{"rotation":[12,28,0],"translation":[0,3,0],"scale":[0.55,0.55,0.55]},"gui":{"rotation":[30,220,0],"translation":[0,0,0],"scale":[0.61,0.61,0.61]}}}

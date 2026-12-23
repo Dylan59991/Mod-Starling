@@ -1,11 +1,15 @@
 # Travail restant et limites connues
 
-État de la version 1.2.0. Les points suivants sont à vérifier ou à traiter dans des tâches distinctes.
+## Suivi de la 1.3
+
+- [ ] Tester sur une copie de monde 1.2 possédant plusieurs mairies, des coffres déjà ouverts et des inventaires de mods tiers.
+- [ ] Terminer les quinze quêtes en survie sans accélération. Vérifier la lisibilité des repères sous la neige et sur les terrains très accidentés.
+- [ ] Mesurer les temps réels d’incubation jusqu’à 72 heures et vérifier l’équilibrage des six spécialisations.
+- [ ] Remplacer davantage de textes imprimés des planches par des valeurs interactives, différencier les habitations et affiner les modèles en jeu.
+
+Suivi antérieur de la version 1.1.2. Les points suivants sont à vérifier ou à traiter dans des tâches distinctes.
 
 ## Vérifications prioritaires
-
-- [ ] Mesurer la densité du village et observer ses chantiers sur davantage de graines et de reliefs. Tester les petites résolutions et la coexistence avec les mods de terrain.
-- [ ] Équilibrer sur une partie longue le prix des niveaux, les livraisons répétables et la fréquence des sièges. Le parcours de vérification accélère la progression.
 
 - [ ] Mesurer la densité des moulins sur plusieurs graines, vérifier les quatre rotations et les interactions avec les mods de terrain. Vérifier les quatre talents en conditions réelles en survie solo.
 - [ ] Charger une copie de monde 0.22.0 et comparer avant et après sauvegarde les licences, prestiges, quêtes, familiers, recettes, historiques, lots en attente et paramètres personnalisés.

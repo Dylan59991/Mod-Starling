@@ -1,5 +1,12 @@
 # Architecture de Starling
 
+## Royaume des Cimes et migration 1.3
+
+- Le gabarit `sylvarea.nbt` contient 59 repères persistants. `Syl.Post` recrée les elfes à proximité et mémorise les trésors ouverts. Les sessions de dialogue contrôlent la distance, le PNJ et le jeton à chaque requête.
+- `Syl`, `SylFarm`, `SylMagic` et `Sky` conservent la progression dans la section `sylvarea` de la fiche du joueur. `SylGarden.Field` enregistre séparément les cultures placées. `SylScreen` utilise les dix illustrations du dossier `textures/gui/syl`.
+- `MillLoot` conserve les 18 indices du moulin. `Crates.bank` migre les entrées 67 à 78 de la 1.2 au premier accès. Le cristal et la farine restent distincts. Les entrées retirées deviennent des éclats. Préserver la correspondance des indices si le catalogue trié est étendu.
+- Les générateurs `tools/sylvarea.py` et `tools/syl_models.py` produisent les ressources déjà livrées. Le premier utilise nbtlib. Pour les tests Forge, copier un seul scénario de `verification/` à la fois dans un projet de test isolé. `SylTest` couvre les transactions, le jardin, les entités, les écrans et le rechargement. `SylWorldTest` contrôle les postes et les trésors en génération naturelle.
+
 ## Projet Forge
 
 Le module Gradle unique s’appelle `starling`. Le point d’entrée est [Starling.java](src/main/java/fr/starling/Starling.java), annoté `@Mod("starling")`. Les sources de production sont dans `src/main/java/fr/starling`. L’import initial comprend 34 fichiers Java de production et 1 187 fichiers de ressources. Les scripts historiques à la racine restent distincts du code chargé au démarrage.
@@ -112,12 +119,3 @@ Pour modifier les pièces, éditer `tools/mill_controller.py` puis lancer `pytho
 - `MillerLedger` mélange cinq séries indépendantes de 300 objectifs avec la graine du monde, la dimension et la position. Chaque contrat associe une cible et une livraison. La dernière famille utilise neuf résultats de recette et un objectif toutes recettes confondues.
 - `Network.Session` lie le dialogue au PNJ. Chaque transaction vérifie la proximité et l’offre côté serveur intégré, puis renouvelle le jeton. `Economy.Bag` simule les retraits et ajouts avant validation. L’écran ne reçoit que cinq identifiants de contrats et dix offres.
 - `MillTest` exporte le catalogue dans `run/Quetes-Meunier.csv` et le registre des objets dans `run/Loot-Moulin-1.0.csv`. `WindmillWorldTest` teste les fiches, les touches, le clic droit et la persistance dans un monde naturel. Pour ajouter un sujet, compléter `TOPICS` et les deux traductions `starling.miller.tour.<sujet>` avec un titre puis trois lignes séparés par des sauts de ligne. `tools/verify_snapshot.py` contrôle les deux langues.
-
-## Village évolutif 1.2.0
-
-- `tools/village.py` produit le gabarit `starling:lost_village` et les trois fichiers de génération avec nbtlib 2.x. Les coordonnées de ses ruines et de ses parcelles doivent rester synchronisées avec `Town.plot` et `VillagePlan.ruins`. Le repère suit l’orientation du bloc `town_hall`. La table de butin utilise le type existant `starling:mill_item` et un groupe village dédié.
-- `Town` enregistre les rangs, stocks, contrats, compétences, compteurs de production, file des travaux, recherche, expédition et boss actif dans le bloc de la mairie. Conserver les indices de `VillageData`. Le chantier est déduit du rang et du curseur enregistré, avec vérification avant chaque lot de 3 à 8 blocs tous les quatre ticks. Les rangs initiaux sont construits dans l’ordre des indices disponibles.
-- `Townsfolk` reconstitue les spécialistes à partir de la mairie. `VillageLife` gère les représentants ordinaires du village, les caravanes et les bonus de rune. `VillageBattle` gère les vagues et les gardes. `SiegeLord` conserve le lien avec sa mairie et son type. Les modèles en volumes réutilisent le moteur de rendu des familiers.
-- `VillageScreen` travaille sur une grille de 640 × 360 et reçoit un état local par le canal de Starling. Chaque opération exige une session valide, la proximité de la mairie ou du spécialiste et le contrôle des ressources par `VillageActions`. Les échanges physiques passent par `Economy.Bag`. La vue est rafraîchie toutes les deux secondes pendant la consultation.
-- `MillLoot` conserve les indices 49 à 66, puis ajoute les lots 67 à 78 par paires. Le bonus du pass utilise les mêmes identifiants. Les recettes sans forme de `recipes/village` sont indexées par le système d’étude.
-- `verification/VillageTest.java` se lance seul dans une copie de travail comme les autres clients de test. Utiliser une distance de rendu de quatre chunks ou plus pour les vues générales. La vérification avance les chantiers et les recherches de façon accélérée et inspecte l’état après rechargement. `verification/ClientTest.java` contrôle les tirages, la garantie, le courrier et les interfaces historiques.

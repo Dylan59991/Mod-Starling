@@ -152,23 +152,7 @@ public class Pets {
                         public InteractionResultHolder<ItemStack> use(
                             Level l, Player p, InteractionHand hand) {
                           if (p instanceof ServerPlayer sp) {
-                            if (k == 8) {
-                              int v = sp.getRandom().nextInt(100),
-                                  kind =
-                                      v < 50
-                                          ? 0
-                                          : v < 62
-                                              ? 1
-                                              : v < 74
-                                                  ? 2
-                                                  : v < 86 ? 3 : v < 96 ? 4 : v < 99 ? 5 : 6;
-                              p.getItemInHand(hand).shrink(1);
-                              give(sp, kind, 1);
-                              sp.sendSystemMessage(
-                                  net.minecraft.network.chat.Component.literal(
-                                      "§dPrisme • " + eggs[kind]));
-                              sp.getCooldowns().addCooldown(this, 10);
-                            } else open(sp, 1, k);
+                            Physical.deposit(sp, p.getItemInHand(hand), k, 1);
                           }
                           return InteractionResultHolder.sidedSuccess(
                               p.getItemInHand(hand), l.isClientSide);
@@ -461,7 +445,7 @@ public class Pets {
     }
     if (r.op().equals("instant")
         && i >= 0
-        && i < 4
+        && i < Wardrobe.CELLS
         && d.getInt("queue" + i) > 0
         && pets(d).size() < 1200) {
       int id = Wardrobe.finish(p, s, i);
@@ -499,7 +483,16 @@ public class Pets {
       Crates.egg(p, i, 1);
       return titles[i] + " • achat reçu";
     }
-    if (Set.of("unlock", "apply", "look0", "look1", "look2", "starAcc", "faster", "notifyEgg")
+    if (Set.of(
+            "unlock",
+            "apply",
+            "look0",
+            "look1",
+            "look2",
+            "starAcc",
+            "buyCell",
+            "faster",
+            "notifyEgg")
         .contains(op)) return Wardrobe.change(p, r);
     if (Set.of("incubate", "trip").contains(op)) return Adventures.action(p, r);
     if (op.equals("hatch"))

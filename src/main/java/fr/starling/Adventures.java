@@ -25,11 +25,7 @@ public class Adventures {
     public InteractionResultHolder<ItemStack> use(Level l,Player pl,InteractionHand hand){
      ItemStack stack=pl.getItemInHand(hand);
      if(pl instanceof ServerPlayer p&&!p.isSpectator()){
-      var s=state(p);
-      if(pets(s.d).size()>=1200)return InteractionResultHolder.fail(stack);
-      var a=obtain(s.d,petsByRank[rank-1],4,"Prestige "+rank);
-      a.putString("name",titles[rank]+" "+pet(a).name());a.putBoolean("lock",true);
-      s.refresh();stack.shrink(1);open(p,0,-1);
+      Physical.deposit(p,stack,8+rank,1);
      }
      return InteractionResultHolder.sidedSuccess(stack,l.isClientSide);
     }

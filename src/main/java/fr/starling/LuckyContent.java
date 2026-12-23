@@ -94,7 +94,8 @@ public class LuckyContent {
                   new BlockItem(ro.get(), new Item.Properties()) {
                     public InteractionResultHolder<ItemStack> use(
                         Level l, Player p, InteractionHand h) {
-                      if (p instanceof ServerPlayer sp) Lucky.open(sp, k, 0);
+                      if (p instanceof ServerPlayer sp)
+                        Physical.deposit(sp, p.getItemInHand(h), k, 2);
                       return InteractionResultHolder.sidedSuccess(
                           p.getItemInHand(h), l.isClientSide);
                     }
@@ -103,13 +104,14 @@ public class LuckyContent {
                         net.minecraft.world.item.context.UseOnContext ctx) {
                       if (ctx.getPlayer() == null || ctx.getPlayer().isShiftKeyDown())
                         return super.useOn(ctx);
-                      if (ctx.getPlayer() instanceof ServerPlayer sp) Lucky.open(sp, k, 0);
+                      if (ctx.getPlayer() instanceof ServerPlayer sp)
+                        Physical.deposit(sp, ctx.getItemInHand(), k, 2);
                       return InteractionResult.sidedSuccess(ctx.getLevel().isClientSide);
                     }
 
                     public void appendHoverText(
                         ItemStack s, Level l, List<Component> lines, TooltipFlag f) {
-                      lines.add(Component.literal("§6Clic droit • Ouvrir le menu"));
+                      lines.add(Component.literal("§6Clic droit • Stocker dans /lucky"));
                       lines.add(Component.literal("§7Accroupi • Placer le bloc"));
                     }
                   }));
@@ -149,7 +151,8 @@ public class LuckyContent {
                       ItemStack s = p.getItemInHand(h);
                       if (k == 4 || k == 6) return InteractionResultHolder.pass(s);
                       if (p instanceof ServerPlayer sp && !sp.isSpectator()) {
-                        if (CraftMastery.locked(sp, s)) return InteractionResultHolder.fail(s);
+                        if (k >= 4 && CraftMastery.locked(sp, s))
+                          return InteractionResultHolder.fail(s);
                         boolean spent = false;
                         if (k < 4) spent = scroll(sp, k);
                         if (k == 5) {
@@ -191,7 +194,7 @@ public class LuckyContent {
     int[] n = new int[3];
     for (var a : CraftMastery.nodes.values()) {
       if (!known.getBoolean(a.id)
-          && a.prerequisites(CraftMastery.nodes, ready)
+          && (kind == a.tier + 1 || a.prerequisites(CraftMastery.nodes, ready))
           && p.getRandom().nextInt(++n[a.tier]) == 0) choices[a.tier] = a;
     }
     int total = 0;
@@ -206,6 +209,7 @@ public class LuckyContent {
       return false;
     }
     known.putBoolean(chosen.id, true);
+    known.putBoolean("scroll/" + chosen.id, true);
     CraftMastery.syncTracker(p);
     var packet = new CompoundTag();
     packet.putString("scroll", chosen.id);

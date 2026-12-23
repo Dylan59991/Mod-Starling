@@ -1,0 +1,64 @@
+# Sylvarëa, le Royaume des Cimes
+
+Starling 1.3.0 • Minecraft Java 1.20.1 • Forge 47.3.0 • Solo
+
+## Avant de lancer
+
+Duplique ta sauvegarde. La 1.3 retire le village évolutif de la 1.2, ses menus, sa génération et ses entités. Les anciens blocs de mairie deviennent des pierres sculptées. Les objets propres au village deviennent des éclats stellaires. Le cristal de mana et la farine enchantée restent utilisables. Les bâtiments en blocs ordinaires restent dans les zones explorées. Le moulin arcanique et les villages de Minecraft restent disponibles.
+
+## Trouver la reine
+
+Explore une forêt, un bosquet, une cerisaie, une prairie ou une jungle dans de nouveaux chunks. En créatif, la commande Minecraft `/locate structure starling:sylvarea` aide à trouver le royaume. L’accès aux services se fait par clic droit. Le sceau lumineux au pied du grand arbre central mène au palais. Reprends le même ascenseur pour descendre.
+
+Parle à Aelwyn. La première rencontre donne 100 de réputation, un sceptre et une rune de la nature. Chaque elfe garde son poste. Ouvre **Services** sur sa page d’accueil. Le bas de l’écran affiche les actions et les chiffres réels. Les planches de présentation intégrées comprennent aussi des textes, prix, personnages et chiffres d’exemple. Certains boutons dessinés illustrent le thème. Utilise le bandeau sous l’image pour passer d’un écran à l’autre.
+
+## Journal de l’histoire
+
+Les directions suivent le plan avant rotation. La génération peut pivoter l’ensemble. Repère-toi avec les PNJ.
+
+| Étape | Action | Réputation |
+|---|---|---:|
+| Bienvenue à Sylvarëa | Rencontrer la reine | 100 |
+| Les branches brisées | Faire un clic droit sur trois sceaux au milieu des ponts proches du palais avec quatre planches de chêne par pont | 150 |
+| La lumière perdue | Activer les cinq sceaux de cristal près des pavillons | 200 |
+| Les graines sacrées | Récolter dix pieds de blé mûr | 100 |
+| L’apprenti archer | Tirer une flèche sur le sceau du pavillon de Lyrielle à cinq blocs ou plus | 150 |
+| Les familiers disparus | Activer trois sceaux extérieurs pour libérer les esprits | 250 |
+| Le poison des racines | Apporter un seau de lait au sceau près d’Elaris | 300 |
+| La forge oubliée | Utiliser un lingot de fer au sceau près d’Aerendir | 250 |
+| Les grimoires volés | Retrouver les trois sceaux des livres | 300 |
+| L’invasion des araignées | Éliminer vingt araignées. Un sceau près de Thalwen en fait apparaître | 350 |
+| Le secret de la reine | Descendre sous la plateforme solitaire par le sceau central | 400 |
+| Le gardien corrompu | Demander le défi de Malakar à Vaelorn | 500 |
+| La reine des branches | Vaincre Arachnë | 750 |
+| Le réveil du dragon | Vaincre Vaelthar | 1 000 |
+| Le sauveur du royaume | Revoir la reine | 1 500 |
+
+Thalion demande huit fils par jour pour 100 de réputation. Faelwen demande huit yeux d’araignée par période de sept jours pour 500. Ouvre le Journal auprès du bon personnage. Le maximum est de 8 000. Chaque étape principale donne trois pièces par point gagné. Les combats exigent une difficulté supérieure à Paisible.
+
+Les vingt coffres de chaque royaume se réclament une fois par clic droit. Ils distribuent six lots elfiques, cinq enchantés, quatre lunaires, trois ancestraux, un royal et un secret. Les seuils de réputation sont respectivement 0, 100, 500, 1 500, 3 500 et 5 500. Récupère les excédents dans les caisses.
+
+## Elfe et maîtrise
+
+Atteins le niveau Minecraft 25 et le rang Allié à 1 500 de réputation. Remets cinq cristaux de mana à Aelwyn dans **Classe** pour terminer Le Sang des Anciens. Apporte une rune de la nature au sceau du temple derrière elle. Choisis ensuite l’une des six voies auprès de la reine.
+
+Les éliminations de monstres rapportent 10 XP et celles des gardiens 100 XP. Chaque tranche de 100 XP donne un point. Une caisse mythique récompense chaque dizaine de niveaux. Après le niveau 100, les points continuent pour permettre l’accès aux 150 rangs de talents. Chez Sylwen, débloque d’abord le talent précédent de la branche. Un clic droit avec le sceptre lance le talent ou le sort équipé.
+
+Chez Eldarion, achète un kit de six runes, un catalyseur et un grimoire pour 750 $. Choisis une des douze cases. Les flèches du nom parcourent dix modèles de sort. Les commandes en bas modifient la combinaison. Puissance, portée et durée disposent de douze points au total. L’invocation et la renaissance exigent une aura. Un projectile ne peut pas soigner. Les sorts consomment le mana du joueur et partagent une recharge. Quatre invocations actives au maximum par joueur.
+
+## Cultures et logement
+
+Chez Thalwen, clique sur les illustrations des six machines pour les installer sur place. Change de mode pour acheter un exemplaire à emporter. Le générateur est nécessaire. L’irrigateur et le récolteur permettent les cycles en série. Le coffre végétal augmente la capacité, l’accélérateur réduit les délais et l’autel ouvre les cultures rares. Les niveaux vont de 3 × 3 à 11 × 11. Les dix cycles de base durent de 5 à 120 minutes. Le calcul du temps passé hors connexion est limité à huit heures par actualisation.
+
+- **Sur place**. Sélectionne une culture, puis sème avec une graine de blé. Une nouvelle plantation remplace celle en cours. Les réserves se récupèrent par piles de 64.
+- **Chez toi**. Pose le générateur au milieu de terres labourées, à la hauteur des plants. Place les autres machines à deux blocs maximum. Une source d’eau à la même hauteur peut remplacer l’irrigateur. Agrandis la zone avec des cristaux de mana avant les semis. Clique sur le générateur avec une graine de blé ou un produit de Thalwen. Récolte à main vide. Quand la réserve est vide, accroupis-toi et clique à main vide pour arrêter. Les deux exploitations sont indépendantes.
+
+Miralys vend six tailles de logement de 5 000 à 500 000 $ et quinze décorations à 250 $ l’unité. Le terrain est vérifié avant paiement. Sélectionne le logement acheté pour le visiter. Le portail intérieur assure le retour. Le coffre runique donne accès au coffre de l’Ender.
+
+## Vol
+
+Aethalion vend les œufs. Lance l’incubation puis repasse à l’écurie pour l’éclosion. L’aigle demande 30 minutes, le hibou 1 heure, le cerf 2 heures, le griffon 3 heures, les dragons lunaire et sylvestre 12 et 24 heures, le phénix 48 heures et le dragon céleste 72 heures. L’éclosion donne un sifflet. Choisis l’espèce active, puis utilise le sifflet à ciel ouvert dans le monde normal. Oriente la vue pour piloter, accroupis-toi pour descendre. Le vol s’arrête près d’un gardien. L’élevage demande deux espèces distinctes de niveau 10 et un fruit du dragon.
+
+## Limites de cette version
+
+Les maquettes originales sont utilisées comme atlas interactif. Les rendus des constructions, des objets et des personnages en blocs sont des adaptations. Les maisons partagent une architecture. Les machines agricoles ont une réserve interne. Les familiers et créatures supplémentaires dessinés sur les planches n’ont pas tous une entité dédiée. Les spécialisations appliquent des bonus de jeu et partagent l’arbre druidique. Les sorts utilisent des effets communs selon leur forme. Les gardiens ont des modèles distincts et des attaques périodiques. Les valeurs de combat et les effets ne reproduisent pas chaque détail des fiches illustrées.
