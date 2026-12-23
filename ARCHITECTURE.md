@@ -1,11 +1,19 @@
 # Architecture de Starling
 
+## Catalogue 3D en 1.3.2
+
+- Les JSON Forge et la texture commune sont livrés dans les ressources. Aucun outil d’édition supplémentaire n’est requis pour jouer. Dans une copie de travail avec Node.js et pngjs 7, lancer `node tools/starling_models.cjs` depuis la racine pour régénérer les modèles. Le script réutilise les PNG du mod, les identifiants du catalogue et la géométrie du contrôleur. `tools/syl_models.py` conserve les repères sans objet de la structure et appelle le même générateur.
+- Le modèle d’un bloc est le parent de sa représentation en inventaire. Les produits pointent vers le modèle du dernier stade. Les reliefs utilisent la distance au bord des pixels opaques et regroupent les rectangles de profondeur identique. Les autres volumes sont assemblés pièce par pièce. L’atlas de matériaux est `textures/block/syl_workshop.png`.
+- `SylGarden.roles` associe les 16 machines aux six indicateurs historiques. Les huit nouvelles récoltes sont ajoutées à la fin de `SylFarm.product`. Les identifiants de caisse de la 1.3.1 conservent leur position dans `MillLoot.ITEMS`. Les variantes de la 1.3.2 suivent. Préserver cet ordre pour toute extension.
+- `Pass.millBonus` dessert aussi les nouveaux paliers gratuits. Les 59 entrées de `syl_items.txt` sont suivies des quinze décorations dans l’ordre des indices. Conserver cet ordre pour préserver les bonus. L’aperçu et le paiement emploient la même fonction.
+- `verification/ModelTest.java` teste les rôles, une récolte accélérée, un inventaire plein, le double clic, le catalogue et les pages agricoles. `SylTest` rouvre un monde et vérifie le pass et le champ. `SylWorldTest` contrôle la génération naturelle. Ces scénarios se lancent séparément dans une copie de test.
+
 ## Rendu de Sylvarëa en 1.3.1
 
 - Les faces de `SylMesh` sont préparées une seule fois par modèle. `SylRenderer` et `SylGuardianRenderer` animent des sous-ensembles autour de pivots locaux. La tête et les accessoires suivent les mouvements des elfes. Le dragon ne dépend plus du modèle des montures.
 - `SylScreen` prélève les portraits et vignettes dans les planches d’origine sur une grille de 960 unités de large. Les onglets, prix et boutons partagent le même repère que les clics. `Syl.action` continue de vérifier le service, la réputation et les coûts.
 - `LuckyScreen` anime le modèle de bloc et des exemples de lots. Seul le premier résultat scellé alimente la case finale. Fermer ou passer la séquence ne valide aucun tirage. `CrateScreen` réutilise les vues du coffre fermé et ouvert.
-- `tools/syl_garden_models.py` produit les six modèles de machines et les quarante stades de culture. Il est appelé par le générateur général. Travailler dans une copie isolée pour les régénérations. Comparer les 59 positions de repères du gabarit avant remplacement.
+- Le générateur historique de jardin est remplacé en 1.3.2. Travailler dans une copie isolée pour les régénérations. Comparer les 59 positions de repères du gabarit avant remplacement.
 
 ## Royaume des Cimes et migration 1.3
 

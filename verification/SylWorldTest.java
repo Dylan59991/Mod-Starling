@@ -98,8 +98,8 @@ public class SylWorldTest {
                 }
                 check(posts == 16 && caches == 20, "natural placement " + posts + " / " + caches);
                 p.setGameMode(GameType.SPECTATOR);
-                p.teleportTo(level, pos.getX() + 6, pos.getY() + 12, pos.getZ() + 26, 167, -6);
-                level.setDayTime(11700);
+                p.teleportTo(level, pos.getX() + 35, pos.getY() + 60, pos.getZ() + 83, 157, 31);
+                level.setDayTime(3500);
                 System.out.println(
                     "SYL WORLD OK " + pos + " " + posts + " posts, " + caches + " caches");
                 tick = 0;
@@ -109,14 +109,14 @@ public class SylWorldTest {
                 stage = 90;
               }
             });
-      } else if (stage == 3 && tick >= 300) {
-        save(mc, "kingdom");
+      } else if (stage == 3 && tick >= 460) {
+        save(mc, "full-syl");
         serverView(mc);
         stage++;
         tick = 0;
       }
       if (stage == 4 && tick >= 140) {
-        save(mc, "canopy");
+        save(mc, "top-syl");
         mc.stop();
         stage++;
       }
@@ -133,7 +133,7 @@ public class SylWorldTest {
         () -> {
           var p = server.getPlayerList().getPlayers().get(0);
           p.serverLevel().setDayTime(1700);
-          p.connection.teleport(p.getX() + 18, p.getY() + 15, p.getZ() + 28, 156, 16);
+          p.connection.teleport(p.getX() - 35, p.getY() + 42, p.getZ() - 83, 180, 90);
         });
   }
 

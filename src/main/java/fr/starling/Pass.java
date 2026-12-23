@@ -395,9 +395,13 @@ public class Pass {
     return Relics.goods.get((l * 13 + t * 7) % Relics.goods.size()).stack();
   }
 
-  // An additional stack every five levels. Keep every previously configured reward.
+  // Free Sylvarëa bonuses between the original mill milestones.
   static ItemStack millBonus(int track, int level) {
-    if (track != 0 || level < 5 || level > 95 || level % 5 != 0) return ItemStack.EMPTY;
+    if (track != 0 || level < 1 || level > 95) return ItemStack.EMPTY;
+    if (level % 5 != 0) {
+      int index = level - 1 - level / 5;
+      return index < Syl.passItems.size() ? Syl.stack(Syl.passItems.get(index)) : ItemStack.EMPTY;
+    }
     int i = level / 5 - 1;
     return new ItemStack(
         Mill.item(i == 18 ? MillTreasure.CRATE : MillLoot.ITEMS.get(i)), i < 12 ? 4 : 1);

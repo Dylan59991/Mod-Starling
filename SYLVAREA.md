@@ -1,6 +1,6 @@
 # Sylvarëa, le Royaume des Cimes
 
-Starling 1.3.1 • Minecraft Java 1.20.1 • Forge 47.3.0 • Solo
+Starling 1.3.2 • Minecraft Java 1.20.1 • Forge 47.3.0 • Solo
 
 ## Avant de lancer
 
@@ -48,10 +48,25 @@ Chez Eldarion, achète un kit de six runes, un catalyseur et un grimoire pour 75
 
 ## Cultures et logement
 
-Chez Thalwen, clique sur le prix sous l’illustration d’une machine pour les installer sur place. Change de mode pour acheter un exemplaire à emporter. Le générateur est nécessaire. L’irrigateur et le récolteur permettent les cycles en série. Le coffre végétal augmente la capacité, l’accélérateur réduit les délais et l’autel ouvre les cultures rares. Les niveaux vont de 3 × 3 à 11 × 11. Les dix cycles de base durent de 5 à 120 minutes. Le calcul du temps passé hors connexion est limité à huit heures par actualisation.
+Chez Thalwen, clique sur le prix sous l’illustration d’une machine pour l’installer sur place. Change de mode pour acheter un exemplaire à emporter. Le générateur est nécessaire. L’irrigateur et le récolteur permettent les cycles en série. Le coffre végétal augmente la capacité, l’accélérateur réduit les délais et l’autel ouvre les cultures rares. Les niveaux vont de 3 × 3 à 11 × 11. Les dix-huit cycles de base durent de 5 à 120 minutes. Le calcul du temps passé hors connexion est limité à huit heures par actualisation.
 
 - **Sur place**. Sélectionne une culture, puis sème avec une graine de blé. Une nouvelle plantation remplace celle en cours. Les réserves se récupèrent par piles de 64.
 - **Chez toi**. Pose le générateur au milieu de terres labourées, à la hauteur des plants. Place les autres machines à deux blocs maximum. Une source d’eau à la même hauteur peut remplacer l’irrigateur. Agrandis la zone avec des cristaux de mana avant les semis. Clique sur le générateur avec une graine de blé ou un produit de Thalwen. Récolte à main vide. Quand la réserve est vide, accroupis-toi et clique à main vide pour arrêter. Les deux exploitations sont indépendantes.
+
+Les boutons **Cultures** et **Machines** font défiler indépendamment deux et trois pages. Le choix de culture change quand on tourne sa page. Vérifie le nom en bas avant de semer. Dans l’inventaire, la récolte montre le plant à maturité.
+
+| Fonction | Machine d’origine | Autres modèles au même prix |
+|---|---|---|
+| Démarrage | Générateur de Sylve | Aucun |
+| Eau | Irrigateur runique | Cuve d’irrigation, fontaine d’irrigation |
+| Collecte | Récolteur elfique | Composteur récolteur, pupitre de récolte |
+| Stockage | Coffre végétal | Réserve de mousse, grainetier |
+| Vitesse | Accélérateur de croissance | Serre, terreau, phare de croissance |
+| Mutation | Autel de mutation | Noyau de mutation |
+
+Les machines d’une même ligne partagent un effet qui ne se cumule pas. Les huit nouvelles cultures demandent la mutation. Le raisin de Sylve mûrit en 25 minutes, la baie rubis en 30, l’iris astral en 45, le lotus solaire en 50, le lotus grenat en 60, les lampions féeriques en 75, les clochettes en 90 et la fougère étoilée en 120. Ces durées sont données avant les bonus.
+
+Le [tableau des récompenses](Recompenses-Sylvarea.csv) indique les caisses possibles et le niveau de chaque objet. Le pass gratuit ajoute 74 bonus de Sylvarëa du niveau 1 au niveau 92 en laissant les multiples de cinq aux objets du moulin. Le niveau 52 donne le raisin de Sylve. Les paliers déjà réclamés ne sont pas redistribués. Les 18 nouveautés peuvent aussi sortir dans les caisses selon leur rareté, les tirages positifs de Lucky Blocks et les contenants de moulin encore à découvrir.
 
 Miralys vend six tailles de logement de 5 000 à 500 000 $ et quinze décorations à 250 $ l’unité. Le terrain est vérifié avant paiement. Sélectionne le logement acheté pour le visiter. Le portail intérieur assure le retour. Le coffre runique donne accès au coffre de l’Ender.
 

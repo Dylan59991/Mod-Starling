@@ -1,5 +1,11 @@
 # Travail restant et limites connues
 
+## Suivi de la 1.3.2
+
+- [x] Vérifier les modèles en inventaire, le lien avec les blocs, la pagination agricole et les variantes de machines.
+- [ ] Mesurer les performances dans de grandes fermes avec shaders et comparer les objets en main sous différents champs de vision.
+- [ ] Contrôler une copie de sauvegarde 1.3.1 avec une collection de caisses déjà avancée.
+
 ## Suivi de la 1.3
 
 - [ ] Tester sur une copie de monde 1.2 possédant plusieurs mairies, des coffres déjà ouverts et des inventaires de mods tiers.

@@ -31,11 +31,33 @@ final class MillLoot {
   static final int NEXT = FIRST + 18;
 
   static void extend() {
+    // Freeze the collection indices of 1.3.1 before appending the new variants.
+    var variants =
+        List.of(
+            "syl_grapes",
+            "syl_ruby",
+            "syl_violet",
+            "syl_amber",
+            "syl_garnet",
+            "syl_lights",
+            "syl_bells",
+            "syl_fern",
+            "machine_6",
+            "machine_7",
+            "machine_8",
+            "machine_9",
+            "machine_10",
+            "machine_11",
+            "machine_12",
+            "machine_13",
+            "machine_14",
+            "machine_15");
     Starling.ITEMS.getEntries().stream()
         .map(x -> x.getId().getPath())
         .sorted()
-        .filter(id -> !ITEMS.contains(id))
+        .filter(id -> !ITEMS.contains(id) && !variants.contains(id))
         .forEach(ITEMS::add);
+    ITEMS.addAll(variants);
   }
 
   static int slots(int rank) {

@@ -53,6 +53,9 @@ public class SylTest {
               try {
 
                 var eco = new Economy(p, "market");
+                var pass = new Pass(eco);
+                pass.set(Pass.goal(95));
+                check(pass.claim(51, 52) == 1, "claim grapes");
                 var old = Economy.child(eco.user, "crates");
                 old.putInt("found1_70", 2);
                 check(
@@ -439,6 +442,7 @@ public class SylTest {
                     (SylGarden.Field)
                         p.level().getBlockEntity(new net.minecraft.core.BlockPos(0, -60, 55));
                 check(garden.d.getInt("store5") > 0, "stored harvest");
+                check(new Pass(eco).claim(51, 52) == 0, "pass after reconnect");
                 System.out.println("SYL TEST reload OK");
               } finally {
                 mc.execute(mc::stop);

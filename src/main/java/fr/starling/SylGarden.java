@@ -17,6 +17,8 @@ import net.minecraftforge.registries.RegistryObject;
 
 /** Standalone garden. Only uses farmland and empty spaces, never force-loads chunks. */
 final class SylGarden extends Block implements EntityBlock {
+  // Same capabilities for the new casings. Saved flags are indexed by role.
+  static final int[] roles = {0, 1, 2, 3, 4, 5, 4, 1, 5, 2, 3, 4, 4, 1, 2, 3};
   static final List<RegistryObject<Block>> crops = new ArrayList<>();
   static final RegistryObject<SylGarden> CORE =
       Starling.BLOCKS.register("machine_0", SylGarden::new);
@@ -55,8 +57,9 @@ final class SylGarden extends Block implements EntityBlock {
   }
 
   static void register() {
-    for (int i = 0; i < 10; i++) crops.add(Starling.BLOCKS.register("syl_plant_" + i, Plant::new));
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < SylFarm.product.length; i++)
+      crops.add(Starling.BLOCKS.register("syl_plant_" + i, Plant::new));
+    for (int i = 0; i < roles.length; i++) {
       String id = "machine_" + i;
       var block =
           i == 0
@@ -102,7 +105,7 @@ final class SylGarden extends Block implements EntityBlock {
   public void onRemove(BlockState old, Level l, BlockPos pos, BlockState next, boolean moving) {
     if (!old.is(next.getBlock()) && !l.isClientSide && l.getBlockEntity(pos) instanceof Field f) {
       f.clear();
-      for (int i = 0; i < 10; i++)
+      for (int i = 0; i < SylFarm.product.length; i++)
         for (int n = f.d.getInt("store" + i); n > 0; n -= 64)
           popResource(l, pos, Syl.stack(SylFarm.product[i]).copyWithCount(Math.min(64, n)));
     }
@@ -136,8 +139,8 @@ final class SylGarden extends Block implements EntityBlock {
         if (b == Blocks.WATER) mask |= 2;
 
         if (b != Blocks.AIR)
-          for (int j = 1; j <= 5; j++)
-            if (b == ((BlockItem) Mill.item("machine_" + j)).getBlock()) mask |= 1 << j;
+          for (int j = 1; j < roles.length; j++)
+            if (b == ((BlockItem) Mill.item("machine_" + j)).getBlock()) mask |= 1 << roles[j];
       }
       for (int j = 1; j <= 5; j++) d.putBoolean("machine" + j, (mask & (1 << j)) != 0);
       return true;
@@ -174,7 +177,7 @@ final class SylGarden extends Block implements EntityBlock {
         return "Zone • " + SylFarm.area(d) + " cases";
       }
       if (held.isEmpty()) {
-        for (int i = 0; i < 10; i++)
+        for (int i = 0; i < SylFarm.product.length; i++)
           if (d.getInt("store" + i) > 0) {
             int n = Math.min(64, d.getInt("store" + i));
             Crates.deliver(
@@ -200,7 +203,8 @@ final class SylGarden extends Block implements EntityBlock {
                     / 1000)
             + " s • accroupi à main vide pour arrêter.";
       int k = held.is(Items.WHEAT_SEEDS) ? 0 : -1;
-      for (int i = 0; i < 10; i++) if (held.is(Mill.item(SylFarm.product[i]))) k = i;
+      for (int i = 0; i < SylFarm.product.length; i++)
+        if (held.is(Mill.item(SylFarm.product[i]))) k = i;
       if (k < 0) return "Plante une graine de blé ou une récolte de Thalwen.";
       if (k > 6 && !d.getBoolean("machine5")) return "Autel de mutation requis.";
       if (!d.getBoolean("machine1")) return "Irrigateur ou eau à deux blocs requis.";

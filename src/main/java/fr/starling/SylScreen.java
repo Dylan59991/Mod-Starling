@@ -105,7 +105,15 @@ final class SylScreen extends PetScreen {
     "Mandragore",
     "Lotus éternel",
     "Arbre à mithril",
-    "Fruit du dragon"
+    "Fruit du dragon",
+    "Raisin de Sylve",
+    "Baie rubis",
+    "Iris astral",
+    "Lotus solaire",
+    "Lotus grenat",
+    "Lampions féeriques",
+    "Clochettes",
+    "Fougère étoilée"
   };
   static final String[] homes = {
     "Cabane sylvestre",
@@ -354,25 +362,54 @@ final class SylScreen extends PetScreen {
     b("Retour • " + names[npc], 686, 488, 245, () -> openSheet(8));
   }
 
+  int machinePage;
+
+  void preview(String id, int center, int y) {
+    g.pose().pushPose();
+    g.pose().translate(center - 36, y, 0);
+    g.pose().scale(4.5f, 4.5f, 1);
+    g.renderItem(stack(id), 0, 0);
+    g.pose().popPose();
+  }
+
   void agriculture() {
-    for (int i = 0; i < 10; i++) {
-      int x = 12 + 94 * i;
+    int page = focus / 10;
+    for (int i = page * 10; i < Math.min(page * 10 + 10, crops.length); i++) {
+      int x = 12 + 94 * (i % 10);
       panel(x, 104, 90, 144, false);
-      art(0, 18 + i * 94, 239, 79, 64, x + 4, 109, 82, 69);
+      preview(SylFarm.product[i], x + 45, 108);
       mid(crops[i], x + 45, 193, 82, 12, CREAM);
       mid(SylFarm.minutes[i] + " min", x + 45, 214, 78, 13, GOLD);
       mid("× " + d.getInt("store" + i), x + 45, 234, 79, 12, MINT);
       select(x, 104, 90, 144, i);
     }
     art(0, 300, 365, 366, 30, 297, 253, 366, 30);
-    for (int i = 0; i < 6; i++) {
-      int k = i, x = 12 + i * 157;
+    action(
+        "Cultures " + (page + 1) + "/2  ›",
+        12,
+        253,
+        188,
+        29,
+        false,
+        true,
+        () -> focus = page == 0 ? 10 : 0);
+    action(
+        "Machines " + (machinePage + 1) + "/3  ›",
+        760,
+        253,
+        188,
+        29,
+        false,
+        true,
+        () -> machinePage = (machinePage + 1) % 3);
+    for (int i = machinePage * 6; i < Math.min(machinePage * 6 + 6, SylGarden.roles.length); i++) {
+      int k = i, role = SylGarden.roles[i], x = 12 + i % 6 * 157;
       panel(x, 287, 152, 138, false);
-      art(0, 12 + 157 * i, 397, 143, 74, x + 4, 291, 144, 75);
+      preview("machine_" + i, x + 76, 291);
       mid(stack("machine_" + i).getHoverName().getString(), x + 76, 380, 144, 12, CREAM);
-      boolean installed = !takeaway && d.getBoolean("machine" + i);
+      boolean installed = !takeaway && d.getBoolean("machine" + role);
       action(
-          installed ? "Installée" : 500 * (i + 1) + " $",
+          installed ? "Installée" : 500 * (role + 1) + " $",
           x + 5,
           394,
           142,

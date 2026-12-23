@@ -86,9 +86,43 @@ registered = {item[9:] for item, _, _ in rewards if item.startswith("starling:")
 models = {p.stem for p in (assets / "models/item").glob("*.json")}
 assert registered == models, (registered - models, models - registered)
 assert all(f"crate_{i}" in models for i in range(8))
-assert all(f"machine_{i}" in models for i in range(6))
+assert all(f"machine_{i}" in models for i in range(16))
+syl_items = (assets.parents[1] / "syl_items.txt").read_text().splitlines()
+assert len(set(syl_items)) == len(syl_items) == 59
+products = syl_items[5:15] + syl_items[41:49]
+for i, name in enumerate(products):
+    plant = json.loads((assets / f"blockstates/syl_plant_{i}.json").read_text())
+    for age in range(4):
+        stage = plant["variants"][f"age={age}"]["model"]
+        assert stage == f"starling:block/syl_plant_{i}_{age}"
+        assert (assets / f"models/{stage[9:]}.json").is_file()
+    assert json.loads((assets / f"models/item/{name}.json").read_text())["parent"] == stage
+for name in models:
+    item = json.loads((assets / f"models/item/{name}.json").read_text())
+    if (assets / f"blockstates/{name}.json").exists():
+        suffix = "3" if name in {"corn", "barley", "rice"} else ""
+        assert item == {"parent": f"starling:block/{name}{suffix}"}, name
+    if item["parent"].startswith("starling:"):
+        item = json.loads((assets / ("models/" + item["parent"][9:] + ".json")).read_text())
+    assert len(item["elements"]) > 1, name
+    for cube in item["elements"]:
+        assert all(-16 <= x < y <= 32 for x, y in zip(cube["from"], cube["to"])), name
+        assert all(face["texture"][1:] in item["textures"] for face in cube["faces"].values()), name
 assert all(f"syl_decor_{i}" in models for i in range(15))
 assert all((assets / f"textures/gui/syl/{i}.png").is_file() for i in range(10))
 assert (mill.parents[1] / "structures/sylvarea.nbt").is_file()
 assert not (mill.parents[1] / "structures/lost_village.nbt").exists()
 print("Sylvarëa et tirages", len(registered), "modèles Starling")
+
+# Les bonus libres doivent correspondre à la liste affichée au joueur.
+with Path("Recompenses-Sylvarea.csv").open(encoding="utf-8-sig") as file:
+    free = list(csv.DictReader(file, delimiter=";"))
+pass_items = syl_items + [f"syl_decor_{i}" for i in range(15)]
+assert len(free) == len(pass_items) == 74
+for row, expected in zip(free, pass_items):
+    level = int(row["Niveau du pass gratuit"])
+    assert level % 5 and 1 <= level <= 95
+    assert row["Identifiant"] == "starling:" + expected
+    assert pass_items[level - 1 - level // 5] == expected
+assert sum(r["Nouveauté 1.3.2"] == "Oui" for r in free) == 18
+print("Pass gratuit", len(free), "bonus de Sylvarëa")
