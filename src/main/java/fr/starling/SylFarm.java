@@ -9,7 +9,8 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Blocks;
 
 final class SylFarm {
-  static final int[] minutes = {5, 10, 15, 20, 25, 30, 45, 60, 90, 120},
+  static final int[]
+      minutes = {5, 10, 15, 20, 25, 30, 45, 60, 90, 120, 25, 30, 45, 50, 60, 75, 90, 120},
       boost = {10, 20, 35, 50, 75},
       prices = {5000, 15000, 35000, 75000, 150000, 500000},
       width = {7, 11, 17, 25, 35, 64};
@@ -23,7 +24,15 @@ final class SylFarm {
     "mandrake",
     "eternal_essence",
     "mithril_fragment",
-    "dragon_fruit"
+    "dragon_fruit",
+    "syl_grapes",
+    "syl_ruby",
+    "syl_violet",
+    "syl_amber",
+    "syl_garnet",
+    "syl_lights",
+    "syl_bells",
+    "syl_fern"
   };
 
   static int area(CompoundTag d) {
@@ -76,7 +85,8 @@ final class SylFarm {
       if (r.op().equals("visit")) return visit(e.p);
       return "250 $ par décoration";
     }
-    if (i < 0 || i > 9) return "Culture inconnue";
+    if (i < 0 || i >= product.length) return "Culture inconnue";
+    int role = i < SylGarden.roles.length ? SylGarden.roles[i] : -1;
     switch (r.op()) {
       case "plant":
         if (!d.getBoolean("machine0")) return "Installe un générateur de Sylve";
@@ -94,14 +104,14 @@ final class SylFarm {
         Pets.add(d, "store" + i, -amount);
         return "Récolte × " + amount;
       case "takeMachine":
-        if (i >= 6 || !spend(e, 500 * (i + 1))) return "Solde insuffisant";
+        if (role < 0 || !spend(e, 500 * (role + 1))) return "Solde insuffisant";
         reward(e, "machine_" + i);
         return "Machine à poser reçue";
       case "machine":
-        if (i >= 6 || d.getBoolean("machine" + i)) return "Déjà installée";
-        if (!spend(e, 0, stack("machine_" + i)) && !spend(e, 500 * (i + 1)))
-          return "Machine ou " + 500 * (i + 1) + " $ requis";
-        d.putBoolean("machine" + i, true);
+        if (role < 0 || d.getBoolean("machine" + role)) return "Déjà installée";
+        if (!spend(e, 0, stack("machine_" + i)) && !spend(e, 500 * (role + 1)))
+          return "Machine ou " + 500 * (role + 1) + " $ requis";
+        d.putBoolean("machine" + role, true);
         return "Machine installée";
       case "farm":
         int level = d.getInt("farm");

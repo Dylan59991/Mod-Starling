@@ -1,17 +1,22 @@
 # Interfaces de Starling
 
-## Sylvarëa et inventaires 1.3.1
+## Sylvarëa et inventaires 1.3.2
 
 Captures en jeu dans des mondes de vérification Forge. La navigation se trouve en haut de l’écran. Les actions grisées sont consultables auprès du spécialiste indiqué. Les gardiens ont été immobilisés pour les captures. Les vues des cultures et des machines utilisent des rangées de démonstration.
 
+Les vues complètes utilisent le gabarit du jeu dans un monde plat de test. La vue enneigée est une génération naturelle. Les trois planches de collection utilisent le moteur d’inventaire de Forge sur un écran de vérification propre aux tests. Les cartes de Thalwen utilisent directement les modèles du jeu.
+
 | Parcours | Aperçus |
 |---|---|
+| Structure complète | [Panorama](docs/images/syl-panorama.png) · [Plan aérien](docs/images/syl-plan.png) · [Génération naturelle](docs/images/syl-natural.png) |
+| Modèles de la collection | [1 à 96](docs/images/syl-catalog-1.png) · [97 à 192](docs/images/syl-catalog-2.png) · [193 à 276](docs/images/syl-catalog-3.png) |
+| Pages de Thalwen | [Départ](docs/images/syl-0.png) · [Seconde page](docs/images/syl-crops-2.png) · [Dernières machines](docs/images/syl-crops-3.png) |
 | Royaume | [Plateformes](docs/images/syl-kingdom.png) · [Aelwyn](docs/images/syl-queen.png) · [Accueil](docs/images/syl-8.png) |
 | Services | [Cultures](docs/images/syl-0.png) · [Talents](docs/images/syl-1.png) · [Sorts](docs/images/syl-2.png) · [Écurie](docs/images/syl-9.png) |
 | Progression | [Elfes](docs/images/syl-4.png) · [Quêtes](docs/images/syl-3.png) · [Classe](docs/images/syl-6.png) · [Défis](docs/images/syl-7.png) |
 | Architecture | [Cimes](docs/images/syl-canopy.png) · [Logements](docs/images/syl-5.png) · [Villa](docs/images/syl-villa.png) |
 | Gardiens | [Malakar](docs/images/syl-malakar.png) · [Arachnë](docs/images/syl-arachne.png) · [Vaelthar](docs/images/syl-vaelthar.png) |
-| Agriculture | [Machines](docs/images/syl-machines.png) · [Plantations](docs/images/syl-crops.png) |
+| Agriculture | [Générateur en main et posé](docs/images/syl-in-hand.png) · [Machines](docs/images/syl-machines.png) · [Plantations](docs/images/syl-crops.png) |
 | Lucky Blocks | [Accueil](docs/images/syl-lucky-home.png) · [Animation](docs/images/syl-lucky-roll.png) · [Choix du lot](docs/images/syl-lucky-choice.png) |
 | Monde de test | [Champ](docs/images/syl-garden.png) · [Vol](docs/images/syl-mount.png) · [Trois gardiens réunis pour la capture](docs/images/syl-guardians.png) |
 | Interfaces existantes | [Incubateurs](docs/images/syl-incubators.png) · [Maîtrise](docs/images/syl-mastery.png) · [Caisses](docs/images/syl-opening.png) |

@@ -51,7 +51,7 @@ final class Syl extends Block implements EntityBlock {
     "Libère les trois esprits captifs sur les plateformes extérieures.",
     "Je veille sur les trois gardiens. Prépare ton équipement avant le défi.",
     "Décore ton refuge avec les trésors des Cimes.",
-    "Je cultive les dix plantes sacrées. Déploie tes machines ici.",
+    "Je cultive les dix-huit plantes sacrées. Déploie tes machines ici.",
     "La salle cachée se trouve sous la plateforme solitaire, au sud-est.",
     "Mes runes ne sont vendues qu’aux alliés de la couronne.",
     "Ici chaque œuf peut donner un compagnon de vol. Garde ton sifflet."
@@ -149,6 +149,8 @@ final class Syl extends Block implements EntityBlock {
                   .noSummon()
                   .build("starling:syl_elf"));
 
+  static final java.util.List<String> passItems = new java.util.ArrayList<>();
+
   static void register(IEventBus bus) {
     SylGarden.register();
     Sky.init();
@@ -174,7 +176,10 @@ final class Syl extends Block implements EntityBlock {
             new InputStreamReader(
                 Syl.class.getResourceAsStream("/syl_items.txt"),
                 java.nio.charset.StandardCharsets.UTF_8))) {
-      in.lines()
+      passItems.addAll(in.lines().toList());
+      for (int i = 0; i < 15; i++) passItems.add("syl_decor_" + i);
+      passItems.stream()
+          .filter(id -> !id.startsWith("syl_decor_"))
           .filter(id -> !id.startsWith("machine_"))
           .forEach(id -> Starling.items.put(id, Starling.ITEMS.register(id, () -> new Tool(id))));
     } catch (IOException ex) {

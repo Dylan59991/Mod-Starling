@@ -1,5 +1,12 @@
 # Historique de Starling
 
+## 1.3.2 — Atelier et plantations, version de développement solo
+
+- Refonte des 276 modèles d’objets en volume. Modèle partagé entre le bloc et son objet. Les cultures présentent leur dernier stade en inventaire.
+- Dix variantes de machines et huit nouvelles récoltes. Deux pages de cultures et trois pages de machines chez Thalwen. [Vues en jeu](INTERFACES.md).
+- Nouvelles entrées dans les caisses, les Lucky Blocks et les coffres du moulin. Ajout de 74 bonus de Sylvarëa sur la piste gratuite, sans réinitialiser les paliers réclamés ni les indices de collection.
+- Les objets de la version précédente restent enregistrés. La structure de Sylvarëa est inchangée. Aucune nouvelle publication GitHub Releases.
+
 ## 1.3.1 — Refonte visuelle de Sylvarëa, version de développement
 
 - Nouveaux modèles animés pour Malakar, Arachnë, Vaelthar et les elfes. Les six machines et les dix plantes sont modélisées en volume.

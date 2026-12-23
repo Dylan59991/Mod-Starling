@@ -1,5 +1,11 @@
 # Fonctionnalités
 
+## Objets 3D et agriculture 1.3.2
+
+Le jeu utilise le même modèle pour chaque bloc de Starling en main et posé. Les récoltes montrent le dernier stade du plant. Les objets à usage spécifique conservent leurs interactions. Les surfaces des outils et des ressources gardent leurs dessins d’origine sur un relief adapté à la silhouette.
+
+Les [16 machines](docs/images/syl-machines.png) assurent six fonctions. Les [18 plantations](docs/images/syl-crops.png) ont quatre stades de croissance. Le [guide](SYLVAREA.md) indique les équivalences des machines et les récompenses du pass gratuit.
+
 ## Présentation 1.3.1
 
 Les dix pages du royaume affichent les données de la partie. Les gardiens, les seize elfes, les six machines et les dix cultures ont de nouveaux modèles. Chaque culture traverse quatre stades visuels. Les pavillons, le palais et les habitations changent lors des nouvelles constructions.
@@ -105,7 +111,7 @@ Le Père Noël utilise un modèle et des textures dédiés. L’œuf du boss fon
 
 ### Objets du moulin dans les tirages
 
-Les 258 objets de Starling apparaissent dans les deux systèmes, dont les 18 objets de survie du moulin détaillés ci-dessous. La pose du contrôleur est réservée à la génération de la structure. Dans une caisse, le jeu tire la rareté selon ses poids et sa garantie habituels, puis choisit parmi les lots équiprobables de cette rareté. La canne exclusive garde sa garantie Divine. Le pourcentage de collection tient compte des nouveaux lots éligibles, les paliers déjà payés restent acquis.
+Les 276 objets de Starling apparaissent dans les deux systèmes, dont les 18 objets de survie du moulin détaillés ci-dessous. La pose du contrôleur est réservée à la génération de la structure. Dans une caisse, le jeu tire la rareté selon ses poids et sa garantie habituels, puis choisit parmi les lots équiprobables de cette rareté. La canne exclusive garde sa garantie Divine. Le pourcentage de collection tient compte des nouveaux lots éligibles, les paliers déjà payés restent acquis.
 
 | Rareté du lot | Quantité | Objets |
 |---|---:|---|
