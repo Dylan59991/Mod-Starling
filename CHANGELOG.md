@@ -1,5 +1,9 @@
 # Historique de Starling
 
+## Consignes de développement
+
+- Chaque idée proposée dans le chat indique désormais le système concerné et précise s’il s’agit d’un nouveau système.
+
 ## 1.3.2 — Atelier et plantations, version de développement solo
 
 - Refonte des 276 modèles d’objets en volume. Modèle partagé entre le bloc et son objet. Les cultures présentent leur dernier stade en inventaire.
