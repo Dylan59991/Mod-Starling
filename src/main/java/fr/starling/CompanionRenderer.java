@@ -47,6 +47,28 @@ public class CompanionRenderer extends EntityRenderer<Companion> {
   static final float[] shades = {1f, .87f, .89f, .83f, 1.12f, .72f};
 
   @SubscribeEvent
+  public static void setupMachines(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent e) {
+    e.enqueueWork(
+        () -> {
+          for (var machine : SylGarden.machines)
+            net.minecraft.client.renderer.item.ItemProperties.register(
+                machine.get().asItem(),
+                new ResourceLocation("starling", "tier"),
+                (stack, world, entity, seed) -> {
+                  var tag = stack.getTagElement("BlockStateTag");
+                  if (tag == null) return 0f;
+                  return switch (tag.getString("tier")) {
+                    case "2" -> .25f;
+                    case "3" -> .5f;
+                    case "4" -> .75f;
+                    case "5" -> 1f;
+                    default -> 0f;
+                  };
+                });
+        });
+  }
+
+  @SubscribeEvent
   public static void register(EntityRenderersEvent.RegisterRenderers e) {
     for (var t : List.of(Santa.type, Santa.elf, Santa.deer, Santa.gift))
       e.registerEntityRenderer(t.get(), SantaRenderer::new);
@@ -55,6 +77,7 @@ public class CompanionRenderer extends EntityRenderer<Companion> {
       e.registerEntityRenderer(id.get(), SylGuardianRenderer::new);
     e.registerEntityRenderer(Syl.ELF.get(), SylRenderer::new);
     e.registerEntityRenderer(Sky.TYPE.get(), SkyRenderer::new);
+    e.registerBlockEntityRenderer(SylGarden.TYPE.get(), GardenRenderer::new);
     e.registerEntityRenderer(Miller.TYPE.get(), MillerRenderer::new);
   }
 

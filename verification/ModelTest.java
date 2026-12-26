@@ -24,7 +24,9 @@ public class ModelTest {
     Minecraft mc = Minecraft.getInstance();
     mc.getToasts().clear();
     ShopScreen.until = 0;
-    if (e.phase != TickEvent.Phase.END || mc.getOverlay() != null || ++tick % 5 != 0) return;
+    if (e.phase != TickEvent.Phase.END
+        || mc.getOverlay() != null
+        || (++tick % 5 != 0 && stage != 30)) return;
     try {
       if (stage == 0 && mc.screen instanceof TitleScreen) {
         stage++;
@@ -108,11 +110,11 @@ public class ModelTest {
                       2);
                 }
                 var bonuses = new java.util.HashSet<Item>();
-                for (int k = 1; k <= 95; k++)
+                for (int k = 1; k <= 99; k++)
                   if (k % 5 != 0) bonuses.add(Pass.millBonus(0, k).getItem());
                 for (String id : Syl.passItems)
                   check(bonuses.contains(Mill.item(id)), "pass " + id);
-                check(MillLoot.ITEMS.size() == 276, "registry");
+                check(MillLoot.ITEMS.size() == 280, "registry");
                 for (String id : MillLoot.ITEMS) {
                   int key = MillLoot.FIRST + MillLoot.ITEMS.indexOf(id);
                   boolean reachable = false;
@@ -158,15 +160,111 @@ public class ModelTest {
                 var backup = field.saveWithoutMetadata();
                 field.load(backup);
                 check(field.d.getInt("store17") >= 2, "persistence");
+
+                p.setGameMode(GameType.SURVIVAL);
+                var gears = Syl.stack("iron_gear").copyWithCount(11);
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, gears);
+                for (int upgrade = 0; upgrade < 5; upgrade++)
+                  SylGarden.CORE
+                      .get()
+                      .use(
+                          w.getBlockState(farm),
+                          w,
+                          farm,
+                          p,
+                          net.minecraft.world.InteractionHand.MAIN_HAND,
+                          null);
+                check(
+                    gears.getCount() == 1 && w.getBlockState(farm).getValue(SylGarden.TIER) == 5,
+                    "cost and cap");
+                check(field.modules() && field.d.getInt("machineSpeed") == 40, "tier speed");
+                var drops =
+                    net.minecraft.world.level.block.Block.getDrops(
+                        w.getBlockState(farm), w, farm, field);
+                check(
+                    "5".equals(drops.get(0).getTagElement("BlockStateTag").getString("tier")),
+                    "tier drop");
+                for (var pair : HybridSeeds.crosses) {
+                  var a = HybridSeeds.item(pair.right()).copyWithCount(2);
+                  var b = HybridSeeds.item(pair.left()).copyWithCount(2);
+                  p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, a);
+                  p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, b);
+                  p.getCooldowns().removeCooldown(a.getItem());
+                  var altar = farm.offset(0, 0, -2);
+                  HybridSeeds.cross(p, altar);
+                  HybridSeeds.cross(p, altar);
+                  check(
+                      a.getCount() == 1
+                          && b.getCount() == 1
+                          && Lucky.count(p, HybridSeeds.item(pair.result())) == 2,
+                      "cross " + pair.result());
+                }
+                field.clear();
+                field.d.remove("cropTime");
+                field.use(p, Syl.stack("syl_solstice"));
+                field.tick(System.currentTimeMillis() + SylFarm.duration(field.d, 21) + 1);
+                check(field.d.getInt("store21") >= 2, "hybrid harvest");
+                p.setGameMode(GameType.SPECTATOR);
+                var center = core.offset(0, 0, -14);
+                for (int i = 0; i < 5; i++) {
+                  var site = center.offset(2 - i, 0, 0);
+                  w.setBlockAndUpdate(
+                      site,
+                      SylGarden.machines
+                          .get(4)
+                          .get()
+                          .defaultBlockState()
+                          .setValue(SylGarden.TIER, i + 1));
+                  if (i < 4)
+                    w.setBlockAndUpdate(
+                        site.offset(0, 0, -10),
+                        SylGarden.crops
+                            .get(18 + i)
+                            .get()
+                            .defaultBlockState()
+                            .setValue(SylGarden.AGE, 3));
+                }
+                var gen = center.south(2);
+                w.setBlockAndUpdate(gen, SylGarden.CORE.get().defaultBlockState());
+                w.setBlockAndUpdate(
+                    gen.east(), SylGarden.machines.get(1).get().defaultBlockState());
+                w.setBlockAndUpdate(
+                    gen.west().below(),
+                    net.minecraft.world.level.block.Blocks.FARMLAND.defaultBlockState());
+                ((SylGarden.Field) w.getBlockEntity(gen)).use(p, new ItemStack(Items.WHEAT_SEEDS));
+                System.out.println("HYBRIDS AND TIERS OK");
                 System.out.println("ALL MODELS rewards OK");
-                p.connection.teleport(30, 17, 68, 157, 41);
+                p.connection.teleport(.5, -59.6, 72.9, 0, 21);
                 tick = 0;
-                stage = 3;
+                stage = 30;
               } catch (Throwable t) {
                 t.printStackTrace();
                 stage = 90;
               }
             });
+      } else if (stage == 30 && tick >= 60) {
+        mc.options.hideGui = true;
+        mc.options.fov().set(49);
+        if (tick >= 100) {
+          if (tick == 110) {
+            var be =
+                (SylGarden.Field)
+                    mc.level.getBlockEntity(new net.minecraft.core.BlockPos(0, -60, 76));
+            check(be.runningUntil > mc.level.getGameTime(), "gear animation");
+          }
+          save(mc, "motion-" + tick);
+          if (tick >= 179) {
+            server(mc, p -> p.connection.teleport(1, -59.65, 63.4, 0, 24));
+            stage = 31;
+            tick = 0;
+          }
+        }
+      } else if (stage == 31 && tick >= 40) {
+        save(mc, "hybrids");
+        mc.options.fov().set(70);
+        server(mc, p -> p.connection.teleport(30, 17, 68, 157, 41));
+        tick = 0;
+        stage = 3;
       } else if (stage == 3 && tick >= 300) {
         mc.options.hideGui = true;
         save(mc, "panorama");
@@ -226,8 +324,10 @@ public class ModelTest {
       } else if (stage >= 12 && stage <= 14 && mc.screen instanceof SylScreen s && tick >= 20) {
         save(mc, "crops-" + (stage - 11));
         s.mouseClicked(s.ox + 810 * s.scale, s.oy + 260 * s.scale, 0);
-        if (stage == 12) s.mouseClicked(s.ox + 50 * s.scale, s.oy + 260 * s.scale, 0);
-        check(s.machinePage == (stage - 11) % 3 && s.focus == 10, "pages");
+        if (stage <= 13) s.mouseClicked(s.ox + 50 * s.scale, s.oy + 260 * s.scale, 0);
+        check(
+            s.machinePage == (stage - 11) % 3 && s.focus == Math.min(18, (stage - 11) * 10),
+            "pages");
         if (stage == 14) {
           mc.setScreen(null);
           server(

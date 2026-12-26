@@ -1,4 +1,4 @@
-﻿Niveau du pass gratuit;Nom français;Identifiant;Nouveauté 1.3.2;Caisses possibles hors garantie;Bonus Lucky Block positif
+﻿Niveau du pass gratuit;Nom français;Identifiant;Nouveauté 1.3.3;Caisses possibles hors garantie;Bonus Lucky Block positif
 1;Cristal de mana;starling:mana_crystal;Non;Commune, Rare, Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
 2;Rune de la nature;starling:nature_rune;Non;Commune, Rare, Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
 3;Sceptre des Cimes;starling:syl_focus;Non;Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
@@ -40,24 +40,24 @@
 48;Coffre végétal;starling:machine_3;Non;Commune, Rare, Épique, Légendaire, Mythique, Noël, Halloween;Oui
 49;Accélérateur de croissance;starling:machine_4;Non;Commune, Rare, Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
 51;Autel de mutation;starling:machine_5;Non;Rare, Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
-52;Raisin de Sylve;starling:syl_grapes;Oui;Commune, Rare, Noël, Halloween;Oui
-53;Baie rubis;starling:syl_ruby;Oui;Commune, Rare, Épique, Noël, Halloween;Oui
-54;Iris astral;starling:syl_violet;Oui;Commune, Rare, Épique, Légendaire, Mythique, Noël, Halloween;Oui
-56;Lotus solaire;starling:syl_amber;Oui;Commune, Rare, Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
-57;Lotus grenat;starling:syl_garnet;Oui;Rare, Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
-58;Lampions féeriques;starling:syl_lights;Oui;Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
-59;Clochettes;starling:syl_bells;Oui;Commune, Rare, Noël, Halloween;Oui
-61;Fougère étoilée;starling:syl_fern;Oui;Commune, Rare, Épique, Noël, Halloween;Oui
-62;Serre de croissance;starling:machine_6;Oui;Commune, Rare, Épique, Légendaire, Mythique, Noël, Halloween;Oui
-63;Cuve d’irrigation;starling:machine_7;Oui;Commune, Rare, Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
-64;Noyau de mutation;starling:machine_8;Oui;Rare, Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
-66;Composteur récolteur;starling:machine_9;Oui;Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
-67;Réserve de mousse;starling:machine_10;Oui;Commune, Rare, Noël, Halloween;Oui
-68;Terreau de croissance;starling:machine_11;Oui;Commune, Rare, Épique, Noël, Halloween;Oui
-69;Phare de croissance;starling:machine_12;Oui;Commune, Rare, Épique, Légendaire, Mythique, Noël, Halloween;Oui
-71;Fontaine d’irrigation;starling:machine_13;Oui;Commune, Rare, Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
-72;Pupitre de récolte;starling:machine_14;Oui;Rare, Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
-73;Grainetier;starling:machine_15;Oui;Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
+52;Raisin de Sylve;starling:syl_grapes;Non;Commune, Rare, Noël, Halloween;Oui
+53;Baie rubis;starling:syl_ruby;Non;Commune, Rare, Épique, Noël, Halloween;Oui
+54;Iris astral;starling:syl_violet;Non;Commune, Rare, Épique, Légendaire, Mythique, Noël, Halloween;Oui
+56;Lotus solaire;starling:syl_amber;Non;Commune, Rare, Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
+57;Lotus grenat;starling:syl_garnet;Non;Rare, Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
+58;Lampions féeriques;starling:syl_lights;Non;Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
+59;Clochettes;starling:syl_bells;Non;Commune, Rare, Noël, Halloween;Oui
+61;Fougère étoilée;starling:syl_fern;Non;Commune, Rare, Épique, Noël, Halloween;Oui
+62;Serre de croissance;starling:machine_6;Non;Commune, Rare, Épique, Légendaire, Mythique, Noël, Halloween;Oui
+63;Cuve d’irrigation;starling:machine_7;Non;Commune, Rare, Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
+64;Noyau de mutation;starling:machine_8;Non;Rare, Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
+66;Composteur récolteur;starling:machine_9;Non;Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
+67;Réserve de mousse;starling:machine_10;Non;Commune, Rare, Noël, Halloween;Oui
+68;Terreau de croissance;starling:machine_11;Non;Commune, Rare, Épique, Noël, Halloween;Oui
+69;Phare de croissance;starling:machine_12;Non;Commune, Rare, Épique, Légendaire, Mythique, Noël, Halloween;Oui
+71;Fontaine d’irrigation;starling:machine_13;Non;Commune, Rare, Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
+72;Pupitre de récolte;starling:machine_14;Non;Rare, Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
+73;Grainetier;starling:machine_15;Non;Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
 74;Lit royal elfique;starling:syl_decor_0;Non;Commune, Rare, Épique, Noël, Halloween;Oui
 76;Table d’alchimie;starling:syl_decor_1;Non;Commune, Rare, Épique, Légendaire, Mythique, Noël, Halloween;Oui
 77;Bibliothèque magique;starling:syl_decor_2;Non;Commune, Rare, Épique, Légendaire, Mythique, Noël, Halloween;Oui
@@ -73,3 +73,7 @@
 89;Coffre personnel runique;starling:syl_decor_12;Non;Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui
 91;Portail domestique;starling:syl_decor_13;Non;Commune, Rare, Noël, Halloween;Oui
 92;Statue du gardien;starling:syl_decor_14;Non;Commune, Rare, Épique, Noël, Halloween;Oui
+93;Rose d’aurore;starling:syl_dawn;Oui;Commune, Rare, Noël, Halloween;Oui
+94;Baie du crépuscule;starling:syl_twilight;Oui;Commune, Rare, Épique, Noël, Halloween;Oui
+96;Clochette comète;starling:syl_comet;Oui;Commune, Rare, Épique, Légendaire, Mythique, Noël, Halloween;Oui
+97;Lotus du solstice;starling:syl_solstice;Oui;Commune, Rare, Épique, Légendaire, Mythique, Divine, Noël, Halloween;Oui

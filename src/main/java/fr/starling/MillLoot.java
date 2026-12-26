@@ -51,7 +51,11 @@ final class MillLoot {
             "machine_12",
             "machine_13",
             "machine_14",
-            "machine_15");
+            "machine_15",
+            "syl_dawn",
+            "syl_twilight",
+            "syl_comet",
+            "syl_solstice");
     Starling.ITEMS.getEntries().stream()
         .map(x -> x.getId().getPath())
         .sorted()

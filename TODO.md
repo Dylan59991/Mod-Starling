@@ -1,5 +1,10 @@
 # Travail restant et limites connues
 
+## Agriculture 1.3.3
+
+- [ ] Mesurer le coût du rendu animé de plusieurs jardins voisins avec des shaders.
+- [ ] Vérifier la migration sur un monde de joueur contenant les seize machines de la 1.3.2.
+
 ## Suivi de la 1.3.2
 
 - [x] Vérifier les modèles en inventaire, le lien avec les blocs, la pagination agricole et les variantes de machines.

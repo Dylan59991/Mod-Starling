@@ -20,11 +20,18 @@ final class SylGarden extends Block implements EntityBlock {
   // Same capabilities for the new casings. Saved flags are indexed by role.
   static final int[] roles = {0, 1, 2, 3, 4, 5, 4, 1, 5, 2, 3, 4, 4, 1, 2, 3};
   static final List<RegistryObject<Block>> crops = new ArrayList<>();
+  static final IntegerProperty TIER = IntegerProperty.create("tier", 1, 5);
+  static final List<RegistryObject<SylGarden>> machines = new ArrayList<>();
+  final int role;
   static final RegistryObject<SylGarden> CORE =
-      Starling.BLOCKS.register("machine_0", SylGarden::new);
+      Starling.BLOCKS.register("machine_0", () -> new SylGarden(0));
   static final RegistryObject<BlockEntityType<Field>> TYPE =
       Mill.TYPES.register(
-          "syl_garden", () -> BlockEntityType.Builder.of(Field::new, CORE.get()).build(null));
+          "syl_garden",
+          () ->
+              BlockEntityType.Builder.of(
+                      Field::new, machines.stream().map(RegistryObject::get).toArray(Block[]::new))
+                  .build(null));
   static final IntegerProperty AGE = IntegerProperty.create("age", 0, 3);
 
   static class Plant extends Block {
@@ -61,23 +68,41 @@ final class SylGarden extends Block implements EntityBlock {
       crops.add(Starling.BLOCKS.register("syl_plant_" + i, Plant::new));
     for (int i = 0; i < roles.length; i++) {
       String id = "machine_" + i;
-      var block =
-          i == 0
-              ? CORE
-              : Starling.BLOCKS.register(
-                  id,
-                  () ->
-                      new Block(
-                          BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)
-                              .noOcclusion()
-                              .lightLevel(s -> 8)));
+      int role = roles[i];
+      var block = i == 0 ? CORE : Starling.BLOCKS.register(id, () -> new SylGarden(role));
+      machines.add(block);
       Starling.items.put(
           id, Starling.ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties())));
     }
   }
 
-  SylGarden() {
-    super(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).noOcclusion().lightLevel(s -> 13));
+  SylGarden(int role) {
+    super(
+        BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)
+            .noOcclusion()
+            .lightLevel(s -> role == 0 ? 13 : 8));
+    this.role = role;
+    registerDefaultState(defaultBlockState().setValue(TIER, 1));
+  }
+
+  protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+    b.add(TIER);
+  }
+
+  @Override
+  public List<ItemStack> getDrops(
+      BlockState state, net.minecraft.world.level.storage.loot.LootParams.Builder ctx) {
+    var drops = super.getDrops(state, ctx);
+    int tier = state.getValue(TIER);
+    if (tier > 1)
+      for (var stack : drops)
+        if (stack.is(asItem())) {
+          stack.getOrCreateTagElement("BlockStateTag").putString("tier", Integer.toString(tier));
+          stack.setHoverName(
+              net.minecraft.network.chat.Component.translatable(getDescriptionId())
+                  .append(" • " + tier + "/5"));
+        }
+    return drops;
   }
 
   public BlockEntity newBlockEntity(BlockPos pos, BlockState s) {
@@ -86,10 +111,10 @@ final class SylGarden extends Block implements EntityBlock {
 
   public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
       Level l, BlockState state, BlockEntityType<T> type) {
-    return l.isClientSide || type != TYPE.get()
+    return role != 0 || l.isClientSide || type != TYPE.get()
         ? null
         : (w, p, s, t) -> {
-          if ((w.getGameTime() + p.asLong()) % 100 == 0)
+          if ((w.getGameTime() + p.asLong()) % 40 == 0)
             ((Field) t).tick(System.currentTimeMillis());
         };
   }
@@ -98,8 +123,44 @@ final class SylGarden extends Block implements EntityBlock {
       BlockState state, Level l, BlockPos pos, Player pl, InteractionHand h, BlockHitResult hit) {
     if (pl instanceof ServerPlayer p
         && !p.isSpectator()
-        && l.getBlockEntity(pos) instanceof Field f) Syl.say(p, f.use(p, p.getItemInHand(h)));
+        && l.getBlockEntity(pos) instanceof Field f) {
+      var held = p.getItemInHand(h);
+      int tier = state.getValue(TIER);
+      if (held.is(Mill.item("iron_gear"))) {
+        if (tier == 5) Syl.say(p, "Machine au niveau maximum");
+        else if (held.getCount() < tier)
+          Syl.say(p, "Amélioration • " + tier + " engrenages en fer requis");
+        else if (l.setBlockAndUpdate(pos, state.setValue(TIER, tier + 1))) {
+          if (!p.isCreative()) held.shrink(tier);
+          l.playSound(
+              null,
+              pos,
+              net.minecraft.sounds.SoundEvents.ANVIL_USE,
+              net.minecraft.sounds.SoundSource.BLOCKS,
+              .45f,
+              1 + tier * .12f);
+          Syl.say(p, "Niveau " + (tier + 1) + "/5 • bonus de vitesse +" + tier * 10 + " %");
+        }
+      } else if (role == 5) Syl.say(p, HybridSeeds.cross(p, pos));
+      else if (role == 0) Syl.say(p, f.use(p, held));
+      else
+        Syl.say(
+            p,
+            "Niveau "
+                + tier
+                + "/5 • "
+                + (tier == 5 ? "Maximum" : tier + " engrenage(s) en fer pour améliorer"));
+    }
     return InteractionResult.sidedSuccess(l.isClientSide);
+  }
+
+  @Override
+  public boolean triggerEvent(BlockState state, Level world, BlockPos pos, int event, int value) {
+    if (event == 1 && world.getBlockEntity(pos) instanceof Field field) {
+      field.runningUntil = world.getGameTime() + 45;
+      return true;
+    }
+    return super.triggerEvent(state, world, pos, event, value);
   }
 
   public void onRemove(BlockState old, Level l, BlockPos pos, BlockState next, boolean moving) {
@@ -113,6 +174,13 @@ final class SylGarden extends Block implements EntityBlock {
   }
 
   static final class Field extends BlockEntity {
+    long runningUntil;
+    final List<BlockPos> linked = new ArrayList<>();
+
+    void animate() {
+      for (var pos : linked) level.blockEvent(pos, level.getBlockState(pos).getBlock(), 1, 0);
+    }
+
     CompoundTag d = new CompoundTag();
 
     Field(BlockPos pos, BlockState s) {
@@ -131,17 +199,22 @@ final class SylGarden extends Block implements EntityBlock {
 
     boolean modules() {
       int mask = 0;
+      linked.clear();
+      int[] bonus = new int[6];
       for (var q :
           BlockPos.betweenClosed(worldPosition.offset(-2, 0, -2), worldPosition.offset(2, 2, 2))) {
         if (!level.hasChunkAt(q)) return false;
         var b = level.getBlockState(q).getBlock();
-        if (b instanceof SylGarden && !q.equals(worldPosition)) return false;
         if (b == Blocks.WATER) mask |= 2;
-
-        if (b != Blocks.AIR)
-          for (int j = 1; j < roles.length; j++)
-            if (b == ((BlockItem) Mill.item("machine_" + j)).getBlock()) mask |= 1 << roles[j];
+        if (b instanceof SylGarden machine) {
+          if (machine.role == 0 && !q.equals(worldPosition)) return false;
+          linked.add(q.immutable());
+          mask |= 1 << machine.role;
+          bonus[machine.role] =
+              Math.max(bonus[machine.role], level.getBlockState(q).getValue(TIER) - 1);
+        }
       }
+      d.putInt("machineSpeed", Arrays.stream(bonus).sum() * 10);
       for (int j = 1; j <= 5; j++) d.putBoolean("machine" + j, (mask & (1 << j)) != 0);
       return true;
     }
@@ -215,6 +288,7 @@ final class SylGarden extends Block implements EntityBlock {
       d.putLong("cropTime", System.currentTimeMillis());
       for (var q : cells) level.setBlockAndUpdate(q, crops.get(k).get().defaultBlockState());
       setChanged();
+      animate();
       return "Semis • " + cells.size() + " plants";
     }
 
@@ -245,12 +319,14 @@ final class SylGarden extends Block implements EntityBlock {
         var s = level.getBlockState(q);
         if (s.getValue(AGE) != stage) level.setBlock(q, s.setValue(AGE, stage), 2);
       }
-      if (cycles == 0) return;
+
       int limit = d.getBoolean("machine3") ? 4096 : 64;
       int stored = d.getInt("store" + k);
       int perCycle = cells.size() * (d.getBoolean("machine5") ? 2 : 1);
       limit = Math.max(limit, perCycle);
       if (stored + perCycle > limit) return;
+      animate();
+      if (cycles == 0) return;
       boolean auto = d.getBoolean("machine2");
       int done = auto ? Math.min(cycles, (limit - stored) / perCycle) : 1;
       Pets.add(d, "store" + k, done * perCycle);
