@@ -1,5 +1,9 @@
 # Fonctionnalités
 
+## Agriculture 1.3.3
+
+Les seize machines posées disposent de cinq niveaux et d’engrenages animés. Le jardin accepte vingt-deux cultures. Les quatre hybrides se croisent sur les deux modèles d’autel et figurent aussi dans les caisses, les Lucky Blocks, les coffres de moulin et le pass gratuit. Voir les [recettes et coûts](SYLVAREA.md).
+
 ## Objets 3D et agriculture 1.3.2
 
 Le jeu utilise le même modèle pour chaque bloc de Starling en main et posé. Les récoltes montrent le dernier stade du plant. Les objets à usage spécifique conservent leurs interactions. Les surfaces des outils et des ressources gardent leurs dessins d’origine sur un relief adapté à la silhouette.
@@ -111,7 +115,7 @@ Le Père Noël utilise un modèle et des textures dédiés. L’œuf du boss fon
 
 ### Objets du moulin dans les tirages
 
-Les 276 objets de Starling apparaissent dans les deux systèmes, dont les 18 objets de survie du moulin détaillés ci-dessous. La pose du contrôleur est réservée à la génération de la structure. Dans une caisse, le jeu tire la rareté selon ses poids et sa garantie habituels, puis choisit parmi les lots équiprobables de cette rareté. La canne exclusive garde sa garantie Divine. Le pourcentage de collection tient compte des nouveaux lots éligibles, les paliers déjà payés restent acquis.
+Les 280 objets de Starling apparaissent dans les deux systèmes, dont les 18 objets de survie du moulin détaillés ci-dessous. La pose du contrôleur est réservée à la génération de la structure. Dans une caisse, le jeu tire la rareté selon ses poids et sa garantie habituels, puis choisit parmi les lots équiprobables de cette rareté. La canne exclusive garde sa garantie Divine. Le pourcentage de collection tient compte des nouveaux lots éligibles, les paliers déjà payés restent acquis.
 
 | Rareté du lot | Quantité | Objets |
 |---|---:|---|

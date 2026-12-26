@@ -491,7 +491,40 @@ function machine(i) {
       for (let j = 0; j < 4; j++)
         box(5 + j * 2, 7.4, 5, 1.7, 1, 2, j ? "leaf" : "gold", -22.5, "x");
   }
-  place("machine_" + i);
+  const id = "machine_" + i;
+  place(id);
+  const variants = { "tier=1": { model: "starling:block/" + id } },
+    overrides = [];
+  for (let tier = 2; tier <= 5; tier++) {
+    const name = id + "_tier_" + tier;
+    const target = "starling:block/" + name;
+    // Successive fittings remain on the casing when the next tier is added.
+    if (tier === 2) ring(0.05, 7.53, "gold", 0.8, 1.35);
+    if (tier === 3)
+      corners((x, z) => {
+        box(x, 1, z, 1.3, 9, 1.3, "iron");
+        box(x, 9.5, z, 1.6, 1.8, 1.6, "goldBolt");
+      }, 7.15);
+    if (tier === 4) {
+      ring(10, 7.2, "gold", 1, 1);
+      corners((x, z) => jewel(x, 11.3, z, 1.55, 3.3, "aqua"), 7.15);
+    }
+    if (tier === 5)
+      for (let side of signs) {
+        box(8 + side * 7.35, 2.1, 8, 1.15, 7, 7, "seallilac");
+        box(8 + side * 7.35, 4, 8, 1.3, 3, 3, "lilacGem", 45, "x");
+        box(8, 10.6, 8 + side * 7.3, 3, 3, 1.3, "gold", 45);
+        box(8, 11, 8 + side * 7.5, 2, 2, 1.4, "lilacGem", 45);
+      }
+    write("models/block/" + name, m);
+    variants["tier=" + tier] = { model: target };
+    overrides.push({
+      predicate: { "starling:tier": (tier - 1) / 4 },
+      model: target,
+    });
+  }
+  write("blockstates/" + id, { variants });
+  write("models/item/" + id, { parent: "starling:block/" + id, overrides });
 }
 function link(id, path = id) {
   write("models/item/" + id, { parent: "starling:block/" + path });
@@ -505,7 +538,11 @@ const plants = fs
   .readFileSync("src/main/resources/syl_items.txt", "utf8")
   .trim()
   .split(/\s+/);
-const products = [...plants.slice(5, 15), ...plants.slice(41, 49)];
+const products = [
+  ...plants.slice(5, 15),
+  ...plants.slice(41, 49),
+  ...plants.slice(59),
+];
 function flower(x, y, z, petal, s = 1) {
   for (let j of signs) {
     box(x + 2 * s, y, z + j * 1.1 * s, 1.8 * s, 3 * s, 2 * s, petal, -45);
@@ -517,12 +554,17 @@ function flower(x, y, z, petal, s = 1) {
 function plant(i, age) {
   m = model();
   m.display.gui = transform([18, 203, 0], 0.76);
-  if (i < 18) {
+  if (i < products.length) {
     square(-1, 14, 1.5, "soil");
     ring(-0.9, 6.6, "oak", 1, 1.35);
   }
-  if (i === 0 || i >= 18) {
-    let grain = i === 20 ? "cream" : i === 18 ? "amber" : "gold";
+  if (i === 0 || i >= products.length) {
+    let grain =
+      i === products.length + 2
+        ? "cream"
+        : i === products.length
+        ? "amber"
+        : "gold";
     for (let a of [-1, 0, 1])
       for (let b of [-1, 0, 1]) {
         let x = 8 + 4.4 * a,
@@ -540,7 +582,7 @@ function plant(i, age) {
           -22.5
         );
         if (age >= 2) {
-          let size = i === 18 ? 3 : 2;
+          let size = i === products.length ? 3 : 2;
           box(x, h - 1, z, size, 4, size, age === 2 ? "leaf" : grain);
           for (let j of signs)
             box(x + size * 0.5 * j, h - 0.8, z, 1, 2.7, 1.4, grain, -22.5 * j);
@@ -565,7 +607,42 @@ function plant(i, age) {
         box(8 + j * 3, 0.7, 8 + k * 2, 3.2, 3.7, 3, "frond", -45 * j);
     }
   box(8, 0, 8, 1.7, 9, 1.7, "leaf");
-  if (i === 6 || i === 4) {
+  if (i === 18) {
+    flower(8, 8, 8, "pinkFruit", 1.9);
+    flower(8, 10, 8, "amberFruit", 1.2);
+    jewel(8, 11, 8, 2, 4, "amber");
+  } else if (i === 19) {
+    for (let j of signs) {
+      box(8 + j * 3, 5, 8, 1, 7, 1, "frond", -45 * j);
+      box(8 + j * 4, 7, 8, 5, 5, 6, j > 0 ? "blueFruit" : "redFruit");
+      box(8 + j * 4, 12, 8, 4, 1.4, 4, "moss", 22.5 * j);
+    }
+    box(8, 4, 5, 4, 4, 4, "violetFruit");
+  } else if (i === 20) {
+    for (let j of [-1, 0, 1]) {
+      const x = 8 + j * 4;
+      box(x, 6, 8, 1, 6, 1, "violet", j * -22.5);
+      box(x, 11, 8, 3, 3, 3, "pearlFruit");
+      box(x, 10, 8, 4, 1, 4, "lilac");
+      jewel(x, 8, 8, 1.8, 2, "aqua");
+    }
+    box(8, 12, 8, 11, 1, 2, "violet");
+  } else if (i === 21) {
+    for (let j of signs)
+      for (let k of signs)
+        box(
+          8 + 3 * j,
+          5,
+          8 + 3 * k,
+          3.5,
+          7,
+          3.5,
+          j * k > 0 ? "amberGem" : "redGem",
+          -45 * j
+        );
+    jewel(8, 6, 8, 4.2, 10, "red");
+    flower(8, 6, 5, "amberFruit", 1.2);
+  } else if (i === 6 || i === 4) {
     if (i === 6) {
       box(8, 1, 8, 7.6, 6.5, 6, "root", 0, "z", "oak");
       for (let s of signs) {
@@ -679,14 +756,14 @@ function plant(i, age) {
   }
 }
 for (let [i, id] of [...products, "corn", "barley", "rice"].entries()) {
-  let prefix = i < 18 ? "syl_plant_" + i + "_" : id,
+  let prefix = i < products.length ? "syl_plant_" + i + "_" : id,
     variants = {};
   for (let stage = 0; stage < 4; stage++) {
     plant(i, stage);
     write("models/block/" + prefix + stage, m);
     variants["age=" + stage] = { model: "starling:block/" + prefix + stage };
   }
-  if (i < 18) write("blockstates/syl_plant_" + i, { variants });
+  if (i < products.length) write("blockstates/syl_plant_" + i, { variants });
   link(id, prefix + "3");
 }
 const hues = [

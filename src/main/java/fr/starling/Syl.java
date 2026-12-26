@@ -51,7 +51,7 @@ final class Syl extends Block implements EntityBlock {
     "Libère les trois esprits captifs sur les plateformes extérieures.",
     "Je veille sur les trois gardiens. Prépare ton équipement avant le défi.",
     "Décore ton refuge avec les trésors des Cimes.",
-    "Je cultive les dix-huit plantes sacrées. Déploie tes machines ici.",
+    "Je cultive les vingt-deux plantes sacrées. Déploie tes machines ici.",
     "La salle cachée se trouve sous la plateforme solitaire, au sud-est.",
     "Mes runes ne sont vendues qu’aux alliés de la couronne.",
     "Ici chaque œuf peut donner un compagnon de vol. Garde ton sifflet."
@@ -176,8 +176,10 @@ final class Syl extends Block implements EntityBlock {
             new InputStreamReader(
                 Syl.class.getResourceAsStream("/syl_items.txt"),
                 java.nio.charset.StandardCharsets.UTF_8))) {
-      passItems.addAll(in.lines().toList());
+      var catalog = in.lines().toList();
+      passItems.addAll(catalog.subList(0, 59));
       for (int i = 0; i < 15; i++) passItems.add("syl_decor_" + i);
+      passItems.addAll(catalog.subList(59, catalog.size()));
       passItems.stream()
           .filter(id -> !id.startsWith("syl_decor_"))
           .filter(id -> !id.startsWith("machine_"))

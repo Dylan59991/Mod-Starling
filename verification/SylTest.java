@@ -357,6 +357,7 @@ public class SylTest {
                 world.setBlockAndUpdate(
                     i == 0 ? core : core.offset(i - 3, 0, -2),
                     ((BlockItem) Mill.item("machine_" + i)).getBlock().defaultBlockState());
+              world.setBlockAndUpdate(core, world.getBlockState(core).setValue(SylGarden.TIER, 5));
               var f = (SylGarden.Field) world.getBlockEntity(core);
               f.use(p, new ItemStack(Mill.item("mana_crystal")));
               f.use(p, new ItemStack(Mill.item("mana_crystal")));
@@ -366,6 +367,12 @@ public class SylTest {
                   "cropTime", System.currentTimeMillis() - SylFarm.duration(f.d, 5) * 19 / 10);
               f.tick(System.currentTimeMillis());
               check(f.d.getInt("store5") > 0, "physical harvest");
+              f.clear();
+              f.d.remove("cropTime");
+              f.use(p, Syl.stack("syl_dawn"));
+              check(f.d.getInt("crop") == 18, "hybrid seeded");
+              f.tick(System.currentTimeMillis() + SylFarm.duration(f.d, 18) + 100);
+              check(f.d.getInt("store18") > 0, "hybrid stored");
               for (int i = 0; i < 10; i++) {
                 for (int age = 0; age < 4; age++) {
                   var pos = core.offset(5 - i, 0, 9 + age);
@@ -442,6 +449,10 @@ public class SylTest {
                     (SylGarden.Field)
                         p.level().getBlockEntity(new net.minecraft.core.BlockPos(0, -60, 55));
                 check(garden.d.getInt("store5") > 0, "stored harvest");
+                check(
+                    garden.d.getInt("store18") > 0
+                        && garden.getBlockState().getValue(SylGarden.TIER) == 5,
+                    "saved hybrid and level");
                 check(new Pass(eco).claim(51, 52) == 0, "pass after reconnect");
                 System.out.println("SYL TEST reload OK");
               } finally {

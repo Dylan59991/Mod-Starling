@@ -1,1 +1,1 @@
-{"variants":{"":{"model":"starling:block/machine_11"}}}
+{"variants":{"tier=1":{"model":"starling:block/machine_11"},"tier=2":{"model":"starling:block/machine_11_tier_2"},"tier=3":{"model":"starling:block/machine_11_tier_3"},"tier=4":{"model":"starling:block/machine_11_tier_4"},"tier=5":{"model":"starling:block/machine_11_tier_5"}}}

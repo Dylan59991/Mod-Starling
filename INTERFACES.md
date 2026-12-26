@@ -1,5 +1,11 @@
 # Interfaces de Starling
 
+## Agriculture 1.3.3
+
+[Les cinq niveaux](docs/images/garden-tiers.png) · [Les hybrides à maturité](docs/images/garden-hybrids.png) · [Troisième page des cultures](docs/images/garden-menu.png)
+
+Les deux sélecteurs de page restent indépendants. Les recettes de croisement sont accessibles par clic droit sur l’autel à main vide.
+
 ## Sylvarëa et inventaires 1.3.2
 
 Captures en jeu dans des mondes de vérification Forge. La navigation se trouve en haut de l’écran. Les actions grisées sont consultables auprès du spécialiste indiqué. Les gardiens ont été immobilisés pour les captures. Les vues des cultures et des machines utilisent des rangées de démonstration.

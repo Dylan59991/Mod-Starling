@@ -370,5 +370,13 @@
   "block.starling.machine_14": "Harvest console",
   "item.starling.machine_14": "Harvest console",
   "block.starling.machine_15": "Seed drawers",
-  "item.starling.machine_15": "Seed drawers"
+  "item.starling.machine_15": "Seed drawers",
+  "item.starling.syl_dawn": "Dawn rose",
+  "block.starling.syl_plant_18": "Dawn rose",
+  "item.starling.syl_twilight": "Twilight berry",
+  "block.starling.syl_plant_19": "Twilight berry",
+  "item.starling.syl_comet": "Comet bell",
+  "block.starling.syl_plant_20": "Comet bell",
+  "item.starling.syl_solstice": "Solstice lotus",
+  "block.starling.syl_plant_21": "Solstice lotus"
 }
