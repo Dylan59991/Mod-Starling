@@ -1,16 +1,16 @@
 # Mod-Starling
 
-## Sylvarëa • code 1.3.3
+## Sylvarëa • code 1.3.2
 
 Le [guide du Royaume des Cimes](SYLVAREA.md) détaille les seize personnages, les quinze quêtes, le rituel de classe, les cultures et les montures. Fais un clic droit sur la reine au centre du royaume pour commencer. Les caisses physiques, les œufs de familier et les Lucky Blocks se déposent par clic droit. Retrouve les [captures en jeu](INTERFACES.md).
 
-La 1.3.3 ajoute les machines animées à cinq niveaux et quatre croisements. Les 16 machines et 22 cultures de Sylvarëa partagent leurs modèles avec les aperçus de l’onglet **Cultures**. Les quatre hybrides rejoignent les caisses, les Lucky Blocks, les coffres du moulin et le pass gratuit.
+La 1.3.2 donne du volume aux 276 objets. Les 16 machines et 18 cultures de Sylvarëa partagent leurs modèles avec les aperçus de l’onglet **Cultures**. Les huit nouvelles récoltes et les dix variantes de machines rejoignent les caisses, les Lucky Blocks, les coffres du moulin et le pass gratuit.
 
 [Vue complète du royaume](docs/images/syl-panorama.png) · [Vue verticale](docs/images/syl-plan.png) · [Captures et inventaire 3D](INTERFACES.md)
 
 L’ouverture des caisses retrouve son animation classique. Les nouvelles constructions apparaissent dans les zones encore inexplorées ou à l’achat d’un nouveau logement.
 
-**Sauvegarde tes mondes avant la mise à jour.** Le village évolutif de la 1.2 a été retiré. Le moulin et les villages de Minecraft restent disponibles. La version publique 1.0 ci-dessous est antérieure à ces modifications. Pour la 1.3.3, utilise le JAR compilé avec cette branche.
+**Sauvegarde tes mondes avant la mise à jour.** Le village évolutif de la 1.2 a été retiré. Le moulin et les villages de Minecraft restent disponibles. La version publique 1.0 ci-dessous est antérieure à ces modifications. Pour la 1.3.2, utilise le JAR compilé avec cette branche.
 
 **Starling** ajoute une économie, des pass de saison, des familiers, un arbre de fabrication et des événements à Minecraft Java. Cette version se joue uniquement en solo. La progression, les achats et les récompenses restent dans la sauvegarde locale.
 
@@ -78,7 +78,7 @@ python3 tools/verify_snapshot.py
 python3 check22.py
 ```
 
-Sous Windows, utiliser `gradlew.bat` et `py -3`. La compilation de la branche actuelle produit `build/libs/starling-1.20.1-1.3.3.jar`. Lancer `./gradlew runClient` pour tester la partie solo. Les contrôles Python utilisent la bibliothèque standard.
+Sous Windows, utiliser `gradlew.bat` et `py -3`. La compilation de la branche actuelle produit `build/libs/starling-1.20.1-1.3.2.jar`. Lancer `./gradlew runClient` pour tester la partie solo. Les contrôles Python utilisent la bibliothèque standard.
 
 Pour tester l’intégration graphique, suivre [la procédure de test](ARCHITECTURE.md#vérification). Les textures, modèles et données générés sont déjà versionnés. Les outils artistiques sont facultatifs.
 

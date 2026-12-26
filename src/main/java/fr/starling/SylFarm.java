@@ -10,8 +10,7 @@ import net.minecraft.world.level.block.Blocks;
 
 final class SylFarm {
   static final int[]
-      minutes =
-          {5, 10, 15, 20, 25, 30, 45, 60, 90, 120, 25, 30, 45, 50, 60, 75, 90, 120, 40, 55, 70, 95},
+      minutes = {5, 10, 15, 20, 25, 30, 45, 60, 90, 120, 25, 30, 45, 50, 60, 75, 90, 120},
       boost = {10, 20, 35, 50, 75},
       prices = {5000, 15000, 35000, 75000, 150000, 500000},
       width = {7, 11, 17, 25, 35, 64};
@@ -33,11 +32,7 @@ final class SylFarm {
     "syl_garnet",
     "syl_lights",
     "syl_bells",
-    "syl_fern",
-    "syl_dawn",
-    "syl_twilight",
-    "syl_comet",
-    "syl_solstice"
+    "syl_fern"
   };
 
   static int area(CompoundTag d) {
@@ -49,10 +44,7 @@ final class SylFarm {
     return minutes[k]
         * 60000L
         * 100
-        / (100
-            + d.getInt("machineSpeed")
-            + boost[d.getInt("farm")]
-            + (d.getBoolean("machine4") ? 30 : 0));
+        / (100 + boost[d.getInt("farm")] + (d.getBoolean("machine4") ? 30 : 0));
   }
 
   // Each timestamp describes a whole field, without forcing any chunk to load.
@@ -99,12 +91,7 @@ final class SylFarm {
       case "plant":
         if (!d.getBoolean("machine0")) return "Installe un générateur de Sylve";
         if (i > 6 && !d.getBoolean("machine5")) return "Installe un autel de mutation";
-        if (d.contains("cropTime") && i >= 18 && i == d.getInt("crop")) return "Champ déjà occupé";
-        if (i >= 18) {
-          if (!spend(e, 0, stack(product[i])))
-            return "Une graine hybride de cette variété est requise";
-        } else if (!spend(e, 0, new ItemStack(Items.WHEAT_SEEDS)))
-          return "Une graine de blé requise";
+        if (!spend(e, 0, new ItemStack(Items.WHEAT_SEEDS))) return "Une graine de blé requise";
         d.putInt("crop", i);
         d.putLong("cropTime", now);
         return "Champ planté • " + area(d) + " parcelles";

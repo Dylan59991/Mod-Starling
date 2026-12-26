@@ -90,7 +90,7 @@ Chaque étage abrite un coffre et un tonneau. Le tonneau restauré à l’étape
 
 Un clic droit sur la **Caisse du meunier** consomme une caisse, crédite une clé aléatoire parmi les huit types sans ouvrir de menu. Les règles de déblocage de `/craft` restent applicables aux objets trouvés.
 
-La [table JSON](src/main/resources/data/starling/loot_tables/chests/windmill.json) règle les tirages. Le [catalogue CSV](Loot-Moulin-1.0.csv) recense les 1 534 objets actifs de la partie de test. L’installation d’autres mods peut modifier la liste. La sélection générale inclut les objets techniques. Elle ne garantit ni enchantements ni données particulières des objets.
+La [table JSON](src/main/resources/data/starling/loot_tables/chests/windmill.json) règle les tirages. Le [catalogue CSV](Loot-Moulin-1.0.csv) recense les 1 530 objets actifs de la partie de test. L’installation d’autres mods peut modifier la liste. La sélection générale inclut les objets techniques. Elle ne garantit ni enchantements ni données particulières des objets.
 
 ![Coffre du moulin](docs/images/mill-chest.png)
 

@@ -397,7 +397,7 @@ public class Pass {
 
   // Free Sylvarëa bonuses between the original mill milestones.
   static ItemStack millBonus(int track, int level) {
-    if (track != 0 || level < 1 || level > 99) return ItemStack.EMPTY;
+    if (track != 0 || level < 1 || level > 95) return ItemStack.EMPTY;
     if (level % 5 != 0) {
       int index = level - 1 - level / 5;
       return index < Syl.passItems.size() ? Syl.stack(Syl.passItems.get(index)) : ItemStack.EMPTY;

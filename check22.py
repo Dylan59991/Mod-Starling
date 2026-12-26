@@ -88,8 +88,8 @@ assert registered == models, (registered - models, models - registered)
 assert all(f"crate_{i}" in models for i in range(8))
 assert all(f"machine_{i}" in models for i in range(16))
 syl_items = (assets.parents[1] / "syl_items.txt").read_text().splitlines()
-assert len(set(syl_items)) == len(syl_items) == 63
-products = syl_items[5:15] + syl_items[41:49] + syl_items[59:]
+assert len(set(syl_items)) == len(syl_items) == 59
+products = syl_items[5:15] + syl_items[41:49]
 for i, name in enumerate(products):
     plant = json.loads((assets / f"blockstates/syl_plant_{i}.json").read_text())
     for age in range(4):
@@ -101,13 +101,7 @@ for name in models:
     item = json.loads((assets / f"models/item/{name}.json").read_text())
     if (assets / f"blockstates/{name}.json").exists():
         suffix = "3" if name in {"corn", "barley", "rice"} else ""
-        assert item["parent"] == f"starling:block/{name}{suffix}", name
-        if name.startswith("machine_"):
-            states = json.loads((assets / f"blockstates/{name}.json").read_text())["variants"]
-            assert len(item["overrides"]) == 4
-            for tier, override in enumerate(item["overrides"], 2):
-                assert states[f"tier={tier}"]["model"] == override["model"]
-                assert (assets / ("models/" + override["model"][9:] + ".json")).is_file()
+        assert item == {"parent": f"starling:block/{name}{suffix}"}, name
     if item["parent"].startswith("starling:"):
         item = json.loads((assets / ("models/" + item["parent"][9:] + ".json")).read_text())
     assert len(item["elements"]) > 1, name
@@ -123,12 +117,12 @@ print("Sylvarëa et tirages", len(registered), "modèles Starling")
 # Les bonus libres doivent correspondre à la liste affichée au joueur.
 with Path("Recompenses-Sylvarea.csv").open(encoding="utf-8-sig") as file:
     free = list(csv.DictReader(file, delimiter=";"))
-pass_items = syl_items[:59] + [f"syl_decor_{i}" for i in range(15)] + syl_items[59:]
-assert len(free) == len(pass_items) == 78
+pass_items = syl_items + [f"syl_decor_{i}" for i in range(15)]
+assert len(free) == len(pass_items) == 74
 for row, expected in zip(free, pass_items):
     level = int(row["Niveau du pass gratuit"])
-    assert level % 5 and 1 <= level <= 99
+    assert level % 5 and 1 <= level <= 95
     assert row["Identifiant"] == "starling:" + expected
     assert pass_items[level - 1 - level // 5] == expected
-assert sum(r["Nouveauté 1.3.3"] == "Oui" for r in free) == 4
+assert sum(r["Nouveauté 1.3.2"] == "Oui" for r in free) == 18
 print("Pass gratuit", len(free), "bonus de Sylvarëa")

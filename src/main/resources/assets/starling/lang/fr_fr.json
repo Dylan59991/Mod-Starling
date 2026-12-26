@@ -370,13 +370,5 @@
   "block.starling.machine_14": "Pupitre de récolte",
   "item.starling.machine_14": "Pupitre de récolte",
   "block.starling.machine_15": "Grainetier",
-  "item.starling.machine_15": "Grainetier",
-  "item.starling.syl_dawn": "Rose d’aurore",
-  "block.starling.syl_plant_18": "Rose d’aurore",
-  "item.starling.syl_twilight": "Baie du crépuscule",
-  "block.starling.syl_plant_19": "Baie du crépuscule",
-  "item.starling.syl_comet": "Clochette comète",
-  "block.starling.syl_plant_20": "Clochette comète",
-  "item.starling.syl_solstice": "Lotus du solstice",
-  "block.starling.syl_plant_21": "Lotus du solstice"
+  "item.starling.machine_15": "Grainetier"
 }

@@ -1,1 +1,1 @@
-{"parent":"starling:block/machine_15","overrides":[{"predicate":{"starling:tier":0.25},"model":"starling:block/machine_15_tier_2"},{"predicate":{"starling:tier":0.5},"model":"starling:block/machine_15_tier_3"},{"predicate":{"starling:tier":0.75},"model":"starling:block/machine_15_tier_4"},{"predicate":{"starling:tier":1},"model":"starling:block/machine_15_tier_5"}]}
+{"parent":"starling:block/machine_15"}

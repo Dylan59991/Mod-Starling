@@ -1,11 +1,5 @@
 # Historique de Starling
 
-## 1.3.3 — Machines et croisements, version de développement solo
-
-- Cinq niveaux pour les seize machines posées, bonus de vitesse, engrenages animés et niveau transféré au butin de minage.
-- Quatre [croisements](SYLVAREA.md), troisième page agricole, nouvelles récompenses et conservation des indices existants.
-- Aucun changement de version de Forge ni nouvelle publication GitHub Releases.
-
 ## Consignes de développement
 
 - Chaque idée proposée dans le chat indique désormais le système concerné et précise s’il s’agit d’un nouveau système.

@@ -113,11 +113,7 @@ final class SylScreen extends PetScreen {
     "Lotus grenat",
     "Lampions féeriques",
     "Clochettes",
-    "Fougère étoilée",
-    "Rose d’aurore",
-    "Baie du crépuscule",
-    "Clochette comète",
-    "Lotus du solstice"
+    "Fougère étoilée"
   };
   static final String[] homes = {
     "Cabane sylvestre",
@@ -377,26 +373,9 @@ final class SylScreen extends PetScreen {
   }
 
   void agriculture() {
-    int page = focus < 10 ? 0 : focus < 18 ? 1 : 2;
-    int firstCrop = page == 2 ? 18 : page * 10;
-    int end = page == 0 ? 10 : page == 1 ? 18 : crops.length;
-    if (page == 2) {
-      panel(390, 104, 558, 144, false);
-      mid("Autel de mutation  •  Croisements", 669, 124, 530, 18, GOLD);
-      mid(
-          "Une récolte par main, puis clic droit sur l’autel pour obtenir deux semences.",
-          669,
-          147,
-          536,
-          12,
-          CREAM);
-      for (int k = 0; k < HybridSeeds.crosses.length; k++) {
-        var pair = HybridSeeds.crosses[k];
-        mid(pair.description(), 669, 171 + 19 * k, 530, 13, pair.result() == focus ? MINT : CREAM);
-      }
-    }
-    for (int i = firstCrop; i < end; i++) {
-      int x = 12 + 94 * (i - firstCrop);
+    int page = focus / 10;
+    for (int i = page * 10; i < Math.min(page * 10 + 10, crops.length); i++) {
+      int x = 12 + 94 * (i % 10);
       panel(x, 104, 90, 144, false);
       preview(SylFarm.product[i], x + 45, 108);
       mid(crops[i], x + 45, 193, 82, 12, CREAM);
@@ -406,14 +385,14 @@ final class SylScreen extends PetScreen {
     }
     art(0, 300, 365, 366, 30, 297, 253, 366, 30);
     action(
-        "Cultures " + (page + 1) + "/3  ›",
+        "Cultures " + (page + 1) + "/2  ›",
         12,
         253,
         188,
         29,
         false,
         true,
-        () -> focus = page == 0 ? 10 : page == 1 ? 18 : 0);
+        () -> focus = page == 0 ? 10 : 0);
     action(
         "Machines " + (machinePage + 1) + "/3  ›",
         760,
@@ -451,7 +430,7 @@ final class SylScreen extends PetScreen {
             + (start > 0
                 ? "   •   " + crops[crop] + "   " + remain / 1000 + " s"
                 : "   •   Au repos"));
-    command(focus >= 18 ? "Semer • 1 hybride" : "Semer • 1 graine", 22, 177, "plant", focus);
+    command("Semer • 1 graine", 22, 177, "plant", focus);
     command("Récolter", 205, 133, "harvest", focus);
     command(
         "Agrandir • " + (d.getInt("farm") == 4 ? "max" : 2000 * (d.getInt("farm") + 1) + " $"),

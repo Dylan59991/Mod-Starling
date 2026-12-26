@@ -1,11 +1,5 @@
 # Architecture de Starling
 
-## Jardin 1.3.3
-
-Les seize blocs utilisent SylGarden.Field. Seul le générateur exécute la simulation. La propriété tier est conservée sur le butin par BlockStateTag. Le prédicat client starling:tier suit les mêmes variantes que les blocs. Les niveaux de même fonction sont regroupés par maximum. Un événement de bloc renouvelle brièvement les animations côté client. GardenRenderer anime les deux engrenages en sens inverse.
-
-HybridSeeds valide les deux mains sur le serveur intégré. Les hybrides prolongent les indices 18 à 21 de SylFarm.product, la fin de MillLoot et les quinze décorations de la liste de bonus du pass. Ne pas déplacer les 59 premières lignes de syl_items.txt. ModelTest vérifie les coûts, les croisements et la production accélérée.
-
 ## Catalogue 3D en 1.3.2
 
 - Les JSON Forge et la texture commune sont livrés dans les ressources. Aucun outil d’édition supplémentaire n’est requis pour jouer. Dans une copie de travail avec Node.js et pngjs 7, lancer `node tools/starling_models.cjs` depuis la racine pour régénérer les modèles. Le script réutilise les PNG du mod, les identifiants du catalogue et la géométrie du contrôleur. `tools/syl_models.py` conserve les repères sans objet de la structure et appelle le même générateur.
