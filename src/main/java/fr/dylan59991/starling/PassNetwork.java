@@ -1,0 +1,57 @@
+package fr.dylan59991.starling;
+
+import net.minecraft.commands.Commands;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.network.*;
+import net.minecraftforge.network.simple.SimpleChannel;
+import java.util.*;
+
+@Mod.EventBusSubscriber(modid = Starling.MOD_ID)
+public final class PassNetwork {
+    private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
+            new ResourceLocation("starling", "pass"), () -> "1", "1"::equals, "1"::equals);
+    record Request(String action, int id, int season) {}
+    record Response(CompoundTag state, String message, boolean open) {}
+    private static final Map<ServerPlayer, Integer> LAST = new WeakHashMap<>();
+
+    static void register() {
+        CHANNEL.messageBuilder(Request.class, 0, NetworkDirection.PLAY_TO_SERVER)
+                .encoder((r,b) -> b.writeUtf(r.action, 16).writeInt(r.id).writeInt(r.season))
+                .decoder(b -> new Request(b.readUtf(16), b.readInt(), b.readInt()))
+                .consumerMainThread((r,c) -> {
+                    ServerPlayer player = c.get().getSender();
+                    if (player == null || !player.isAlive() || player.isSpectator()) return;
+                    if (LAST.getOrDefault(player, -1) == player.tickCount) return;
+                    LAST.put(player, player.tickCount);
+                    var state = PassData.state(player);
+                    String message = state.tag().getInt("season") != r.season ? "Nouvelle saison"
+                            : state.act(player, r.action, r.id);
+                    send(player, state, message, false);
+                }).add();
+        CHANNEL.messageBuilder(Response.class, 1, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder((r,b) -> { b.writeNbt(r.state); b.writeUtf(r.message); b.writeBoolean(r.open); })
+                .decoder(b -> new Response(b.readNbt(), b.readUtf(), b.readBoolean()))
+                .consumerMainThread((r,c) -> PassScreen.receive(r)).add();
+    }
+
+    static void request(String action, int id, int season) {
+        CHANNEL.sendToServer(new Request(action, id, season));
+    }
+
+    private static void send(ServerPlayer p, PassData.State state, String message, boolean open) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Response(state.snapshot(), message, open));
+    }
+
+    @SubscribeEvent public static void commands(RegisterCommandsEvent e) {
+        e.getDispatcher().register(Commands.literal("pass").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            send(p, PassData.state(p), "", true);
+            return 1;
+        }));
+    }
+}

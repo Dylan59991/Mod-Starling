@@ -16,6 +16,8 @@ public final class Starling {
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
 
     public Starling(FMLJavaModLoadingContext context) {
+        Rewards.ITEMS.register(context.getModEventBus());
+        PassNetwork.register();
         TABS.register("main", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.starling.main"))
                 .icon(() -> new ItemStack(Items.NETHER_STAR))

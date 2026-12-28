@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'fr.dylan59991.starling'
-version = '1.20.1-0.1.0'
+version = '1.20.1-0.2.0'
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 minecraft {
@@ -21,3 +21,13 @@ minecraft {
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.4.0'
 }
+
+tasks.register('passChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'fr.dylan59991.starling.PassChecks'
+    enableAssertions = true
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+    workingDir = layout.buildDirectory.get().asFile
+}
+check.dependsOn passChecks

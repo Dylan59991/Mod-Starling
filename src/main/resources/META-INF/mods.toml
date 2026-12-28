@@ -4,9 +4,9 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="starling"
-version="0.1.0"
+version="0.2.0"
 displayName="Starling"
-description="Un onglet créatif dédié à Starling."
+description="Starling Pass — Saison astrale, missions et récompenses."
 
 [[dependencies.starling]]
 modId="forge"

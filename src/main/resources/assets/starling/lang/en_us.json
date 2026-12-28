@@ -1,1 +1,16 @@
-{"itemGroup.starling.main":"Starling"}
+{
+  "itemGroup.starling.main": "Starling",
+  "item.starling.coffre": "Astral Chest",
+  "item.starling.cristal": "Astral Crystal",
+  "item.starling.elixir": "Astral Elixir",
+  "item.starling.minerai": "Astral Ore",
+  "item.starling.piece": "Star Coin",
+  "item.starling.grimoire": "Astral Tome",
+  "item.starling.banniere": "Star Banner",
+  "item.starling.epee": "Astral Sword",
+  "item.starling.cape": "Royal Cape",
+  "item.starling.plastron": "Lunar Chestplate",
+  "item.starling.dragon": "Astral Dragon",
+  "item.starling.couronne": "Astral Crown",
+  "item.starling.bourse": "Star Pouch"
+}
