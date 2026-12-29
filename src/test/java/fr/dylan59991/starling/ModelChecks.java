@@ -38,11 +38,21 @@ final class ModelChecks {
                 throw new AssertionError("Invalid assets for pet " + id, e);
             }
         }
+        try {
+            for(int egg=6;egg<=7;egg++) image("textures/gui/festive/egg"+egg+".png",160);
+            for(int p=60;p<180;p++) {
+                image("textures/gui/festive/gear"+p+".png",160);
+                image("textures/entity/gear/"+p+".png",128);
+                var gear=json("geo/gear/"+p+".geo.json").getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject();
+                assert gear.getAsJsonObject("description").get("identifier").getAsString().equals("geometry.starling_gear_"+p);
+                assert gear.getAsJsonArray("bones").get(0).getAsJsonObject().getAsJsonArray("cubes").size()>0;
+            }
+        } catch(IOException e) { throw new AssertionError("Invalid holiday art",e); }
         System.out.println("GeckoLib assets checked for " + Bestiary.COUNT + " pets");
     }
 
     private static void check(int id) throws IOException {
-        image("textures/gui/pets/" + id + ".png", 160);
+        image("textures/gui/" + PetArt.portraitPath(id) + ".png", 160);
         image("textures/entity/pets/" + id + ".png", 128);
         var model = json("geo/pets/" + id + ".geo.json")
                 .getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject();

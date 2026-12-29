@@ -20,7 +20,17 @@ const rows = [
  'robot.sky dog.violet ape.leaf bear.snow.cub robot.moss stag.azure fox.flame hedgehog.cobalt',
  'cow.ruby.mushroom cobra.leaf robot.cobalt golem.night dragon.lava dog.snow snake.violet rooster.flame',
  'dragon.ember.cub ram.ivory.wings bear.cobalt lion.amber cat.plum.tuft golem.bronze stag.amber scorpion.ruby',
- 'golem.cobalt tree.forest.horns dog.lava.fire cat.ice.spots eagle.snow'
+ 'golem.cobalt tree.forest.horns dog.lava.fire cat.ice.spots eagle.snow',
+ 'cat.void.witch cat.ember.pumpkin cat.night.curse cat.sky.ghost cat.night.vamp dog.ivory.bones wolf.void.shade wolf.aqua.ghost wolf.ash.beast wolf.lava.fire',
+ 'witch.plum.hair wizard.void.hat dragon.ruby.devil dragon.violet.imp dragon.lava.inferno ghost.snow.curious ghost.sky.frozen ghost.plum.shade ghost.ice.wisp ghost.violet.soul',
+ 'pumpkin.ember.live pumpkin.flame.laugh pumpkin.plum.curse pumpkin.ember.jack golem.ember.pumpkin spider.void.giant spider.snow.ghost spider.moss.toxic spider.night.curse spider.plum.queen',
+ 'bat.ash.moon bat.night.dark bat.ruby.vamp bat.sky.ice vampire.void.small vampire.night.noble bones.ivory.plain bones.snow.bow bones.ash.blade bones.ivory.king',
+ 'zombie.moss.plain zombie.forest.toxic zombie.flame.fire zombie.violet.witch mummy.ivory.wrap mummy.amber.king skull.snow.soul ghost.void.flare reaper.night.scythe horse.lava.rider',
+ 'stag.chestnut.bells stag.gold.holly stag.cocoa.young stag.frost.crystal sleigh.ruby.gifts elf.leaf.bells elf.forest.hammer elf.moss.shield elf.plum.magic elf.leaf.king',
+ 'santa.ruby.big santa.ruby.small ghost.ember.star snowman.snow.red snowman.ice.hat ape.ice.red bear.snow.young bear.ivory.red bear.ice.frozen panda.panda.festive',
+ 'penguin.night.holly penguin.cobalt.frozen penguin.ash.joy owl.cocoa.holly owl.ice.ice owl.cosmos.red fox.ember.red fox.snow.silver fox.sky.crystal fox.cosmos.star',
+ 'wolf.ash.red wolf.frost.crystal wolf.snow.silver cat.chestnut.red cat.ice.crystal cat.cosmos.star rabbit.snow.red rabbit.ice.silver squirrel.chestnut.bells squirrel.frost.crystal',
+ 'stag.amber.young stag.ice.silver stag.sun.star dragon.ruby.holly dragon.sky.crystal dragon.cosmos.star phoenix.ember.holly griffin.ice.wings ghost.aqua.snow raven.night.red',
 ];
 // Base, shadow, fur, bright trim, magic.
 const palettes = {

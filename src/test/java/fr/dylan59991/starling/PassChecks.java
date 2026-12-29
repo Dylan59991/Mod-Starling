@@ -8,11 +8,11 @@ import static fr.dylan59991.starling.Catalog.*;
 public final class PassChecks {
     public static void main(String[] args) {
         var titles = new HashSet<String>();
-        assert MISSIONS.size() == 1500;
-        for (int i=0;i<1500;i++) {
+        assert MISSIONS.size() == 1800;
+        for (int i=0;i<MISSIONS.size();i++) {
             Mission mission = MISSIONS.get(i);
             assert mission.id() == i && mission.xp()>0;
-            assert titles.add(mission.title());
+            assert titles.add(mission.title()) : mission.title();
         }
         var tag = new CompoundTag();
         for (int n=1;n<=100;n++) {
@@ -45,7 +45,7 @@ public final class PassChecks {
         player.act(null,"buy",0);
         assert player.tag().getBoolean("buy0") && player.tag().getInt("gems")==100;
         var items=new HashSet<Integer>();
-        for(int id=0;id<350;id++) {
+        for(int id=0;id<REWARD_COUNT;id++) {
             var rewards=bundle(id);
             assert rewards.size()>=1 && rewards.size()<=3;
             for(var reward:rewards) {
@@ -74,7 +74,7 @@ public final class PassChecks {
         player.earn(250000,1000);
         player.act(null,"pack",101);
         assert player.tag().getInt("gems")==1000 && PassData.available(player.tag(),349);
-        assert !PassData.available(player.tag(),350);
+        assert PassData.available(player.tag(),350) && !PassData.available(player.tag(),550);
         var ids=new HashSet<Integer>();
         for(int rank=0;rank<5;rank++) {
             for(int lane=0;lane<3;lane++) {
@@ -96,7 +96,8 @@ public final class PassChecks {
         assert challenger.tag().getInt("won0")==1 && challenger.tag().getInt("coins")==50;
         assert Elite.active(challenger.tag(),0,0)==3;
         PetChecks.run();
+        FestivalChecks.run();
         ModelChecks.run();
-        System.out.println("OK: 1500 missions, 500 challenges, 350 reward bundles, 50 items, caps, notifications, duplicate claims, currency.");
+        System.out.println("OK: 1800 missions, 500 challenges, 550 reward bundles, 50 items, caps, notifications, duplicate claims, currency.");
     }
 }

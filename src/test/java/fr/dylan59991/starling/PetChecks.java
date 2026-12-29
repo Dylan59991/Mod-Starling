@@ -19,7 +19,8 @@ final class PetChecks {
         c.pass();
         c.actions();
         c.equipment();
-        System.out.println("OK: 150 pets, 10 pools, 70 egg rewards, travel, hatching, release, evolution, gear.");
+        HolidayChecks.run();
+        System.out.println("OK: 250 pets, 12 pools, 70 permanent egg rewards, travel, hatching, release, evolution, gear.");
     }
 
     private void pools() {
@@ -27,9 +28,9 @@ final class PetChecks {
         Set<String> names=new HashSet<>();
         for(int i=0;i<COUNT;i++) {
             assert names.add(name(i));
-            assert PetChecks.class.getResource("/assets/starling/textures/gui/pets/"+i+".png")!=null;
+            assert PetChecks.class.getResource("/assets/starling/textures/gui/"+PetArt.portraitPath(i)+".png")!=null;
         }
-        for(int p=0;p<10;p++) {
+        for(int p=0;p<POOLS.length;p++) {
             Set<Integer> ids=new HashSet<>();
             for(int r=0;r<6;r++) {
                 assert POOLS[p][r].length>0;
@@ -44,7 +45,7 @@ final class PetChecks {
         int count=0;
         for(int i=0;i<350;i+=5) {
             int before=count;
-            for(int j=i;j<i+5;j++) for(var prize:Catalog.bundle(j)) if(prize.item()>=98) {
+            for(int j=i;j<i+5;j++) for(var prize:Catalog.bundle(j)) if(prize.item()>=98 && prize.item()<104) {
                 assert prize.item()<104 && prize.amount()==(i<100?1:i<200?2:3);
                 assert prize.title().startsWith("Œuf");
                 count++;
@@ -95,7 +96,7 @@ final class PetChecks {
         doIt("release",0,0);
         assert !owned(t,0) && t.getBoolean("paid0") && PetGear.owner(t,1)==-1;
         var copy=t.copy();
-        doIt("equip",1,149);doIt("purchase",1,62);doIt("upgrade",1,-1);
+        doIt("equip",1,149);doIt("purchase",1,180);doIt("upgrade",1,-1);
         assert t.equals(copy);
     }
 }

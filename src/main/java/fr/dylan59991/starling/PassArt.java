@@ -38,7 +38,7 @@ final class PassArt {
     }
 
     void icon(int id, int x, int y, int size) {
-        g.drawImage(id >= 98 ? PetArt.icon(id-94) : ICONS[id], x-size/2, y-size/2, size, size, null);
+        g.drawImage(id >= 98 ? PetArt.prize(id) : ICONS[id], x-size/2, y-size/2, size, size, null);
     }
 
     void text(String s, int x, int y, int size, int color, int maxWidth) {

@@ -36,7 +36,7 @@ module.exports=function animations({bones,style,id}){
        const reach=hit?36:move?(hop?19:28):0;
        wave('front_'+side,hop?reach:reach*s,0,0);
        wave('rear_'+side,hop?-reach:-reach*s,0,0);
-       for(let i=0;i<3;i++) wave('leg_'+side+i,0,reach*s*(i%2?1:-1),0);
+       for(let i=0;i<4;i++) wave('leg_'+side+i,0,reach*s*(i%2?1:-1),0);
        wave('claw_'+side,hit?26:5,12*s,0);
        rot('ear_'+side,zero,zero,[0,0,9*s],zero,zero);
        const flap=(fly||move?37:11)*s;

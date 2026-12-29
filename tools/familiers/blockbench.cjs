@@ -58,6 +58,7 @@ async function main() {
             return Blockbench.version;
         }));
         for(const {id} of species) {
+            if(id < Number(process.argv[3] || 0)) continue;
             await convert(page,id);
             console.log(id,names[id]);
         }

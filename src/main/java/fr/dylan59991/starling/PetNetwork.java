@@ -17,7 +17,7 @@ import java.util.concurrent.ThreadLocalRandom;
 @Mod.EventBusSubscriber(modid=Starling.MOD_ID)
 public final class PetNetwork {
     private static final SimpleChannel CHANNEL=NetworkRegistry.newSimpleChannel(
-            new ResourceLocation("starling","pets"),()->"1","1"::equals,"1"::equals);
+            new ResourceLocation("starling","pets"),()->"2","2"::equals,"2"::equals);
     record Request(String action,int id,int option,int revision) {}
     record Response(CompoundTag state,String message,boolean open) {}
     private static final WeakHashMap<ServerPlayer,Integer> LAST=new WeakHashMap<>();
@@ -38,13 +38,14 @@ public final class PetNetwork {
     private static void handle(ServerPlayer p,Request r) {
         if(p==null || !p.isAlive() || p.isSpectator() || LAST.getOrDefault(p,-1)==p.tickCount) return;
         LAST.put(p,p.tickCount);
-        var wallet=PassData.state(p).tag();
+        var state=PassData.state(p);
+        var wallet=state.tag();
         var pets=Pets.data(wallet);
         String msg="";
         if(!r.action.equals("sync")) {
             if(pets.getInt("rev")!=r.revision) msg="Données mises à jour";
             else {
-                msg=Pets.act(wallet,r.action,r.id,r.option,Instant.now().getEpochSecond(),ThreadLocalRandom.current());
+                msg=Pets.act(wallet,r.action,r.id,r.option,Instant.now().getEpochSecond(),ThreadLocalRandom.current(),!state.data().root.getBoolean("paused"));
                 Pets.add(pets,"rev",1);
                 Companion.sync(p,pets);
             }

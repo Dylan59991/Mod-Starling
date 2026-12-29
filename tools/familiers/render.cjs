@@ -37,8 +37,8 @@ function atlas({parts,id}){
     }
     return rgba;
 }
-function icon({parts,id},atlas) {
-    const n=160,ang=.71,tilt=.245;
+function icon({parts,id,angle=.71},atlas) {
+    const n=160,ang=angle,tilt=.245;
     const project=([x,y,z])=>{
         let depth=-x*Math.sin(ang)-z*Math.cos(ang);
         return [x*Math.cos(ang)-z*Math.sin(ang),depth*Math.sin(tilt)-y*Math.cos(tilt),depth*Math.cos(tilt)+y*Math.sin(tilt)];

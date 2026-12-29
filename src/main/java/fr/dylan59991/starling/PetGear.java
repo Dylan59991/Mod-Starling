@@ -6,11 +6,16 @@ import static fr.dylan59991.starling.Pets.*;
 /** Each piece has a single wearer. Inventory keys are independent of pet ownership. */
 final class PetGear {
     static final String[] SLOT={"Collier","Plastron","Bottes","Médaillon","Ailes"};
-    static final String[] SET={"Feu","Défense","Vitesse","Magie","Soleil","Ombre"};
-    static final String[] BONUS={"Dégâts de feu","Défense","Vitesse","Magie","Vie","Attaque"};
-    static final int SIZE=60;
-    static int set(int piece) { return piece%30/5; }
-    static int required(int piece) { return piece>=30?30:piece>=15?5:1; }
+    static final String[] SET={"Feu","Défense","Vitesse","Magie","Soleil","Ombre","Halloween","Noël"};
+    static final String[] BONUS={"Dégâts de feu","Défense","Vitesse","Magie","Vie","Attaque","Attaque","Défense"};
+    static final int SIZE=Holiday.FIRST+2*Holiday.PER_THEME;
+    static int slot(int piece) { return piece<Holiday.FIRST?piece%5:Holiday.slot(piece); }
+    static String name(int piece) {
+        return piece<Holiday.FIRST ? SLOT[slot(piece)]+" • "+SET[set(piece)] : Holiday.NAMES[piece-Holiday.FIRST];
+    }
+    static int first(int set) { return set<6?set*5:Holiday.FIRST+(set-6)*Holiday.PER_THEME; }
+    static int set(int piece) { return piece<Holiday.FIRST?piece%30/5:6+(piece-Holiday.FIRST)/Holiday.PER_THEME; }
+    static int required(int piece) { return piece>=Holiday.FIRST?1:piece>=30?30:piece>=15?5:1; }
     static int owner(CompoundTag t,int piece) { return t.getInt("wear"+piece)-1; }
     static int worn(CompoundTag t,int pet,int slot) { return t.getInt("w"+pet+"_"+slot)-1; }
     static int power(CompoundTag t,int piece) { return t.getInt("power"+piece); }
@@ -23,14 +28,15 @@ final class PetGear {
         return n;
     }
     static int base(CompoundTag t,int piece) {
-        return (piece>=30?12:piece>=15?8:4)+2*(power(t,piece)-1);
+        return (piece>=Holiday.FIRST?8:piece>=30?12:piece>=15?8:4)+2*(power(t,piece)-1);
     }
     static int bonus(CompoundTag t,int pet,int slot,int value) {
         int equipped=worn(t,pet,slot);
         if(equipped>=0) value+=base(t,equipped)*(slot==0?10:1);
         int[] sets={4,5,1,2,3};
         if(pieces(t,pet,sets[slot])>=2) value+=value/10;
-        if(slot==3) for(int s=0;s<6;s++) if(pieces(t,pet,s)>=4) value+=value/5;
+        if(slot==1 && pieces(t,pet,6)>=2 || slot==2 && pieces(t,pet,7)>=2) value+=value/10;
+        if(slot==3) for(int s=0;s<SET.length;s++) if(pieces(t,pet,s)>=4) value+=value/5;
         return value;
     }
     static void takeOff(CompoundTag t,int id,int slot) {
@@ -41,12 +47,8 @@ final class PetGear {
     }
     static String change(CompoundTag wallet,CompoundTag t,int id,int piece,String action) {
         if(piece>=SIZE || piece<0) return "Équipement inconnu";
-        int slot=piece%5,lv=power(t,piece);
-        if(action.equals("purchase")) {
-            if(lv!=0 || !pay(wallet,"coins",price(piece))) return "Déjà obtenu ou pièces insuffisantes";
-            t.putInt("power"+piece,1);
-            return "Pièce ajoutée à l’inventaire";
-        }
+        int slot=slot(piece),lv=power(t,piece);
+        if(action.equals("purchase")) return purchase(wallet,t,piece);
         if(lv==0) return "Objet non acquis";
         switch(action) {
             case "equip" -> {
@@ -71,5 +73,12 @@ final class PetGear {
         }
         return "Action inconnue";
     }
-    static int price(int piece) { return piece>=30?600:piece>=15?300:150; }
+    static String purchase(CompoundTag wallet,CompoundTag t,int piece) {
+        if(piece<0 || piece>=SIZE) return "Équipement inconnu";
+        if(power(t,piece)>0) return "Déjà obtenu";
+        if(!pay(wallet,"coins",price(piece))) return "Pièces insuffisantes";
+        t.putInt("power"+piece,1);
+        return "Pièce ajoutée à l’inventaire";
+    }
+    static int price(int piece) { return piece>=Holiday.FIRST?400:piece>=30?600:piece>=15?300:150; }
 }

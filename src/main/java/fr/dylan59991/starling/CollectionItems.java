@@ -15,17 +15,7 @@ import java.util.*;
 final class CollectionItems {
     static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Starling.MOD_ID);
     static final List<RegistryObject<Item>> TYPES = new ArrayList<>();
-    static final String[] NAMES = {
-        "Pierre astrale","Briques astrales","Pavés astraux","Bois astral","Planches astrales",
-        "Verre astral","Pilier astral","Bloc de cristal","Lampe astrale","Autel astral",
-        "Minerai astral","Minerai solaire","Minerai lunaire","Cristal brut","Gemme astrale","Gemme solaire",
-        "Lingot astral","Lingot lunaire","Pioche astrale","Hache astrale","Pelle astrale","Houe astrale",
-        "Canne à pêche astrale","Épée astrale","Dague astrale","Arc astral","Marteau astral","Bâton magique",
-        "Casque astral","Plastron astral","Jambières astrales","Bottes astrales","Pomme astrale","Baie lunaire",
-        "Pain magique","Champignon astral","Poisson céleste","Fruit solaire","Potion de soin","Potion de mana",
-        "Potion de vitesse","Potion d’expérience","Anneau astral","Amulette lunaire","Couronne céleste",
-        "Talisman du voyage","Clé astrale","Coffre astral","Grimoire astral","Pièce Starling"
-    };
+    static final String[] NAMES = Catalog.STARLING_ITEMS;
     static final String[] IDS = ("pierre briques paves bois planches verre pilier bloc_cristal lampe autel " +
             "minerai_astral minerai_solaire minerai_lunaire cristal_brut gemme_astrale gemme_solaire lingot_astral lingot_lunaire " +
             "pioche hache pelle houe canne epee_astrale dague arc marteau baton casque plastron_astral jambieres bottes " +
@@ -105,6 +95,8 @@ final class CollectionItems {
                         player.getCooldowns().addCooldown(this,2400);
                     }
                 }
+                Progress.itemUsed(player,id);
+                if(id==47) Progress.itemUsed(player,46);
                 if (id>=38 && id<=41 || id==47 || id==48) stack.shrink(1);
             }
             return InteractionResultHolder.sidedSuccess(stack,world.isClientSide);

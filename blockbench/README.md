@@ -2,9 +2,13 @@
 
 Chaque projet Blockbench contient les cubes, la hiérarchie des os, la texture 128 × 128 et les animations de repos, de déplacement et d’attaque. Ouvrir le fichier `.bbmodel` dans Blockbench 5.2.4 ou une version compatible. Dans l’onglet **Animer**, choisir une piste puis lancer la lecture.
 
-Les 150 espèces utilisent 59 formes de base avec des variantes de pelage, de bois, de cornes, de crêtes, d’ailes et de proportions. Chaque numéro correspond à l’identifiant permanent du bestiaire. Garder ces numéros pour conserver les collections des joueurs.
+Les 150 espèces classiques utilisent 59 formes de base avec des variantes de pelage, de bois, de cornes, de crêtes, d’ailes et de proportions. Chaque numéro correspond à l’identifiant permanent du bestiaire. Garder ces numéros pour conserver les collections des joueurs.
 
 ![Les 150 portraits dans l’ordre du bestiaire, de gauche à droite](../docs/familiers-3d.png)
+
+Les identifiants 150 à 199 correspondent à Halloween et 200 à 249 à Noël. Leurs portraits se trouvent dans `textures/gui/festive`. Les fichiers d’accessoires sont indépendants des espèces. GeckoLib lie les géométries de `geo/gear` aux os animés de la tête ou du corps.
+
+![Halloween puis Noël dans l’ordre du bestiaire](../docs/familiers-fetes.png)
 
 ## Pour modifier un familier
 
@@ -16,9 +20,9 @@ Les fichiers de jeu se trouvent dans [les ressources de Starling](../src/main/re
 
 La compilation Java utilise les fichiers déjà exportés. Les outils de génération sont facultatifs. Ils écrasent les fichiers correspondants, y compris les retouches manuelles. Pour conserver une retouche lors des prochaines générations, la reporter dans [les scripts](../tools/familiers).
 
-1. Avec Node.js 24, depuis la racine du dépôt, exécuter `node tools/familiers/generate.cjs`. Le script génère les géométries, les textures, les animations et les portraits en projection orthographique à partir des profils.
+1. Avec Node.js 24, depuis la racine du dépôt, exécuter `node tools/familiers/generate.cjs`. Le script génère les géométries, les textures, les animations et les portraits en projection orthographique à partir des profils. Exécuter `node tools/familiers/gear.cjs` pour les accessoires et les deux icônes d’œufs.
 2. Pour régénérer les projets éditables, installer Playwright avec Chromium dans l’environnement de développement. Préparer un dossier local contenant la page [Blockbench Web](https://web.blockbench.net/) enregistrée en `bb.html` et son fichier `dist/bundle.js` enregistré en `bundle.js`. Version utilisée pour cette livraison, 5.2.4.
-3. Exécuter `node tools/familiers/blockbench.cjs /chemin/du/dossier`. Définir la variable `CHROMIUM` pour utiliser un exécutable local. Le script utilise les codecs officiels hors ligne, importe les ressources et enregistre chaque projet avec sa texture intégrée.
+3. Exécuter `node tools/familiers/blockbench.cjs /chemin/du/dossier`. Ajouter `150` en dernier argument pour commencer aux espèces de fête. Définir la variable `CHROMIUM` pour utiliser un exécutable local. Le script utilise les codecs officiels hors ligne, importe les ressources et enregistre chaque projet avec sa texture intégrée.
 
 4. Exécuter `node tools/familiers/verify.cjs` pour contrôler les projets, les textures, les géométries et les pistes d’animation.
 
@@ -176,3 +180,103 @@ La compilation Java utilise les fichiers déjà exportés. Les outils de génér
 | 147 | Chien volcanique | [147.bbmodel](147.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/pets/147.png) |
 | 148 | Léopard des glaces | [148.bbmodel](148.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/pets/148.png) |
 | 149 | Aigle céleste | [149.bbmodel](149.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/pets/149.png) |
+| 150 | Chat sorcier | [150.bbmodel](150.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/150.png) |
+| 151 | Chat citrouille | [151.bbmodel](151.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/151.png) |
+| 152 | Chat maudit | [152.bbmodel](152.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/152.png) |
+| 153 | Chat spectral | [153.bbmodel](153.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/153.png) |
+| 154 | Chat vampire | [154.bbmodel](154.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/154.png) |
+| 155 | Chien squelette | [155.bbmodel](155.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/155.png) |
+| 156 | Loup des ténèbres | [156.bbmodel](156.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/156.png) |
+| 157 | Loup spectral | [157.bbmodel](157.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/157.png) |
+| 158 | Loup-garou | [158.bbmodel](158.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/158.png) |
+| 159 | Loup infernal | [159.bbmodel](159.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/159.png) |
+| 160 | Sorcièrette | [160.bbmodel](160.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/160.png) |
+| 161 | Sorcier | [161.bbmodel](161.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/161.png) |
+| 162 | Petit diable | [162.bbmodel](162.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/162.png) |
+| 163 | Diablotin | [163.bbmodel](163.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/163.png) |
+| 164 | Démon infernal | [164.bbmodel](164.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/164.png) |
+| 165 | Fantôme curieux | [165.bbmodel](165.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/165.png) |
+| 166 | Fantôme glacé | [166.bbmodel](166.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/166.png) |
+| 167 | Fantôme sombre | [167.bbmodel](167.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/167.png) |
+| 168 | Esprit errant | [168.bbmodel](168.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/168.png) |
+| 169 | Âme perdue | [169.bbmodel](169.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/169.png) |
+| 170 | Citrouille vivante | [170.bbmodel](170.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/170.png) |
+| 171 | Citrouille rieuse | [171.bbmodel](171.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/171.png) |
+| 172 | Citrouille maudite | [172.bbmodel](172.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/172.png) |
+| 173 | Jack-o’-lanterne | [173.bbmodel](173.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/173.png) |
+| 174 | Golem citrouille | [174.bbmodel](174.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/174.png) |
+| 175 | Araignée géante | [175.bbmodel](175.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/175.png) |
+| 176 | Araignée spectrale | [176.bbmodel](176.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/176.png) |
+| 177 | Araignée venimeuse | [177.bbmodel](177.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/177.png) |
+| 178 | Araignée maudite | [178.bbmodel](178.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/178.png) |
+| 179 | Reine araignée | [179.bbmodel](179.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/179.png) |
+| 180 | Chauve-souris d’Halloween | [180.bbmodel](180.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/180.png) |
+| 181 | Chauve-souris sombre | [181.bbmodel](181.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/181.png) |
+| 182 | Chauve-souris vampire | [182.bbmodel](182.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/182.png) |
+| 183 | Chauve-souris spectrale | [183.bbmodel](183.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/183.png) |
+| 184 | Vampirou | [184.bbmodel](184.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/184.png) |
+| 185 | Vampire noble | [185.bbmodel](185.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/185.png) |
+| 186 | Squelette | [186.bbmodel](186.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/186.png) |
+| 187 | Squelette archer | [187.bbmodel](187.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/187.png) |
+| 188 | Squelette chevalier | [188.bbmodel](188.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/188.png) |
+| 189 | Squelette royal | [189.bbmodel](189.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/189.png) |
+| 190 | Zombie | [190.bbmodel](190.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/190.png) |
+| 191 | Zombie putride | [191.bbmodel](191.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/191.png) |
+| 192 | Zombie enflammé | [192.bbmodel](192.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/192.png) |
+| 193 | Zombie sorcier | [193.bbmodel](193.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/193.png) |
+| 194 | Momie | [194.bbmodel](194.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/194.png) |
+| 195 | Momie royale | [195.bbmodel](195.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/195.png) |
+| 196 | Crâne flottant | [196.bbmodel](196.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/196.png) |
+| 197 | Spectre des ombres | [197.bbmodel](197.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/197.png) |
+| 198 | Reaper | [198.bbmodel](198.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/198.png) |
+| 199 | Cavalier sans tête | [199.bbmodel](199.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/199.png) |
+| 200 | Renne fidèle | [200.bbmodel](200.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/200.png) |
+| 201 | Renne doré | [201.bbmodel](201.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/201.png) |
+| 202 | Petit renne | [202.bbmodel](202.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/202.png) |
+| 203 | Caribou gelé | [203.bbmodel](203.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/203.png) |
+| 204 | Traîneau vivant | [204.bbmodel](204.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/204.png) |
+| 205 | Lutin farceur | [205.bbmodel](205.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/205.png) |
+| 206 | Lutin artisan | [206.bbmodel](206.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/206.png) |
+| 207 | Lutin gardien | [207.bbmodel](207.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/207.png) |
+| 208 | Lutin magique | [208.bbmodel](208.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/208.png) |
+| 209 | Lutin roi | [209.bbmodel](209.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/209.png) |
+| 210 | Père Noël | [210.bbmodel](210.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/210.png) |
+| 211 | Mini Père Noël | [211.bbmodel](211.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/211.png) |
+| 212 | Esprit de Noël | [212.bbmodel](212.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/212.png) |
+| 213 | Bonhomme de neige | [213.bbmodel](213.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/213.png) |
+| 214 | Bonhomme givré | [214.bbmodel](214.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/214.png) |
+| 215 | Yéti festif | [215.bbmodel](215.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/215.png) |
+| 216 | Ourson polaire de Noël | [216.bbmodel](216.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/216.png) |
+| 217 | Ours de Noël | [217.bbmodel](217.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/217.png) |
+| 218 | Ours givré | [218.bbmodel](218.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/218.png) |
+| 219 | Panda de Noël | [219.bbmodel](219.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/219.png) |
+| 220 | Pingouin festif | [220.bbmodel](220.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/220.png) |
+| 221 | Pingouin glacé | [221.bbmodel](221.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/221.png) |
+| 222 | Manchot joyeux | [222.bbmodel](222.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/222.png) |
+| 223 | Hibou de Noël | [223.bbmodel](223.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/223.png) |
+| 224 | Hibou givré | [224.bbmodel](224.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/224.png) |
+| 225 | Hibou étoilé | [225.bbmodel](225.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/225.png) |
+| 226 | Renard de Noël | [226.bbmodel](226.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/226.png) |
+| 227 | Renard polaire de Noël | [227.bbmodel](227.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/227.png) |
+| 228 | Renard givré | [228.bbmodel](228.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/228.png) |
+| 229 | Renard étoilé | [229.bbmodel](229.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/229.png) |
+| 230 | Loup de Noël | [230.bbmodel](230.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/230.png) |
+| 231 | Loup givré | [231.bbmodel](231.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/231.png) |
+| 232 | Loup polaire | [232.bbmodel](232.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/232.png) |
+| 233 | Chat de Noël | [233.bbmodel](233.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/233.png) |
+| 234 | Chat givré | [234.bbmodel](234.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/234.png) |
+| 235 | Chat étoilé | [235.bbmodel](235.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/235.png) |
+| 236 | Lapin de Noël | [236.bbmodel](236.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/236.png) |
+| 237 | Lapin polaire | [237.bbmodel](237.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/237.png) |
+| 238 | Écureuil festif | [238.bbmodel](238.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/238.png) |
+| 239 | Écureuil givré | [239.bbmodel](239.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/239.png) |
+| 240 | Faon de Noël | [240.bbmodel](240.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/240.png) |
+| 241 | Biche givrée | [241.bbmodel](241.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/241.png) |
+| 242 | Cerf lumineux | [242.bbmodel](242.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/242.png) |
+| 243 | Dragonnet de Noël | [243.bbmodel](243.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/243.png) |
+| 244 | Dragonnet givré | [244.bbmodel](244.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/244.png) |
+| 245 | Dragonnet étoilé | [245.bbmodel](245.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/245.png) |
+| 246 | Phénix de Noël | [246.bbmodel](246.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/246.png) |
+| 247 | Griffon hivernal | [247.bbmodel](247.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/247.png) |
+| 248 | Esprit des neiges | [248.bbmodel](248.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/248.png) |
+| 249 | Corbeau de Noël | [249.bbmodel](249.bbmodel) | [Voir le portrait](../src/main/resources/assets/starling/textures/gui/festive/249.png) |

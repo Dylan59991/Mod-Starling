@@ -7,7 +7,7 @@ import static fr.dylan59991.starling.Bestiary.*;
 
 /** All mutations happen on the server thread. A companion belongs to the player, not the season. */
 final class Pets {
-    static final String[] ELEMENT={"Feu","Glace","Nature","Ombre","Lumière","Astral"};
+    static final String[] ELEMENT={"Feu","Glace","Nature","Ombre","Lumière","Astral","Halloween","Noël"};
     static final String[] RARITY={"Commun","Peu commun","Rare","Épique","Légendaire","Mythique"};
     static final String[] MODE={"Défensif","Offensif","Passif"};
     static final String[] TYPES={"Standard","Épique","Légendaire","de Saison"};
@@ -15,6 +15,7 @@ final class Pets {
     static final String[] ROUTES={"Clairière","Mines de cristal","Ruines royales"};
     static final int[] ODDS={41,25,17,10,5,2};
     static final int[] TRAVEL={300,1800,7200};
+    static final int FESTIVE_EGG_PRICE=500;
     static final int HATCH=3*3600;
 
     static CompoundTag data(CompoundTag wallet) {
@@ -105,6 +106,9 @@ final class Pets {
     }
 
     static String act(CompoundTag wallet,String action,int id,int option,long now,RandomGenerator rng) {
+        return act(wallet,action,id,option,now,rng,true);
+    }
+    static String act(CompoundTag wallet,String action,int id,int option,long now,RandomGenerator rng,boolean track) {
         var t=data(wallet);
         if(id<0 || id>=COUNT || option<0 || option>=COUNT) return "Choix invalide";
         final String poor="Pièces insuffisantes", gems="Cristaux insuffisants", full="Agrandis ta collection dans la boutique";
@@ -113,7 +117,18 @@ final class Pets {
                 if(id>=4 || (option!=1 && option!=10)) return "Ouverture invalide";
                 if(t.getInt("capacity")<COUNT && ownedCount(t)+option>t.getInt("capacity")) return full;
                 if(!pay(t,"keys",option)) return "Clés insuffisantes";
+                if(track) PassData.advance(wallet,"petDraw",option);
                 return reveal(t,id,option,rng);
+            }
+            case "holidayEgg" -> {
+                if(id<6 || id>=ELEMENT.length) return "Œuf inconnu";
+                if(!pay(wallet,"coins",FESTIVE_EGG_PRICE)) return poor;
+                add(t,"egg"+id,1);
+                return "Œuf • "+ELEMENT[id]+" ajouté à l’incubateur";
+            }
+            case "holidayGear" -> {
+                if(id<Holiday.FIRST || id>=PetGear.SIZE) return "Accessoire inconnu";
+                return PetGear.purchase(wallet,t,id);
             }
             case "shop" -> {
                 if(id<6) {
@@ -149,7 +164,7 @@ final class Pets {
                 String timer="timer"+id;
                 long end=t.getLong(timer);
                 if(action.equals("incubate")) {
-                    if(end!=0 || option>=6 || !pay(t,"egg"+option,1)) return "Œuf ou emplacement indisponible";
+                    if(end!=0 || option>=ELEMENT.length || !pay(t,"egg"+option,1)) return "Œuf ou emplacement indisponible";
                     t.putLong(timer,now+HATCH);
                     t.putInt("element"+id,option);
                     return "Incubation lancée";
@@ -164,11 +179,17 @@ final class Pets {
                 if(end>now) return "Incubation en cours";
                 if(t.getInt("capacity")<COUNT && ownedCount(t)>=t.getInt("capacity")) return full;
                 t.remove(timer);
-                return reveal(t,4+t.getInt("element"+id),1,rng);
+                int egg=t.getInt("element"+id);
+                if(track) {
+                    PassData.advance(wallet,"petHatch",1);
+                    if(egg>=6) PassData.advance(wallet,egg==6?"hEgg":"xEgg",1);
+                }
+                return reveal(t,4+egg,1,rng);
             }
             case "return" -> {
                 if(t.getInt("away")!=id || now<t.getLong("arrival")) return "Expédition en cours ou terminée";
                 int n=t.getInt("route")+1;
+                if(track) PassData.advance(wallet,"petTrip",1);
                 t.putInt("away",-1);
                 add(wallet,"coins",100*n*n);
                 add(t,"keys",n);
@@ -213,6 +234,7 @@ final class Pets {
                 if(option>=stage(t,id) || skill(t,id,option)>=5) return "Compétence bloquée ou au maximum";
                 if(!pay(t,"dust",5)) return "Il faut 5 poudres astrales";
                 add(t,"skill"+id+"_"+option,1);
+                if(track) PassData.advance(wallet,"petSkill",1);
                 return "Compétence améliorée";
             }
             case "evolve" -> {
@@ -220,6 +242,7 @@ final class Pets {
                 if(s>=4 || level(t,id)<s*5) return "Niveau requis non atteint ou stade maximal";
                 if(!pay(t,"dust",10*s)) return "Poudre insuffisante";
                 add(t,"stage"+id,1);
+                if(track) PassData.advance(wallet,"petEvolve",1);
                 return "Évolution réussie";
             }
             case "travel" -> {

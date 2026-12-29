@@ -7,18 +7,35 @@ import static fr.dylan59991.starling.PassArt.*;
 /** Indexed art shared by the pet menus, carousel and pass rewards. */
 final class PetArt {
     private static final BufferedImage[] TILES=new BufferedImage[196];
+    private static final BufferedImage[] PORTRAITS=new BufferedImage[Bestiary.COUNT];
+    private static final BufferedImage[] FESTIVE=new BufferedImage[122];
     private static final BufferedImage SCENES=load("pets/scenes");
     static final int[] COLORS={0xe5daf2,0xa0f656,0x68ceff,0xd78aff,0xffbb39,0xff6272};
     static final int[] ELEMENTS={0xff7339,0x76daff,0x97e558,0xc17aff,0xffd966,0xffa4ef};
 
-    static BufferedImage portrait(int id) {
-        if(TILES[id]==null) TILES[id]=load("pets/"+id);
-        return TILES[id];
+    static String portraitPath(int id) {
+        return (id<Bestiary.ORIGINAL?"pets/":"festive/")+id;
     }
-    static BufferedImage icon(int id) { return portrait(150+id); }
+    static BufferedImage portrait(int id) {
+        if(PORTRAITS[id]==null) PORTRAITS[id]=load(portraitPath(id));
+        return PORTRAITS[id];
+    }
+    static BufferedImage icon(int id) {
+        int index=150+id;
+        if(TILES[index]==null) TILES[index]=load("pets/"+index);
+        return TILES[index];
+    }
+    static BufferedImage prize(int id) {
+        if(id<104) return icon(id-94);
+        int index=id-104;
+        if(FESTIVE[index]==null) FESTIVE[index]=load("festive/"+(index<2?"egg"+(6+index):"gear"+Holiday.piece(id)));
+        return FESTIVE[index];
+    }
+    static int gearIcon(int piece) { return piece<Holiday.FIRST?166+piece%30:200+piece-Holiday.FIRST; }
+    static int eggIcon(int egg) { return egg<6?154+egg:198+egg-6; }
     static void tile(PassArt a,int id,int x,int y,int size) {
         if(id<150) a.icon(id,x,y,size);
-        else a.g.drawImage(portrait(id),x-size/2,y-size/2,size,size,null);
+        else a.g.drawImage(id>=198?prize(id-94):icon(id-150),x-size/2,y-size/2,size,size,null);
     }
     static void scene(PassArt a,int id,int x,int y,int w,int h) {
         int u=id%2*627+4,v=id/2*627+4;

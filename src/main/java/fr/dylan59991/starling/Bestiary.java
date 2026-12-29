@@ -4,7 +4,7 @@ import java.util.stream.IntStream;
 
 /** Stable portrait IDs. First character of each entry is the elemental egg index. */
 final class Bestiary {
-    static final int COUNT=150;
+    static final int ORIGINAL=150, COUNT=250;
     private static final String[] ENTRIES=("""
         0Renard de braise|1Loup de givre|3Dragon d’améthyste|2Cerf des bois|1Merle azur
         5Golem de pierre|2Sylvain|4Abeille royale|5Lapin lunaire|1Gelée de cristal
@@ -27,15 +27,25 @@ final class Bestiary {
         2Veau champignon|2Cobra vert|1Robot cobalt|3Golem du néant|0Dragon de lave|1Lévrier blanc|3Vipère|0Coq de feu
         0Dragonnet rubis|4Bélier ailé|1Ours bleu|4Lion doré|3Lynx d’ombre|4Golem de cuivre|4Daim|0Scorpion rubis
         1Ogre des glaces|2Sentinelle des bois|0Chien volcanique|1Léopard des glaces|5Aigle céleste
+        6Chat sorcier|6Chat citrouille|6Chat maudit|6Chat spectral|6Chat vampire|6Chien squelette|6Loup des ténèbres|6Loup spectral|6Loup-garou|6Loup infernal
+        6Sorcièrette|6Sorcier|6Petit diable|6Diablotin|6Démon infernal|6Fantôme curieux|6Fantôme glacé|6Fantôme sombre|6Esprit errant|6Âme perdue
+        6Citrouille vivante|6Citrouille rieuse|6Citrouille maudite|6Jack-o’-lanterne|6Golem citrouille|6Araignée géante|6Araignée spectrale|6Araignée venimeuse|6Araignée maudite|6Reine araignée
+        6Chauve-souris d’Halloween|6Chauve-souris sombre|6Chauve-souris vampire|6Chauve-souris spectrale|6Vampirou|6Vampire noble|6Squelette|6Squelette archer|6Squelette chevalier|6Squelette royal
+        6Zombie|6Zombie putride|6Zombie enflammé|6Zombie sorcier|6Momie|6Momie royale|6Crâne flottant|6Spectre des ombres|6Reaper|6Cavalier sans tête
+        7Renne fidèle|7Renne doré|7Petit renne|7Caribou gelé|7Traîneau vivant|7Lutin farceur|7Lutin artisan|7Lutin gardien|7Lutin magique|7Lutin roi
+        7Père Noël|7Mini Père Noël|7Esprit de Noël|7Bonhomme de neige|7Bonhomme givré|7Yéti festif|7Ourson polaire de Noël|7Ours de Noël|7Ours givré|7Panda de Noël
+        7Pingouin festif|7Pingouin glacé|7Manchot joyeux|7Hibou de Noël|7Hibou givré|7Hibou étoilé|7Renard de Noël|7Renard polaire de Noël|7Renard givré|7Renard étoilé
+        7Loup de Noël|7Loup givré|7Loup polaire|7Chat de Noël|7Chat givré|7Chat étoilé|7Lapin de Noël|7Lapin polaire|7Écureuil festif|7Écureuil givré
+        7Faon de Noël|7Biche givrée|7Cerf lumineux|7Dragonnet de Noël|7Dragonnet givré|7Dragonnet étoilé|7Phénix de Noël|7Griffon hivernal|7Esprit des neiges|7Corbeau de Noël
         """).strip().split("[|\\n]");
     private static final int[] RANK=new int[COUNT];
-    static final int[][][] POOLS=new int[10][6][];
-    static final String[] HABITAT={"Forêts ardentes","Sommets gelés","Bois enchantés","Cavernes","Plaines dorées","Îles célestes"};
+    static final int[][][] POOLS=new int[12][6][];
+    static final String[] HABITAT={"Forêts ardentes","Sommets gelés","Bois enchantés","Cavernes","Plaines dorées","Îles célestes","Manoir hanté","Village du Père Noël"};
 
     static {
-        int[] next={2,2,1,3,0,3};
+        int[] next={2,2,1,3,0,3,0,0};
         for(int i=0;i<COUNT;i++) RANK[i]=next[element(i)]++%6;
-        for(int p=0;p<10;p++) for(int r=0;r<6;r++) {
+        for(int p=0;p<POOLS.length;p++) for(int r=0;r<6;r++) {
             int pool=p,rank=r;
             POOLS[p][r]=IntStream.range(0,COUNT)
                     .filter(i->inPool(i,pool) && rarity(i)==rank).toArray();
@@ -47,6 +57,6 @@ final class Bestiary {
     static int element(int id) { return ENTRIES[id].charAt(0)-'0'; }
     static int rarity(int id) { return RANK[id]; }
     static boolean inPool(int id,int pool) {
-        return pool>=4 ? element(id)==pool-4 : id/38==pool;
+        return pool>=4 ? element(id)==pool-4 : id<ORIGINAL && id/38==pool;
     }
 }

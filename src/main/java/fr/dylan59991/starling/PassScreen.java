@@ -216,14 +216,15 @@ final class PassScreen extends Screen {
         art.icon(29,1246,360,46);
         area(262,300,48,120,"Niveaux précédents",()->scroll(-6));
         area(1229,300,45,120,"Niveaux suivants",()->scroll(6));
-        String[] tracks={"Gratuit","Premium","Élite"};
-        for (int row=0;row<3;row++) {
-            int y=270+row*68;
-            art.box(317,y,119,60,row==1?LUXE:row==2?PURPLE:TILE);
-            art.icon(row==0?26:row==1?11:91,376,y+17,35);
-            art.text(tracks[row],376,y+45,18,WHITE,106);
+        // Keep the five tracks inside the original reward frame.
+        int height=39, stride=42;
+        for (int row=0;row<TRACKS.length;row++) {
+            int y=269+row*stride;
+            art.box(317,y,119,height,row==1?LUXE:row==2?PURPLE:TILE);
+            art.icon(TRACK_ICONS[row],335,y+19,30);
+            art.text(TRACKS[row],391,y+19,16,WHITE,81);
             int track=row;
-            area(317,y,119,60,"",()->go(track==0?4:6));
+            area(317,y,119,height,TRACKS[row]+" • "+trackLength(row)+" niveaux",()->go(track==1 || track==2?6:4));
         }
         art.gradient(238,7,0xffeab5,0xa36c36);
         art.g.fillRect(446,241,776,3);
@@ -231,27 +232,27 @@ final class PassScreen extends Screen {
             int x=454+col*130, number=first+col;
             art.diamond(x+58,242,""+number,number==lvl);
             area(x,218,116,46,"Centrer le niveau "+number,()->first=Math.max(1,Math.min(145,number-2)));
-            for (int row=0;row<3;row++) {
-                int id=number-1+row*100, y=270+row*68;
-                if(row<2 && number>100) {
-                    art.box(x,y,116,60,PANEL);
-                    art.text("Max. 100",x+58,y+30,15,LILAC,94);
+            for (int row=0;row<TRACKS.length;row++) {
+                int id=TRACK_START[row]+number-1, y=269+row*stride;
+                if(number>trackLength(row)) {
+                    art.box(x,y,116,height,PANEL);
+                    art.text("Max. 100",x+58,y+19,15,LILAC,94);
                     continue;
                 }
                 boolean done=flag("taken"+id), available=PassData.available(state,id);
-                art.box(x,y,116,60,available?(row==1?AMBER:PURPLE):row==1?LUXE:TILE);
+                art.box(x,y,116,height,available?(row==1?AMBER:PURPLE):row==1?LUXE:TILE);
                 var prizes=bundle(id);
                 int step=104/prizes.size();
                 for(int k=0;k<prizes.size();k++) {
                     var reward=prizes.get(k);
                     int cx=x+5+step*k+step/2;
-                    art.icon(reward.item(),cx,y+27,Math.min(step,49));
-                    if(reward.amount()>1) art.text("×"+reward.amount(),cx,y+48,13,WHITE,step);
+                    art.icon(reward.item(),cx,y+19,Math.min(step,34));
+                    if(reward.amount()>1) art.text("×"+reward.amount(),cx+7,y+29,13,WHITE,step);
                 }
                 if(done || !available) art.icon(done?18:17,x+105,y+10,21);
                 String hint=prizes.stream().map(Prize::title).collect(java.util.stream.Collectors.joining(" + "))
-                        +(done?" • Déjà reçu":available?" • Récupérer":number>lvl?" • Niveau "+number:" • "+tracks[row]+" requis");
-                area(x,y,116,60,hint,()->{
+                        +(done?" • Déjà reçu":available?" • Récupérer":number>lvl?" • Niveau "+number:" • "+TRACKS[row]+" requis");
+                area(x,y,116,height,hint,()->{
                     if(available) send("reward",id);
                     else if(!done && number<=lvl) go(6);
                     else notifyPlayer(hint);
@@ -271,7 +272,7 @@ final class PassScreen extends Screen {
         smallChallenge(660,2,"Quête de Saison",31);
         smallChallenge(966,3,"Défi Communautaire",0);
         int ready=0;
-        for (int i=0;i<350;i++) if (PassData.available(state,i)) ready++;
+        for (int i=0;i<REWARD_COUNT;i++) if (PassData.available(state,i)) ready++;
         button(275,640,323,50,PURPLE,0,"Tout récupérer ("+ready+")","Tous les paliers disponibles",()->send("all",0));
         footer();
     }
@@ -330,7 +331,7 @@ final class PassScreen extends Screen {
             boolean claimed=flag("done"+slot), ready=n>=m.target();
             if (claimed) complete++;
             art.box(377,y,860,71,LUXE);
-            art.icon(m.goal().icon,422,y+35,57);
+            art.icon(m.icon(),422,y+35,57);
             art.text(group==3 && n==0?"Objectif secret":m.title(),663,y+20,21,WHITE,380);
             art.bar(472,y+41,380,n,m.target(),ready?0x87e631:0xff8e00);
             art.text(n+" / "+m.target(),662,y+49,16,WHITE,350);

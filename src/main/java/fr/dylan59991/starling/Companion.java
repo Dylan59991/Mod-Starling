@@ -33,6 +33,7 @@ public final class Companion extends Entity implements GeoEntity {
             .<Companion>of(Companion::new,MobCategory.MISC).sized(.65f,.7f).noSave().noSummon()
             .clientTrackingRange(8).updateInterval(2).build("starling:familier"));
     private static final EntityDataAccessor<Integer> SPECIES=SynchedEntityData.defineId(Companion.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Long> OUTFIT=SynchedEntityData.defineId(Companion.class,EntityDataSerializers.LONG);
     private static final Map<ServerPlayer,UUID> LIVE=new WeakHashMap<>();
     private static final RawAnimation IDLE=RawAnimation.begin().thenLoop("animation.familier.idle");
     private static final RawAnimation MOVE=RawAnimation.begin().thenLoop("animation.familier.move");
@@ -49,7 +50,7 @@ public final class Companion extends Entity implements GeoEntity {
         noPhysics=true;
         setNoGravity(true);
     }
-    @Override protected void defineSynchedData() { entityData.define(SPECIES,0); }
+    @Override protected void defineSynchedData() { entityData.define(SPECIES,0); entityData.define(OUTFIT,0L); }
     @Override protected void readAdditionalSaveData(CompoundTag t) {}
     @Override protected void addAdditionalSaveData(CompoundTag t) {}
     @Override public Packet<ClientGamePacketListener> getAddEntityPacket() { return NetworkHooks.getEntitySpawningPacket(this); }
@@ -81,11 +82,22 @@ public final class Companion extends Entity implements GeoEntity {
         steps--;
     }
 
+    long outfit() { return entityData.get(OUTFIT); }
+
+    private void updateOutfit(CompoundTag t) {
+        long packed=0;
+        for(int slot=0;slot<5;slot++) {
+            int p=PetGear.worn(t,species(),slot);
+            if(p>=Holiday.FIRST && p<PetGear.SIZE) packed|=(long)p<<(slot*8);
+        }
+        entityData.set(OUTFIT,packed);
+    }
+
     static void sync(ServerPlayer p,CompoundTag t) {
         int wanted=p.isAlive() && !p.isSpectator() && t.contains("active")?t.getInt("active"):-1;
         UUID uuid=LIVE.get(p);
         if(uuid!=null && p.serverLevel().getEntity(uuid) instanceof Companion old) {
-            if(old.species()==wanted) return;
+            if(old.species()==wanted) { old.updateOutfit(t); return; }
             old.discard();
         }
         LIVE.remove(p);
@@ -94,6 +106,7 @@ public final class Companion extends Entity implements GeoEntity {
         pet.owner=p.getUUID();
         pet.setYRot(p.getYRot());
         pet.entityData.set(SPECIES,wanted);
+        pet.updateOutfit(t);
         pet.setPos(p.position().add(1,0,0));
         if(p.serverLevel().addFreshEntity(pet)) LIVE.put(p,pet.getUUID());
     }

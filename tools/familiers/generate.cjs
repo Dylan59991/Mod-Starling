@@ -8,6 +8,7 @@ for(const speciesData of species) {
     const shape=JSON.stringify(m.bones);
     if(shapes.has(shape)) throw Error("Duplicate geometry for pet "+id);
     shapes.add(shape);
+    if(id < Number(process.argv[2] || 0)) continue;
     const {skin,portrait}=render(m);
     const geometry={format_version:'1.12.0','minecraft:geometry':[{
         description:{identifier:'geometry.starling_'+id,texture_width:128,texture_height:128,
@@ -18,6 +19,6 @@ for(const speciesData of species) {
     json('geo/pets/'+id+'.geo.json',geometry);
     json('animations/pets/'+id+'.animation.json',animations(m));
     fs.writeFileSync(out+'textures/entity/pets/'+id+'.png',skin);
-    fs.writeFileSync(out+'textures/gui/pets/'+id+'.png',portrait);
+    fs.writeFileSync(out+'textures/gui/'+(id<150?'pets/':'festive/')+id+'.png',portrait);
 }
 console.log(species.length+' models rendered');

@@ -23,7 +23,7 @@ module.exports=function mesh({id,kind:k,colors:[fur,dark,cream,trim,glow],detail
  const hoof=is('stag goat ram antelope horse unicorn giraffe yak cow');
  const large=is('bear panda ape boar yak elephant lion');
  const dragon=k==='dragon', baby=detail==='cub';
- const style=flying?'flight':serpent?'coil':amphibian?'hop':biped?'stride':is('axolotl croc lizard')?'swim':'walk';
+ const style=is('ghost skull sleigh')?'flight':is('pumpkin')?'hop':flying?'flight':serpent?'coil':amphibian?'hop':biped?'stride':is('axolotl croc lizard')?'swim':'walk';
  const side=s=>s<0?'right':'left';
  const ears=(h,y,z,offset,high=3)=>{
     for(let s of sides) {
@@ -101,7 +101,11 @@ module.exports=function mesh({id,kind:k,colors:[fur,dark,cream,trim,glow],detail
        box(tip,0,y+4.6,z+3,2,1,2,cream);
     }
  }
- if(serpent) {
+ const holiday=require('./holiday.cjs');
+ const rig={id,k,detail,fur,dark,trim,cream,glow,body,bone,bones,box,legs,eyes,side,sides,ink,white,gold,wings};
+ if(id>=150 && holiday.build(rig)) {
+    // Holiday-exclusive anatomy.
+ } else if(serpent) {
     const head=bone('head','body',0,7,-2);
     box(body,0,0,0,6,3,5,dark);
     box(body,0,2,-1,4,4,4,fur);
@@ -250,7 +254,7 @@ module.exports=function mesh({id,kind:k,colors:[fur,dark,cream,trim,glow],detail
  // Distinct silhouettes for related species. Coordinates are local to the head's
  // crown and back surface, so ornament cubes follow the existing animation bones.
  const h=bones.find(b=>b.name==='head');
- const top=body.cubes[0].origin[1]+body.cubes[0].size[1];
+ const top=body.cubes.length?body.cubes[0].origin[1]+body.cubes[0].size[1]:0;
  function ridge(count,height=2,color=trim) {
     for(let i=0;i<count;i++)box(body,0,top-.25,3-i*1.6,1,height+(i%2),2,i%2?color:glow);
  }
@@ -356,5 +360,6 @@ module.exports=function mesh({id,kind:k,colors:[fur,dark,cream,trim,glow],detail
  }
  if(id===54)box(body,0,5,5.5,1,1,3,ink);
  if(id===118)for(let s of sides)box(body,2*s,6,0,2,2,2,glow);
+ if(id>=150)holiday.decorate(rig);
  return {id,bones,parts,style};
 };
