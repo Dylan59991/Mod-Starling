@@ -17,7 +17,7 @@ final class PassArt {
     }
 
     private static final BufferedImage FRAME = load("frame");
-    private static final BufferedImage[] ICONS = new BufferedImage[32];
+    private static final BufferedImage[] ICONS = new BufferedImage[98];
     static {
         for (int i = 0; i < ICONS.length; i++) ICONS[i] = load(Integer.toString(i));
     }

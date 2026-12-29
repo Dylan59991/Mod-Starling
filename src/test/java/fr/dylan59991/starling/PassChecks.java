@@ -29,7 +29,7 @@ public final class PassChecks {
                 tag.remove("taken"+id);
             }
         }
-        assert level(Integer.MAX_VALUE)==100;
+        assert level(Integer.MAX_VALUE)==150;
         for (int i=0;i<12;i++) assert prize(9+i%6+100*(i/6)).item()==i;
         var player = new PassData.State(null,new CompoundTag());
         player.act(null,"mission",1);
@@ -40,10 +40,61 @@ public final class PassChecks {
         assert player.tag().getInt("xp")==250 && player.tag().getInt("gems")==5;
         player.act(null,"buy",0);
         assert !player.tag().getBoolean("buy0");
-        player.tag().putInt("gems",600);
+        player.tag().putInt("gems",1100);
         player.act(null,"buy",0);
         player.act(null,"buy",0);
         assert player.tag().getBoolean("buy0") && player.tag().getInt("gems")==100;
-        System.out.println("OK: 1500 missions, 100 levels, 200 rewards, duplicate and invalid claims, Premium.");
+        var items=new HashSet<Integer>();
+        for(int id=0;id<350;id++) {
+            var rewards=bundle(id);
+            assert rewards.size()>=1 && rewards.size()<=3;
+            for(var reward:rewards) {
+                if(reward.item()>=32) {
+                    assert reward.item()<82;
+                    items.add(reward.item());
+                }
+            }
+        }
+        assert items.size()==50;
+        player.earn(250000,0);
+        assert level(player.tag().getInt("xp"))==100;
+        assert !PassData.available(player.tag(),200);
+        player.act(null,"buy",6);
+        player.act(null,"buy",7);
+        assert player.tag().getInt("gems")==100;
+        player.earn(0,2000);
+        player.act(null,"pack",0);
+        player.act(null,"pack",0);
+        assert player.tag().getInt("gems")==300 && cap(player.tag())==150;
+        assert PassData.available(player.tag(),299) && !PassData.available(player.tag(),300);
+        player.act(null,"pack",3);
+        assert level(player.tag().getInt("xp"))==110 && player.tag().getBoolean("unread");
+        player.act(null,"read",0);
+        assert !player.tag().getBoolean("unread");
+        player.earn(250000,1000);
+        player.act(null,"pack",101);
+        assert player.tag().getInt("gems")==1000 && PassData.available(player.tag(),349);
+        assert !PassData.available(player.tag(),350);
+        var ids=new HashSet<Integer>();
+        for(int rank=0;rank<5;rank++) {
+            for(int lane=0;lane<3;lane++) {
+                for(int wave=0;wave<=34;wave++) {
+                    tag.putInt("lane"+(rank*3+lane),wave);
+                    int id=Elite.active(tag,rank,lane);
+                    if(id<0) break;
+                    assert ids.add(id) && Elite.get(id).target()>0;
+                }
+            }
+        }
+        assert ids.size()==500;
+        var challenger=new PassData.State(null,new CompoundTag());
+        challenger.act(null,"elite",0);
+        assert challenger.tag().getInt("won0")==0;
+        Elite.progress(challenger.tag(),0,25);
+        challenger.act(null,"elite",0);
+        challenger.act(null,"elite",0);
+        assert challenger.tag().getInt("won0")==1 && challenger.tag().getInt("coins")==50;
+        assert Elite.active(challenger.tag(),0,0)==3;
+        System.out.println("OK: 1500 missions, 500 challenges, 350 reward bundles, 50 items, caps, notifications, duplicate claims, currency.");
     }
 }

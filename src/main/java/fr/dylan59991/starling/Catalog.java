@@ -5,7 +5,7 @@ import java.util.List;
 
 /** Stable IDs: four tracks, each with 125 sets of three missions. */
 public final class Catalog {
-    public static final int MAX_LEVEL = 100;
+    public static final int MAX_LEVEL = 150;
     public static final int SETS = 125;
     public static final int MAX_XP = (MAX_LEVEL - 1) * 1000;
     public static final long DAY = 86400;
@@ -16,7 +16,7 @@ public final class Catalog {
     public static final String[] NAMES = {"Coffre astral", "Cristal astral", "Élixir astral", "Minerai astral",
             "Pièce étoilée", "Grimoire astral", "Bannière étoilée", "Épée astrale", "Cape royale",
             "Plastron lunaire", "Dragon astral", "Couronne astrale", "Bourse étoilée"};
-    public static final int PREMIUM = 500;
+    public static final int PREMIUM = 1000;
     public static final int[] COSTS = {PREMIUM, 100, 150, 50, 80, 120};
     public static final int[] OFFERS = {-1, -1, -1, 0, 2, 5};
     public static final String[] EXTRAS = {"Pass Premium", "Bonus missions +20 %", "Bonus exploration +10 %",
@@ -65,11 +65,12 @@ public final class Catalog {
     }
 
     public record Prize(int item, int amount) {
-        public String title() { return NAMES[item] + " × " + amount; }
+        public String title() { return (item>=32?CollectionItems.NAMES[item-32]:NAMES[item]) + " × " + amount; }
     }
 
     public static Prize prize(int index) {
-        if (index < 0 || index >= 200) throw new IllegalArgumentException("Palier invalide");
+        if (index < 0 || index >= 350) throw new IllegalArgumentException("Palier invalide");
+        if (index >= 200) return new Prize(32+(index-200)%50,1);
         int slot = (index % 100 + 3) % 6;
         return new Prize(index < 100 ? slot : slot + 6,
                 index >= 100 ? 1 : switch (slot) {
@@ -78,6 +79,17 @@ public final class Catalog {
                     case 4 -> 1000;
                     default -> 1;
                 });
+    }
+
+    static int cap(net.minecraft.nbt.CompoundTag t) { return t.getBoolean("elitePass")?150:100; }
+    static int boost(net.minecraft.nbt.CompoundTag t,int xp) { return t.getBoolean("elitePass")?xp*3/2:xp; }
+
+    static List<Prize> bundle(int id) {
+        var result=new ArrayList<Prize>();
+        result.add(prize(id));
+        if(id%3>0) result.add(new Prize(32+(id+17)%50,1));
+        if(id%3==2) result.add(new Prize(1,10));
+        return List.copyOf(result);
     }
 
     public static int level(int xp) { return 1 + Math.min(MAX_XP, xp) / 1000; }

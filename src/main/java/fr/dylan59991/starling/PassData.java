@@ -10,7 +10,7 @@ import static fr.dylan59991.starling.Catalog.*;
 
 /** A single authoritative ledger per world, independent of dimension and player respawns. */
 final class PassData extends SavedData {
-    private final CompoundTag root;
+    final CompoundTag root;
     private PassData(CompoundTag root) { this.root = root; }
 
     @Override public CompoundTag save(CompoundTag out) { return out.merge(root); }
@@ -27,7 +27,17 @@ final class PassData extends SavedData {
             root.put("players", new CompoundTag());
         }
         long day = Math.max(0, now / DAY - root.getLong("start"));
-        int season = (int)(day / SEASON_DAYS) + 1;
+        int duration=Math.max(SEASON_DAYS,root.getInt("duration"));
+        int season=Math.max(1,root.getInt("initialSeason"));
+        if(day>=duration) {
+            day-=duration;
+            season+=1+(int)(day/SEASON_DAYS);
+            day%=SEASON_DAYS;
+            duration=SEASON_DAYS;
+            root.putLong("start",now/DAY-day);
+            root.putInt("initialSeason",season);
+            root.putInt("duration",duration);
+        }
         if (root.getInt("season") != season) {
             root.putInt("season", season);
             root.putInt("community", 0);
@@ -48,8 +58,8 @@ final class PassData extends SavedData {
             players.put(uuid, tag);
         }
         tag.putString("name", player.getGameProfile().getName());
-        int date = (int)(day % SEASON_DAYS);
-        tag.putInt("days", SEASON_DAYS - date);
+        int date = (int)day;
+        tag.putInt("days", duration - date);
         tag.putLong("reset", (now / DAY + 1) * DAY);
         for (int group = 0; group < 4; group++) {
             int period = group == 0 ? date : group == 1 ? date / 7 : 0;
@@ -84,13 +94,15 @@ final class PassData extends SavedData {
     }
 
     static boolean available(CompoundTag t, int id) {
-        return id >= 0 && id < 200 && id % 100 < level(t.getInt("xp"))
-                && (id < 100 || t.getBoolean("buy0")) && !t.getBoolean("taken" + id);
+        int required=id>=200?id-200:id%100;
+        return id >= 0 && id < 350 && required < level(t.getInt("xp"))
+                && (id<100 || (id<200?t.getBoolean("buy0"):t.getBoolean("elitePass"))) && !t.getBoolean("taken" + id);
     }
 
     record State(PassData data, CompoundTag tag) {
-        CompoundTag snapshot() {
+        CompoundTag snapshot(ServerPlayer p) {
             var copy = tag.copy();
+            Administration.describe(p,data.root,copy);
             copy.putInt("community", data.root.getInt("community"));
             copy.putLong("now", Instant.now().getEpochSecond());
             var players = data.root.getCompound("players");
@@ -105,59 +117,88 @@ final class PassData extends SavedData {
         }
 
         void progress(Goal goal, int amount) {
+            if(data!=null && data.root.getBoolean("paused")) return;
+            Elite.progress(tag,goal.ordinal(),amount);
             for (int i = 0; i < 12; i++) {
                 Mission m = mission(tag, i);
                 if (m.goal() == goal) tag.putInt("n" + i, Math.min(m.target(), tag.getInt("n" + i) + amount));
             }
             if (goal == Goal.MONSTER) {
                 tag.putInt("kills", Math.min(250, tag.getInt("kills") + amount));
-                tag.putInt("event", Math.min(20, tag.getInt("event") + amount));
+                if(!data.root.getBoolean("off")) tag.putInt("event", Math.min(40,tag.getInt("event")+amount));
                 var world = data.root;
                 world.putInt("community", Math.min(5000, world.getInt("community") + amount));
             }
         }
 
-        private void earn(int xp, int gems) {
-            tag.putInt("xp", Math.min(MAX_XP, tag.getInt("xp") + xp));
+        void earn(int xp, int gems) {
+            int before=level(tag.getInt("xp"));
+            tag.putInt("xp", Math.min((cap(tag)-1)*1000, tag.getInt("xp")+xp));
+            int after=level(tag.getInt("xp"));
+            if(after>before) {
+                String line="Niveau "+after+" atteint • Récompenses disponibles";
+                tag.putString("notices",(line+"\n"+tag.getString("notices")).lines().limit(30)
+                        .collect(java.util.stream.Collectors.joining("\n")));
+                tag.putBoolean("unread",true);
+            }
             tag.putInt("gems", tag.getInt("gems") + gems);
         }
 
         private boolean claim(ServerPlayer p, int id) {
             if (!available(tag, id)) return false;
             tag.putBoolean("taken" + id, true);
-            Rewards.deliver(p, this, prize(id));
+            for (Prize reward:bundle(id)) Rewards.deliver(p,this,reward);
             return true;
         }
 
         private String buy(ServerPlayer player, int id) {
-            if (id == 6) {
-                if (tag.getInt("coins") < 100) return "Il faut 100 pièces";
-                tag.putInt("coins", tag.getInt("coins") - 100);
-                earn(0, 10);
-            } else if (id == 7) {
-                var inv = player.getInventory();
-                if (inv.countItem(Items.EMERALD) < 1) return "Il faut une émeraude";
-                inv.clearOrCountMatchingItems(s -> s.is(Items.EMERALD), 1, player.inventoryMenu.getCraftSlots());
-                earn(0, 10);
-            } else {
-                if (id < 0 || id >= COSTS.length || tag.getBoolean("buy" + id)) return "Déjà activé";
-                if (tag.getInt("gems") < COSTS[id]) return "Cristaux insuffisants";
-                tag.putInt("gems", tag.getInt("gems") - COSTS[id]);
-                if (id < 3) tag.putBoolean("buy" + id, true);
-                else Rewards.deliver(player, this, new Prize(OFFERS[id], 1));
+            if (id<0 || id>=COSTS.length || tag.getBoolean("buy"+id)) return "Offre indisponible";
+            if (tag.getInt("gems")<COSTS[id]) return "Cristaux insuffisants";
+            tag.putInt("gems",tag.getInt("gems")-COSTS[id]);
+            if (id<3) tag.putBoolean("buy"+id,true);
+            else Rewards.deliver(player,this,new Prize(OFFERS[id],1));
+            return "Achat effectué";
+        }
+
+        private String pack(ServerPlayer p,int id) {
+            int levels, cost;
+            switch(id) {
+                case 0 -> { levels=0; cost=1800; }
+                case 1 -> { levels=10; cost=1300; }
+                case 2 -> { levels=25; cost=2400; }
+                case 3 -> { levels=10; cost=300; }
+                default -> {
+                    if(id<=100 || id>249) return "Quantité invalide";
+                    levels=id-100;
+                    cost=levels*100;
+                }
             }
+            if ((id==1 && tag.getBoolean("buy0")) || ((id==0 || id==2) && tag.getBoolean("elitePass")))
+                return "Pass déjà actif";
+            int max=id==0 || id==2?150:cap(tag);
+            if(level(tag.getInt("xp"))+levels>max) return "Plafond du pass dépassé";
+            if(tag.getInt("gems")<cost) return "Cristaux insuffisants";
+            tag.putInt("gems",tag.getInt("gems")-cost);
+            if(id<=2) tag.putBoolean("buy0",true);
+            if(id==0 || id==2) tag.putBoolean("elitePass",true);
+            if(id==2) Rewards.deliver(p,this,new Prize(76,1));
+            earn(levels*1000,0);
             return "Achat effectué";
         }
 
         String act(ServerPlayer p, String action, int id) {
             switch (action) {
                 case "refresh": return "";
+                case "read": tag.putBoolean("unread",false); return "";
+                case "elite": return Elite.claim(this,p,id);
+                case "chest": return Elite.milestone(this,p,id);
+                case "pack": return pack(p,id);
                 case "buy": return buy(p, id);
                 case "reward":
                     return claim(p, id) ? prize(id).title() : "Indisponible";
                 case "all":
                     int count = 0;
-                    for (int i = 0; i < 200; i++) if (claim(p, i)) count++;
+                    for (int i = 0; i < 350; i++) if (claim(p, i)) count++;
                     return count + " récompense(s) récupérée(s)";
                 case "mission":
                     if (id < 0 || id >= MISSIONS.size()) break;
@@ -172,25 +213,25 @@ final class PassData extends SavedData {
                 case "bonus":
                     if (id < 0 || id >= 4 || tag.getInt("sets" + id) >= SETS) break;
                     for (int i = 3 * id; i < 3 * id + 3; i++) if (!tag.getBoolean("done" + i)) return "Validez les 3 missions";
-                    earn(500, 10);
+                    earn(boost(tag,500), 10);
                     Rewards.deliver(p, this, new Prize(12, 1));
                     int sets = tag.getInt("sets" + id) + 1;
                     tag.putInt("sets" + id, sets);
                     if (sets < SETS) resetGroup(tag, id);
-                    return "Bonus reçu • +500 XP, 10 cristaux et une bourse";
+                    return "Bonus reçu • +"+boost(tag,500)+" XP, 10 cristaux et une bourse";
                 case "challenge":
                     if (id < 0 || id >= TARGETS.length || tag.getBoolean("challenge" + id)) break;
                     var source = id == 3 ? data.root : tag;
                     if (source.getInt(KEYS[id]) < TARGETS[id]) break;
                     tag.putBoolean("challenge" + id, true);
-                    earn(BONUSES[id], 30);
+                    earn(boost(tag,BONUSES[id]), 30);
                     if (id == 3) Rewards.deliver(p, this, new Prize(0, 1));
-                    return "Défi validé • +" + BONUSES[id] + " XP et 30 cristaux";
+                    return "Défi validé • +" + boost(tag,BONUSES[id]) + " XP et 30 cristaux";
                 case "event":
-                    if (tag.getBoolean("eventDone") || tag.getInt("event") < 20) break;
+                    if (data.root.getBoolean("off") || tag.getBoolean("eventDone") || tag.getInt("event") < 20+20*data.root.getInt("eventType")) break;
                     tag.putBoolean("eventDone", true);
-                    earn(500, 25);
-                    return "+500 XP et 25 cristaux";
+                    earn(boost(tag,500), 25);
+                    return "+"+boost(tag,500)+" XP et 25 cristaux";
             }
             return "Objectif incomplet ou déjà récupéré";
         }
@@ -203,6 +244,6 @@ final class PassData extends SavedData {
     static int missionXp(CompoundTag tag, Mission m) {
         int bonus = (tag.getBoolean("buy1") ? 20 : 0)
                 + (tag.getBoolean("buy2") && m.goal() == Goal.WALK ? 10 : 0);
-        return m.xp() * (100 + bonus) / 100;
+        return boost(tag,m.xp() * (100 + bonus) / 100);
     }
 }

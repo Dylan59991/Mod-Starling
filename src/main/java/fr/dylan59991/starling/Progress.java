@@ -25,6 +25,11 @@ public final class Progress {
     public static void kill(LivingDeathEvent e) {
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || !(e.getEntity() instanceof Enemy)) return;
         count(p, MONSTER, 1);
+        if (e.getEntity() instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon ||
+                e.getEntity() instanceof net.minecraft.world.entity.boss.wither.WitherBoss)
+            Elite.progress(PassData.state(p).tag(),Elite.BOSS,1);
+        if (e.getEntity() instanceof net.minecraft.world.entity.monster.warden.Warden)
+            Elite.progress(PassData.state(p).tag(),Elite.SHADOW,1);
         if (e.getEntity() instanceof Zombie) count(p, ZOMBIE, 1);
         if (e.getEntity() instanceof AbstractSkeleton) count(p, SKELETON, 1);
         if (e.getEntity() instanceof Creeper) count(p, CREEPER, 1);
@@ -35,6 +40,8 @@ public final class Progress {
     public static void mine(BlockEvent.BreakEvent e) {
         var b = e.getState();
         var p = e.getPlayer();
+        if (b.is(net.minecraft.world.level.block.Blocks.SPAWNER) && p instanceof ServerPlayer sp)
+            Elite.progress(PassData.state(sp).tag(),Elite.GENERATOR,1);
         if (b.is(Tags.Blocks.ORES)) count(p, ORE, 1);
         if (b.is(BlockTags.COAL_ORES)) count(p, COAL, 1);
         if (b.is(BlockTags.IRON_ORES)) count(p, IRON, 1);

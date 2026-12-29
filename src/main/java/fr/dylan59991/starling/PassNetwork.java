@@ -14,15 +14,15 @@ import java.util.*;
 @Mod.EventBusSubscriber(modid = Starling.MOD_ID)
 public final class PassNetwork {
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation("starling", "pass"), () -> "1", "1"::equals, "1"::equals);
-    record Request(String action, int id, int season) {}
+            new ResourceLocation("starling", "pass"), () -> "2", "2"::equals, "2"::equals);
+    record Request(String action, int id, int season,String target) {}
     record Response(CompoundTag state, String message, boolean open) {}
     private static final Map<ServerPlayer, Integer> LAST = new WeakHashMap<>();
 
     static void register() {
         CHANNEL.messageBuilder(Request.class, 0, NetworkDirection.PLAY_TO_SERVER)
-                .encoder((r,b) -> b.writeUtf(r.action, 16).writeInt(r.id).writeInt(r.season))
-                .decoder(b -> new Request(b.readUtf(16), b.readInt(), b.readInt()))
+                .encoder((r,b) -> { b.writeUtf(r.action,16); b.writeInt(r.id); b.writeInt(r.season); b.writeUtf(r.target,64); })
+                .decoder(b -> new Request(b.readUtf(16), b.readInt(), b.readInt(),b.readUtf(64)))
                 .consumerMainThread((r,c) -> {
                     ServerPlayer player = c.get().getSender();
                     if (player == null || !player.isAlive() || player.isSpectator()) return;
@@ -30,7 +30,10 @@ public final class PassNetwork {
                     LAST.put(player, player.tickCount);
                     var state = PassData.state(player);
                     String message = state.tag().getInt("season") != r.season ? "Nouvelle saison"
-                            : state.act(player, r.action, r.id);
+                             : r.action.equals("admin") ? Administration.act(player,state.data().root,r.target,r.id)
+                            : state.data().root.getBoolean("paused") && !Administration.allowed(player,state.data().root)
+                                ? "Pass en maintenance" : state.act(player, r.action, r.id);
+                    state=PassData.state(player);
                     send(player, state, message, false);
                 }).add();
         CHANNEL.messageBuilder(Response.class, 1, NetworkDirection.PLAY_TO_CLIENT)
@@ -40,11 +43,15 @@ public final class PassNetwork {
     }
 
     static void request(String action, int id, int season) {
-        CHANNEL.sendToServer(new Request(action, id, season));
+        CHANNEL.sendToServer(new Request(action,id,season,""));
+    }
+
+    static void admin(int id,int season,String target) {
+        CHANNEL.sendToServer(new Request("admin",id,season,target));
     }
 
     private static void send(ServerPlayer p, PassData.State state, String message, boolean open) {
-        CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Response(state.snapshot(), message, open));
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Response(state.snapshot(p), message, open));
     }
 
     @SubscribeEvent public static void commands(RegisterCommandsEvent e) {

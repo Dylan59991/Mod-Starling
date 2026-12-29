@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "axis=x": { "model": "starling:block/bois", "x": 90, "y": 90 },
+    "axis=y": { "model": "starling:block/bois" },
+    "axis=z": { "model": "starling:block/bois", "x": 90 }
+  }
+}
