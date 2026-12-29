@@ -108,6 +108,18 @@ Installer le même JAR sur le serveur et les clients. Utiliser `/pass` dans le c
 
 Les réglages par défaut sont définis dans `Catalog.java` et `PassData.java`. Les contrôles automatisés de progression, de catalogue et de retrait s’exécutent avec `./gradlew passChecks` et lors du build.
 
+## Starling Pass en jeu avec la version 0.6.0
+
+Captures du client Forge en solo. Pour cet essai, le personnage commence au niveau 4 avec les cinq lignes accessibles et trois missions terminées.
+
+![Les cinq lignes dans la grille des récompenses](docs/pass-commun-recompenses.png)
+
+Après le retrait d’une récompense Halloween puis un clic sur **Tout récupérer**, [le compteur passe de 20 à 0](docs/pass-commun-retrait.png).
+
+![Missions quotidiennes de récolte de citrouilles, de combat avec un familier et de possession de pierre astrale](docs/pass-commun-missions.png)
+
+Une fois les trois missions validées, [le coffre bonus devient disponible](docs/pass-commun-bonus.png). Son ouverture lance [la série suivante](docs/pass-commun-suite.png). Les [missions hebdomadaires](docs/pass-commun-hebdo.png) montrent aussi un exemple avec la neige de Noël, un familier et un bloc Starling.
+
 ## Collections de fête dans Minecraft 1.20.1 avec Starling 0.6.0
 
 Captures du client Forge dans un monde de test avec soldes préparés. Les quatre compagnons ont été placés côte à côte pour montrer les accessoires. Un joueur peut invoquer un seul familier en partie normale.
