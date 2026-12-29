@@ -1,23 +1,56 @@
 # Starling
 
-[Télécharger Starling 0.3.0 pour Forge 1.20.1](releases/starling-1.20.1-0.3.0.jar)
+[Télécharger Starling 0.4.0 pour Forge 1.20.1](releases/starling-1.20.1-0.4.0.jar)
 
 Mod pour Minecraft Java 1.20.1 avec Forge 47.4.0 et un JDK 17.
-Le mod inclut l’onglet créatif Starling et un pass accessible avec `/pass`. L’étoile du Nether sert uniquement d’icône.
+Accéder aux familiers avec `/familier` et au Starling Pass avec `/pass`. L’onglet créatif Starling reste vide. L’étoile du Nether sert uniquement d’icône.
 
 ## Compilation et contrôle en jeu
 
-1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.3.0.jar`.
+1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.4.0.jar`.
 2. Lancer `./gradlew runClient`. Sous Windows, remplacer `./gradlew` par `.\gradlew.bat`.
 3. Créer un monde en mode Créatif, ouvrir l’inventaire avec E et parcourir les pages avec les flèches.
 4. Survoler l’étoile pour vérifier le nom Starling, puis cliquer dessus. La grille de la catégorie doit être vide. La barre d’accès rapide conserve les objets du joueur.
 5. Prendre une capture avec F2 au survol puis une autre après sélection. Les fichiers se trouvent dans `run/screenshots/`.
+6. Tester `/familier`, invoquer un compagnon et vérifier sa présence en vue à la troisième personne. Essayer une ouverture, un changement d’équipement et une incubation. Relancer le monde pour contrôler la persistance.
 
 ## Captures en jeu
 
 ![Onglet Starling vide](docs/starling.png)
 
 ![Infobulle Starling](docs/infobulle.png)
+
+## Familiers
+
+Ouvrir **`/familier`** ou **`/familiers`** dans le chat. Installer la même version sur le serveur et les clients. Fermer avec Échap. Les menus s’adaptent à l’écran sur une base de 1 280 × 852. La collection et le Pass partagent les pièces et les cristaux. Il n’y a aucun achat de cristaux.
+
+### Première visite
+
+Chaque joueur commence avec un renard de braise, un loup de givre, un dragon d’améthyste et un cerf des bois, 12 clés d’ouverture, 8 œufs et 14 équipements. Les clés d’ouverture sont propres aux familiers. La clé astrale du coffre Starling conserve son usage.
+
+- **Accueil** — Choisir un portrait ou utiliser les flèches et la molette. Invoquer un compagnon pour qu’il suive le joueur dans le monde, le rappeler ou changer de comportement. Libérer demande un second clic et supprime la progression du familier en échange de 10 poudres. Le dernier compagnon reste protégé et les équipements sont conservés.
+- **Collection et bestiaire** — Parcourir 150 fiches avec les filtres de rareté, d’élément et la recherche sans accents. Cliquer sur la prime de 50 cristaux une fois par espèce acquise. Les silhouettes verrouillées donnent accès aux informations de découverte. La boutique permet d’étendre la capacité de 120 à 150 par groupes de 10 places.
+- **Ouverture** — Chaque type propose un groupe différent d’espèces. Dépenser 1 ou 10 clés pour recevoir immédiatement le résultat côté serveur. Les portraits défilent puis le premier tirage s’arrête au centre. « Passer » ou Espace montre tous les résultats. Un doublon donne 100 XP au familier et 5 poudres. Le niveau maximal est 100. Tant que la capacité est inférieure à 150, il faut assez de place pour toutes les découvertes possibles avant l’ouverture.
+- **Incubateur** — Sélectionner l’œuf puis cliquer sur « Incuber ». L’incubation dure 3 heures réelles, même hors connexion. Deux emplacements supplémentaires coûtent 500 et 1 000 cristaux. Terminer l’attente coûte 100 cristaux. « Faire éclore » révèle un familier de l’élément choisi.
+- **Pass** — Chaque groupe de cinq niveaux contient une récompense d’œufs au cinquième niveau ou au quatrième si le cinquième a déjà trois récompenses. Cela représente 20 lots gratuits d’un œuf, 20 lots Premium de deux et 30 lots Élite de trois. Les œufs sont crédités dans « Mes œufs », y compris avec « Tout récupérer ». Les paliers déjà récupérés restent validés.
+- **Expéditions** — Envoyer un familier pour 5, 30 ou 120 minutes. Il devient indisponible jusqu’à récupération des pièces, clés et XP. Une seule expédition à la fois.
+- **Boutique** — Dépenser des pièces pour obtenir des œufs, des clés, de la poudre ou des places supplémentaires. Les achats et les améliorations se confirment par un second clic.
+
+| Rareté | Commun | Peu commun | Rare | Épique | Légendaire | Mythique |
+|---|---:|---:|---:|---:|---:|---:|
+| Probabilité par tirage | 41 % | 25 % | 17 % | 10 % | 5 % | 2 % |
+
+Ces taux s’appliquent aux quatre groupes d’ouverture et aux six éléments. Le serveur choisit uniformément parmi les espèces de la rareté tirée dans le groupe sélectionné.
+
+### Combat, évolution et équipement
+
+Le compagnon apparaît dans le monde sous forme d’esprit en pixel art orienté vers la caméra. En mode défensif, il protège le joueur et réagit aux monstres qui le ciblent. En mode offensif, il attaque aussi les monstres à proximité. Le mode passif désactive son attaque et sa protection. Tuer un monstre avec le familier invoqué lui accorde 25 XP. Le familier est une projection invulnérable, sa vie et sa fidélité sont affichées à titre indicatif.
+
+Les quatre stades débloquent successivement Impact, Instinct, Égide et Étoile filante. Évoluer aux niveaux 5, 10 et 15 coûte respectivement 10, 20 et 30 poudres. Chaque compétence est améliorable cinq fois.
+
+Les 60 pièces forment six ensembles de cinq emplacements, avec une version de base et une version étoilée par pièce. L’inventaire affiche aussi les pièces à acheter. Chaque pièce ne peut avoir qu’un porteur. Les bonus de deux pièces dépendent de l’ensemble. Quatre pièces augmentent la vitesse de 20 %. Une pièce peut atteindre la qualité 5. Les filtres du haut sélectionnent l’emplacement, les boutons du bas sélectionnent un ensemble et « Plus… » fait défiler les trois ensembles supplémentaires.
+
+La sauvegarde est attachée à l’identifiant du joueur dans `data/starling_pass.dat`. Les saisons ne réinitialisent ni les compagnons ni les délais. Sauvegarder le monde avant une mise à jour.
 
 ## Starling Pass
 
@@ -35,6 +68,24 @@ Installer le même JAR sur le serveur et les clients. Utiliser `/pass` dans le c
 - Chaque saison dure 38 jours calendaires UTC. Les pièces et cristaux sont conservés. Les Archives gardent les 12 dernières saisons jouées. Les paliers, achats saisonniers et missions sont réinitialisés au changement de saison. Les données sont stockées dans `data/starling_pass.dat` dans le monde.
 
 Les réglages par défaut sont définis dans `Catalog.java` et `PassData.java`. Les contrôles automatisés de progression, de catalogue et de retrait s’exécutent avec `./gradlew passChecks` et lors du build.
+
+## Captures F2 des familiers en 0.4.0
+
+Ces captures viennent de deux copies d’un monde solo de test avec un Pass au niveau 12 et des cristaux préparés pour les essais. Les soldes ne sont pas ceux d’un nouveau joueur.
+
+![Accueil des familiers](docs/familier-accueil.png)
+
+[Renard invoqué dans le monde](docs/familier-monde.png) · [Statistiques après équipement](docs/familier-invocation.png) · [Œufs sur les parcours du Pass](docs/familier-pass.png)
+
+![Équipement du renard et bonus du set Feu](docs/familier-equipement.png)
+
+![Incubation d’un œuf de feu](docs/familier-incubateur.png)
+
+![Ouverture avec les clés](docs/familier-ouverture.png)
+
+![Animation de tirage](docs/familier-roulette.png)
+
+[Résultat de dix ouvertures](docs/familier-resultats.png) · [Collection](docs/familier-collection.png) · [Bestiaire](docs/familier-bestiaire.png) · [Évolution](docs/familier-evolution.png) · [Compétences](docs/familier-competences.png) · [Expéditions](docs/familier-expeditions.png) · [Boutique](docs/familier-boutique.png)
 
 ## Captures F2 de la version 0.3.0
 

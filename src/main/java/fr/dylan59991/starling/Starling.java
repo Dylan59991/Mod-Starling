@@ -20,6 +20,8 @@ public final class Starling {
         CollectionItems.BLOCKS.register(context.getModEventBus());
         Rewards.ITEMS.register(context.getModEventBus());
         PassNetwork.register();
+        PetNetwork.register();
+        Companion.TYPES.register(context.getModEventBus());
         TABS.register("main", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.starling.main"))
                 .icon(() -> new ItemStack(Items.NETHER_STAR))

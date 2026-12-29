@@ -50,6 +50,7 @@ final class PassData extends SavedData {
             next.putInt("season", season);
             next.putInt("gems", tag.getInt("gems"));
             next.putInt("coins", tag.getInt("coins"));
+            if (tag.contains("pets")) next.put("pets",tag.getCompound("pets"));
             String history = tag.getString("history");
             if (tag.contains("season")) history = "Saison " + tag.getInt("season") + "   •   Niveau "
                     + level(tag.getInt("xp")) + "   •   " + tag.getInt("completed") + " missions\n" + history;
@@ -102,6 +103,7 @@ final class PassData extends SavedData {
     record State(PassData data, CompoundTag tag) {
         CompoundTag snapshot(ServerPlayer p) {
             var copy = tag.copy();
+            copy.remove("pets");
             Administration.describe(p,data.root,copy);
             copy.putInt("community", data.root.getInt("community"));
             copy.putLong("now", Instant.now().getEpochSecond());

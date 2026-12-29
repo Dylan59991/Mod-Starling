@@ -25,6 +25,8 @@ public final class Progress {
     public static void kill(LivingDeathEvent e) {
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || !(e.getEntity() instanceof Enemy)) return;
         count(p, MONSTER, 1);
+        var pets=PassData.state(p).tag().getCompound("pets");
+        Pets.train(pets,pets.getInt("active"),25);
         if (e.getEntity() instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon ||
                 e.getEntity() instanceof net.minecraft.world.entity.boss.wither.WitherBoss)
             Elite.progress(PassData.state(p).tag(),Elite.BOSS,1);

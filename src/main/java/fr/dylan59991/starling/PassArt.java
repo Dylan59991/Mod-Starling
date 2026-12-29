@@ -8,7 +8,7 @@ import javax.imageio.ImageIO;
 
 /** Client-only artwork, composed at the reference resolution on state changes. */
 final class PassArt {
-    private static BufferedImage load(String name) {
+    static BufferedImage load(String name) {
         try (var stream = PassArt.class.getResourceAsStream("/assets/starling/textures/gui/" + name + ".png")) {
             return ImageIO.read(stream);
         } catch (IOException e) {
@@ -23,18 +23,22 @@ final class PassArt {
     }
 
     static final int GOLD = 0xffdc83, WHITE = 0xfff8ff, LILAC = 0xdec3ff, GREEN = 0xb5ff6d;
-    final BufferedImage image = new BufferedImage(1280, 720, BufferedImage.TYPE_INT_ARGB);
-    final Graphics2D g = image.createGraphics();
+    final BufferedImage image;
+    final Graphics2D g;
 
-    PassArt() {
+    PassArt() { this(720); }
+
+    PassArt(int height) {
+        image = new BufferedImage(1280,height,BufferedImage.TYPE_INT_ARGB);
+        g = image.createGraphics();
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-        g.drawImage(FRAME, 0, 0, 1280, 720, null);
+        if (height == 720) g.drawImage(FRAME, 0, 0, 1280, 720, null);
     }
 
     void icon(int id, int x, int y, int size) {
-        g.drawImage(ICONS[id], x-size/2, y-size/2, size, size, null);
+        g.drawImage(id >= 98 ? PetArt.icon(id-94) : ICONS[id], x-size/2, y-size/2, size, size, null);
     }
 
     void text(String s, int x, int y, int size, int color, int maxWidth) {

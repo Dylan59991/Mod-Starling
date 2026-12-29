@@ -1,0 +1,103 @@
+package fr.dylan59991.starling;
+
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.*;
+import net.minecraft.server.level.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.registries.*;
+import java.util.*;
+
+import static fr.dylan59991.starling.Pets.*;
+
+/** Ephemeral projection. The persistent record is always the player's bestiary entry. */
+@Mod.EventBusSubscriber(modid=Starling.MOD_ID)
+public final class Companion extends Entity {
+    static final DeferredRegister<EntityType<?>> TYPES=DeferredRegister.create(ForgeRegistries.ENTITY_TYPES,Starling.MOD_ID);
+    static final RegistryObject<EntityType<Companion>> TYPE=TYPES.register("familier",()->EntityType.Builder
+            .<Companion>of(Companion::new,MobCategory.MISC).sized(.65f,.7f).noSave().noSummon()
+            .clientTrackingRange(8).updateInterval(2).build("starling:familier"));
+    private static final EntityDataAccessor<Integer> SPECIES=SynchedEntityData.defineId(Companion.class,EntityDataSerializers.INT);
+    private static final Map<ServerPlayer,UUID> LIVE=new WeakHashMap<>();
+    private UUID owner;
+    private int cooldown;
+
+    public Companion(EntityType<? extends Companion> type,Level world) {
+        super(type,world);
+        noPhysics=true;
+        setNoGravity(true);
+    }
+    @Override protected void defineSynchedData() { entityData.define(SPECIES,0); }
+    @Override protected void readAdditionalSaveData(CompoundTag t) {}
+    @Override protected void addAdditionalSaveData(CompoundTag t) {}
+    @Override public Packet<ClientGamePacketListener> getAddEntityPacket() { return NetworkHooks.getEntitySpawningPacket(this); }
+    int species() { return entityData.get(SPECIES); }
+
+    static void sync(ServerPlayer p,CompoundTag t) {
+        int wanted=p.isAlive() && !p.isSpectator() && t.contains("active")?t.getInt("active"):-1;
+        UUID uuid=LIVE.get(p);
+        if(uuid!=null && p.serverLevel().getEntity(uuid) instanceof Companion old) {
+            if(old.species()==wanted) return;
+            old.discard();
+        }
+        LIVE.remove(p);
+        if(!owned(t,wanted)) return;
+        var pet=new Companion(TYPE.get(),p.level());
+        pet.owner=p.getUUID();
+        pet.entityData.set(SPECIES,wanted);
+        pet.setPos(p.position().add(1,0,0));
+        if(p.serverLevel().addFreshEntity(pet)) LIVE.put(p,pet.getUUID());
+    }
+
+    @SubscribeEvent public static void maintain(TickEvent.PlayerTickEvent e) {
+        if(e.phase!=TickEvent.Phase.END || !(e.player instanceof ServerPlayer p) || p.tickCount%20!=0) return;
+        var wallet=PassData.state(p).tag();
+        if(wallet.contains("pets")) sync(p,wallet.getCompound("pets"));
+    }
+
+    @SubscribeEvent public static void protect(LivingHurtEvent e) {
+        if(!(e.getEntity() instanceof ServerPlayer p) || !(e.getSource().getEntity() instanceof Enemy) || !LIVE.containsKey(p)) return;
+        var t=PassData.state(p).tag().getCompound("pets");
+        int id=t.getInt("active");
+        if(owned(t,id) && t.getInt("mode"+id)==0)
+            e.setAmount(e.getAmount()*(1-Math.min(.25f,stat(t,id,2)/500f)));
+    }
+
+    @Override public void tick() {
+        super.tick();
+        if(!(level() instanceof ServerLevel world)) return;
+        if(owner==null || !(world.getPlayerByUUID(owner) instanceof ServerPlayer p)
+                || !getUUID().equals(LIVE.get(p)) || !p.isAlive() || p.isSpectator()) {
+            discard();
+            return;
+        }
+        var dir=Vec3.directionFromRotation(0,p.getYRot());
+        var target=p.position().add(dir.z*1.3-dir.x*.7,.12,-dir.x*1.3-dir.z*.7);
+        setPos(distanceToSqr(target)>64?target:position().lerp(target,.18));
+        if(tickCount%10!=0) return;
+        var t=PassData.state(p).tag().getCompound("pets");
+        int id=species(),mode=t.getInt("mode"+id);
+        if(t.getInt("active")!=id) { discard(); return; }
+        if(mode==2 || tickCount<cooldown) return;
+        var enemy=world.getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(5),mob->
+                mob instanceof Enemy && mob.isAlive() && mob.hasLineOfSight(p) && (mode==1 || mob.getTarget()==p))
+                .stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
+        if(enemy==null) return;
+        cooldown=tickCount+Math.max(20,60-stat(t,id,3)/3);
+        float damage=1+stat(t,id,1)/40f+stat(t,id,4)/100f;
+        if(PetGear.pieces(t,id,0)>=2) damage*=1.1f;
+        if(enemy.hurt(p.damageSources().playerAttack(p),damage)) {
+            world.sendParticles(ParticleTypes.ENCHANTED_HIT,enemy.getX(),enemy.getY()+.6,enemy.getZ(),8,.2,.3,.2,.03);
+        }
+    }
+}

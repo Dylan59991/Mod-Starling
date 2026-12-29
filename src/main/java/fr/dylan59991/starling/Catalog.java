@@ -65,7 +65,7 @@ public final class Catalog {
     }
 
     public record Prize(int item, int amount) {
-        public String title() { return (item>=32?CollectionItems.NAMES[item-32]:NAMES[item]) + " × " + amount; }
+        public String title() { return (item>=98?"Œuf • "+Pets.ELEMENT[item-98]:item>=32?CollectionItems.NAMES[item-32]:NAMES[item]) + " × " + amount; }
     }
 
     public static Prize prize(int index) {
@@ -89,6 +89,10 @@ public final class Catalog {
         result.add(prize(id));
         if(id%3>0) result.add(new Prize(32+(id+17)%50,1));
         if(id%3==2) result.add(new Prize(1,10));
+        // One egg per group of five levels, moving to the preceding slot if the fifth is full.
+        int level = id < 200 ? id % 100 + 1 : id - 199;
+        if ((level%5==0 && id%3!=2) || (level%5==4 && id%3==1))
+            result.add(new Prize(98+((level-1)/5)%6, id<100?1:id<200?2:3));
         return List.copyOf(result);
     }
 

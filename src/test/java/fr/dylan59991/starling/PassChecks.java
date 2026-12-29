@@ -49,7 +49,7 @@ public final class PassChecks {
             var rewards=bundle(id);
             assert rewards.size()>=1 && rewards.size()<=3;
             for(var reward:rewards) {
-                if(reward.item()>=32) {
+                if(reward.item()>=32 && reward.item()<98) {
                     assert reward.item()<82;
                     items.add(reward.item());
                 }
@@ -95,6 +95,7 @@ public final class PassChecks {
         challenger.act(null,"elite",0);
         assert challenger.tag().getInt("won0")==1 && challenger.tag().getInt("coins")==50;
         assert Elite.active(challenger.tag(),0,0)==3;
+        PetChecks.run();
         System.out.println("OK: 1500 missions, 500 challenges, 350 reward bundles, 50 items, caps, notifications, duplicate claims, currency.");
     }
 }
