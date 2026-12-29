@@ -74,6 +74,16 @@ Installer le même JAR sur le serveur et les clients. Utiliser `/pass` dans le c
 
 Les réglages par défaut sont définis dans `Catalog.java` et `PassData.java`. Les contrôles automatisés de progression, de catalogue et de retrait s’exécutent avec `./gradlew passChecks` et lors du build.
 
+## Familiers en 3D dans Minecraft 1.20.1 avec Starling 0.5.0
+
+Captures du client Forge dans une copie du monde de test. Pour comparer leur taille, les quatre familiers de départ ont été placés côte à côte dans cette scène. En partie normale, un joueur invoque un seul familier à la fois.
+
+![Renard de braise, loup de givre, dragon d’améthyste et cerf des bois](docs/compagnons-3d.png)
+
+[Gros plan du renard](docs/renard-3d.png) · [Gros plan du dragon](docs/dragon-3d.png) · [Loup invoqué à la troisième personne](docs/loup-invoque-3d.png)
+
+![Nouveau portrait du loup de givre dans le menu des familiers](docs/portrait-loup-3d.png)
+
 ## Captures F2 des familiers en 0.4.0
 
 Ces captures viennent de deux copies d’un monde solo de test avec un Pass au niveau 12 et des cristaux préparés pour les essais. Les soldes ne sont pas ceux d’un nouveau joueur.
