@@ -16,6 +16,7 @@ public final class Starling {
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
 
     public Starling(FMLJavaModLoadingContext context) {
+        software.bernie.geckolib.GeckoLib.initialize();
         CollectionItems.register();
         CollectionItems.BLOCKS.register(context.getModEventBus());
         Rewards.ITEMS.register(context.getModEventBus());

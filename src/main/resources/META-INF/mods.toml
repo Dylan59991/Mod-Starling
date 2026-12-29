@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="starling"
-version="0.4.0"
+version="0.5.0"
 displayName="Starling"
 description="Starling Pass — Saison astrale, missions, récompenses et familiers."
 
@@ -20,4 +20,11 @@ modId="minecraft"
 mandatory=true
 versionRange="[1.20.1]"
 ordering="NONE"
+side="BOTH"
+
+[[dependencies.starling]]
+modId="geckolib"
+mandatory=true
+versionRange="[4.8.6,5)"
+ordering="AFTER"
 side="BOTH"

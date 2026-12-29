@@ -17,18 +17,30 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.network.NetworkHooks;
 import net.minecraftforge.registries.*;
 import java.util.*;
+import net.minecraft.util.Mth;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.*;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import static fr.dylan59991.starling.Pets.*;
 
 /** Ephemeral projection. The persistent record is always the player's bestiary entry. */
 @Mod.EventBusSubscriber(modid=Starling.MOD_ID)
-public final class Companion extends Entity {
+public final class Companion extends Entity implements GeoEntity {
     static final DeferredRegister<EntityType<?>> TYPES=DeferredRegister.create(ForgeRegistries.ENTITY_TYPES,Starling.MOD_ID);
     static final RegistryObject<EntityType<Companion>> TYPE=TYPES.register("familier",()->EntityType.Builder
             .<Companion>of(Companion::new,MobCategory.MISC).sized(.65f,.7f).noSave().noSummon()
             .clientTrackingRange(8).updateInterval(2).build("starling:familier"));
     private static final EntityDataAccessor<Integer> SPECIES=SynchedEntityData.defineId(Companion.class,EntityDataSerializers.INT);
     private static final Map<ServerPlayer,UUID> LIVE=new WeakHashMap<>();
+    private static final RawAnimation IDLE=RawAnimation.begin().thenLoop("animation.familier.idle");
+    private static final RawAnimation MOVE=RawAnimation.begin().thenLoop("animation.familier.move");
+    private static final RawAnimation ATTACK=RawAnimation.begin().thenPlay("animation.familier.attack");
+    private final AnimatableInstanceCache animations=GeckoLibUtil.createInstanceCache(this);
+    private Vec3 destination;
+    private float destinationYaw;
+    private int steps, movingTicks, facingTicks;
     private UUID owner;
     private int cooldown;
 
@@ -43,6 +55,32 @@ public final class Companion extends Entity {
     @Override public Packet<ClientGamePacketListener> getAddEntityPacket() { return NetworkHooks.getEntitySpawningPacket(this); }
     int species() { return entityData.get(SPECIES); }
 
+    @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
+
+    @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this,"movement",3,
+                state->state.setAndContinue(movingTicks>0 ? MOVE : IDLE))
+                .triggerableAnim("attack",ATTACK));
+    }
+
+    // Entity has no LivingEntity walk cycle. Interpolate the server positions and animate
+    // actual horizontal travel, independently of camera rotation and network packet spacing.
+    @Override public void lerpTo(double x,double y,double z,float yaw,float pitch,int duration,boolean teleport) {
+        destination=new Vec3(x,y,z);
+        destinationYaw=yaw;
+        steps=distanceToSqr(destination)>64 ? 1 : Mth.clamp(duration,1,3);
+    }
+
+    private void animateMovement() {
+        if(movingTicks>0) movingTicks--;
+        if(steps<=0) return;
+        Vec3 next=position().lerp(destination,1d/steps);
+        if(next.subtract(position()).horizontalDistanceSqr()>.0004) movingTicks=4;
+        setYRot(Mth.rotLerp(1f/steps,getYRot(),destinationYaw));
+        setPos(next);
+        steps--;
+    }
+
     static void sync(ServerPlayer p,CompoundTag t) {
         int wanted=p.isAlive() && !p.isSpectator() && t.contains("active")?t.getInt("active"):-1;
         UUID uuid=LIVE.get(p);
@@ -54,6 +92,7 @@ public final class Companion extends Entity {
         if(!owned(t,wanted)) return;
         var pet=new Companion(TYPE.get(),p.level());
         pet.owner=p.getUUID();
+        pet.setYRot(p.getYRot());
         pet.entityData.set(SPECIES,wanted);
         pet.setPos(p.position().add(1,0,0));
         if(p.serverLevel().addFreshEntity(pet)) LIVE.put(p,pet.getUUID());
@@ -75,7 +114,7 @@ public final class Companion extends Entity {
 
     @Override public void tick() {
         super.tick();
-        if(!(level() instanceof ServerLevel world)) return;
+        if(!(level() instanceof ServerLevel world)) { animateMovement(); return; }
         if(owner==null || !(world.getPlayerByUUID(owner) instanceof ServerPlayer p)
                 || !getUUID().equals(LIVE.get(p)) || !p.isAlive() || p.isSpectator()) {
             discard();
@@ -83,6 +122,13 @@ public final class Companion extends Entity {
         }
         var dir=Vec3.directionFromRotation(0,p.getYRot());
         var target=p.position().add(dir.z*1.3-dir.x*.7,.12,-dir.x*1.3-dir.z*.7);
+        Vec3 travel=target.subtract(position());
+        if(facingTicks>0) facingTicks--;
+        else {
+            float yaw=travel.horizontalDistanceSqr()>.18
+                    ? (float)Math.toDegrees(Math.atan2(-travel.x,travel.z)) : p.getYRot();
+            setYRot(Mth.approachDegrees(getYRot(),yaw,24));
+        }
         setPos(distanceToSqr(target)>64?target:position().lerp(target,.18));
         if(tickCount%10!=0) return;
         var t=PassData.state(p).tag().getCompound("pets");
@@ -97,6 +143,9 @@ public final class Companion extends Entity {
         float damage=1+stat(t,id,1)/40f+stat(t,id,4)/100f;
         if(PetGear.pieces(t,id,0)>=2) damage*=1.1f;
         if(enemy.hurt(p.damageSources().playerAttack(p),damage)) {
+            setYRot((float)Math.toDegrees(Math.atan2(getX()-enemy.getX(),enemy.getZ()-getZ())));
+            facingTicks=9;
+            triggerAnim("movement","attack");
             world.sendParticles(ParticleTypes.ENCHANTED_HIT,enemy.getX(),enemy.getY()+.6,enemy.getZ(),8,.2,.3,.2,.03);
         }
     }

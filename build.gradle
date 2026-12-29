@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'fr.dylan59991.starling'
-version = '1.20.1-0.4.0'
+version = '1.20.1-0.5.0'
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 minecraft {
@@ -11,6 +11,9 @@ minecraft {
     runs {
         client {
             workingDirectory project.file('run')
+            // Resolve GeckoLib's SRG mixin targets against the named development classes.
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', project.file('build/createSrgToMcp/output.srg').absolutePath
             mods {
                 starling { source sourceSets.main }
             }
@@ -18,8 +21,17 @@ minecraft {
     }
 }
 
+repositories {
+    maven {
+        name = "GeckoLib"
+        url = uri("https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/")
+        content { includeGroup "software.bernie.geckolib" }
+    }
+}
+
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.4.0'
+    implementation fg.deobf("software.bernie.geckolib:geckolib-forge-1.20.1:4.8.6")
 }
 
 tasks.register('passChecks', JavaExec) {

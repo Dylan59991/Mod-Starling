@@ -1,13 +1,18 @@
 # Starling
 
-[Télécharger Starling 0.4.0 pour Forge 1.20.1](releases/starling-1.20.1-0.4.0.jar)
+[Télécharger Starling 0.5.0 pour Forge 1.20.1](releases/starling-1.20.1-0.5.0.jar)
 
-Mod pour Minecraft Java 1.20.1 avec Forge 47.4.0 et un JDK 17.
+Minecraft Java 1.20.1 · Forge 47.4.0 · Java 17
+
+**Depuis la version 0.5.0, GeckoLib est obligatoire.** Placer le JAR de Starling et [GeckoLib 4.8.6 pour Forge 1.20.1](https://modrinth.com/mod/geckolib/version/l8N3pwg6) dans le dossier `mods` du client et du serveur. Garder une seule version de chaque mod dans ce dossier. Pour compiler, Gradle récupère GeckoLib automatiquement.
+
+[Projets Blockbench des 150 familiers](blockbench/README.md) · [Planche des portraits](docs/familiers-3d.png)
+
 Accéder aux familiers avec `/familier` et au Starling Pass avec `/pass`. L’onglet créatif Starling reste vide. L’étoile du Nether sert uniquement d’icône.
 
 ## Compilation et contrôle en jeu
 
-1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.4.0.jar`.
+1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.5.0.jar`.
 2. Lancer `./gradlew runClient`. Sous Windows, remplacer `./gradlew` par `.\gradlew.bat`.
 3. Créer un monde en mode Créatif, ouvrir l’inventaire avec E et parcourir les pages avec les flèches.
 4. Survoler l’étoile pour vérifier le nom Starling, puis cliquer dessus. La grille de la catégorie doit être vide. La barre d’accès rapide conserve les objets du joueur.
@@ -44,7 +49,7 @@ Ces taux s’appliquent aux quatre groupes d’ouverture et aux six éléments. 
 
 ### Combat, évolution et équipement
 
-Le compagnon apparaît dans le monde sous forme d’esprit en pixel art orienté vers la caméra. En mode défensif, il protège le joueur et réagit aux monstres qui le ciblent. En mode offensif, il attaque aussi les monstres à proximité. Le mode passif désactive son attaque et sa protection. Tuer un monstre avec le familier invoqué lui accorde 25 XP. Le familier est une projection invulnérable, sa vie et sa fidélité sont affichées à titre indicatif.
+Le compagnon invoqué apparaît en 3D. Il se tourne dans la direction de son déplacement et vers sa cible en combat. GeckoLib anime son repos, son déplacement et son attaque. Les portraits des menus sont calculés à partir des mêmes cubes et textures. En mode défensif, il protège le joueur et réagit aux monstres qui le ciblent. En mode offensif, il attaque aussi les monstres à proximité. Le mode passif désactive son attaque et sa protection. Tuer un monstre avec le familier invoqué lui accorde 25 XP. Le familier est une projection invulnérable, sa vie et sa fidélité sont affichées à titre indicatif.
 
 Les quatre stades débloquent successivement Impact, Instinct, Égide et Étoile filante. Évoluer aux niveaux 5, 10 et 15 coûte respectivement 10, 20 et 30 poudres. Chaque compétence est améliorable cinq fois.
 

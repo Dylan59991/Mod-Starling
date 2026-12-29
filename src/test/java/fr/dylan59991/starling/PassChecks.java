@@ -96,6 +96,7 @@ public final class PassChecks {
         assert challenger.tag().getInt("won0")==1 && challenger.tag().getInt("coins")==50;
         assert Elite.active(challenger.tag(),0,0)==3;
         PetChecks.run();
+        ModelChecks.run();
         System.out.println("OK: 1500 missions, 500 challenges, 350 reward bundles, 50 items, caps, notifications, duplicate claims, currency.");
     }
 }
