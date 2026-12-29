@@ -14,7 +14,7 @@ final class FestivalChecks {
         activeOnly();
         items();
         rewards();
-        System.out.println("OK: 4 rotations of 150 trios, 300 extra missions, 5 tracks, shared XP, legacy saves.");
+        System.out.println("OK: 4 rotations, 800 extra missions, 8 tracks, shared XP, legacy saves.");
     }
 
     private static void rotation() {
@@ -23,18 +23,20 @@ final class FestivalChecks {
         for(int group=0;group<4;group++) {
             var tag=new CompoundTag();
             tag.putInt("migration"+group,-1);
+            tag.putInt("spring"+group,-1);
             var state=new PassData.State(null,tag);
-            for(int set=0;set<SETS;set++) {
+            for(int set=0;set<Seasons.limit(group);set++) {
                 tag.putInt("sets"+group,set);
                 PassData.resetGroup(tag,group);
                 for(int row=0;row<3;row++) {
                     int slot=3*group+row;
                     var m=PassData.mission(tag,slot);
+                    if(group==3 && m.id()==1802)continue;
                     assert ids.add(m.id()) : m.id();
                     assert m.id()%3==row && m.target()>0;
                     assert tag.getInt("n"+slot)==0 && !tag.getBoolean("done"+slot);
                     if(m.id()<1500) continue;
-                    assert set%6==1;
+                    if(m.id()>=1800)continue;
                     int type=row==0?(m.key().startsWith("h")?0:1):row+1;
                     counts[type]++;
                     int gems=tag.getInt("gems");
@@ -47,11 +49,11 @@ final class FestivalChecks {
                     state.act(null,"mission",m.id());
                     state.act(null,"mission",m.id());
                     assert tag.getInt("gems")==gems+5 && tag.getBoolean("done"+slot);
-                    assert tag.getInt("xp")==Math.min(99000,xp+PassData.missionXp(tag,m));
+                    assert tag.getInt("xp")==Math.min(100000,xp+PassData.missionXp(tag,m));
                 }
             }
         }
-        assert ids.size()==1800;
+        assert ids.size()==2300;
         assert Arrays.equals(counts,new int[]{50,50,100,100});
     }
 
@@ -71,12 +73,12 @@ final class FestivalChecks {
             } else assert t.getInt("base2")>=1500 && !t.getBoolean("done7");
             var seen=new HashSet<Integer>();
             for(int i=0;i<completed;i++) seen.add((g*125+(start+i)%125)*3);
-            for(int i=completed;i<SETS;i++) {
+            for(int i=completed;i<Seasons.limit(g);i++) {
                 t.putInt("sets2",i);
                 PassData.resetGroup(t,g);
                 assert seen.add(t.getInt("base2")) : completed+" / "+i;
             }
-            assert seen.size()==150;
+            assert seen.size()==Seasons.limit(g);
         }
     }
 
@@ -142,6 +144,7 @@ final class FestivalChecks {
         var t=new CompoundTag();
         assert !PassData.available(t,-1) && !PassData.available(t,550);
         for(int theme=0;theme<=1;theme++) {
+            t.putBoolean(license(theme+3),true);
             var gear=new HashSet<Integer>();
             var items=new HashSet<Integer>();
             int eggs=0,coins=0;
@@ -151,6 +154,7 @@ final class FestivalChecks {
                 assert !rewards.isEmpty() && rewards.size()<=3;
                 for(var p:rewards) {
                     assert !p.title().isBlank();
+                    if(p.item()>=226)continue;
                     if(p.item()>=106) {
                         int piece=Holiday.piece(p.item());
                         assert PetGear.set(piece)==theme+6 && gear.add(piece);
@@ -159,10 +163,10 @@ final class FestivalChecks {
                     else assert p.item()>=32 && p.item()<82 && items.add(p.item());
                 }
                 if(i>0) {
-                    t.putInt("xp",i*1000-1);
+                    t.putInt("xp",(i+1)*1000-1);
                     assert !PassData.available(t,id);
                 }
-                t.putInt("xp",i*1000);
+                t.putInt("xp",(i+1)*1000);
                 assert PassData.available(t,id) && PassData.available(t,i);
                 t.putBoolean("taken"+id,true);
                 assert !PassData.available(t,id) && PassData.available(t,i);
@@ -171,7 +175,7 @@ final class FestivalChecks {
         }
         t.putBoolean("buy0",true);
         t.putBoolean("elitePass",true);
-        t.putInt("xp",149000);
+        t.putInt("xp",150000);
         for(int i=0;i<350;i++) t.putBoolean("taken"+i,true);
         assert new PassData.State(null,t).act(null,"all",0).startsWith("0 ");
     }

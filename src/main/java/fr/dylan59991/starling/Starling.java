@@ -18,6 +18,8 @@ public final class Starling {
     public Starling(FMLJavaModLoadingContext context) {
         software.bernie.geckolib.GeckoLib.initialize();
         CollectionItems.register();
+        CrateItems.register();
+        CrateNetwork.register();
         CollectionItems.BLOCKS.register(context.getModEventBus());
         Rewards.ITEMS.register(context.getModEventBus());
         PassNetwork.register();
@@ -27,7 +29,7 @@ public final class Starling {
                 .title(Component.translatable("itemGroup.starling.main"))
                 .icon(() -> new ItemStack(Items.NETHER_STAR))
                 .withTabFactory(StarlingTab::new)
-                .displayItems((parameters, output) -> {})
+                .displayItems((parameters, output) -> Rewards.ITEMS.getEntries().forEach(item -> output.accept(item.get())))
                 .build());
         TABS.register(context.getModEventBus());
     }

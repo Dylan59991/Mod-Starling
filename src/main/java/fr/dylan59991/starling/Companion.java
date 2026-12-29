@@ -54,13 +54,14 @@ public final class Companion extends Entity implements GeoEntity {
     @Override protected void readAdditionalSaveData(CompoundTag t) {}
     @Override protected void addAdditionalSaveData(CompoundTag t) {}
     @Override public Packet<ClientGamePacketListener> getAddEntityPacket() { return NetworkHooks.getEntitySpawningPacket(this); }
+    int appearance(){int alt=(int)(outfit()>>40)&255; return alt==0?species():alt==1?250+species()%50:300+species()%50;}
     int species() { return entityData.get(SPECIES); }
 
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
 
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this,"movement",3,
-                state->state.setAndContinue(movingTicks>0 ? MOVE : IDLE))
+                state->state.setAndContinue(movingTicks>0 || (outfit()>>48)==1 || (outfit()>>48)==2 && tickCount%80<35 ? MOVE : IDLE))
                 .triggerableAnim("attack",ATTACK));
     }
 
@@ -90,7 +91,12 @@ public final class Companion extends Entity implements GeoEntity {
             int p=PetGear.worn(t,species(),slot);
             if(p>=Holiday.FIRST && p<PetGear.SIZE) packed|=(long)p<<(slot*8);
         }
+        packed|=(long)t.getInt("skin"+species())<<40;
+        packed|=(long)t.getInt("pose"+species())<<48;
         entityData.set(OUTFIT,packed);
+        if(t.getInt("fx"+species())>0 && level() instanceof ServerLevel world)
+            world.sendParticles(t.getInt("fx"+species())==1?net.minecraft.core.particles.ParticleTypes.END_ROD:net.minecraft.core.particles.ParticleTypes.HEART,getX(),getY()+1,getZ(),2,.2,.1,.2,0);
+
     }
 
     static void sync(ServerPlayer p,CompoundTag t) {

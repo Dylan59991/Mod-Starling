@@ -24,7 +24,7 @@ final class HolidayChecks {
     }
 
     private void eggs() {
-        assert COUNT==250 && POOLS.length==12;
+        assert COUNT==350 && POOLS.length==14;
         wallet.putInt("coins",1000);
         act("holidayEgg",5,0);
         act("holidayEgg",8,0);
@@ -53,9 +53,9 @@ final class HolidayChecks {
         act("holidayEgg",7,0);
         assert pets.getInt("egg7")==0;
         for(int i=0;i<COUNT;i++) pets.putInt("xp"+i,0);
-        wallet.putInt("coins",13000);
-        for(int i=0;i<14;i++) act("shop",7,0);
-        assert pets.getInt("capacity")==250 && wallet.getInt("coins")==0;
+        wallet.putInt("coins",23000);
+        for(int i=0;i<24;i++) act("shop",7,0);
+        assert pets.getInt("capacity")==350 && wallet.getInt("coins")==0;
         pets.putInt("egg6",1);
         act("incubate",0,6);
         time+=HATCH;
@@ -109,7 +109,7 @@ final class HolidayChecks {
                 int[] eggs=new int[2], gear=new int[2];
                 for(int id=first;id<first+length;id++) for(var prize:Catalog.bundle(id)) {
                     int item=prize.item();
-                    if(item<104) continue;
+                    if(item<104 || item>=226) continue;
                     Holiday.deliver(account,prize);
                     if(item<106) {
                         eggs[item-104]++;

@@ -9,7 +9,7 @@ import javax.imageio.ImageIO;
 /** Client-only artwork, composed at the reference resolution on state changes. */
 final class PassArt {
     static BufferedImage load(String name) {
-        try (var stream = PassArt.class.getResourceAsStream("/assets/starling/textures/gui/" + name + ".png")) {
+        try (var stream = PassArt.class.getResourceAsStream("/assets/starling/textures/" + (name.startsWith("../")?name.substring(3):"gui/"+name) + ".png")) {
             return ImageIO.read(stream);
         } catch (IOException e) {
             throw new IllegalStateException(name, e);
@@ -38,6 +38,7 @@ final class PassArt {
     }
 
     void icon(int id, int x, int y, int size) {
+        if(id>=226){CrateArt.icon(this,id,x,y,size);return;}
         g.drawImage(id >= 98 ? PetArt.prize(id) : ICONS[id], x-size/2, y-size/2, size, size, null);
     }
 
@@ -109,7 +110,7 @@ final class PassArt {
         g.fillRoundRect(x,y,width,19,18,18);
         g.setColor(new Color(0x10071c));
         g.fillRoundRect(x+2,y+2,width-4,15,14,14);
-        int w = Math.min(target, n) * (width-8) / target;
+        int w = (int)((long)Math.min(target, n) * (width-8) / target);
         if (w <= 0) return;
         gradient(y+4,11,0xffedbb,color);
         g.fillRoundRect(x+4,y+4,w,11,10,10);

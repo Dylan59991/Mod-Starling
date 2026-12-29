@@ -17,7 +17,7 @@ import java.util.concurrent.ThreadLocalRandom;
 @Mod.EventBusSubscriber(modid=Starling.MOD_ID)
 public final class PetNetwork {
     private static final SimpleChannel CHANNEL=NetworkRegistry.newSimpleChannel(
-            new ResourceLocation("starling","pets"),()->"2","2"::equals,"2"::equals);
+            new ResourceLocation("starling","pets"),()->"3","3"::equals,"3"::equals);
     record Request(String action,int id,int option,int revision) {}
     record Response(CompoundTag state,String message,boolean open) {}
     private static final WeakHashMap<ServerPlayer,Integer> LAST=new WeakHashMap<>();
@@ -45,7 +45,8 @@ public final class PetNetwork {
         if(!r.action.equals("sync")) {
             if(pets.getInt("rev")!=r.revision) msg="Données mises à jour";
             else {
-                msg=Pets.act(wallet,r.action,r.id,r.option,Instant.now().getEpochSecond(),ThreadLocalRandom.current(),!state.data().root.getBoolean("paused"));
+                if(r.action.startsWith("trade") || r.action.matches("op[A-Z].*")) msg=PetLab.online(p,r.action,r.id,r.option);
+                else msg=Pets.act(wallet,r.action,r.id,r.option,Instant.now().getEpochSecond(),ThreadLocalRandom.current(),!state.data().root.getBoolean("paused"));
                 Pets.add(pets,"rev",1);
                 Companion.sync(p,pets);
             }
@@ -55,6 +56,7 @@ public final class PetNetwork {
 
     private static void show(ServerPlayer p,CompoundTag wallet,String msg,boolean open) {
         var snapshot=Pets.data(wallet).copy();
+        PetLab.describe(p,snapshot);
         snapshot.putInt("coins",wallet.getInt("coins"));
         snapshot.putInt("gems",wallet.getInt("gems"));
         snapshot.putLong("now",Instant.now().getEpochSecond());

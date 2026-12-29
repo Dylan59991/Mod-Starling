@@ -4,9 +4,9 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="starling"
-version="0.6.1"
+version="0.7.0"
 displayName="Starling"
-description="Starling Pass — Saison astrale, missions, récompenses et familiers."
+description="Starling — Pass, missions, crates, collections et familiers."
 
 [[dependencies.starling]]
 modId="forge"

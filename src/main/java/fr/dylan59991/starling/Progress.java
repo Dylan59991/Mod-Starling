@@ -93,6 +93,7 @@ public final class Progress {
         if(tool>=18 && tool<=21) itemUsed(p,tool);
         if (b.is(net.minecraft.world.level.block.Blocks.SPAWNER) && p instanceof ServerPlayer sp)
             Elite.progress(PassData.state(sp).tag(),Elite.GENERATOR,1);
+        if(!(b.getBlock() instanceof CropBlock c) || c.isMaxAge(b)) festive(p,"break_"+net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b.getBlock()),1);
         if(b.is(Blocks.PUMPKIN)) festive(p,"hPumpkin",1);
         if(b.is(Blocks.COBWEB)) festive(p,"hWeb",1);
         if(b.is(Blocks.SOUL_SAND)) festive(p,"hSoul",1);
@@ -117,6 +118,7 @@ public final class Progress {
     @SubscribeEvent public static void craft(PlayerEvent.ItemCraftedEvent e) {
         var stack=e.getCrafting();
         count(e.getEntity(), CRAFT, stack.getCount());
+        festive(e.getEntity(),"craft_"+net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()),stack.getCount());
         if(stack.is(Items.JACK_O_LANTERN)) festive(e.getEntity(),"hLantern",stack.getCount());
         if(stack.is(Items.COOKIE)) festive(e.getEntity(),"xCookie",stack.getCount());
         if(stack.is(Items.CAKE)) festive(e.getEntity(),"xCake",stack.getCount());

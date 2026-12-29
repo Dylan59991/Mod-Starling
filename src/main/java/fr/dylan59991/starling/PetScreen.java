@@ -34,7 +34,7 @@ final class PetScreen extends Screen {
     private DynamicTexture texture;
     private ResourceLocation location;
     private boolean dirty=true,typing;
-    private int shopTheme,shopPage;
+    private int option,partner=1,shopTheme,shopPage;
     private static final String[] SLOT_HINT={"Collier / Écharpe","Plastron / Harnais","Bottes / Cape","Médaillon / Chapeau / Couronne","Ailes"};
     private int tab,selected,preview,offset,rank=-1,elementFilter=-1,egg,slot,type,previous,ticks,poolPage;
     private String query="",notice="",confirm="";
@@ -78,7 +78,7 @@ final class PetScreen extends Screen {
         typing=false; confirm=""; offset=0; dirty=true;
         if(next==1 || next==2) { query=""; rank=elementFilter=-1; preview=selected; }
         if(next==OPEN) previous=tab;
-        tab=next;
+        tab=next; option=0; partner=next==17?0:mine()[0];
     }
     private void send(String action,int id,int option) {
         PetNetwork.send(new PetNetwork.Request(action,id,option,v("rev")));
@@ -111,7 +111,7 @@ final class PetScreen extends Screen {
 
     @Override public boolean isPauseScreen() { return false; }
     @Override public void tick() {
-        if(++ticks%20==0 && (tab==4 || tab==7)) dirty=true;
+        if(++ticks%20==0 && (tab==4 || tab==7 || tab==15 || tab==16)) dirty=true;
         if(ticks%140==0 && tab!=SPIN && tab!=RESULT) send("sync",0,0);
         if(tab==SPIN && System.currentTimeMillis()-spinStart>=4600) go(RESULT);
     }
@@ -137,8 +137,10 @@ final class PetScreen extends Screen {
         int step=delta<0?1:-1;
         if(tab==1 || tab==2) offset=Math.max(0,offset+step);
         else if(tab==0) cycle(step);
+        else if(tab==19 && option==0 || tab==17 || tab==21) offset+=step;
+        else if(tab==4) egg=Math.floorMod(egg+step,ELEMENT.length);
         else if(tab==8 && shopTheme>0) shopPage=Math.floorMod(shopPage+step,Holiday.PER_THEME/15);
-        else if(tab==5) gearPage=Math.floorMod(gearPage+step,(gearList().length+13)/14);
+        else if(tab==5) gearPage=Math.floorMod(gearPage+step,Math.max(1,(gearList().length+13)/14));
         else return false;
         dirty=true;
         return true;
@@ -192,6 +194,7 @@ final class PetScreen extends Screen {
             case 4 -> incubator();
             case 5 -> equipment();
             case 8 -> shop();
+            case 12,13,14,15,16,17,18,19,20,21 -> lab();
             case OPEN -> opening();
             case SPIN,RESULT -> reveal();
             default -> management();
@@ -230,16 +233,17 @@ final class PetScreen extends Screen {
             case 4 -> "Incubateur d’œufs";
             default -> TABS[tab];
         },30);
-        a.box(26,164,215,624,PANEL);
-        int row=0;
-        for(int i=0;i<TABS.length;i++) {
-            if(tab==0 && i==2) continue;
-            int dest=i;
-            int y=188+row++*(tab==0?65:58);
-            button(38,y,i==tab?216:192,52,i==tab?PURPLE:TILE,ICONS[i],TABS[i],"",()->go(dest));
-            if(i==tab) a.icon(29,249,y+26,32);
+        navigation(35,169,208);
+    }
+    private void navigation(int x,int y,int w) {
+        String[] names={"Accueil","Caractéristiques","Collection","Bestiaire","Équipement","Compétences","Arbre de talents","Évolution","Fusion","Reproduction","Incubateur","Expéditions","Personnalisation","Échanges","Ouverture","Boutique","Administration"};
+        int[] tabs={0,12,1,2,5,6,13,20,14,15,4,16,18,17,9,19,21};
+        int[] icons={151,24,22,150,9,26,19,152,1,160,160,153,11,78,0,4,85};
+        for(int i=0;i<names.length;i++){
+            int dest=tabs[i];
+            if(dest==21 && !t.getBoolean("op"))continue;
+            button(x,y+i*38,w,34,tab==dest?PURPLE:TILE,icons[i],names[i],"",()->go(dest));
         }
-        button(43,716,181,54,LUXE,161,"Ouverture","Utiliser des clés",()->go(OPEN));
     }
 
     private void cycle(int step) {
@@ -417,13 +421,13 @@ final class PetScreen extends Screen {
         arrow(289,745,-1,()->egg=Math.floorMod(egg-1,ELEMENT.length));
         arrow(920,745,1,()->egg=(egg+1)%ELEMENT.length);
         for(int i=0;i<ELEMENT.length;i++) {
-            int k=i,x=316+i*73;
-            a.box(x,705,70,81,egg==i?AMBER:TILE);
-            tile(a,eggIcon(i),x+35,739,59);
-            label("×"+v("egg"+k),x+43,771,18,45);
-            area(x,705,70,81,ELEMENT[k]+" • Sélectionner pour un emplacement libre",()->egg=k);
+            int k=i,x=315+i*58;
+            a.box(x,705,55,81,egg==i?AMBER:TILE);
+            tile(a,eggIcon(i),x+28,739,49);
+            label("×"+v("egg"+k),x+30,771,18,45);
+            area(x,705,55,81,ELEMENT[k]+" • Sélectionner pour un emplacement libre",()->egg=k);
         }
-        button(971,703,257,72,PURPLE,0,"Obtenir des œufs","Boutique",()->{shopTheme=egg<6?0:egg-5;shopPage=0;go(8);});
+        button(971,703,257,72,PURPLE,0,"Obtenir des œufs","Boutique",()->{if(egg>=8){go(19);option=1;}else{shopTheme=egg<6?0:egg-5;shopPage=0;go(8);}});
     }
 
     private void holidayShop() {
@@ -687,5 +691,259 @@ final class PetScreen extends Screen {
         }
         gg.disableScissor();
         for(int d=0;d<6;d++) gg.renderOutline(529+d,332+d,222-d*2,232-d*2,0xffffce64);
+    }
+    private void lab(){
+        if(tab==21 && !t.getBoolean("op")){go(0);return;}
+        int sheet=new int[]{5,1,4,9,7,10,8,2,11,6}[tab-12];
+        a.g.drawImage(CrateArt.sheet("familier"+sheet),0,0,W,H,null);
+        int id=selected;
+        a.box(8,108,211,711,PANEL);
+        gold(name(id),112,136,17,116);
+        arrow(30,139,-1,()->cycle(-1));arrow(197,139,1,()->cycle(1));
+        label("Niv. "+level(t,id)+" • "+v("dust")+" poudres",113,168,15,184);
+        navigation(14,190,199);
+        switch(tab){
+            case 12 -> stats(id);
+            case 13 -> tree(id);
+            case 14,15 -> family(id);
+            case 16 -> map(id);
+            case 17 -> trades(id);
+            case 18 -> customize(id);
+            case 19 -> market();
+            case 20 -> upgrade(id);
+            case 21 -> operators();
+        }
+    }
+    private void panel(int x,int y,int w,int h,String line){
+        a.box(x,y,w,h,PANEL);
+        label(line,x+w/2,y+h/2,20,w-16);
+    }
+    private void portrait(int id,int x,int y,int w,int h){
+        scene(a,0,x,y,w,h);
+        pet(a,id,x+w/2,y+h/2,Math.min(w,h)-12);
+        panel(x+4,y+h-48,w-8,43,name(id));
+    }
+    private void stats(int id){
+        portrait(id,261,156,615,445);
+        arrow(321,509,-1,()->cycle(-1));arrow(820,509,1,()->cycle(1));
+        a.box(249,623,631,183,LUXE);
+        gold(RARITY[rarity(id)]+" • "+ELEMENT[element(id)]+" • Stade "+stage(t,id)+"/4",567,666,25,596);
+        a.bar(301,704,538,v("xp"+id),9900,0xd644fa);
+        label("Niveau "+level(t,id)+" / 100 • "+v("xp"+id)+" XP",570,765,22,509);
+        a.box(894,147,365,630,LUXE);
+        gold("Statistiques",1074,185,26,317);
+        String[] names={"Vie","Attaque","Défense","Vitesse","Magie"};
+        for(int i=0;i<5;i++){
+            a.icon(new int[]{12,7,9,27,19}[i],933,243+i*52,36);
+            label(names[i]+"   "+stat(t,id,i),1087,243+i*52,23,247);
+        }
+        gold("Bonus permanents",1075,523,24,305);
+        label("Fusion  +"+25*v("fusion"+id)+" %",1075,568,22,308);
+        label("Ascension  +"+10*v("asc"+id)+" %",1075,613,22,308);
+        button(919,676,314,58,PURPLE,19,"Arbre de talents","",()->go(13));
+    }
+    private void tree(int id){
+        panel(928,113,332,58,"Points • "+PetLab.points(t,id));
+        int[][] coords={{418,569,483,454,380,392,504,335},{637,500,637,404,637,310,637,194},{868,567,798,453,907,392,790,332}};
+        for(int branch=0;branch<3;branch++){
+            int b=branch,n=v("branch"+b+"_"+id);
+            for(int j=0;j<4;j++){
+                int x=coords[b][2*j],y=coords[b][2*j+1];
+                int max=j==3?3:4;
+                a.box(x-38,y-38,76,87,n>=4*j?b==option?AMBER:PURPLE:PANEL);
+                int[][] icons={{7,13,10,55},{19,6,27,11},{9,12,24,61}};
+                a.icon(n<4*j?17:icons[b][j],x,y-8,43);
+                label(Math.min(max,Math.max(0,n-j*4))+" / "+max,x,y+30,17,60);
+                area(x-38,y-38,76,87,PetLab.PATHS[b],()->option=b);
+            }
+            button(281+b*232,697,223,104,b==option?AMBER:TILE,-1,PetLab.PATHS[b]+" "+n+"/15","",()->option=b);
+        }
+        a.box(1025,199,247,496,LUXE);
+        a.icon(new int[]{7,19,9}[option],1147,284,100);
+        gold(PetLab.PATHS[option],1147,374,24,209);
+        label(new String[]{"Attaque","Magie et vitesse","Vie et défense"}[option],1147,432,21,209);
+        label("+2 % par point",1147,488,20,209);
+        button(1048,583,201,65,READY,-1,"Améliorer","1 point",()->send("labTree",id,option));
+    }
+    private void partner(int delta,boolean all){
+        if(all){partner=Math.floorMod(partner+delta,COUNT);return;}
+        int[] ids=mine();
+        partner=ids[Math.floorMod(java.util.Arrays.binarySearch(ids,partner)+delta,ids.length)];
+    }
+    private void family(int id){
+        boolean fuse=tab==14;
+        int other=fuse?id:partner;
+        portrait(id,310,158,228,247);portrait(other,669,158,223,247);
+        if(!fuse){arrow(643,303,-1,()->partner(-1,false));arrow(909,303,1,()->partner(1,false));}
+        a.box(951,148,308,628,LUXE);
+        gold(fuse?"Fusion":"Reproduction",1106,194,26,282);
+        pet(a,id,1106,289,123);
+        label(fuse?"Doublons • "+v("copy"+id):"Élément de l’un des parents",1106,389,20,273);
+        label(fuse?"Bonus actuel • "+25*v("fusion"+id)+" %":"Durée • 12 h",1106,442,20,274);
+        label(fuse?"+25 % par fusion":"Parents conservés",1106,497,20,270);
+        gold((fuse?10:5)+" poudres astrales",1106,573,21,273);
+        if(fuse){
+            portrait(id,458,439,303,262);
+            panel(477,700,269,48,"Fusion • "+v("fusion"+id)+" / 4");
+            panel(313,759,582,70,"Consomme un doublon de la même espèce");
+            button(970,668,271,75,READY,-1,"Fusionner","",()->ask("labFuse",id,0,"Fusion"));
+        }else{
+            boolean birth=t.contains("birth");
+            a.box(327,554,584,269,LUXE);
+            gold(birth?"Naissance • "+ELEMENT[v("child")]:"Familiers possibles",618,587,22,539);
+            for(int i=0;i<4;i++){
+                int elem=birth?v("child"):element(i<2?id:other);
+                pet(a,POOLS[4+elem][i+1][0],402+141*i,679,116);
+            }
+            label(birth?clock(t.getLong("birth")-now()):"Choisis deux parents différents",617,778,23,532);
+            button(964,656,282,78,READY,-1,birth?"Accueillir":"Reproduire","",()->ask(birth?"labBirth":"labBreed",id,other,"Naissance"));
+        }
+    }
+    private void map(int id){
+        int[] active=t.getIntArray("team");
+        boolean away=active.length>0;
+        if(away)option=v("map");
+        panel(1000,34,209,59,"Équipe • "+(away?active.length:PetLab.team(t,id).length)+"/3");
+        int[] xs={335,549,735,398,662},ys={248,217,274,381,389};
+        for(int i=0;i<5;i++){
+            int k=i;
+            button(xs[i],ys[i],187,66,option==i?AMBER:LUXE,-1,PetLab.MAP[i],"Niv. "+PetLab.MIN[i],()->option=k);
+        }
+        a.box(256,502,673,300,PANEL);
+        int[] crew=away?active:PetLab.team(t,id);
+        for(int i=0;i<crew.length;i++){
+            int member=crew[i],x=284+156*i;
+            card(a,member,x,541,137,150,i==0,false);
+            area(x,541,137,150,name(member),()->{if(!away)send("labJoin",id,member);});
+        }
+        if(!away){
+            card(a,partner,765,541,134,150,false,false);
+            arrow(756,614,-1,()->partner(-1,false));arrow(906,614,1,()->partner(1,false));
+            button(598,721,283,48,PURPLE,-1,"Ajouter • "+name(partner),"",()->send("labJoin",id,partner));
+        }
+        button(283,721,278,48,TILE,-1,"Trajets classiques","",()->go(7));
+        a.box(950,132,309,642,LUXE);
+        gold(PetLab.MAP[option],1105,187,26,280);
+        scene(a,option%3,969,232,272,151);
+        label("Niveau minimum • "+PetLab.MIN[option],1105,426,20,260);
+        label("Pièces • "+250*crew.length*(1+option),1105,480,22,270);
+        label("Poudres • "+crew.length*(1+option),1105,533,21,280);
+        gold(away?clock(t.getLong("endTeam")-now()):2*(1+option)+" h",1105,599,23,269);
+        button(972,671,265,68,READY,-1,away?"Récupérer":"Lancer l’expédition","",()->ask(away?"labCollect":"labTrip",id,option,"Expédition"));
+    }
+    private void trades(int id){
+        int[] players=t.getIntArray("players");
+        a.box(251,138,995,478,PANEL);
+        gold("Proposer un échange",751,182,26,787);
+        portrait(id,298,222,286,244);portrait(partner,689,222,286,244);
+        arrow(652,343,-1,()->partner(-1,true));arrow(1015,343,1,()->partner(1,true));
+        button(1046,252,174,51,TILE,-1,"−10","",()->partner(-10,true));
+        button(1046,321,174,51,TILE,-1,"+10","",()->partner(10,true));
+        button(319,494,281,57,TILE,-1,"Annuler mon offre","",()->send("tradeCancel",0,0));
+        button(683,494,278,57,READY,-1,"Publier","Échange définitif si accepté",()->ask("tradeOffer",id,partner,"Offrir "+name(id)+" contre "+name(partner)));
+        label("Dernier échange • "+t.getString("deal"),742,584,18,858);
+        a.box(242,629,1003,195,LUXE);
+        gold("Offres en ligne",744,655,22,868);
+        int[] offers=java.util.Arrays.stream(players).filter(n->v("p"+n+"give")>0).toArray();
+        if(offers.length==0){label("Aucune offre active",736,731,22,740);return;}
+        offset=Math.floorMod(offset,offers.length);
+        int player=offers[offset];String k="p"+player;
+        String line=t.getString(k)+" • "+name(v(k+"give")-1)+" niv. "+v(k+"level")+" contre "+name(v(k+"want")-1);
+        label(line,741,705,20,821);
+        arrow(301,731,-1,()->offset--);arrow(1182,731,1,()->offset++);
+        button(564,745,347,55,PURPLE,-1,"Accepter l’échange","",()->ask("tradeAccept",player,v(k+"token"),line));
+    }
+    private void customize(int id){
+        int[] skins={id,250+id%50,300+id%50};
+        String[] tabs={"Skins","Accessoires","Effets","Animations"};
+        for(int i=0;i<4;i++){
+            int k=i;button(240+i*247,127,241,50,option==i?PURPLE:TILE,-1,tabs[i],"",()->{if(k==1)go(5);else option=k;});
+        }
+        portrait(skins[v("skin"+id)],254,208,715,263);
+        a.box(992,195,268,595,LUXE);
+        gold("Personnalisation",1126,247,22,240);
+        pet(a,skins[v("skin"+id)],1125,394,181);
+        label(name(id),1126,532,22,233);
+        button(1018,637,216,54,TILE,-1,"Équipement","",()->go(5));
+        a.box(229,488,753,309,PANEL);
+        String key=option==0?"skin":option==2?"fx":"pose";
+        for(int i=0;i<3;i++){
+            int k=i,x=253+i*242;
+            String title=option==0?name(skins[i]):option==2?new String[]{"Sans effet","Étoiles","Cœurs"}[i]:new String[]{"Normal","En mouvement","Dynamique"}[i];
+            card(a,option==0?skins[i]:id,x,521,216,165,v(key+id)==i,false);
+            button(x,702,216,56,v(key+id)==i?READY:TILE,-1,title,"Appliquer",()->send(option==0?"labSkin":option==2?"labFx":"labPose",id,k));
+        }
+    }
+    private void market(){
+        panel(908,14,350,55,v("coins")+" pièces • "+v("gems")+" cristaux");
+        String[] groups={"Familiers","Œufs","Équipement","Consommables","Packs"};
+        for(int i=0;i<5;i++){
+            int k=i;
+            button(224+i*147,177,142,54,option==i?AMBER:PANEL,-1,groups[i],"",()->{option=k;offset=0;});
+        }
+        a.box(221,246,752,474,PANEL);
+        a.box(978,143,291,656,LUXE);
+        int id=preview;
+        portrait(id,994,181,258,258);
+        label(RARITY[rarity(id)],1123,479,21,240);
+        for(int i=0;i<3;i++)label(new String[]{"Vie","Attaque","Défense"}[i]+" • "+stat(t,id,i),1123,536+i*46,21,245);
+        button(998,683,253,66,READY,1,owned(t,id)?"Obtenu":"Acheter • "+PetLab.price(id),"",()->ask("labBuy",id,0,name(id)));
+        if(option==0){
+            offset=Math.floorMod(offset,(COUNT+7)/8);
+            for(int i=0;i<8 && 8*offset+i<COUNT;i++){
+                int k=(8*offset+i+250)%COUNT,x=235+i%4*182,y=259+i/4*211;
+                card(a,k,x,y,171,149,id==k,false);
+                area(x,y,171,198,name(k),()->preview=k);
+                label(name(k),x+85,y+169,17,170);
+                gold(PetLab.price(k)+" cristaux",x+85,y+192,16,166);
+            }
+            arrow(261,696,-1,()->offset--);arrow(934,696,1,()->offset++);
+            label((offset+1)+" / "+((COUNT+7)/8),597,695,18,160);
+        }else if(option==1){
+            for(int i=0;i<10;i++){
+                int k=i,x=237+i%5*145,y=267+i/5*210;
+                pet(a,POOLS[i+4][2][0],x+68,y+66,123);
+                button(x,y+128,138,59,TILE,-1,ELEMENT[i],(i<6?200:i<8?500:900)+" pièces",()->ask(k<6?"shop":k<8?"holidayEgg":"labEgg",k,k<8?0:k,"Œuf "+ELEMENT[k]));
+            }
+        }else {
+            button(322,428,550,74,PURPLE,0,option==4?"Pack • 2 œufs et 15 poudres • 1 800 pièces":option==2?"Boutique des accessoires":"Clés, places et poudres","",()->{
+                if(option==4)ask("labPack",0,0,"1 800 pièces");else {shopTheme=option==2?1:0;go(8);}
+            });
+        }
+        button(236,739,718,68,LUXE,0,"Boutique classique • Halloween et Noël","",()->go(8));
+    }
+    private void upgrade(int id){
+        portrait(id,289,209,263,301);portrait(id,625,209,271,301);
+        button(288,133,277,58,AMBER,-1,"Évolution","",()->go(3));
+        button(590,133,315,58,PURPLE,-1,"Ascension","",()->note("Stade IV • 40 poudres"));
+        panel(264,568,653,143,"Stade "+stage(t,id)+"/4 • Niveau requis "+stage(t,id)*5+" • "+10*stage(t,id)+" poudres");
+        area(404,718,387,73,"Évoluer",()->ask("evolve",id,0,"Évolution"));
+        panel(965,240,278,81,v("asc"+id)+" → "+Math.min(5,1+v("asc"+id)));
+        panel(972,332,269,234,"+10 % par ascension");
+        panel(961,584,289,96,"Stade IV • 40 poudres");
+        area(973,696,270,74,"Ascension",()->ask("labAsc",id,0,"40 poudres"));
+    }
+    private void operators(){
+        int[] ids=t.getIntArray("players");
+        if(ids.length==0)return;
+        partner=Math.floorMod(partner,ids.length);
+        int target=ids[partner];offset=Math.floorMod(offset,(COUNT+9)/10);
+        a.box(221,139,695,670,PANEL);
+        button(264,165,604,59,PURPLE,-1,"Joueur • "+t.getString("p"+target),"Joueur suivant",()->partner++);
+        for(int i=0;i<10;i++){
+            int k=offset*10+i,x=233+i%5*135,y=264+i/5*208;
+            card(a,k,x,y,124,145,k==preview,false);
+            label(name(k),x+61,y+166,16,119);area(x,y,124,182,name(k),()->preview=k);
+        }
+        arrow(331,732,-1,()->offset--);arrow(793,732,1,()->offset++);
+        label((offset+1)+" / "+COUNT/10,559,732,21,190);
+        a.box(934,138,333,671,LUXE);
+        pet(a,preview,1098,241,173);gold(name(preview),1099,352,21,302);
+        String[] actions={"opGive","opTrain","opPoint","opDust","opEgg","opEnd"};
+        String[] labels={"Donner / Dupliquer","+1 niveau","+1 point","+10 poudres","Donner un œuf","Finir les expéditions"};
+        for(int i=0;i<6;i++){
+            int k=i;
+            button(955,395+i*63,291,52,TILE,-1,labels[i],"",()->ask(actions[k],target,preview,labels[k]));
+        }
     }
 }

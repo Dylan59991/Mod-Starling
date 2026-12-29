@@ -58,3 +58,14 @@ module.exports=rows.join(' ').split(' ').map((entry,id)=>{
  const colors=palettes[palette].split(' ').map(x=>parseInt(x,16));
  return {id,kind,palette,detail,colors};
 });
+
+// Brillants, then Astrals. Reuse the locomotion rigs with constellation ornaments.
+const rigs=[1,0,3,2,14,15,26,52,35,38,21,47,69,80,149,59,86,18,19,5,23,149,23,116,97,54,7,64,144,144,8,4,56,57,71,20,50,73,81,24,112,65,112,9,9,65,65,13,12,107];
+const astral=[...rigs.slice(0,30),38,30,56,19,57,71,20,50,73,81,...rigs.slice(40)];
+for(const [theme,ids] of [rigs,astral].entries()) ids.forEach((base,n)=>{
+ const {kind,detail}=module.exports[base];
+ const palette=(theme?['cosmos','violet','azure','night','plum']:['ice','sun','ivory','pink','gold','aqua'])[n%(theme?5:6)];
+ const colors=palettes[palette].split(' ').map(x=>parseInt(x,16));
+ colors[4]=theme?0xc1faff:0xfff298;
+ module.exports.push({id:module.exports.length,kind,detail,palette,colors});
+});

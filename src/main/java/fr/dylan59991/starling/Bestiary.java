@@ -4,7 +4,7 @@ import java.util.stream.IntStream;
 
 /** Stable portrait IDs. First character of each entry is the elemental egg index. */
 final class Bestiary {
-    static final int ORIGINAL=150, COUNT=250;
+    static final int ORIGINAL=150, COUNT=350;
     private static final String[] ENTRIES=("""
         0Renard de braise|1Loup de givre|3Dragon d’améthyste|2Cerf des bois|1Merle azur
         5Golem de pierre|2Sylvain|4Abeille royale|5Lapin lunaire|1Gelée de cristal
@@ -37,13 +37,23 @@ final class Bestiary {
         7Pingouin festif|7Pingouin glacé|7Manchot joyeux|7Hibou de Noël|7Hibou givré|7Hibou étoilé|7Renard de Noël|7Renard polaire de Noël|7Renard givré|7Renard étoilé
         7Loup de Noël|7Loup givré|7Loup polaire|7Chat de Noël|7Chat givré|7Chat étoilé|7Lapin de Noël|7Lapin polaire|7Écureuil festif|7Écureuil givré
         7Faon de Noël|7Biche givrée|7Cerf lumineux|7Dragonnet de Noël|7Dragonnet givré|7Dragonnet étoilé|7Phénix de Noël|7Griffon hivernal|7Esprit des neiges|7Corbeau de Noël
+        8Loup brillant|8Renard brillant|8Cerf brillant|8Dragon brillant|8Phénix brillant|8Griffon brillant|8Ours brillant|8Tigre brillant|8Panthère brillante|8Serpent brillant
+        8Licorne brillante|8Pégase brillant|8Kitsune brillant|8Yéti brillant|8Roc brillant|8Basilic brillant|8Hydre brillante|8Manticore brillante|8Minotaure brillant|8Golem brillant
+        8Hibou brillant|8Faucon brillant|8Chouette brillante|8Corbeau brillant|8Papillon brillant|8Libellule brillante|8Abeille brillante|8Scarabée brillant|8Araignée brillante|8Scorpion brillant
+        8Lapin brillant|8Biche brillante|8Taureau brillant|8Sanglier brillant|8Lama brillant|8Panda brillant|8Éléphant brillant|8Rhinocéros brillant|8Mammouth brillant|8Loutre brillante
+        8Carpe brillante|8Requin brillant|8Raie brillante|8Méduse brillante|8Poulpe brillant|8Dauphin brillant|8Baleine brillante|8Axolotl brillant|8Tortue brillante|8Dragon céleste brillant
+        9Loup astral|9Renard stellaire|9Cerf céleste|9Dragon des astres|9Phénix stellaire|9Griffon astral|9Ours galactique|9Tigre solaire|9Panthère stellaire|9Léviathan céleste
+        9Licorne astrale|9Pégase stellaire|9Kitsune céleste|9Yéti cosmique|9Roc étoilé|9Basilic astral|9Hydre stellaire|9Manticore lunaire|9Minotaure astral|9Golem d’étoiles
+        9Hibou cosmique|9Faucon stellaire|9Chouette astrale|9Corbeau galactique|9Papillon stellaire|9Libellule cosmique|9Abeille astrale|9Scarabée céleste|9Araignée stellaire|9Scorpion astral
+        9Serpent d’étoiles|9Kirin stellaire|9Biche lunaire|9Taureau cosmique|9Sanglier astral|9Lama stellaire|9Panda galactique|9Éléphant céleste|9Rhinocéros astral|9Mammouth stellaire
+        9Carpe céleste|9Requin astral|9Raie galactique|9Méduse stellaire|9Poulpe cosmique|9Dauphin lunaire|9Baleine stellaire|9Axolotl astral|9Tortue céleste|9Dragon des constellations
         """).strip().split("[|\\n]");
     private static final int[] RANK=new int[COUNT];
-    static final int[][][] POOLS=new int[12][6][];
-    static final String[] HABITAT={"Forêts ardentes","Sommets gelés","Bois enchantés","Cavernes","Plaines dorées","Îles célestes","Manoir hanté","Village du Père Noël"};
+    static final int[][][] POOLS=new int[14][6][];
+    static final String[] HABITAT={"Forêts ardentes","Sommets gelés","Bois enchantés","Cavernes","Plaines dorées","Îles célestes","Manoir hanté","Village du Père Noël","Forêt brillante","Constellations"};
 
     static {
-        int[] next={2,2,1,3,0,3,0,0};
+        int[] next={2,2,1,3,0,3,0,0,2,3};
         for(int i=0;i<COUNT;i++) RANK[i]=next[element(i)]++%6;
         for(int p=0;p<POOLS.length;p++) for(int r=0;r<6;r++) {
             int pool=p,rank=r;

@@ -6,7 +6,7 @@ Les 150 espèces classiques utilisent 59 formes de base avec des variantes de pe
 
 ![Les 150 portraits dans l’ordre du bestiaire, de gauche à droite](../docs/familiers-3d.png)
 
-Les identifiants 150 à 199 correspondent à Halloween et 200 à 249 à Noël. Leurs portraits se trouvent dans `textures/gui/festive`. Les fichiers d’accessoires sont indépendants des espèces. GeckoLib lie les géométries de `geo/gear` aux os animés de la tête ou du corps.
+Les identifiants 250 à 299 sont les variantes brillantes et 300 à 349 les variantes stellaires. Les identifiants 150 à 199 correspondent à Halloween et 200 à 249 à Noël. Leurs portraits se trouvent dans `textures/gui/festive`. Les fichiers d’accessoires sont indépendants des espèces. GeckoLib lie les géométries de `geo/gear` aux os animés de la tête ou du corps.
 
 ![Halloween puis Noël dans l’ordre du bestiaire](../docs/familiers-fetes.png)
 

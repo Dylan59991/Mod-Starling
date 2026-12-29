@@ -57,7 +57,8 @@ final class Rewards {
 
     static void deliver(ServerPlayer p, PassData.State state, Catalog.Prize prize) {
         // Wallet currencies are credited directly, never spawned in creative mode.
-        if (prize.item() >= Holiday.EGG_PRIZE) Holiday.deliver(state.tag(),prize);
+        if(prize.item()>=226) CrateItems.deliver(p,state,prize);
+        else if (prize.item() >= Holiday.EGG_PRIZE) Holiday.deliver(state.tag(),prize);
         else if (prize.item() >= 32) give(p,new ItemStack(CollectionItems.TYPES.get(prize.item()-32).get(),prize.amount()));
         else if (prize.item() == 1) state.tag().putInt("gems", state.tag().getInt("gems") + prize.amount());
         else if (prize.item() == 4) state.tag().putInt("coins", state.tag().getInt("coins") + prize.amount());

@@ -45,11 +45,17 @@ final class PassData extends SavedData {
         CompoundTag players = root.getCompound("players");
         String uuid = player.getStringUUID();
         CompoundTag tag = players.getCompound(uuid);
+        if(tag.contains("season") && !tag.getBoolean("zeroBased")) {
+            tag.putInt("xp",tag.getInt("xp")+1000);
+            tag.putBoolean("zeroBased",true);
+        }
         if (tag.getInt("season") != season) {
             var next = new CompoundTag();
             next.putInt("season", season);
+            next.putBoolean("zeroBased",true);
             next.putInt("gems", tag.getInt("gems"));
             next.putInt("coins", tag.getInt("coins"));
+            if(tag.contains("crates")) next.put("crates",tag.getCompound("crates"));
             if (tag.contains("pets")) next.put("pets",tag.getCompound("pets"));
             String history = tag.getString("history");
             if (tag.contains("season")) history = "Saison " + tag.getInt("season") + "   •   Niveau "
@@ -66,7 +72,8 @@ final class PassData extends SavedData {
             int period = group == 0 ? date : group == 1 ? date / 7 : 0;
             if (tag.getInt("period" + group) != period + 1) {
                 tag.putInt("period" + group, period + 1);
-                int offset = ((season - 1) * 38 + period) % SETS;
+                int offset = Math.floorMod((season - 1) * 38 + period,Seasons.limit(group));
+                tag.putInt("spring"+group,-1);
                 tag.putInt("migration"+group,-1);
                 tag.putInt("start" + group, offset);
                 tag.putInt("sets" + group, 0);
@@ -83,6 +90,11 @@ final class PassData extends SavedData {
     }
 
     static void migrateGroup(CompoundTag tag,int g) {
+        if(!tag.contains("spring"+g)) {
+            int old=tag.getInt("sets"+g);
+            tag.putInt("spring"+g,old);
+            if(old==SETS) resetGroup(tag,g);
+        }
         if(tag.contains("migration"+g)) return;
         int completed=tag.getInt("sets"+g);
         tag.putInt("migration"+g,completed);
@@ -92,11 +104,18 @@ final class PassData extends SavedData {
 
     static void resetGroup(CompoundTag tag, int g) {
         int start=tag.getInt("start"+g), completed=tag.getInt("sets"+g);
-        int first=base(g,(start+completed)%SETS);
+        int spring=tag.getInt("spring"+g);
+        int sequence=spring<0?(start+completed)%Seasons.limit(g):completed-spring;
+        int added=Math.min(Seasons.limit(g)-SETS,(sequence+1)/4);
+        int oldIndex=(spring<0?0:spring)+sequence-added;
+        boolean fresh=oldIndex>=SETS || sequence%4==2 && added<Seasons.limit(g)-SETS;
+        int first=fresh?1800+3*(g*42+(oldIndex>=SETS?(spring<0?sequence:completed)-SETS:added))
+            :base(g,(spring<0?oldIndex:start+oldIndex)%SETS);
         // Keep the current trio on upgrade, interleave the next new sets, then
         // finish any remaining additions without replaying an old set.
         int checkpoint=tag.getInt("migration"+g);
-        if(checkpoint>=0) {
+        if(!fresh && checkpoint>=0) {
+            completed=oldIndex;
             int elapsed=completed-checkpoint, inserted=(elapsed+4)/6;
             int old=completed-inserted;
             if(old>=BASE_SETS || elapsed%6==1) {
@@ -112,7 +131,9 @@ final class PassData extends SavedData {
     }
 
     static Mission mission(CompoundTag t, int slot) {
-        return MISSIONS.get(t.getInt("base" + slot / 3) + slot % 3);
+        int id=t.getInt("base" + slot / 3) + slot % 3;
+        // 500 objectives leave two slots in the last trio. Invite a daily goal from another group.
+        return MISSIONS.get(id==2300?1802:id);
     }
 
     static void advance(CompoundTag t,String key,int amount) {
@@ -128,14 +149,14 @@ final class PassData extends SavedData {
         if(id<0 || id>=REWARD_COUNT || t.getBoolean("taken"+id)) return false;
         int row=TRACKS.length-1;
         while(id<TRACK_START[row]) row--;
-        if(row==1 && !t.getBoolean("buy0") || row==2 && !t.getBoolean("elitePass")) return false;
+        if(!unlocked(t,row)) return false;
         return id-TRACK_START[row]<level(t.getInt("xp"));
     }
 
     record State(PassData data, CompoundTag tag) {
         CompoundTag snapshot(ServerPlayer p) {
             var copy = tag.copy();
-            copy.remove("pets");
+            copy.remove("pets"); copy.remove("crates");
             Administration.describe(p,data.root,copy);
             copy.putInt("community", data.root.getInt("community"));
             copy.putLong("now", Instant.now().getEpochSecond());
@@ -165,7 +186,7 @@ final class PassData extends SavedData {
 
         void earn(int xp, int gems) {
             int before=level(tag.getInt("xp"));
-            tag.putInt("xp", Math.min((cap(tag)-1)*1000, tag.getInt("xp")+xp));
+            tag.putInt("xp", Math.min(cap(tag)*1000, tag.getInt("xp")+xp));
             int after=level(tag.getInt("xp"));
             if(after>before) {
                 String line="Niveau "+after+" atteint • Récompenses disponibles";
@@ -195,23 +216,23 @@ final class PassData extends SavedData {
         private String pack(ServerPlayer p,int id) {
             int levels, cost;
             switch(id) {
-                case 0 -> { levels=0; cost=1800; }
-                case 1 -> { levels=10; cost=1300; }
-                case 2 -> { levels=25; cost=2400; }
-                case 3 -> { levels=10; cost=300; }
+                case 0 -> { levels=0; cost=PRICES[2]; }
+                case 1 -> { levels=10; cost=1390; }
+                case 2 -> { levels=25; cost=2490; }
+                case 3 -> { levels=10; cost=900; }
                 default -> {
-                    if(id<=100 || id>249) return "Quantité invalide";
+                    if(id<=100 || id>400) return "Quantité invalide";
                     levels=id-100;
-                    cost=levels*100;
+                    cost=levels==25?1990:levels==10?900:levels*100;
                 }
             }
             if ((id==1 && tag.getBoolean("buy0")) || ((id==0 || id==2) && tag.getBoolean("elitePass")))
                 return "Pass déjà actif";
-            int max=id==0 || id==2?150:cap(tag);
+            int max=cap(tag);
             if(level(tag.getInt("xp"))+levels>max) return "Plafond du pass dépassé";
             if(tag.getInt("gems")<cost) return "Cristaux insuffisants";
             tag.putInt("gems",tag.getInt("gems")-cost);
-            if(id<=2) tag.putBoolean("buy0",true);
+            if(id==1) tag.putBoolean("buy0",true);
             if(id==0 || id==2) tag.putBoolean("elitePass",true);
             if(id==2) Rewards.deliver(p,this,new Prize(76,1));
             earn(levels*1000,0);
@@ -224,6 +245,13 @@ final class PassData extends SavedData {
                 case "read": tag.putBoolean("unread",false); return "";
                 case "elite": return Elite.claim(this,p,id);
                 case "chest": return Elite.milestone(this,p,id);
+                case "track":
+                    if(id<=0 || id>=TRACKS.length || unlocked(tag,id)) return "Pass indisponible ou déjà actif";
+                    if(!Pets.pay(tag,"gems",PRICES[id])) return "Cristaux insuffisants";
+                    tag.putBoolean(license(id),true);
+                    return "Pass "+TRACKS[id]+" activé";
+                case "exchange": return Shop.exchange(tag,id);
+                case "offer": return Shop.buy(this,p,id);
                 case "pack": return pack(p,id);
                 case "buy": return buy(p, id);
                 case "reward":
@@ -233,8 +261,12 @@ final class PassData extends SavedData {
                     for (int i = 0; i < REWARD_COUNT; i++) if (claim(p, i)) count++;
                     return count + " récompense(s) récupérée(s)";
                 case "mission":
-                    if (id < 0 || id >= MISSIONS.size()) break;
-                    int slot = id % 3;
+                    if(id>=MISSIONS.size() && id<MISSIONS.size()+12) {
+                        int guest=id-MISSIONS.size();
+                        if(mission(tag,guest).id()!=1802)break;
+                    } else if (id < 0 || id >= MISSIONS.size()) break;
+                    int slot=id>=MISSIONS.size()?id-MISSIONS.size():id%3;
+                    if(id>=MISSIONS.size())id=1802;
                     while(slot<12 && mission(tag,slot).id()!=id) slot+=3;
                     if(slot>=12) break;
                     Mission m = mission(tag,slot);
@@ -245,13 +277,13 @@ final class PassData extends SavedData {
                     earn(xp, 5);
                     return "+" + xp + " XP et 5 cristaux";
                 case "bonus":
-                    if (id < 0 || id >= 4 || tag.getInt("sets" + id) >= SETS) break;
+                    if (id < 0 || id >= 4 || tag.getInt("sets" + id) >= Seasons.limit(id)) break;
                     for (int i = 3 * id; i < 3 * id + 3; i++) if (!tag.getBoolean("done" + i)) return "Validez les 3 missions";
                     earn(boost(tag,500), 10);
                     Rewards.deliver(p, this, new Prize(12, 1));
                     int sets = tag.getInt("sets" + id) + 1;
                     tag.putInt("sets" + id, sets);
-                    if (sets < SETS) resetGroup(tag, id);
+                    if (sets < Seasons.limit(id)) resetGroup(tag, id);
                     return "Bonus reçu • +"+boost(tag,500)+" XP, 10 cristaux et une bourse";
                 case "challenge":
                     if (id < 0 || id >= TARGETS.length || tag.getBoolean("challenge" + id)) break;

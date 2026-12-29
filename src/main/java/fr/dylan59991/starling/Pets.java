@@ -7,7 +7,7 @@ import static fr.dylan59991.starling.Bestiary.*;
 
 /** All mutations happen on the server thread. A companion belongs to the player, not the season. */
 final class Pets {
-    static final String[] ELEMENT={"Feu","Glace","Nature","Ombre","Lumière","Astral","Halloween","Noël"};
+    static final String[] ELEMENT={"Feu","Glace","Nature","Ombre","Lumière","Astral","Halloween","Noël","Brillant","Stellaire"};
     static final String[] RARITY={"Commun","Peu commun","Rare","Épique","Légendaire","Mythique"};
     static final String[] MODE={"Défensif","Offensif","Passif"};
     static final String[] TYPES={"Standard","Épique","Légendaire","de Saison"};
@@ -66,18 +66,20 @@ final class Pets {
             case 3 -> 30+base/2+skill(t,id,1)*4;
             default -> 12+base+skill(t,id,3)*10;
         };
-        return PetGear.bonus(t,id,slot,value);
+        return PetLab.stat(t,id,slot,PetGear.bonus(t,id,slot,value));
     }
 
     static void train(CompoundTag t,int id,int xp) {
         if(owned(t,id)) t.putInt("xp"+id,Math.min(9900,t.getInt("xp"+id)+xp));
     }
 
-    private static void award(CompoundTag t,int id) {
+    static void award(CompoundTag t,int id) {
         if(owned(t,id)) {
+            add(t,"copy"+id,1);
             train(t,id,100);
             add(t,"dust",5);
         } else {
+            t.putInt("capacity",Math.max(t.getInt("capacity"),ownedCount(t)+1));
             t.putBoolean("seen"+id,true);
             t.putInt("xp"+id,0);
         }
@@ -121,7 +123,7 @@ final class Pets {
                 return reveal(t,id,option,rng);
             }
             case "holidayEgg" -> {
-                if(id<6 || id>=ELEMENT.length) return "Œuf inconnu";
+                if(id<6 || id>=8) return "Œuf inconnu";
                 if(!pay(wallet,"coins",FESTIVE_EGG_PRICE)) return poor;
                 add(t,"egg"+id,1);
                 return "Œuf • "+ELEMENT[id]+" ajouté à l’incubateur";
@@ -182,7 +184,7 @@ final class Pets {
                 int egg=t.getInt("element"+id);
                 if(track) {
                     PassData.advance(wallet,"petHatch",1);
-                    if(egg>=6) PassData.advance(wallet,egg==6?"hEgg":"xEgg",1);
+                    if(egg==6 || egg==7) PassData.advance(wallet,egg==6?"hEgg":"xEgg",1);
                 }
                 return reveal(t,4+egg,1,rng);
             }
@@ -197,7 +199,8 @@ final class Pets {
                 return "+"+(100*n*n)+" pièces • "+n+" clé(s) • "+(50*n)+" XP";
             }
         }
-        if(!owned(t,id) || t.getInt("away")==id) return "Familier indisponible";
+        if(action.startsWith("lab"))return PetLab.act(wallet,t,action,id,option,now,track);
+        if(!owned(t,id) || PetLab.busy(t,id)) return "Familier indisponible";
         boolean active=t.getInt("active")==id;
         switch(action) {
             case "summon" -> {
@@ -211,6 +214,7 @@ final class Pets {
             case "release" -> {
                 if(ownedCount(t)<=1) return "Garde au moins un familier";
                 if(active) t.putInt("active",-1);
+                PetLab.clear(t,id);
                 t.remove("xp"+id);
                 t.remove("stage"+id);
                 t.remove("mode"+id);
@@ -246,7 +250,7 @@ final class Pets {
                 return "Évolution réussie";
             }
             case "travel" -> {
-                if(option>=3 || t.getInt("away")!=-1) return "Expédition indisponible";
+                if(option>=3 || t.getInt("away")!=-1 || t.contains("team")) return "Expédition indisponible";
                 if(active) t.putInt("active",-1);
                 t.putInt("away",id);
                 t.putInt("route",option);

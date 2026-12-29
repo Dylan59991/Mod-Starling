@@ -95,7 +95,7 @@ final class Festival {
         int id=pets.getInt("active");
         if(!Pets.owned(pets,id)) return;
         PassData.advance(t,petKey(goal),amount);
-        if(goal==Goal.WALK && id>=Bestiary.ORIGINAL) PassData.advance(t,Bestiary.element(id)==6?"hWalk":"xWalk",amount);
+        if(goal==Goal.WALK && id>=Bestiary.ORIGINAL && id<250) PassData.advance(t,Bestiary.element(id)==6?"hWalk":"xWalk",amount);
     }
     // One egg, three different accessories and coins per five levels. The 50
     // Starling items are distributed across odd levels on each free track.

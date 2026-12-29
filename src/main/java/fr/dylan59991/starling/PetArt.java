@@ -32,7 +32,7 @@ final class PetArt {
         return FESTIVE[index];
     }
     static int gearIcon(int piece) { return piece<Holiday.FIRST?166+piece%30:200+piece-Holiday.FIRST; }
-    static int eggIcon(int egg) { return egg<6?154+egg:198+egg-6; }
+    static int eggIcon(int egg) { return egg>=8?(egg==8?26:19):egg<6?154+egg:198+egg-6; }
     static void tile(PassArt a,int id,int x,int y,int size) {
         if(id<150) a.icon(id,x,y,size);
         else a.g.drawImage(id>=198?prize(id-94):icon(id-150),x-size/2,y-size/2,size,size,null);

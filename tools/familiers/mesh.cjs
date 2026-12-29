@@ -103,7 +103,7 @@ module.exports=function mesh({id,kind:k,colors:[fur,dark,cream,trim,glow],detail
  }
  const holiday=require('./holiday.cjs');
  const rig={id,k,detail,fur,dark,trim,cream,glow,body,bone,bones,box,legs,eyes,side,sides,ink,white,gold,wings};
- if(id>=150 && holiday.build(rig)) {
+ if(id>=150 && id<250 && holiday.build(rig)) {
     // Holiday-exclusive anatomy.
  } else if(serpent) {
     const head=bone('head','body',0,7,-2);
@@ -360,6 +360,13 @@ module.exports=function mesh({id,kind:k,colors:[fur,dark,cream,trim,glow],detail
  }
  if(id===54)box(body,0,5,5.5,1,1,3,ink);
  if(id===118)for(let s of sides)box(body,2*s,6,0,2,2,2,glow);
- if(id>=150)holiday.decorate(rig);
+ if(id>=150 && id<250)holiday.decorate(rig);
+ if(id>=250){
+   const star=bone("constellation","root",0,16,0);
+   for(let s of sides) {
+     const x=s*(4+id%4), y=12+(id%7);
+     box(star,x,y,id%5-2,1,3,1,glow);box(star,x,y+1,id%5-2,3,1,1,id>=300?trim:gold);
+   }
+ }
  return {id,bones,parts,style};
 };

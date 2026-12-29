@@ -1,25 +1,87 @@
 # Starling
 
-[Télécharger Starling 0.6.1 pour Forge 1.20.1](releases/starling-1.20.1-0.6.1.jar)
+[Télécharger Starling 0.7.0 pour Forge 1.20.1](releases/starling-1.20.1-0.7.0.jar)
+
+[Galerie de la version 0.7.0 en jeu](docs/0.7.0/README.md)
 
 Minecraft Java 1.20.1 · Forge 47.4.0 · Java 17
 
 **Depuis la version 0.5.0, GeckoLib est obligatoire.** Placer le JAR de Starling et [GeckoLib 4.8.6 pour Forge 1.20.1](https://modrinth.com/mod/geckolib/version/l8N3pwg6) dans le dossier `mods` du client et du serveur. Garder une seule version de chaque mod dans ce dossier. Pour compiler, Gradle récupère GeckoLib automatiquement.
 
-[Projets Blockbench des 250 familiers](blockbench/README.md) · [150 portraits classiques](docs/familiers-3d.png) · [100 portraits de fête](docs/familiers-fetes.png) · [120 accessoires de fête](docs/accessoires-fetes.png)
+[Projets Blockbench des 350 familiers](blockbench/README.md) · [150 portraits classiques](docs/familiers-3d.png) · [100 portraits de fête](docs/familiers-fetes.png) · [120 accessoires de fête](docs/accessoires-fetes.png)
 
-Accéder aux familiers avec `/familier` et au Starling Pass avec `/pass`. L’onglet créatif Starling reste vide. L’étoile du Nether sert uniquement d’icône.
+Les commandes de départ sont `/pass`, `/crates` et `/familier`. L’onglet créatif Starling contient les 225 objets enregistrés, dont les clés physiques et les 150 reliques. Les soldes virtuels et le bestiaire appartiennent au compte du joueur dans le monde.
+
+## Nouveautés de la version 0.7.0
+
+### Les huit Pass
+
+Dans `/pass`, cliquer sur **Pass** pour afficher les récompenses, puis sur la bannière du parcours pour rejoindre la boutique. La molette et le curseur vertical permettent de parcourir les paliers, catégories de missions et offres. Survoler un palier affiche le détail du lot. **Tout** récupère les lots disponibles de tous les parcours actifs. Confirmer les achats par un second clic.
+
+| Parcours | Niveaux | Cristaux par saison |
+|---|---:|---:|
+| Gratuit | 100 | 0 |
+| Premium | 100 | 790 |
+| Élite | 150 | 1 490 |
+| Halloween | 100 | 890 |
+| Noël | 100 | 890 |
+| Pâques | 300 | 1 990 |
+| Saint-Valentin | 250 | 1 690 |
+| Été | 150 | 1 090 |
+
+Le premier monde commence en saison 1. Chaque joueur commence au niveau 0. Seul le parcours gratuit est actif. Les parcours partagent leur progression et chacun s’arrête à son propre plafond. Un achat donne accès aux niveaux déjà atteints. Les joueurs des versions précédentes gardent leur niveau, les paliers récupérés et les achats Premium et Élite. Noël et Halloween nécessitent désormais un déblocage pour retirer les lots restants.
+
+Les boutons **+** des deux soldes ouvrent des échanges entre cristaux et pièces, sans argent réel. Les soldes sont communs au Pass, aux familiers et aux crates. La boutique générale contient également des packs, des clés, des œufs et des accessoires. La validation, la distribution et le débit ont lieu côté serveur.
+
+Les **500 missions supplémentaires** déclinent 25 objectifs en 20 paliers de quantité. Pâques en reçoit 180, la Saint-Valentin 160 et l’été 160. Elles rejoignent les quatre rotations existantes. Pour garder trois objectifs par série, un objectif quotidien revient aussi dans la dernière série secrète. Les missions actives et leurs compteurs sont conservés à la migration.
+
+### Crates et clés
+
+Tenir une clé physique en main et faire un clic droit dans le vide pour créditer une clé virtuelle du même type. L’ouverture consomme les clés virtuelles. Le Pass et les crates fournissent les deux formes de clés. Les clés des familiers restent séparées.
+
+| Commande | Fonction |
+|---|---|
+| `/crates` | Choisir le coffre puis ouvrir 1, 5 ou 10 fois |
+| `/crates keys` | Voir les clés, en fusionner trois, échanger des fragments |
+| `/crates preview` | Parcourir le butin et les raretés |
+| `/crates history` | Consulter les 50 derniers tirages |
+| `/crates stats` | Voir les compteurs de rareté et de collection |
+| `/crates simulate [type nombre]` | Simuler de 1 à 10 000 tirages sans toucher au compte |
+| `/crates admin` | Gérer les coffres et l’événement de fragments doublés |
+| `/crates give <joueur> <type> <quantité> [physical\|virtual]` | Donner de 1 à 1 024 clés, virtuelles par défaut |
+| `/crates remove <joueur> <type> <quantité> [physical\|virtual]` | Retirer les clés si le solde suffit |
+| `/crates reload` | Relire la configuration du serveur |
+
+Les quatre dernières commandes exigent les droits opérateur de niveau 2. Exemple pour tester une conversion en solo avec les commandes activées, `/crates give @s legendaire 1 physical`.
+
+Types disponibles dans les commandes — `commune`, `inhabituelle`, `rare`, `epique`, `legendaire`, `mythique`, `divine`, `cosmique`, `familiers`, `pass`, `event`, `mystere`.
+
+Les crates généralistes couvrent les objets du mod, les monnaies, les familiers et leur équipement. Les trois collections Familiers, Pass et Événement ont des tables ciblées. Les 150 reliques se composent de 15 variantes par famille. Les épées, les lames, les pioches et les plastrons utilisent les mécaniques d’équipement Minecraft. Les autres reliques se consomment pour obtenir un effet temporaire.
+
+Au premier démarrage, Forge crée `config/starling-crates.properties`. Le seuil `pity=10` garantit au moins une récompense rare au dixième tirage consécutif sans rareté supérieure ou égale à Rare. Chaque succès remet à zéro le compteur concerné. Le compteur est individuel et distinct pour chaque type de crate. Les huit poids `weights=400,250,150,100,60,30,9,1` vont de Commune à Cosmique. Les coffres ordinaires modulent les poids Commune et Rare suivant leur rang. Un tirage choisit d’abord le rang, puis un lot uniforme dans ce rang. Une configuration invalide conserve les réglages précédents.
+
+### Familiers
+
+Les 100 nouvelles espèces portent les numéros 250 à 349. Les œufs Brillant et Stellaire donnent accès à deux groupes de 50 espèces. La boutique permet aussi de les acheter directement. Les projets Blockbench sont fournis avec les exports GeckoLib.
+
+- **Caractéristiques et talents** — Affecter les points disponibles aux trois branches. Chaque point apporte 2 % dans la branche choisie.
+- **Fusion et ascension** — Dépenser un doublon et 10 poudres pour une fusion. L’ascension demande le stade IV et 40 poudres.
+- **Reproduction** — Choisir deux parents différents et libres. Une naissance coûte 5 poudres et prend 12 heures.
+- **Expéditions** — Composer une équipe de un à trois familiers, choisir une destination puis revenir réclamer les gains. Les trajets classiques restent accessibles.
+- **Personnalisation** — Choisir une apparence, un effet de particules et une animation du compagnon.
+- **Échanges** — Publier une offre pour une espèce manquante. Les deux joueurs doivent être en ligne, avec des familiers disponibles. Les accessoires équipés restent à leurs propriétaires. Une modification de la collection peut annuler une offre.
+- **Administration** — Le panneau est réservé aux opérateurs de niveau 2 en Créatif.
 
 ## Compilation et contrôle en jeu
 
-1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.6.1.jar`.
+1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.7.0.jar`.
 2. Lancer `./gradlew runClient`. Sous Windows, remplacer `./gradlew` par `.\gradlew.bat`.
 3. Créer un monde en mode Créatif, ouvrir l’inventaire avec E et parcourir les pages avec les flèches.
-4. Survoler l’étoile pour vérifier le nom Starling, puis cliquer dessus. La grille de la catégorie doit être vide. La barre d’accès rapide conserve les objets du joueur.
+4. Survoler l’étoile pour vérifier le nom Starling, puis cliquer dessus. Vérifier la présence des objets, des clés et des blocs. La barre d’accès rapide conserve les objets du joueur.
 5. Prendre une capture avec F2 au survol puis une autre après sélection. Les fichiers se trouvent dans `run/screenshots/`.
 6. Tester `/familier`, invoquer un compagnon et vérifier sa présence en vue à la troisième personne. Essayer une ouverture, un changement d’équipement et une incubation. Relancer le monde pour contrôler la persistance.
 
-## Captures en jeu
+## Captures historiques des anciennes versions
 
 ![Onglet Starling vide](docs/starling.png)
 
@@ -48,9 +110,9 @@ Dans les trois parcours classiques de **/pass**, chaque tranche de dix niveaux e
 
 ### Halloween et Noël dans le Starling Pass
 
-Dans **/pass → Récompenses**, les lignes Halloween et Noël rejoignent Gratuit, Premium et Élite dans la même grille. Elles utilisent le niveau et l’XP du Pass. Les deux lignes sont gratuites, du niveau 1 au niveau 100. Chaque fête donne 20 œufs, ses 60 accessoires, 4 000 pièces et les 50 objets Starling. Le premier œuf et la première pierre astrale sont disponibles dès le niveau 1. **Tout récupérer** traite les cinq lignes, y compris les paliers déverrouillés hors écran.
+Les parcours Halloween et Noël utilisent le niveau et l’XP du Pass. Chaque fête donne 20 œufs, ses 60 accessoires, 4 000 pièces et les 50 objets Starling. Le premier œuf et la première pierre astrale sont disponibles dès le niveau 1. **Tout récupérer** traite tous les parcours achetés et le Pass gratuit, y compris les paliers déverrouillés hors écran.
 
-Dans **Missions**, les 300 ajouts rejoignent la liste de 1 500 missions. Les onglets Quotidiennes, Hebdomadaires, Saisonnières et Secrètes contiennent désormais chacun 150 séries de trois missions. Dans une nouvelle rotation, une série sur six associe une fête, un familier et un objet Starling. Les mêmes règles de validation, d’XP, de bonus, de renouvellement et de confidentialité des missions secrètes s’appliquent.
+Les 300 missions de la version 0.6.0 restent dans la liste avec les 1 500 missions originales et les 500 nouveaux objectifs. Les mêmes règles de validation, d’XP, de bonus, de renouvellement et de confidentialité des missions secrètes s’appliquent.
 
 | Thème | Ajouts | Exemples |
 |---|---:|---|
@@ -68,8 +130,8 @@ Une partie commencée en 0.5.0 conserve le trio actif, ses compteurs et les réc
 Chaque joueur commence avec un renard de braise, un loup de givre, un dragon d’améthyste et un cerf des bois, 12 clés d’ouverture, 8 œufs et 14 équipements. Les clés d’ouverture sont propres aux familiers. La clé astrale du coffre Starling conserve son usage.
 
 - **Accueil** — Choisir un portrait ou utiliser les flèches et la molette. Invoquer un compagnon pour qu’il suive le joueur dans le monde, le rappeler ou changer de comportement. Libérer demande un second clic et supprime la progression du familier en échange de 10 poudres. Le dernier compagnon reste protégé et les équipements sont conservés.
-- **Collection et bestiaire** — Parcourir 250 fiches avec les filtres de rareté, d’élément et la recherche sans accents. Cliquer sur la prime de 50 cristaux une fois par espèce acquise. Les silhouettes verrouillées donnent accès aux informations de découverte. La boutique permet d’étendre la capacité de 120 à 250 par groupes de 10 places.
-- **Ouverture** — Chaque type propose un groupe différent d’espèces. Dépenser 1 ou 10 clés pour recevoir immédiatement le résultat côté serveur. Les portraits défilent puis le premier tirage s’arrête au centre. « Passer » ou Espace montre tous les résultats. Un doublon donne 100 XP au familier et 5 poudres. Le niveau maximal est 100. Tant que la capacité est inférieure à 250, il faut assez de place pour toutes les découvertes possibles avant l’ouverture.
+- **Collection et bestiaire** — Parcourir 350 fiches avec les filtres de rareté, d’élément et la recherche sans accents. Cliquer sur la prime de 50 cristaux une fois par espèce acquise. Les silhouettes verrouillées donnent accès aux informations de découverte. La boutique permet d’étendre la capacité de 120 à 350 par groupes de 10 places.
+- **Ouverture** — Chaque type propose un groupe différent d’espèces. Dépenser 1 ou 10 clés pour recevoir immédiatement le résultat côté serveur. Les portraits défilent puis le premier tirage s’arrête au centre. « Passer » ou Espace montre tous les résultats. Un doublon donne 100 XP au familier et 5 poudres. Le niveau maximal est 100. Tant que la capacité est inférieure à 350, il faut assez de place pour toutes les découvertes possibles avant l’ouverture.
 - **Incubateur** — Sélectionner l’œuf puis cliquer sur « Incuber ». L’incubation dure 3 heures réelles, même hors connexion. Deux emplacements supplémentaires coûtent 500 et 1 000 cristaux. Terminer l’attente coûte 100 cristaux. « Faire éclore » révèle un familier de l’élément choisi.
 - **Pass** — Chaque groupe de cinq niveaux contient une récompense d’œufs classiques au cinquième niveau ou au quatrième si le cinquième a déjà trois récompenses. Cela représente 20 lots gratuits d’un œuf, 20 lots Premium de deux et 30 lots Élite de trois. Les œufs sont crédités dans « Mes œufs », y compris avec « Tout récupérer ». Les paliers déjà récupérés restent validés.
 - **Expéditions** — Envoyer un familier pour 5, 30 ou 120 minutes. Il devient indisponible jusqu’à récupération des pièces, clés et XP. Une seule expédition à la fois.
@@ -95,11 +157,11 @@ La sauvegarde est attachée à l’identifiant du joueur dans `data/starling_pas
 
 Installer le même JAR sur le serveur et les clients. Utiliser `/pass` dans le chat et Échap pour fermer. Les zones de clic suivent le cadre 16:9 quelle que soit l’échelle de l’interface.
 
-- **Récompenses** — Gratuit, Premium, Halloween et Noël comptent 100 niveaux chacun. Élite en compte 150. Compter 1 000 XP par niveau, départ au niveau 1. Chaque case comprend un lot de 1 à 3 récompenses. Les flèches et la molette parcourent les niveaux. Une carte donne sa récompense. « Tout récupérer » traite tous les paliers accessibles, y compris les pages hors écran. Les objets en surplus tombent aux pieds du joueur.
-- **Missions** — 1 800 missions, soit 450 par catégorie. Chaque catégorie suit trois objectifs en parallèle. Valider chaque mission terminée puis cliquer sur le coffre bonus pour passer à la série suivante. Les missions quotidiennes se renouvellent à minuit UTC et les hebdomadaires tous les sept jours depuis le début de la saison.
-- Boutique Pass : les cristaux se gagnent via les récompenses, missions, événements et défis. Il n’existe plus d’achat de cristaux. Cliquer deux fois sur une offre pour confirmer. Le Premium coûte 1 000 cristaux. L’Élite coûte 1 800 cristaux et inclut le Premium, le plafond de niveau 150 et +50 % d’XP sur les objectifs. Les tarifs sont fixes, même pour les joueurs déjà Premium.
-- Packs : Démarrage (Premium et 10 niveaux) à 1 300, Prestige (Élite, 25 niveaux et couronne) à 2 400, Progression (10 niveaux) à 300 cristaux. Un niveau à l’unité coûte 100 cristaux. Un achat qui dépasse le plafond est refusé.
-- Collection : dans la boutique, ouvrir « Collection • 50 objets ». Cliquer sur un objet pour aller à son premier palier Élite. Les 50 objets se répètent sur les 150 niveaux. Le bâton lance une boule de feu et la potion de mana réinitialise son délai. La clé ouvre le coffre astral de la collection. La cloche affiche les 30 derniers changements de niveau.
+- **Récompenses** — Gratuit, Premium, Halloween et Noël comptent 100 niveaux chacun. Élite et Été en comptent 150, Saint-Valentin 250 et Pâques 300. Compter 1 000 XP par niveau, départ au niveau 0. Chaque case comprend un lot de 1 à 3 récompenses. Les flèches et la molette parcourent les niveaux. Une carte donne sa récompense. « Tout récupérer » traite tous les paliers accessibles, y compris les pages hors écran. Les objets en surplus tombent aux pieds du joueur.
+- **Missions** — 2 300 missions. Chaque catégorie suit trois objectifs en parallèle. Valider chaque mission terminée puis cliquer sur le coffre bonus pour passer à la série suivante. Les missions quotidiennes se renouvellent à minuit UTC et les hebdomadaires tous les sept jours depuis le début de la saison.
+- **Boutique Pass** — Cliquer deux fois sur une offre pour confirmer. Élite ajoute 50 % d’XP sur les objectifs. Chaque parcours se débloque séparément.
+- **Packs** — Démarrage (Premium et 10 niveaux) à 1 390, Prestige (Élite, 25 niveaux et couronne) à 2 490, Progression (10 niveaux) à 900 cristaux. Un niveau coûte 100 cristaux et 25 niveaux en coûtent 1 990. Le serveur refuse les achats au-delà du plafond.
+- Collection : dans les paramètres, ouvrir « Collection ». Cliquer sur un objet pour aller à son premier palier Élite. Les 50 objets se répètent sur les 150 niveaux. Le bâton lance une boule de feu et la potion de mana réinitialise son délai. La clé ouvre le coffre astral de la collection. La cloche affiche les 30 derniers changements de niveau.
 - Défis d’Élite : cinq rangs de 100 défis accessibles à tous. Trois objectifs avancent en parallèle par rang. Après validation, un nouvel objectif prend la place du précédent. Cliquer sur les coffres de palier tous les 20 défis. Pour les donjons, détruire un générateur. Les boss sont le Wither et le dragon, le boss d’ombre est le Warden.
 - Administration : en Créatif, cliquer sur la roue dentée. Sur serveur, seuls les opérateurs de niveau 2 ou supérieur peuvent modifier les saisons, la maintenance du pass, les délégations et les événements. En solo, le propriétaire du monde a aussi ces droits. Un joueur délégué en Créatif peut attribuer des coffres, des cristaux ou de l’XP aux joueurs connectés. Les commandes et le journal concernent uniquement le pass. Une action administrative demande un second clic. La nouvelle saison réinitialise la progression saisonnière pour tous les joueurs et conserve les soldes.
 - Améliorations : bonus de 20 % sur les missions et de 10 % sur celles de marche, cumulables pour la saison.

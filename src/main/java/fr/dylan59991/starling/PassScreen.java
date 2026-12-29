@@ -23,9 +23,9 @@ final class PassScreen extends Screen {
     private record Area(Rectangle bounds, String hint, Runnable click) {}
     private final List<Area> areas = new ArrayList<>();
     private CompoundTag state;
-    private int rank, quantity=1, adminTab;
+    private int rank, track, category, back=13, adminTab;
     private String target="";
-    private int page, group, first, offset, confirm = -1, ticks;
+    private int page=13, group, first, offset, confirm = -1, ticks;
     private String notice = "";
     private long noticeUntil;
     private boolean dirty = true;
@@ -36,7 +36,7 @@ final class PassScreen extends Screen {
     private PassScreen(CompoundTag state) {
         super(Component.literal("Starling Pass"));
         this.state = state;
-        first = Math.max(1, Math.min(145, level(value("xp")) - 2));
+        first = Math.max(1, Math.min(trackLength(track)-6, level(value("xp")) - 3));
     }
 
     static void receive(PassNetwork.Response response) {
@@ -65,6 +65,7 @@ final class PassScreen extends Screen {
     }
     private void go(int next) {
         page = next;
+        category=0;
         confirm = -1;
         offset = 0;
         dirty = true;
@@ -101,18 +102,56 @@ final class PassScreen extends Screen {
     @Override public boolean mouseClicked(double x,double y,int button) {
         Area a = at(x,y);
         if (button != 0 || a == null) return false;
-        a.click.run();
+        if(railHeight>0 && a.bounds.x==1230) {dragging=true;drag(y);}
+        else a.click.run();
         dirty = true;
         return true;
     }
     @Override public boolean mouseScrolled(double x,double y,double delta) {
-        if (page == 0) scroll(delta < 0 ? 6 : -6);
+        int by=delta<0?1:-1;
+        if(page==0)scroll(by);
+        else if(page==14){
+            int index=category==3?2:category;
+            category=new int[]{0,1,3}[Math.max(0,Math.min(2,index+by))];
+            confirm=-1;
+            dirty=true;
+        }
+        else if(page==1){group=Math.max(0,Math.min(3,group+by));dirty=true;}
+        else if(page==6 && category<2){offset=Math.max(0,Math.min(Shop.LAST_PAGE,offset+by));confirm=-1;dirty=true;}
+        else if(page==12 && (adminTab==1 || adminTab==8)){
+            int size=(int)state.getString(adminTab==1?"players":"logs").lines().count();
+            offset=Math.max(0,Math.min(size-5,offset+by));dirty=true;
+        }
         else if (page == 5 || page == 7 || page==10) scrollList(delta < 0 ? 1 : -1);
         else return false;
         return true;
     }
+    private int railTop,railHeight,railMax;
+    private boolean dragging;
+    private void rail(int top,int height,int index,int max){
+        railTop=top;railHeight=height;railMax=max;
+        art.box(1232,top,15,height,PANEL);
+        art.box(1232,top+index*(height-32)/max,15,32,PURPLE);
+        areas.add(0,new Area(new Rectangle(1230,top,22,height),"Défiler",()->{}));
+    }
+    private void drag(double y){
+        int pos=(int)Math.round(((y-height/2.0)/scale()+360-railTop-16)*railMax/(railHeight-32));
+        pos=Math.max(0,Math.min(railMax,pos));
+        if(page==0)first=pos+1;
+        else if(page==1)group=pos;
+        else offset=pos;
+        confirm=-1;
+        dirty=true;
+    }
+    @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){
+        if(!dragging)return false;
+        drag(y);return true;
+    }
+    @Override public boolean mouseReleased(double x,double y,int button){
+        dragging=false;return super.mouseReleased(x,y,button);
+    }
     private void scroll(int by) {
-        first = Math.max(1, Math.min(145,first+by));
+        first = Math.max(1, Math.min(trackLength(track)-6,first+by));
         dirty = true;
     }
     private void scrollList(int by) {
@@ -144,9 +183,14 @@ final class PassScreen extends Screen {
     private void compose() {
         dirty = false;
         areas.clear();
+        railHeight=0;
         art = new PassArt();
-        header();
-        if(page==12) administration();
+        if(page!=0 && page!=1 && page!=6 && page<13)header();
+        if(page==13)home();
+        else if(page==14)store();
+        else if(page==15 || page==16)exchange();
+        else if(page==17)settings();
+        else if(page==12) administration();
         else if(page==11) collection();
         else if(page==10) notifications();
         else if(page==6) shop();
@@ -154,6 +198,12 @@ final class PassScreen extends Screen {
         else if (page == 0) rewards();
         else if (page == 1) missions();
         else details();
+        if(page==0)rail(557,101,first-1,trackLength(track)-7);
+        if(page==5 || page==7 || page==10) {
+            int rows=(int)state.getString(page==5?"rank":page==7?"history":"notices").lines().count();
+            if(rows>5)rail(238,305,offset,rows-5);
+        }
+        if(page==1)rail(350,295,group,3);
         art.g.dispose();
         if (texture == null) {
             texture = new DynamicTexture(1280,720,false);
@@ -170,23 +220,20 @@ final class PassScreen extends Screen {
     }
 
     private void header() {
-        art.box(872,40,172,54,LUXE);
-        art.icon(1,892,67,36);
-        art.text(""+value("gems"),934,67,21,WHITE,55);
-        area(872,40,92,54,"Cristaux gagnés • Boutique",()->go(6));
-        art.icon(82,983,67,34);
-        if(flag("unread")) art.text("●",995,52,16,0xff4444,16);
-        area(964,40,38,54,"Notifications",()->{go(10);send("read",0);});
-        if(flag("creative")) {
-            art.icon(83,1021,67,37);
-            area(1002,40,42,54,"Administration",()->{adminTab=0;go(12);});
+        clear(872,12,396,96);
+        balance(878,144,"gems",15);
+        balance(1029,144,"coins",16);
+        art.icon(82,1199,35,37);
+        if(flag("unread"))art.text("●",1210,17,16,0xff4444,16);
+        area(1177,8,42,52,"Notifications",()->{go(10);send("read",0);});
+        if(flag("creative")){
+            art.icon(83,1243,35,37);
+            area(1222,8,43,52,"Administration",()->{adminTab=0;go(12);});
         }
-        if(page==12 || page==11) return;
-        art.box(1055,27,210,70,LUXE);
-        art.icon(23,1085,62,47);
-        art.text("Fin de la saison",1180,46,16,WHITE,146);
-        art.text("J-"+value("days")+"  ⓘ",1180,73,25,GOLD,145);
-        area(1055,27,210,70,"Détails de la saison",()->go(4));
+        art.text("Saison "+value("season")+" • "+value("days")+" jours restants",1067,82,20,GOLD,370);
+        area(878,59,382,48,"Détails de la saison",()->go(4));
+        if(page==12 || page==11)return;
+        button(37,44,194,44,TILE,28,"Accueil","",()->go(13));
         area(420,0,450,125,"Saison "+value("season"),()->go(4));
         for (int i=0;i<8;i++) {
             int tab=i;
@@ -198,168 +245,350 @@ final class PassScreen extends Screen {
         }
     }
 
-    private void rewards() {
-        int xp=value("xp"), lvl=level(xp);
-        art.icon(24,375,183,124);
-        art.text("Niveau",375,164,16,WHITE,70);
-        art.text(""+lvl,375,191,35,GOLD,62);
-        art.text(lvl==cap(state)?"MAX":xp%1000+" / 1 000 XP",695,164,19,WHITE,410);
-        art.bar(465,182,460,lvl==cap(state)?1000:xp%1000,1000,0xc531ff);
-        area(308,144,617,78,"Progression de saison",()->go(4));
-        art.box(949,151,275,62,TILE);
-        art.icon(23,977,184,39);
-        art.text("Bonus actifs",1104,163,17,GOLD,200);
-        art.text("+"+(flag("buy1")?20:0)+" % Missions",1104,182,15,WHITE,200);
-        art.text("+"+(flag("buy2")?10:0)+" % Exploration",1104,199,15,WHITE,200);
-        area(949,151,275,62,"Améliorations",()->go(9));
-        art.icon(28,286,360,47);
-        art.icon(29,1246,360,46);
-        area(262,300,48,120,"Niveaux précédents",()->scroll(-6));
-        area(1229,300,45,120,"Niveaux suivants",()->scroll(6));
-        // Keep the five tracks inside the original reward frame.
-        int height=39, stride=42;
-        for (int row=0;row<TRACKS.length;row++) {
-            int y=269+row*stride;
-            art.box(317,y,119,height,row==1?LUXE:row==2?PURPLE:TILE);
-            art.icon(TRACK_ICONS[row],335,y+19,30);
-            art.text(TRACKS[row],391,y+19,16,WHITE,81);
-            int track=row;
-            area(317,y,119,height,TRACKS[row]+" • "+trackLength(row)+" niveaux",()->go(track==1 || track==2?6:4));
+    // The seven original paintings are full-bleed. Only variable content and
+    // actionable regions are recomposed, in the same 1280 × 720 coordinate system.
+    private void clear(int x,int y,int w,int h) {
+        art.g.setColor(new java.awt.Color(0x10041d));
+        art.g.fillRect(x,y,w,h);
+    }
+    private void reference(int image) {
+        art.g.drawImage(CrateArt.sheet("pass"+image),0,0,1280,720,null);
+        int[] left={13,14,0,5,17};
+        for(int i=0;i<5;i++){
+            int next=left[i];
+            area(4,(page==13?151:117)+i*73,182,68,"",()->go(next));
         }
-        art.gradient(238,7,0xffeab5,0xa36c36);
-        art.g.fillRect(446,241,776,3);
-        for (int col=0;col<6;col++) {
-            int x=454+col*130, number=first+col;
-            art.diamond(x+58,242,""+number,number==lvl);
-            area(x,218,116,46,"Centrer le niveau "+number,()->first=Math.max(1,Math.min(145,number-2)));
-            for (int row=0;row<TRACKS.length;row++) {
-                int id=TRACK_START[row]+number-1, y=269+row*stride;
-                if(number>trackLength(row)) {
-                    art.box(x,y,116,height,PANEL);
-                    art.text("Max. 100",x+58,y+19,15,LILAC,94);
-                    continue;
-                }
-                boolean done=flag("taken"+id), available=PassData.available(state,id);
-                art.box(x,y,116,height,available?(row==1?AMBER:PURPLE):row==1?LUXE:TILE);
-                var prizes=bundle(id);
-                int step=104/prizes.size();
-                for(int k=0;k<prizes.size();k++) {
-                    var reward=prizes.get(k);
-                    int cx=x+5+step*k+step/2;
-                    art.icon(reward.item(),cx,y+19,Math.min(step,34));
-                    if(reward.amount()>1) art.text("×"+reward.amount(),cx+7,y+29,13,WHITE,step);
-                }
-                if(done || !available) art.icon(done?18:17,x+105,y+10,21);
-                String hint=prizes.stream().map(Prize::title).collect(java.util.stream.Collectors.joining(" + "))
-                        +(done?" • Déjà reçu":available?" • Récupérer":number>lvl?" • Niveau "+number:" • "+TRACKS[row]+" requis");
-                area(x,y,116,height,hint,()->{
-                    if(available) send("reward",id);
-                    else if(!done && number<=lvl) go(6);
-                    else notifyPlayer(hint);
-                });
+        // Original counters have different positions and widths on each painting.
+        // Recreate both frames to handle totals with up to ten digits.
+        int x=image==0?935:image==1?885:900;
+        clear(x,7,1218-x,57);
+        int half=(1218-x)/2;
+        balance(x+2,half-5,"gems",15);
+        balance(x+half+2,half-5,"coins",16);
+        area(1220,4,58,66,"Paramètres",()->go(17));
+        if(page==15 || page==16) area(0,0,178,78,"Retour",()->go(back));
+        else {
+            int bell=page==13?797:144;
+            if(page==1)clear(0,0,177,62);
+            art.icon(82,bell,36,45);
+            if(flag("unread"))art.text("●",bell+17,19,19,0xff4848,20);
+            area(bell-25,4,50,64,"Notifications",()->{go(10);send("read",0);});
+            if(flag("creative")){
+                art.icon(83,bell+52,35,43);
+                area(bell+26,3,50,64,"Administration",()->go(12));
             }
         }
-        art.box(282,485,360,119,PANEL);
-        art.text("Progression Saisonnière",462,503,18,GOLD,330);
-        art.bar(304,553,312,lvl,cap(state),0xffc42c);
-        for (int i=1;i<=4;i++) {
-            int milestone=i*cap(state)/4, x=300+i*76;
-            art.icon(i==4?19:0,x,538,36);
-            art.text(""+milestone,x,586,17,WHITE,56);
-            area(x-35,515,70,88,"Voir le niveau "+milestone,()->first=Math.min(145,milestone-2));
-        }
-        area(282,485,360,119,"Saison",()->go(4));
-        smallChallenge(660,2,"Quête de Saison",31);
-        smallChallenge(966,3,"Défi Communautaire",0);
-        int ready=0;
-        for (int i=0;i<REWARD_COUNT;i++) if (PassData.available(state,i)) ready++;
-        button(275,640,323,50,PURPLE,0,"Tout récupérer ("+ready+")","Tous les paliers disponibles",()->send("all",0));
-        footer();
     }
+    private void balance(int x,int w,String key,int destination){
+        art.box(x,12,w,46,TILE);
+        art.icon(destination==15?1:4,x+23,35,35);
+        art.text(""+value(key),x+w/2,35,20,WHITE,w-84);
+        art.box(x+w-36,20,29,30,READY);
+        art.text("+",x+w-21,34,25,WHITE,23);
+        area(x,9,w,54,key.equals("coins")?"Pièces":"Cristaux",()->{
+            if(page!=15 && page!=16)back=page;
+            go(destination);
+        });
+    }
+    private void today(int slot,int x,int y,int width){
+        Mission m=PassData.mission(state,slot);
+        boolean done=flag("done"+slot);
+        int n=value("n"+slot);
+        boolean ready=n>=m.target() && !done;
+        art.box(x,y,width,64,TILE);
+        art.icon(m.icon(),x+35,y+32,49);
+        int w=width-260;
+        art.text(slot>=9 && n==0?"Objectif secret":m.title(),x+68+w/2,y+17,18,WHITE,w);
+        art.bar(x+68,y+36,w,n,m.target(),ready?GREEN:0xd33cff);
+        art.text(n+" / "+m.target(),x+68+w/2,y+44,15,WHITE,w);
+        art.text("+"+PassData.missionXp(state,m)+" XP",x+width-148,y+20,16,WHITE,83);
+        art.text("+5 ◆",x+width-148,y+44,16,LILAC,80);
+        art.box(x+width-100,y+12,90,40,ready?READY:PANEL);
+        art.text(done?"Validée":ready?"Récupérer":"En cours",x+width-55,y+32,16,WHITE,81);
+        area(x,y,width,64,"",()->{
+            if(ready)send("mission",m.id()==1802?MISSIONS.size()+slot:m.id());
+            else if(page==13){group=0;go(1);}
+            else notifyPlayer(done?"Mission déjà validée":n+" / "+m.target());
+        });
+    }
+    private void home(){
+        reference(5);
+        clear(1069,158,100,34);
+        art.text("Saison "+value("season"),1119,174,21,WHITE,96);
+        long seconds=(value("days")-1)*DAY+state.getLong("reset")-state.getLong("now");
+        clear(988,304,258,37);
+        art.text(seconds/DAY+"j "+seconds/3600%24+"h "+seconds/60%60+"m",1117,323,25,GOLD,245);
+        area(958,100,310,259,"Détails de la saison",()->go(4));
+        int[] pages={0,1,2,3,4};
+        int[] edges={225,480,671,871,1078,1268};
+        for(int i=0;i<pages.length;i++){
+            int next=pages[i];
+            area(edges[i],400,edges[i+1]-edges[i],160,"",()->go(next));
+        }
+        clear(251,607,472,64);
+        today(0,246,606,481);
+        clear(836,613,320,35);
+        art.text("8 pass • Découvrez les nouveautés !",994,630,18,WHITE,300);
+        area(760,574,493,100,"Boutique du Pass",()->go(6));
+    }
+    private void chooseTrack(int id){
+        track=id;
+        first=Math.max(1,Math.min(trackLength(track)-6,level(value("xp"))-3));
+        go(0);
+    }
+    private void rewards(){
+        reference(4);
+        clear(221,98,1026,68);
+        for(int i=0;i<TRACKS.length;i++){
+            int id=i;
+            int x=227+i*127;
+            art.box(x,108,120,47,track==i?PURPLE:PANEL);
+            art.icon(unlocked(state,i)?TRACK_ICONS[i]:17,x+19,131,28);
+            art.text(TRACKS[i],x+73,131,17,WHITE,83);
+            area(x,108,120,47,TRACKS[i]+" • "+trackLength(i)+" niveaux",()->chooseTrack(id));
+        }
+        int limit=trackLength(track),xp=value("xp"),level=Math.min(limit,level(xp));
+        boolean active=unlocked(state,track);
+        int count=0,ready=0;
+        for(int i=0;i<REWARD_COUNT;i++){
+            if(i>=TRACK_START[track] && i<TRACK_START[track]+limit && flag("taken"+i))count++;
+            if(PassData.available(state,i))ready++;
+        }
+        clear(370,188,430,105);
+        art.g.setPaint(new java.awt.GradientPaint(800,0,new java.awt.Color(0x10041d),875,0,new java.awt.Color(0x10041d,true)));
+        art.g.fillRect(800,188,75,105);
+        art.text("Pass "+TRACKS[track],588,217,34,GOLD,390);
+        art.text(active?"Saison "+value("season")+"  •  "+limit+" niveaux":"Débloquer • "+PRICES[track]+" cristaux",588,264,21,WHITE,384);
+        area(220,175,1020,124,"Boutique du Pass",()->{go(6);offset=Shop.pageFor(track);});
+        clear(280,330,49,32);
+        art.text(""+level,304,346,26,GOLD,48);
+        art.bar(394,343,529,level==limit?1000:xp%1000,1000,0xca39ff);
+        art.text(level==limit?"MAX":xp%1000+" / 1 000 XP",658,352,17,WHITE,300);
+        clear(1047,339,160,29);
+        art.text(count+" / "+limit,1127,353,20,WHITE,150);
+        area(968,302,268,75,"Tout récupérer",()->send("all",0));
+        clear(273,382,934,171);
+        area(212,399,61,143,"Précédent",()->scroll(-7));
+        area(1207,399,53,143,"Suivant",()->scroll(7));
+        for(int i=0;i<7;i++){
+            int x=282+132*i,num=first+i,id=TRACK_START[track]+num-1;
+            var prizes=bundle(id);
+            boolean taken=flag("taken"+id),available=PassData.available(state,id);
+            art.diamond(x+60,411,""+num,num==level);
+            art.box(x,441,120,95,available?LUXE:TILE);
+            for(int j=0;j<prizes.size();j++){
+                var p=prizes.get(j);
+                int step=114/prizes.size(),cx=x+3+step*j+step/2;
+                art.icon(p.item(),cx,469,Math.min(step,49));
+                if(p.amount()>1)art.text("×"+p.amount(),cx,490,14,WHITE,step);
+            }
+            if(available){
+                art.box(x+6,502,108,28,AMBER);
+                art.text("Récupérer",x+60,516,16,WHITE,98);
+            }else art.icon(taken?18:17,x+60,517,28);
+            var hint=prizes.stream().map(Prize::title).collect(java.util.stream.Collectors.joining(" + "));
+            area(x,390,120,150,hint,()->{
+                if(available)send("reward",id);
+                else if(!active){go(6);offset=Shop.pageFor(track);}
+                else notifyPlayer(taken?"Déjà récupéré":"Niveau "+num+" requis");
+            });
+        }
+        clear(249,600,451,56);
+        for(int k=0;k<5;k++){
+            int num=(k+1)*limit/5;
+            var p=bundle(TRACK_START[track]+num-1).get(0);
+            art.icon(p.item(),279+k*61,629,46);
+            area(251+k*61,597,59,61,"Niveau "+num+" • "+p.title(),()->{first=num-3;scroll(0);});
+        }
+        button(557,606,145,44,PURPLE,-1,"Tout ("+ready+")","Tout récupérer",()->send("all",0));
+        area(762,557,458,113,"Voir les missions",()->go(1));
+    }
+    private void missions(){
+        reference(6);
 
+        int[] nav={0,1,2,3,4,12};
+        for(int i=0;i<6;i++){
+            int next=nav[i];
+            if(next==12 && !flag("creative")){
+                clear(1063,106,184,64);
+                button(1071,112,166,50,PANEL,11,"Boutique","",()->go(6));
+            }else area(219+i*171,100,171,74,"",()->go(next));
+        }
+        clear(213,303,244,293);
+        for(int i=0;i<4;i++){
+            int tab=i;
+            button(221,315+68*i,226,53,group==i?PURPLE:PANEL,new int[]{20,20,11,30}[i],GROUPS[i],"",()->group=tab);
+        }
+        clear(490,303,747,354);
+        int days=group==0?0:group==1?Math.min(value("days")-1,6-(value("date")-1)%7):value("days")-1;
+        long seconds=state.getLong("reset")-state.getLong("now")+DAY*days;
+        int sets=value("sets"+group),limit=Seasons.limit(group);
+        art.text(GROUPS[group]+" • Série "+Math.min(limit,sets+1)+" / "+limit,690,326,23,GOLD,390);
+        art.text("Réinitialisation dans "+seconds/3600+"h "+seconds%3600/60+"m",1063,326,18,WHITE,330);
+        int done=0;
+        for(int i=0;i<3;i++){
+            int slot=3*group+i;
+            today(slot,495,353+i*76,726);
+            if(flag("done"+slot)) done++;
+        }
+        button(495,585,726,60,done==3 && sets<limit?READY:LUXE,25,
+            sets==limit?"Catégorie terminée":"Bonus "+done+"/3   •   "+boost(state,500)+" XP, 10 cristaux et une bourse",
+            "Validez les trois missions",()->send("bonus",group));
+    }
+    private void order(String action,int id){
+        if(confirm==id){confirm=-1;send(action,id);}
+        else confirm=id;
+    }
+    private void exchange(){
+        boolean gems=page==15;
+        reference(gems?1:2);
+        // No real-world checkout. All displayed prices are debited from the other wallet.
+        for(int i=0;i<6;i++){
+            int id=i+(gems?0:6),x=(gems?383:378)+351*(i%3),y=(gems?310:305)+(gems?186:187)*(i/3);
+            if(gems && i>0){
+                int discount=100-Shop.COST[id]*5/Shop.QUANTITY[id];
+                art.box(x+52,y+4,104,35,AMBER);
+                art.text("−"+discount+" %",x+104,y+21,19,WHITE,89);
+            }
+
+            if(gems){
+                clear(x-88,y+84,176,35);
+                art.text(Shop.QUANTITY[id]+" Gems",x,y+100,23,WHITE,171);
+            }else{
+                clear(x-6,y+5,151,98);
+                art.text(Shop.QUANTITY[id]+" pièces",x+70,y+36,21,GOLD,128);
+                if(i>0)art.text("−"+(Math.round(100-Shop.COST[id]*1000f/Shop.QUANTITY[id]))+" %",x+70,y+75,19,GREEN,116);
+            }
+            int top=y+(gems?121:104);
+            clear(x-128,top-5,271,51);
+            String label=Shop.COST[id]+(gems?" pièces":" cristaux");
+            art.box(x-117,top,234,39,PURPLE);
+            art.icon(gems?4:1,x-90,top+20,30);
+            art.text(purchaseText(id,label),x+17,top+19,19,WHITE,180);
+            area(x-155,y,310,166,Shop.QUANTITY[id]+(gems?" cristaux":" pièces")+" contre "+label,()->order("exchange",id));
+        }
+    }
+    private void link(String command){minecraft.player.connection.sendCommand(command);}
+    private void store(){
+        reference(0);
+        int[] starts={216,365,507,654,820,974,1124,1254};
+        for(int i=0;i<7;i++){
+            int tab=i;
+            area(starts[i],98,starts[i+1]-starts[i],68,"",()->{
+                switch(tab){
+                    case 2 -> link("crates");
+                    case 4 -> link("familier");
+                    case 5 -> {back=14;go(15);}
+                    case 6 -> go(11);
+                    default -> {category=tab;confirm=-1;}
+                }
+            });
+        }
+        if(category!=0){
+            clear(222,104,144,63);
+            button(227,108,129,51,PANEL,0,"Accueil","",()->category=0);
+            art.box(starts[category]+3,105,starts[category+1]-starts[category]-7,55,PURPLE);
+            art.text(category==1?"Packs":"Cosmétiques",(starts[category]+starts[category+1])/2,132,20,WHITE,130);
+        }
+        int[] offers=category==0?new int[]{0,1,2,3}:category==1?new int[]{0,2,3,6}:new int[]{4,5,6,3};
+        for(int i=0;i<4;i++){
+            int id=offers[i],x=347+258*i;
+            var offer=Shop.OFFERS[id];
+            if(category!=0){
+                clear(x-109,396,218,101);
+                art.icon(offer.items()[0].item(),x,456,72);
+            }
+            clear(x-106,392,212,29);
+            art.text(offer.name(),x,405,20,WHITE,205);
+            art.box(x-63,496,126,37,PURPLE);
+            art.text(purchaseText(id,"◆ "+offer.cost()),x,517,19,LILAC,112);
+            String hint=java.util.Arrays.stream(offer.items()).map(Prize::title).collect(java.util.stream.Collectors.joining(" + "));
+            area(x-118,382,236,155,hint,()->order("offer",id));
+        }
+        area(224,550,490,124,"Boutique du Pass",()->go(6));
+        area(728,550,517,124,"Crates",()->link("crates"));
+    }
+    private void shop(){
+        reference(3);
+        int[] destinations={0,6,1,2,3,4};
+        int[] positions={211,377,602,760,944,1123,1265};
+        for(int i=0;i<6;i++){
+            int dest=destinations[i];
+            area(positions[i],97,positions[i+1]-positions[i],72,"",()->go(dest));
+        }
+        int[] sections={0,1,2,3,9,11,14};
+        for(int i=0;i<7;i++){
+            int dest=sections[i];
+            area(215,351+i*44,217,43,"",()->{
+                if(dest>=9){go(dest);category=3;}
+                else {category=dest;offset=0;confirm=-1;}
+            });
+        }
+        if(category!=0){
+            clear(218,350,207,50);
+            button(222,355,198,40,TILE,19,"Recommandé","",()->{category=offset=0;confirm=-1;});
+            art.box(222,355+category*44,198,40,PURPLE);
+            art.text(new String[]{"","Passes","Niveaux","Packs d’avancement"}[category],321,375,18,WHITE,181);
+        }
+        clear(456,310,786,201);
+        art.text(category<2?"Pass de la saison • "+(offset+1)+" – "+(offset+3)+" / 7":"Packs et progression",761,330,23,GOLD,580);
+        for(int i=0;i<3;i++){
+            int row=offset+1+i,x=480+247*i;
+            if(category>=2){
+                int id=i+1;
+                String[] names={"Premium + 10 niv.","Élite + 25 niv. + couronne","+10 niveaux"};
+                int[] prices={1390,2490,900};
+                art.box(x,354,223,148,TILE);
+                art.icon(25,x+112,398,77);
+                art.text(names[i],x+112,448,18,GOLD,208);
+                art.text(purchaseText(id,"◆ "+prices[i]),x+112,478,21,WHITE,205);
+                area(x,354,223,148,"Acheter ce pack",()->order("pack",id));
+                continue;
+            }
+            boolean active=unlocked(state,row);
+            art.box(x,354,223,148,active?READY:TILE);
+            art.icon(TRACK_ICONS[row],x+112,394,70);
+            art.text("Pass "+TRACKS[row],x+112,438,21,GOLD,209);
+            art.box(x+14,457,195,36,PURPLE);
+            art.text(active?"Voir le pass":purchaseText(row,"◆ "+PRICES[row]),x+112,475,19,WHITE,180);
+            area(x,354,223,148,trackLength(row)+" niveaux"+(row==2?" • +50 % XP":""),()->{
+                if(active)chooseTrack(row);
+                else order("track",row);
+            });
+        }
+        if(category<2)rail(354,146,offset,Shop.LAST_PAGE);
+        int[] quantity={1,10,25};
+        int[] prices={100,900,1990};
+        String[] labels={"+1 niveau","+10 niveaux","+25 niveaux","Bonus XP","Missions","Packs"};
+        int[] icons={19,19,19,27,12,25};
+        clear(451,552,790,126);
+        for(int i=0;i<6;i++){
+            int tile=i,x=457+130*i;
+            art.box(x,558,118,113,TILE);
+            art.icon(icons[i],x+59,585,49);
+            art.text(labels[i],x+59,619,16,WHITE,109);
+            art.text(i<3?purchaseText(100+quantity[i],"◆ "+prices[i]):"Voir",x+59,649,17,LILAC,107);
+            area(x,558,118,113,"",()->{
+                if(tile<3)order("pack",100+quantity[tile]);
+                else if(tile==5){category=3;confirm=-1;offset=0;}
+                else go(tile==3?9:1);
+            });
+        }
+    }
+    private void settings(){
+        reference(0);
+        clear(215,100,1030,566);
+        art.text("Paramètres et raccourcis",723,156,34,GOLD,787);
+        int[] destinations={13,6,10,7,9,11,12};
+        String[] labels={"Accueil","Boutique du Pass","Notifications","Archives","Améliorations","Collection","Administration"};
+        for(int i=0;i<(flag("creative")?7:6);i++){
+            int next=destinations[i];
+            button(295,202+63*i,874,50,TILE,new int[]{0,11,82,22,27,93,83}[i],labels[i],"",()->go(next));
+        }
+    }
     private void footer() {
         button(628,640,308,50,AMBER,11,flag("elitePass")?"Pass Élite":flag("buy0")?"Premium actif":"Pass Premium","",()->go(6));
         button(965,640,232,50,TILE,27,"Améliorations","",()->go(9));
-    }
-
-    private void smallChallenge(int x,int id,String name,int icon) {
-        art.box(x,485,278,119,PANEL);
-        art.text(name,x+139,504,18,GOLD,260);
-        art.icon(icon,x+42,560,73);
-        int n=value(PassData.KEYS[id]), goal=PassData.TARGETS[id];
-        art.text(id==2?"Missions validées":"Monstres vaincus",x+175,534,16,WHITE,180);
-        art.bar(x+84,550,180,n,goal,0xff9023);
-        art.text(n+" / "+goal,x+174,584,16,LILAC,180);
-        area(x,485,278,119,"Voir le défi",()->go(id==2?4:3));
-    }
-    private void missions() {
-        art.icon(12,327,173,68);
-        art.text("Missions",470,158,34,GOLD,210);
-        art.text("Accomplissez des missions pour gagner de l’XP du Pass !",581,189,17,WHITE,430);
-        art.icon(24,856,173,73);
-        art.text("Niveau "+level(value("xp")),970,158,21,WHITE,150);
-        int xp=level(value("xp"))==cap(state)?1000:value("xp")%1000;
-        art.text(xp+" / 1 000 XP",1150,159,18,GOLD,165);
-        art.bar(900,179,330,xp,1000,0xbc32ff);
-        area(810,143,425,57,"Retour aux récompenses",()->go(0));
-        int[] icons={20,20,11,30};
-        for (int i=0;i<4;i++) {
-            int tab=i;
-            int x=289+i*241;
-            button(x,213,225,45,i==group?PURPLE:TILE,icons[i],GROUPS[i],"",()->group=tab);
-            for (int slot=i*3;slot<i*3+3;slot++) {
-                if (!flag("done"+slot) && value("n"+slot)>=PassData.mission(state,slot).target()) {
-                    art.text("●",x+215,219,23,0xff381d,24);
-                    break;
-                }
-            }
-        }
-        int days = value("days")-1;
-        if (group==0) days=0;
-        if (group==1) days=Math.min(days,6-(value("date")-1)%7);
-        long seconds=state.getLong("reset")-state.getLong("now")+DAY*days;
-        art.text("Réinitialisation dans : "+seconds/3600+"h "+seconds%3600/60+"m",1070,282,18,GOLD,345);
-        int sets=value("sets"+group);
-        art.text("Série "+Math.min(SETS,sets+1)+" / "+SETS,465,282,17,LILAC,285);
-        art.icon(30,320,388,106);
-        art.icon(31,319,506,105);
-        int complete=0;
-        for (int row=0;row<3;row++) {
-            int slot=3*group+row, y=305+row*80;
-            Mission m=PassData.mission(state,slot);
-            int n=value("n"+slot);
-            boolean claimed=flag("done"+slot), ready=n>=m.target();
-            if (claimed) complete++;
-            art.box(377,y,860,71,LUXE);
-            art.icon(m.icon(),422,y+35,57);
-            art.text(group==3 && n==0?"Objectif secret":m.title(),663,y+20,21,WHITE,380);
-            art.bar(472,y+41,380,n,m.target(),ready?0x87e631:0xff8e00);
-            art.text(n+" / "+m.target(),662,y+49,16,WHITE,350);
-            art.icon(19,911,y+35,47);
-            art.text("+"+PassData.missionXp(state,m)+" XP",983,y+35,19,WHITE,104);
-            art.box(1065,y+16,158,39,claimed?TILE:ready?READY:PANEL);
-            art.text(claimed?"Récupéré":ready?"Récupérer":"En cours",1144,y+35,18,WHITE,145);
-            area(377,y,860,71,m.title()+" • +5 cristaux",()->{
-                if (ready && !claimed) send("mission",m.id());
-                else notifyPlayer(claimed?"Mission déjà validée":m.title()+" • "+n+" / "+m.target());
-            });
-        }
-        art.box(278,559,961,115,complete==3 && sets<SETS?READY:LUXE);
-        art.icon(25,346,617,104);
-        art.text(sets==SETS?"Catégorie terminée":complete==3?"Récupérer le bonus":"Récompense bonus",561,588,23,GOLD,306);
-        art.text("Validez les 3 missions pour recevoir",559,619,16,WHITE,300);
-        art.text("le bonus et ouvrir la série suivante.",559,640,16,WHITE,300);
-        int[] bonusIcons={19,1,16};
-        String[] bonusText={"+"+boost(state,500)+" XP","×10","×1"};
-        for (int i=0;i<3;i++) {
-            int x=733+i*92;
-            art.box(x,578,81,77,PANEL);
-            art.icon(bonusIcons[i],x+41,605,46);
-            art.text(bonusText[i],x+41,640,16,WHITE,75);
-        }
-        art.text(complete+" / 3",1114,602,24,GOLD,185);
-        art.bar(1025,626,180,complete,3,0xffba24);
-        area(278,559,961,115,"Bonus de la série",()->send("bonus",group));
     }
 
     private void details() {
@@ -502,69 +731,6 @@ final class PassScreen extends Screen {
         art.text("Progression : "+completed+" / 5",1138,616,17,LILAC,168);
     }
 
-    private void pack(int id) {
-        if(confirm==id) { confirm=-1; send("pack",id<100?id-90:id); }
-        else confirm=id;
-    }
-
-    private void shop() {
-        art.icon(92,323,179,73);
-        art.text("Boutique Pass",540,166,35,GOLD,344);
-        art.text("Les cristaux se gagnent en jouant et dans le pass.",615,201,17,WHITE,479);
-        button(953,156,276,51,TILE,93,"Collection • 50 objets","",()->go(11));
-        String[][] features={
-                {"Récompenses de base","Missions de saison","Jusqu’au niveau 100"},
-                {"Toutes les récompenses","Parcours Premium","Objets exclusifs","Jusqu’au niveau 100"},
-                {"Inclut le Premium","Récompenses Élite","+50 % d’XP du pass","Jusqu’au niveau 150"}};
-        String[] labels={"Pass Gratuit","Pass Premium","Pass Élite"};
-        for(int i=0;i<3;i++) {
-            int x=273+i*235;
-            boolean active=i==0 || flag(i==1?"buy0":"elitePass");
-            var style=i==0?TILE:i==1?LUXE:PURPLE;
-            art.box(x,251,220,350,style);
-            art.icon(i==0?26:i==1?11:91,x+110,253,78);
-            art.text(labels[i],x+110,308,27,WHITE,205);
-            art.icon(i==0?31:i==1?61:94,x+110,368,101);
-            for(int k=0;k<features[i].length;k++) {
-                art.icon(18,x+20,430+k*26,19);
-                art.text(features[i][k],x+118,430+k*26,16,WHITE,173);
-            }
-            int tier=i;
-            Runnable select=()->{
-                if(active) go(0);
-                else if(tier==1) purchase(0);
-                else pack(90);
-            };
-            art.box(x+24,545,172,40,i==0?TILE:i==1?AMBER:PURPLE);
-            art.icon(active?18:1,x+49,565,28);
-            art.text(active?"Actif":purchaseText(i==1?0:90,i==1?"1 000":"1 800"),x+122,565,20,WHITE,118);
-            area(x,250,220,351,active?"Voir les récompenses":"Cliquez deux fois pour confirmer",select);
-        }
-        art.box(982,226,265,388,LUXE);
-        art.text("Packs Avantage",1114,246,21,GOLD,238);
-        String[] packs={"Pack Démarrage","Pack Prestige","Pack Progression"};
-        String[] desc={"Premium + 10 niveaux","Élite + 25 niv. + couronne","+10 niveaux"};
-        int[] cost={1300,2400,300};
-        for(int i=0;i<3;i++) {
-            int y=267+i*115,id=1+i;
-            art.box(995,y,238,104,TILE);
-            art.icon(i==2?27:25,1191,y+39,69);
-            art.text(packs[i],1085,y+22,18,GOLD,157);
-            art.text(desc[i],1085,y+52,15,WHITE,159);
-            art.icon(1,1050,y+82,26);
-            art.text(purchaseText(id+90,""+cost[i]),1120,y+82,17,WHITE,124);
-            area(995,y,238,104,desc[i],()->pack(90+id));
-        }
-        art.box(279,636,676,57,TILE);
-        art.icon(27,310,665,42);
-        art.text("Acheter des niveaux",458,664,20,WHITE,227);
-        button(591,645,43,38,PURPLE,-1,"−","",()->{quantity=Math.max(1,quantity-1);confirm=-1;});
-        art.text(""+quantity,674,665,22,WHITE,60);
-        button(713,645,43,38,PURPLE,-1,"+","",()->{quantity=Math.max(1,Math.min(cap(state)-level(value("xp")),quantity+1));confirm=-1;});
-        button(784,645,155,38,PURPLE,1,purchaseText(100+quantity,""+quantity*100),"Cristaux",()->pack(100+quantity));
-        button(988,642,251,46,TILE,27,"Améliorations","",()->go(9));
-    }
-
     private void collection() {
         art.box(437,92,406,38,LUXE);
         art.text("Collection astrale",640,111,21,GOLD,362);
@@ -592,7 +758,7 @@ final class PassScreen extends Screen {
             art.icon(32+id,u+cw/2,v+(ch-14)/2,Math.min(ch-18,cw-8));
             String name=CollectionItems.NAMES[id];
             art.text(name,u+cw/2,v+ch-12,14,WHITE,cw-9);
-            area(u,v,cw,ch,name+" • Voir le palier Élite",()->{first=Math.max(1,id-1);go(0);});
+            area(u,v,cw,ch,name+" • Voir le palier Élite",()->{chooseTrack(2);first=Math.max(1,id-1);});
         }
     }
 
@@ -660,7 +826,7 @@ final class PassScreen extends Screen {
             art.box(599,300,313,285,LUXE);
             art.text("Battle Pass",755,328,24,GOLD,277);
             art.icon(31,755,405,115);
-            art.text("Niveau max. 100 / 150",755,472,18,WHITE,265);
+            art.text("Niveau max. 300",755,472,18,WHITE,265);
             button(610,491,290,38,TILE,85,"Modifier la saison","",()->adminPage(2));
             button(610,538,290,37,TILE,93,"Voir les récompenses","",()->go(0));
             art.box(927,300,309,285,LUXE);

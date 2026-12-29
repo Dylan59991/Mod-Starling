@@ -20,14 +20,14 @@ final class PetChecks {
         c.actions();
         c.equipment();
         HolidayChecks.run();
-        System.out.println("OK: 250 pets, 12 pools, 70 permanent egg rewards, travel, hatching, release, evolution, gear.");
+        System.out.println("OK: 350 pets, 14 pools, 70 permanent egg rewards, travel, hatching, release, evolution, gear.");
     }
 
     private void pools() {
         assert Arrays.stream(ODDS).sum()==100;
         Set<String> names=new HashSet<>();
         for(int i=0;i<COUNT;i++) {
-            assert names.add(name(i));
+            assert names.add(name(i)) : name(i);
             assert PetChecks.class.getResource("/assets/starling/textures/gui/"+PetArt.portraitPath(i)+".png")!=null;
         }
         for(int p=0;p<POOLS.length;p++) {

@@ -14,7 +14,7 @@ import java.util.*;
 @Mod.EventBusSubscriber(modid = Starling.MOD_ID)
 public final class PassNetwork {
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation("starling", "pass"), () -> "2", "2"::equals, "2"::equals);
+            new ResourceLocation("starling", "pass"), () -> "3", "3"::equals, "3"::equals);
     record Request(String action, int id, int season,String target) {}
     record Response(CompoundTag state, String message, boolean open) {}
     private static final Map<ServerPlayer, Integer> LAST = new WeakHashMap<>();

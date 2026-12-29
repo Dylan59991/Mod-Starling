@@ -3,17 +3,17 @@ package fr.dylan59991.starling;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Four mission groups and five reward tracks. Existing save IDs stay stable. */
+/** Four mission groups and eight reward tracks. Existing save IDs stay stable. */
 public final class Catalog {
-    public static final int MAX_LEVEL = 150;
+    public static final int MAX_LEVEL = 300;
     static final int BASE_SETS=125, EXTRA_SETS=25;
     public static final int SETS=BASE_SETS+EXTRA_SETS;
-    static final String[] TRACKS={"Gratuit","Premium","Élite","Halloween","Noël"};
-    static final int[] TRACK_ICONS={26,11,91,104,105};
-    static final int[] TRACK_START={0,100,200,350,450};
-    static final int REWARD_COUNT=550;
-    static int trackLength(int row) { return row==2?MAX_LEVEL:100; }
-    public static final int MAX_XP = (MAX_LEVEL - 1) * 1000;
+    static final String[] TRACKS={"Gratuit","Premium","Élite","Halloween","Noël","Pâques","St-Valentin","Été"};
+    static final int[] TRACK_ICONS={26,11,91,104,105,100,64,69};
+    static final int[] TRACK_START={0,100,200,350,450,550,850,1100};
+    static final int REWARD_COUNT=1250;
+    static int trackLength(int row) { return (row+1<TRACKS.length?TRACK_START[row+1]:REWARD_COUNT)-TRACK_START[row]; }
+    public static final int MAX_XP = MAX_LEVEL * 1000;
     public static final long DAY = 86400;
     public static final int SEASON_DAYS = 38;
     public static final String[] GROUPS = {"Quotidiennes", "Hebdomadaires", "Saisonnières", "Secrètes"};
@@ -33,7 +33,15 @@ public final class Catalog {
         "Potion de vitesse","Potion d’expérience","Anneau astral","Amulette lunaire","Couronne céleste",
         "Talisman du voyage","Clé astrale","Coffre astral","Grimoire astral","Pièce Starling"
     };
-    public static final int PREMIUM = 1000;
+    public static final int PREMIUM = 790;
+    static final int[] PRICES={0,PREMIUM,1490,890,890,1990,1690,1090};
+    static String license(int row) { return row==1?"buy0":row==2?"elitePass":"track"+row; }
+    static boolean unlocked(net.minecraft.nbt.CompoundTag t,int row) {
+        return row==0 || t.getBoolean(license(row));
+    }
+    static final String[] VANILLA={"diamond","gold_ingot","emerald","iron_ingot","golden_apple","ender_pearl","amethyst_shard","experience_bottle","name_tag","blaze_rod","glow_berries","netherite_scrap"};
+    static final String[] VANILLA_NAMES={"Diamant","Lingot d’or","Émeraude","Lingot de fer","Pomme dorée","Perle de l’Ender","Éclat d’améthyste","Fiole d’expérience","Étiquette","Bâton de Blaze","Baies lumineuses","Fragment de Netherite"};
+    static final int[] VANILLA_AMOUNTS={2,8,4,16,1,3,8,4,1,2,12,1};
     public static final int[] COSTS = {PREMIUM, 100, 150, 50, 80, 120};
     public static final int[] OFFERS = {-1, -1, -1, 0, 2, 5};
     public static final String[] EXTRAS = {"Pass Premium", "Bonus missions +20 %", "Bonus exploration +10 %",
@@ -91,11 +99,12 @@ public final class Catalog {
             }
         }
         Festival.appendMissions(list);
+        Seasons.append(list);
         return List.copyOf(list);
     }
 
     public record Prize(int item, int amount) {
-        public String title() { return (item>=Holiday.GEAR_PRIZE?Holiday.NAMES[item-Holiday.GEAR_PRIZE]:item>=98?"Œuf • "+Pets.ELEMENT[item-98]:item>=32?STARLING_ITEMS[item-32]:NAMES[item]) + " × " + amount; }
+        public String title() { return (item>=226?Loot.name(item):item>=Holiday.GEAR_PRIZE?Holiday.NAMES[item-Holiday.GEAR_PRIZE]:item>=98?"Œuf • "+Pets.ELEMENT[item-98]:item>=32?STARLING_ITEMS[item-32]:NAMES[item]) + " × " + amount; }
     }
 
     public static Prize prize(int index) {
@@ -111,7 +120,11 @@ public final class Catalog {
                 });
     }
 
-    static int cap(net.minecraft.nbt.CompoundTag t) { return t.getBoolean("elitePass")?150:100; }
+    static int cap(net.minecraft.nbt.CompoundTag t) {
+        int max=100;
+        for(int i=2;i<TRACKS.length;i++) if(unlocked(t,i)) max=Math.max(max,trackLength(i));
+        return max;
+    }
     static int boost(net.minecraft.nbt.CompoundTag t,int xp) { return t.getBoolean("elitePass")?xp*3/2:xp; }
 
     private static final List<List<Prize>> BUNDLES=makeBundles();
@@ -138,7 +151,30 @@ public final class Catalog {
                 }
             }
         }
-        for(int id=TRACK_START[3];id<REWARD_COUNT;id++) all.add(Festival.bundle(id-TRACK_START[3]));
+        for(int id=TRACK_START[3];id<TRACK_START[5];id++) all.add(Festival.bundle(id-TRACK_START[3]));
+        for(int track=5;track<8;track++) for(int i=0;i<trackLength(track);i++) {
+            var set=new ArrayList<Prize>();
+            set.add(new Prize(250+(i+50*(track-5))%150,1));
+            if(i%3==0) set.add(new Prize((i/36%2==0?226:238)+(i/3+track-5)%12,1));
+            if(i%5==0) set.add(new Prize(810+(i/5+track)%2,1));
+            else set.add(new Prize(i%2==0?4:1,i%2==0?200:10));
+            all.add(set);
+        }
+        // Keep old reward IDs and fill spare slots, alternating keys and vanilla loot.
+        for(int row=0;row<TRACKS.length;row++) {
+            int extra=0,vanilla=0;
+            for(int i=0;i<trackLength(row);i++) {
+                int id=TRACK_START[row]+i;
+                var list=new ArrayList<>(all.get(id));
+                if(list.size()==3) continue;
+                if(row<5 && extra++%2==0) list.add(new Prize(226+(extra/2+row*4)%24,1));
+                else {
+                    int kind=(vanilla++ + row)%VANILLA.length;
+                    list.add(new Prize(820+kind,VANILLA_AMOUNTS[kind]));
+                }
+                all.set(id,list);
+            }
+        }
         return all.stream().map(List::copyOf).toList();
     }
 
@@ -154,5 +190,5 @@ public final class Catalog {
         return result;
     }
 
-    public static int level(int xp) { return 1 + Math.min(MAX_XP, xp) / 1000; }
+    public static int level(int xp) { return Math.max(0, Math.min(MAX_XP, xp)) / 1000; }
 }
