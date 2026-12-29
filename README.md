@@ -1,6 +1,6 @@
 # Starling
 
-[Télécharger Starling 0.6.0 pour Forge 1.20.1](releases/starling-1.20.1-0.6.0.jar)
+[Télécharger Starling 0.6.1 pour Forge 1.20.1](releases/starling-1.20.1-0.6.1.jar)
 
 Minecraft Java 1.20.1 · Forge 47.4.0 · Java 17
 
@@ -12,7 +12,7 @@ Accéder aux familiers avec `/familier` et au Starling Pass avec `/pass`. L’on
 
 ## Compilation et contrôle en jeu
 
-1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.6.0.jar`.
+1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.6.1.jar`.
 2. Lancer `./gradlew runClient`. Sous Windows, remplacer `./gradlew` par `.\gradlew.bat`.
 3. Créer un monde en mode Créatif, ouvrir l’inventaire avec E et parcourir les pages avec les flèches.
 4. Survoler l’étoile pour vérifier le nom Starling, puis cliquer dessus. La grille de la catégorie doit être vide. La barre d’accès rapide conserve les objets du joueur.

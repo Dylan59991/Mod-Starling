@@ -95,7 +95,7 @@ public final class CompanionRenderer extends GeoEntityRenderer<Companion> {
             }
         }
         private static ResourceLocation resource(String path) {
-            return ResourceLocation.fromNamespaceAndPath(Starling.MOD_ID,path);
+            return new ResourceLocation(Starling.MOD_ID, path);
         }
         @Override public ResourceLocation getModelResource(Companion pet) { return SPECIES[pet.species()].geometry(); }
         @Override public ResourceLocation getTextureResource(Companion pet) { return SPECIES[pet.species()].texture(); }
