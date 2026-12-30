@@ -55,6 +55,9 @@ final class PassData extends SavedData {
             next.putBoolean("zeroBased",true);
             next.putInt("gems", tag.getInt("gems"));
             next.putInt("coins", tag.getInt("coins"));
+            next.putString("purchases",tag.getString("purchases"));
+            next.putIntArray("basket",Shop.basket(tag));
+            next.putInt("basketRev",tag.getInt("basketRev"));
             if(tag.contains("crates")) next.put("crates",tag.getCompound("crates"));
             if (tag.contains("pets")) next.put("pets",tag.getCompound("pets"));
             String history = tag.getString("history");
@@ -236,7 +239,8 @@ final class PassData extends SavedData {
             if(id==0 || id==2) tag.putBoolean("elitePass",true);
             if(id==2) Rewards.deliver(p,this,new Prize(76,1));
             earn(levels*1000,0);
-            return "Achat effectué";
+            String name=switch(id){case 0->"Pass Élite";case 1->"Pack Premium";case 2->"Pack Élite";default->levels+" niveaux";};
+            return Shop.receipt(tag,name,cost,Instant.now().getEpochSecond());
         }
 
         String act(ServerPlayer p, String action, int id) {
@@ -249,8 +253,11 @@ final class PassData extends SavedData {
                     if(id<=0 || id>=TRACKS.length || unlocked(tag,id)) return "Pass indisponible ou déjà actif";
                     if(!Pets.pay(tag,"gems",PRICES[id])) return "Cristaux insuffisants";
                     tag.putBoolean(license(id),true);
-                    return "Pass "+TRACKS[id]+" activé";
+                    return Shop.receipt(tag,"Pass "+TRACKS[id],PRICES[id],Instant.now().getEpochSecond());
                 case "exchange": return Shop.exchange(tag,id);
+                case "addCart": return Shop.change(tag,id,1);
+                case "subCart": return Shop.change(tag,id,-1);
+                case "emptyCart": return Shop.clear(tag);
                 case "offer": return Shop.buy(this,p,id);
                 case "pack": return pack(p,id);
                 case "buy": return buy(p, id);

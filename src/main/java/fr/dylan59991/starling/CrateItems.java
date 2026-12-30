@@ -13,28 +13,31 @@ import java.util.*;
 final class CrateItems {
     static final List<RegistryObject<Item>> KEYS=new ArrayList<>(), RELICS=new ArrayList<>();
     static void register() {
-        for(int n=0;n<12;n++){
-            int id=n;
-            KEYS.add(Rewards.ITEMS.register("cle_crate_"+n,()->new Item(new Item.Properties().rarity(Rarity.RARE)){
-                @Override public Component getName(ItemStack stack){return Component.literal(Loot.name(226+id));}
-                @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
-                    var stack=player.getItemInHand(hand);
-                    if(player instanceof ServerPlayer p && !p.isSpectator()){
-                        var t=Loot.account(PassData.state(p).tag());
-                        if(t.getInt("key"+id)>=Integer.MAX_VALUE-100) return InteractionResultHolder.fail(stack);
-                        stack.shrink(1);
-                        Pets.add(t,"key"+id,1);
-                        Pets.add(t,"rev",1);
-                        p.displayClientMessage(Component.literal("+1 "+Loot.name(238+id)),true);
-                    }
-                    return InteractionResultHolder.sidedSuccess(stack,level.isClientSide);
-                }
-            }));
-        }
+        // Keep the 0.7.x item registry order when upgrading an existing world.
+        for(int i=0;i<Loot.BIRTHDAY;i++) registerKey(i);
         for(int i=0;i<150;i++){
             int id=i;
             RELICS.add(Rewards.ITEMS.register("relique_"+i,()->create(id)));
         }
+        for(int i=Loot.BIRTHDAY;i<Loot.TYPES.length;i++) registerKey(i);
+    }
+
+    private static void registerKey(int id) {
+        KEYS.add(Rewards.ITEMS.register("cle_crate_"+id,()->new Item(new Item.Properties().rarity(Rarity.RARE)){
+            @Override public Component getName(ItemStack stack){return Component.literal(Loot.name(Loot.physical(id)));}
+            @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
+                var stack=player.getItemInHand(hand);
+                if(player instanceof ServerPlayer p && !p.isSpectator()){
+                    var t=Loot.account(PassData.state(p).tag());
+                    if(t.getInt("key"+id)>=Integer.MAX_VALUE-100) return InteractionResultHolder.fail(stack);
+                    stack.shrink(1);
+                    Pets.add(t,"key"+id,1);
+                    Pets.add(t,"rev",1);
+                    p.displayClientMessage(Component.literal("+1 "+Loot.name(Loot.virtual(id))),true);
+                }
+                return InteractionResultHolder.sidedSuccess(stack,level.isClientSide);
+            }
+        }));
     }
     private static Item create(int id){
         var props=new Item.Properties().rarity(Rarity.values()[Loot.rank(250+id)/2]);
@@ -58,6 +61,8 @@ final class CrateItems {
     static void deliver(ServerPlayer p,PassData.State state,Catalog.Prize prize) {
         int i=prize.item(),n=prize.amount();
         if(i>=820) Rewards.give(p,new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation("minecraft",Catalog.VANILLA[i-820])),n));
+        else if(i==Loot.BIRTHDAY_KEY) Rewards.give(p,new ItemStack(KEYS.get(Loot.BIRTHDAY).get(),n));
+        else if(i==Loot.BIRTHDAY_TOKEN) Pets.add(Loot.account(state.tag()),"key"+Loot.BIRTHDAY,n);
         else if(i<238) Rewards.give(p,new ItemStack(KEYS.get(i-226).get(),n));
         else if(i<250) Pets.add(Loot.account(state.tag()),"key"+(i-238),n);
         else if(i<400) Rewards.give(p,new ItemStack(RELICS.get(i-250).get(),n));

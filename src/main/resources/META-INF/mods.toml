@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="starling"
-version="0.7.4"
+version="0.8.0"
 displayName="Starling"
 description="Starling — Pass, missions, crates, collections et familiers."
 

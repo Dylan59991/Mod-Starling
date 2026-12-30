@@ -105,8 +105,9 @@ public final class PassChecks {
         FestivalChecks.run();
         ModelChecks.run();
         UpdateChecks.run();
+        MarketChecks.run();
         HoverChecks.run();
         TabScrollChecks.run();
-        System.out.println("OK: 2300 missions, 500 challenges, 1250 reward bundles, 50 items, caps, notifications, duplicate claims, currency.");
+        System.out.println("OK: 2300 missions, 500 challenges, 1750 reward bundles, 50 items, caps, notifications, duplicate claims, currency.");
     }
 }

@@ -9,7 +9,7 @@ final class CrateArt {
     static void icon(PassArt a,int i,int x,int y,int size){
         if(i>=820){
             var texture=CACHE.computeIfAbsent(Catalog.VANILLA[i-820],name->{
-                var path=new net.minecraft.resources.ResourceLocation("minecraft","textures/item/"+name+".png");
+                var path=new net.minecraft.resources.ResourceLocation("minecraft","textures/item/"+(name.equals("crossbow")?"crossbow_standby":name)+".png");
                 try(var in=net.minecraft.client.Minecraft.getInstance().getResourceManager().open(path)){
                     return javax.imageio.ImageIO.read(in);
                 }catch(java.io.IOException e){return PassArt.load("0");}
@@ -18,7 +18,9 @@ final class CrateArt {
             return;
         }
         if(i<226){a.icon(i,x,y,size);return;}
-        if(i<400){
+        if(i==Loot.BIRTHDAY_KEY || i==Loot.BIRTHDAY_TOKEN) {
+            a.g.drawImage(CACHE.computeIfAbsent("../item/cle_crate_12",PassArt::load),x-size/2,y-size/2,size,size,null);
+        }else if(i<400){
             String path="../item/"+(i<250?"cle_crate_"+(i-226)%12:"relique_"+(i-250));
             a.g.drawImage(CACHE.computeIfAbsent(path,PassArt::load),x-size/2,y-size/2,size,size,null);
         }else if(i<750)PetArt.pet(a,i-400,x,y,size);

@@ -3,15 +3,15 @@ package fr.dylan59991.starling;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Four mission groups and eight reward tracks. Existing save IDs stay stable. */
+/** Four mission groups and thirteen reward tracks. Existing save IDs stay stable. */
 public final class Catalog {
     public static final int MAX_LEVEL = 300;
     static final int BASE_SETS=125, EXTRA_SETS=25;
     public static final int SETS=BASE_SETS+EXTRA_SETS;
-    static final String[] TRACKS={"Gratuit","Premium","Élite","Halloween","Noël","Pâques","St-Valentin","Été"};
-    static final int[] TRACK_ICONS={26,11,91,104,105,100,64,69};
-    static final int[] TRACK_START={0,100,200,350,450,550,850,1100};
-    static final int REWARD_COUNT=1250;
+    static final String[] TRACKS={"Gratuit","Premium","Élite","Halloween","Noël","Pâques","St-Valentin","Été","Pirate","Médiéval","Spatial","Japonais","Préhistorique"};
+    static final int[] TRACK_ICONS={26,11,91,104,105,100,64,69,55,60,103,65,58};
+    static final int[] TRACK_START={0,100,200,350,450,550,850,1100,1250,1350,1450,1550,1650};
+    static final int REWARD_COUNT=1750;
     static int trackLength(int row) { return (row+1<TRACKS.length?TRACK_START[row+1]:REWARD_COUNT)-TRACK_START[row]; }
     public static final int MAX_XP = MAX_LEVEL * 1000;
     public static final long DAY = 86400;
@@ -34,13 +34,23 @@ public final class Catalog {
         "Talisman du voyage","Clé astrale","Coffre astral","Grimoire astral","Pièce Starling"
     };
     public static final int PREMIUM = 790;
-    static final int[] PRICES={0,PREMIUM,1490,890,890,1990,1690,1090};
+    static final int[] PRICES={0,PREMIUM,1490,890,890,1990,1690,1090,890,890,890,890,890};
     static String license(int row) { return row==1?"buy0":row==2?"elitePass":"track"+row; }
     static boolean unlocked(net.minecraft.nbt.CompoundTag t,int row) {
         return row==0 || t.getBoolean(license(row));
     }
-    static final String[] VANILLA={"diamond","gold_ingot","emerald","iron_ingot","golden_apple","ender_pearl","amethyst_shard","experience_bottle","name_tag","blaze_rod","glow_berries","netherite_scrap"};
-    static final String[] VANILLA_NAMES={"Diamant","Lingot d’or","Émeraude","Lingot de fer","Pomme dorée","Perle de l’Ender","Éclat d’améthyste","Fiole d’expérience","Étiquette","Bâton de Blaze","Baies lumineuses","Fragment de Netherite"};
+    static final String[] VANILLA={"diamond","gold_ingot","emerald","iron_ingot","golden_apple","ender_pearl","amethyst_shard","experience_bottle","name_tag","blaze_rod","glow_berries","netherite_scrap",
+            "spyglass","nautilus_shell","heart_of_the_sea","trident",
+            "iron_sword","iron_helmet","crossbow","golden_horse_armor",
+            "end_crystal","echo_shard","nether_star","elytra",
+            "pink_petals","paper","bamboo","cherry_boat",
+            "bone","sniffer_egg","flint","turtle_helmet","cake","cookie","firework_rocket","honey_bottle"};
+    static final String[] VANILLA_NAMES={"Diamant","Lingot d’or","Émeraude","Lingot de fer","Pomme dorée","Perle de l’Ender","Éclat d’améthyste","Fiole d’expérience","Étiquette","Bâton de Blaze","Baies lumineuses","Fragment de Netherite",
+            "Longue-vue","Coquille de nautile","Cœur de la mer","Trident",
+            "Épée en fer","Casque en fer","Arbalète","Armure en or pour cheval",
+            "Cristal de l’End","Éclat d’écho","Étoile du Nether","Élytres",
+            "Pétales roses","Papier","Bambou","Bateau en cerisier",
+            "Os","Œuf de renifleur","Silex","Carapace de tortue","Gâteau","Cookie","Fusée de feu d’artifice","Fiole de miel"};
     static final int[] VANILLA_AMOUNTS={2,8,4,16,1,3,8,4,1,2,12,1};
     public static final int[] COSTS = {PREMIUM, 100, 150, 50, 80, 120};
     public static final int[] OFFERS = {-1, -1, -1, 0, 2, 5};
@@ -160,6 +170,19 @@ public final class Catalog {
             else set.add(new Prize(i%2==0?4:1,i%2==0?200:10));
             all.add(set);
         }
+        // Append themes after the existing IDs. Rare trophies appear only at milestones.
+        for(int row=8;row<TRACKS.length;row++) {
+            int theme=row-8;
+            for(int level=1;level<=trackLength(row);level++) {
+                int variant=level%25==0?3:level%10==0?2:(level-1)%2;
+                var set=new ArrayList<Prize>();
+                set.add(new Prize(832+4*theme+variant,1));
+                set.add(level%10==0?new Prize(level%20==0?Loot.BIRTHDAY_KEY:Loot.BIRTHDAY_TOKEN,1):
+                        level%5==0?new Prize(238+(theme+level/5)%12,1):new Prize(250+30*theme+(level-1)%30,1));
+                set.add(level%4==0?new Prize(98+(level/4+theme)%10,1):new Prize(4,200));
+                all.add(set);
+            }
+        }
         // Keep old reward IDs and fill spare slots, alternating keys and vanilla loot.
         for(int row=0;row<TRACKS.length;row++) {
             int extra=0,vanilla=0;
@@ -169,7 +192,7 @@ public final class Catalog {
                 if(list.size()==3) continue;
                 if(row<5 && extra++%2==0) list.add(new Prize(226+(extra/2+row*4)%24,1));
                 else {
-                    int kind=(vanilla++ + row)%VANILLA.length;
+                    int kind=(vanilla++ + row)%VANILLA_AMOUNTS.length;
                     list.add(new Prize(820+kind,VANILLA_AMOUNTS[kind]));
                 }
                 all.set(id,list);

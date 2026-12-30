@@ -14,7 +14,7 @@ final class FestivalChecks {
         activeOnly();
         items();
         rewards();
-        System.out.println("OK: 4 rotations, 800 extra missions, 8 tracks, shared XP, legacy saves.");
+        System.out.println("OK: 4 rotations, 800 extra missions, 13 tracks, shared XP, legacy saves.");
     }
 
     private static void rotation() {

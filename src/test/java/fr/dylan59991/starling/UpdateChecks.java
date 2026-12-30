@@ -12,7 +12,7 @@ final class UpdateChecks {
         odds();
         exchange();
         pets();
-        System.out.println("OK: 8 pass licenses, 12 crate pools, pity thresholds, exchanges, talents, fusion, breeding and team trips.");
+        System.out.println("OK: 13 pass licenses, 13 crate pools, pity thresholds, exchanges, talents, fusion, breeding and team trips.");
     }
     private static void tracks(){
         var t=new CompoundTag();
@@ -82,7 +82,7 @@ final class UpdateChecks {
     }
     private static void odds(){
         Random rng=new Random(21231);
-        for(int c=0;c<12;c++){
+        for(int c=0;c<Loot.TYPES.length;c++){
             for(int rank=0;rank<8;rank++){
                 assert !Loot.POOLS.get(c).get(rank).isEmpty();
                 var prize=Loot.select(c,rank,rng);

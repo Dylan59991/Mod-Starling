@@ -26,7 +26,7 @@ import static fr.dylan59991.starling.Pets.add;
 public final class CrateNetwork {
     static int pity=10;
     static int[] rates=DEFAULT;
-    static final SimpleChannel NET=NetworkRegistry.newSimpleChannel(new ResourceLocation("starling","crates"),()->"1","1"::equals,"1"::equals);
+    static final SimpleChannel NET=NetworkRegistry.newSimpleChannel(new ResourceLocation("starling","crates"),()->"2","2"::equals,"2"::equals);
     record Click(String action,int id,int amount,int rev){}
     record View(CompoundTag data,int page,String msg){}
     static void register(){
@@ -109,7 +109,7 @@ public final class CrateNetwork {
         root.then(Commands.literal("reload").requires(s->s.hasPermission(2)).executes(c->{
             var msg=Component.literal(reload());c.getSource().sendSuccess(()->msg,true);return 1;}));
         var sim=Commands.literal("simulate").executes(c->{c.getSource().sendSystemMessage(Component.literal(simulate(4,1000)));return 1;});
-        for(int i=0;i<12;i++){
+        for(int i=0;i<TYPES.length;i++){
             int id=i;
             sim.then(Commands.literal(IDS[i]).then(Commands.argument("nombre",IntegerArgumentType.integer(1,10000)).executes(c->{
                 c.getSource().sendSystemMessage(Component.literal(simulate(id,IntegerArgumentType.getInteger(c,"nombre"))));return 1;})));
@@ -117,7 +117,7 @@ public final class CrateNetwork {
         root.then(sim);
         for(String verb:new String[]{"give","remove"}){
             var target=Commands.argument("joueur",EntityArgument.player());
-            for(int i=0;i<12;i++){
+            for(int i=0;i<TYPES.length;i++){
                 int id=i;
                 var count=Commands.argument("quantite",IntegerArgumentType.integer(1,1024));
                 for(String mode:new String[]{"virtual","physical"}){
@@ -142,7 +142,7 @@ public final class CrateNetwork {
         var t=account(state.tag()).copy();
         t.putInt("coins",state.tag().getInt("coins"));t.putInt("gems",state.tag().getInt("gems"));
         t.putBoolean("admin",p.hasPermissions(2));t.putInt("pity",pity);t.putIntArray("rates",rates);
-        for(int i=0;i<12;i++){
+        for(int i=0;i<TYPES.length;i++){
             t.putInt("physical"+i,p.getInventory().countItem(CrateItems.KEYS.get(i).get()));
             t.putBoolean("off"+i,state.data().root.getBoolean("crateOff"+i));
         }
@@ -153,7 +153,7 @@ public final class CrateNetwork {
     }
     private static final Map<ServerPlayer,Integer> LAST=new WeakHashMap<>();
     static void handle(ServerPlayer p,Click r){
-        if(p==null || !p.isAlive() || p.isSpectator() || r.id<0 || r.id>=12 || LAST.getOrDefault(p,-1)==p.tickCount)return;
+        if(p==null || !p.isAlive() || p.isSpectator() || r.id<0 || r.id>=TYPES.length || LAST.getOrDefault(p,-1)==p.tickCount)return;
         LAST.put(p,p.tickCount);
         var state=PassData.state(p);
         var t=account(state.tag());
@@ -208,7 +208,7 @@ public final class CrateNetwork {
                 if(!p.hasPermissions(2))return "Accès refusé";
                 if(r.action.equals("toggle"))root.putBoolean("crateOff"+c,!root.getBoolean("crateOff"+c));
                 if(r.action.equals("event"))root.putBoolean("crateEvent",!root.getBoolean("crateEvent"));
-                if(r.action.equals("all"))for(int i=0;i<12;i++)root.putBoolean("crateOff"+i,n==0);
+                if(r.action.equals("all"))for(int i=0;i<TYPES.length;i++)root.putBoolean("crateOff"+i,n==0);
                 root.putString("crateLog",p.getScoreboardName()+" • "+r.action+" • "+TYPES[c]+"\n"+root.getString("crateLog").lines().limit(19).collect(java.util.stream.Collectors.joining("\n")));
                 return r.action.equals("reload")?reload():"Paramètres enregistrés";
             }

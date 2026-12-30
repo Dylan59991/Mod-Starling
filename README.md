@@ -1,8 +1,8 @@
 # Starling
 
-[Télécharger Starling 0.7.4 pour Forge 1.20.1](releases/starling-1.20.1-0.7.4.jar)
+[Télécharger Starling 0.8.0 pour Forge 1.20.1](releases/starling-1.20.1-0.8.0.jar)
 
-[Menus défilants 0.7.4 en jeu](docs/0.7.4/README.md) · [Œufs virtuels 0.7.3 en jeu](docs/0.7.3/README.md) · [Infobulles 0.7.2 en jeu](docs/0.7.2/README.md) · [Battle Pass 0.7.1 en jeu](docs/0.7.1/README.md) · [Galerie de la version 0.7.0 en jeu](docs/0.7.0/README.md)
+[Boutique, Pass et crate Anniversaire en jeu](docs/0.8.0/README.md) · [Menus défilants 0.7.4 en jeu](docs/0.7.4/README.md) · [Œufs virtuels 0.7.3 en jeu](docs/0.7.3/README.md) · [Infobulles 0.7.2 en jeu](docs/0.7.2/README.md) · [Battle Pass 0.7.1 en jeu](docs/0.7.1/README.md) · [Galerie de la version 0.7.0 en jeu](docs/0.7.0/README.md)
 
 Minecraft Java 1.20.1 · Forge 47.4.0 · Java 17
 
@@ -10,7 +10,25 @@ Minecraft Java 1.20.1 · Forge 47.4.0 · Java 17
 
 [Projets Blockbench des 350 familiers](blockbench/README.md) · [150 portraits classiques](docs/familiers-3d.png) · [100 portraits de fête](docs/familiers-fetes.png) · [120 accessoires de fête](docs/accessoires-fetes.png)
 
-Les commandes de départ sont `/pass`, `/crates` et `/familier`. L’onglet créatif Starling contient les 225 objets enregistrés, dont les clés physiques et les 150 reliques. Les soldes virtuels et le bestiaire appartiennent au compte du joueur dans le monde.
+Les commandes de départ sont `/pass`, `/crates` et `/familier`. L’onglet créatif Starling contient les 226 objets enregistrés, dont les clés physiques et les 150 reliques. Les soldes virtuels et le bestiaire appartiennent au compte du joueur dans le monde.
+
+## Boutique, nouveaux Pass et crate Anniversaire • 0.8.0
+
+Installer la même version sur le client et le serveur. Les anciens paliers et leurs récompenses conservent leurs identifiants.
+
+### Panier de la boutique générale
+
+Dans **/pass → Boutique**, cliquer sur une offre pour ajouter une unité. **Catalogue • Recherche** permet de saisir le nom d’une offre ou d’un objet inclus. Les touches + et − ajustent les quantités. Le panier est sauvegardé par joueur et accepte 64 articles. Vérifier le total et le solde prévu avant de cliquer sur **Acheter**, puis **Confirmer**. Les objets physiques qui dépassent la capacité de l’inventaire tombent aux pieds du joueur avec leur propriétaire défini.
+
+Une offre bénéficie de 25 % de réduction par heure, avec un prix arrondi au cristal le plus proche. Cliquer sur **Flash** pour la retrouver. Le serveur vérifie le prix au moment du paiement et demande une nouvelle confirmation si la promotion a changé. **Historique** conserve les 30 derniers achats effectués depuis la mise à jour dans la boutique générale et les achats de parcours et packs du Pass. Les achats directs des boutiques de familiers et de crates restent séparés.
+
+### Recherche et aperçu 3D
+
+Dans **/pass → Pass**, utiliser les flèches de la rangée supérieure pour parcourir les 13 Pass. **Recherche 3D** retrouve un objet, une récompense ou un parcours même sans accents. Cliquer sur **Tous les Pass** limite les résultats au parcours courant. La molette fait défiler les résultats. Cliquer sur une ligne pour voir l’objet en rotation et glisser sur le modèle pour le tourner. **Voir le palier** ouvre son emplacement sans le réclamer. Les récompenses virtuelles sans modèle sont représentées sur un cube illustré.
+
+### Anniversaire
+
+Dans **/crates**, sélectionner **Anniversaire** ou faire défiler les coffres. La clé virtuelle coûte 2 100 pièces dans la boutique des crates ou 180 cristaux hors promotion dans la boutique générale. Chacun des cinq nouveaux parcours distribue une clé virtuelle aux niveaux 10, 30, 50, 70 et 90 et une clé physique aux niveaux 20, 40, 60, 80 et 100. Le coffre contient notamment des gâteaux, des cookies, des fusées, des œufs et des clés. Les commandes acceptent par exemple `/crates give @s anniversaire 1 physical` et `/crates simulate anniversaire 1000`.
 
 ## Menus défilants de la version 0.7.4
 
@@ -38,9 +56,9 @@ Toutes les pages de `/pass` utilisent les décors de la version 0.7 et le même 
 
 Remplacer le précédent JAR de Starling dans `mods` avant de redémarrer. Ce correctif conserve les sauvegardes, les prix, les missions et les récompenses.
 
-## Nouveautés de la version 0.7.0
+## Guide du Pass et des crates
 
-### Les huit Pass
+### Les treize Pass
 
 Dans `/pass`, cliquer sur **Pass** pour afficher les récompenses, puis sur la bannière du parcours pour rejoindre la boutique. La molette et le curseur vertical permettent de parcourir les paliers, catégories de missions et offres. Survoler un palier affiche le détail du lot. **Tout** récupère les lots disponibles de tous les parcours actifs. Confirmer les achats par un second clic.
 
@@ -54,6 +72,11 @@ Dans `/pass`, cliquer sur **Pass** pour afficher les récompenses, puis sur la b
 | Pâques | 300 | 1 990 |
 | Saint-Valentin | 250 | 1 690 |
 | Été | 150 | 1 090 |
+| Pirate | 100 | 890 |
+| Médiéval | 100 | 890 |
+| Spatial | 100 | 890 |
+| Japonais | 100 | 890 |
+| Préhistorique | 100 | 890 |
 
 Le premier monde commence en saison 1. Chaque joueur commence au niveau 0. Seul le parcours gratuit est actif. Les parcours partagent leur progression et chacun s’arrête à son propre plafond. Un achat donne accès aux niveaux déjà atteints. Les joueurs des versions précédentes gardent leur niveau, les paliers récupérés et les achats Premium et Élite. Noël et Halloween nécessitent désormais un déblocage pour retirer les lots restants.
 
@@ -80,7 +103,7 @@ Tenir une clé physique en main et faire un clic droit dans le vide pour crédit
 
 Les quatre dernières commandes exigent les droits opérateur de niveau 2. Exemple pour tester une conversion en solo avec les commandes activées, `/crates give @s legendaire 1 physical`.
 
-Types disponibles dans les commandes — `commune`, `inhabituelle`, `rare`, `epique`, `legendaire`, `mythique`, `divine`, `cosmique`, `familiers`, `pass`, `event`, `mystere`.
+Types disponibles dans les commandes — `commune`, `inhabituelle`, `rare`, `epique`, `legendaire`, `mythique`, `divine`, `cosmique`, `familiers`, `pass`, `event`, `mystere`, `anniversaire`.
 
 Les crates généralistes couvrent les objets du mod, les monnaies, les familiers et leur équipement. Les trois collections Familiers, Pass et Événement ont des tables ciblées. Les 150 reliques se composent de 15 variantes par famille. Les épées, les lames, les pioches et les plastrons utilisent les mécaniques d’équipement Minecraft. Les autres reliques se consomment pour obtenir un effet temporaire.
 
@@ -100,7 +123,7 @@ Les 100 nouvelles espèces portent les numéros 250 à 349. Les œufs Brillant e
 
 ## Compilation et contrôle en jeu
 
-1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.7.4.jar`.
+1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.8.0.jar`.
 2. Lancer `./gradlew runClient`. Sous Windows, remplacer `./gradlew` par `.\gradlew.bat`.
 3. Créer un monde en mode Créatif, ouvrir l’inventaire avec E et parcourir les pages avec les flèches.
 4. Survoler l’étoile pour vérifier le nom Starling, puis cliquer dessus. Vérifier la présence des objets, des clés et des blocs. La barre d’accès rapide conserve les objets du joueur.

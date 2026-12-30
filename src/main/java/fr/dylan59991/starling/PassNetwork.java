@@ -14,7 +14,7 @@ import java.util.*;
 @Mod.EventBusSubscriber(modid = Starling.MOD_ID)
 public final class PassNetwork {
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation("starling", "pass"), () -> "3", "3"::equals, "3"::equals);
+            new ResourceLocation("starling", "pass"), () -> "4", "4"::equals, "4"::equals);
     record Request(String action, int id, int season,String target) {}
     record Response(CompoundTag state, String message, boolean open) {}
     private static final Map<ServerPlayer, Integer> LAST = new WeakHashMap<>();
@@ -32,7 +32,9 @@ public final class PassNetwork {
                     String message = state.tag().getInt("season") != r.season ? "Nouvelle saison"
                              : r.action.equals("admin") ? Administration.act(player,state.data().root,r.target,r.id)
                             : state.data().root.getBoolean("paused") && !Administration.allowed(player,state.data().root)
-                                ? "Pass en maintenance" : state.act(player, r.action, r.id);
+                                ? "Pass en maintenance"
+                                : r.action.equals("checkout") ? Shop.checkout(state,player,r.target,java.time.Instant.now().getEpochSecond())
+                                : state.act(player, r.action, r.id);
                     state=PassData.state(player);
                     send(player, state, message, false);
                 }).add();
@@ -44,6 +46,10 @@ public final class PassNetwork {
 
     static void request(String action, int id, int season) {
         CHANNEL.sendToServer(new Request(action,id,season,""));
+    }
+
+    static void checkout(CompoundTag state) {
+        CHANNEL.sendToServer(new Request("checkout",0,state.getInt("season"),Shop.quote(state,state.getLong("now"))));
     }
 
     static void admin(int id,int season,String target) {

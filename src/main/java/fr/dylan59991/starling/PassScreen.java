@@ -25,6 +25,12 @@ final class PassScreen extends StarlingScreen {
     private CompoundTag state;
     private int rank, track, category, back=13, adminTab;
     private String target="";
+    private static final int CATALOGUE=18, CART=19, RECEIPTS=20, FIND=21, TRACK_WINDOW=6;
+    private String query="",approvedQuote="";
+    private boolean typing,allTracks=true;
+    private int trackStart,previewIndex,previewItem=-1;
+    private float rotation;
+    private long synced=System.currentTimeMillis();
     private int page=13, group, first, offset, confirm = -1, ticks;
     private final HoverCard hover = new HoverCard();
     private DynamicTexture texture;
@@ -44,6 +50,8 @@ final class PassScreen extends StarlingScreen {
             screen.dirty |= !screen.state.equals(response.state());
             int previous=level(screen.value("xp"));
             screen.state = response.state();
+            screen.synced=System.currentTimeMillis();
+            if(!screen.approvedQuote.equals(Shop.quote(screen.state,screen.state.getLong("now")))) screen.approvedQuote="";
             if(screen.page==12 && !screen.flag("creative")) screen.go(0);
             int next=level(screen.value("xp"));
             if(next>previous) {
@@ -63,6 +71,10 @@ final class PassScreen extends StarlingScreen {
     private void go(int next) {
         if (next == 8) { chooseTrack(1); return; }
         page = next;
+        typing=page==CATALOGUE || page==FIND;
+        query=approvedQuote="";
+        previewIndex=0;
+        rotation=0;
         dragging = false;
         if (next == 12) adminTab = 0;
         category=0;
@@ -83,6 +95,7 @@ final class PassScreen extends StarlingScreen {
 
     @Override public boolean isPauseScreen() { return false; }
     @Override public void tick() {
+        if((page==14 || page==CATALOGUE || page==CART) && ticks%20==0) dirty=true;
         if (++ticks % 100 == 0 || (minecraft.player!=null && minecraft.player.isCreative()!=flag("creative") && ticks%10==0))
             send("refresh",0);
     }
@@ -109,7 +122,8 @@ final class PassScreen extends StarlingScreen {
     }
     @Override protected boolean scrollContent(double delta) {
         int by=delta<0?1:-1;
-        if(page==0)scroll(by);
+        if(page>=CATALOGUE) { offset=Math.max(0,offset+by);dirty=true; }
+        else if(page==0)scroll(by);
         else if(page==14){
             int index=category==3?2:category;
             category=new int[]{0,1,3}[Math.max(0,Math.min(2,index+by))];
@@ -144,6 +158,10 @@ final class PassScreen extends StarlingScreen {
         dirty=true;
     }
     @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){
+        if(page==FIND && button==0 && artX(x)>776 && artY(y)>215 && artY(y)<496) {
+            rotation+=dx*1.6f/scale();
+            return true;
+        }
         if(!dragging)return super.mouseDragged(x,y,button,dx,dy);
         drag(y);return true;
     }
@@ -167,6 +185,10 @@ final class PassScreen extends StarlingScreen {
         gg.pose().translate(width/2f,height/2f,0);
         gg.pose().scale(scale(),scale(),1);
         gg.blit(location,-640,-360,0,0,1280,720,1280,720);
+        if(page==FIND && previewItem>=0) {
+            gg.pose().translate(-640,-360,0);
+            PrizePreview.render(gg,previewItem,rotation+System.currentTimeMillis()%12000/12000f*360);
+        }
         gg.pose().popPose();
         Area a = at(mx,my);
         hover.render(gg,mx,my,width,height,scale(),a == null ? "" : a.hint);
@@ -179,7 +201,9 @@ final class PassScreen extends StarlingScreen {
         railHeight=0;
         art = new PassArt();
         header();
-        if(page==13)home();
+        if(page==FIND) rewardSearch();
+        else if(page>=CATALOGUE) market();
+        else if(page==13)home();
         else if(page==14)store();
         else if(page==15 || page==16)exchange();
         else if(page==17)settings();
@@ -232,7 +256,7 @@ final class PassScreen extends StarlingScreen {
         // Keep the new Pass frame, including the castle, lantern and gold corners.
         clear(211,106,1039,566);
         clear(211,169,1044,55);
-        if (page == 12) return;
+        if (page == 12 || page>=CATALOGUE) return;
         if (page == 17) {
             banner(83,"Paramètres","Accès rapides du Starling Pass",116);
             return;
@@ -307,7 +331,7 @@ final class PassScreen extends StarlingScreen {
         String[] names={"Accueil","Boutique","Pass","Classement","Paramètres"};
         int selected=switch(page) {
             case 13 -> 0;
-            case 14,15,16 -> 1;
+            case 14,15,16,CATALOGUE,CART,RECEIPTS -> 1;
             case 5 -> 3;
             case 17 -> 4;
             default -> 2;
@@ -392,24 +416,27 @@ final class PassScreen extends StarlingScreen {
         clear(251,607,472,64);
         today(0,246,606,481);
         clear(836,613,320,35);
-        art.text("8 pass • Découvrez les nouveautés !",994,630,18,WHITE,300);
+        art.text(TRACKS.length+" pass • Découvrez les nouveautés !",994,630,18,WHITE,300);
         area(760,574,493,100,"Boutique du Pass",()->go(6));
     }
     private void chooseTrack(int id){
         track=id;
+        trackStart=Math.max(id-TRACK_WINDOW+1,Math.min(trackStart,id));
         first=Math.max(1,Math.min(trackLength(track)-6,level(value("xp"))-3));
         go(0);
     }
     private void rewards(){
         clear(221,98,1026,68);
-        for(int i=0;i<TRACKS.length;i++){
-            int id=i;
-            int x=227+i*127;
-            art.box(x,108,120,47,track==i?PURPLE:PANEL);
-            art.icon(unlocked(state,i)?TRACK_ICONS[i]:17,x+19,131,28);
-            art.text(TRACKS[i],x+73,131,17,WHITE,83);
-            area(x,108,120,47,TRACKS[i]+" • "+trackLength(i)+" niveaux",()->chooseTrack(id));
+        button(223,108,45,47,TILE,-1,"‹","Parcours précédents",()->trackStart=Math.max(0,trackStart-TRACK_WINDOW));
+        for(int i=0;i<TRACK_WINDOW;i++){
+            int id=trackStart+i,x=276+i*122;
+            art.box(x,108,115,47,track==id?PURPLE:PANEL);
+            art.icon(unlocked(state,id)?TRACK_ICONS[id]:17,x+19,131,28);
+            art.text(TRACKS[id],x+72,131,17,WHITE,80);
+            area(x,108,115,47,TRACKS[id]+" • "+trackLength(id)+" niveaux",()->chooseTrack(id));
         }
+        button(1010,108,45,47,TILE,-1,"›","Parcours suivants",()->trackStart=Math.min(TRACKS.length-TRACK_WINDOW,trackStart+TRACK_WINDOW));
+        button(1064,108,174,47,PURPLE,-1,"Recherche 3D","Chercher une récompense",()->{allTracks=true;go(FIND);});
         int limit=trackLength(track),xp=value("xp"),level=Math.min(limit,level(xp));
         boolean active=unlocked(state,track);
         int count=0,ready=0;
@@ -525,6 +552,139 @@ final class PassScreen extends StarlingScreen {
         }
     }
     private void link(String command){minecraft.player.connection.sendCommand(command);}
+    @Override public boolean charTyped(char c,int modifiers) {
+        if(!typing || Character.isISOControl(c) || query.length()>=40) return false;
+        query+=c;
+        resetSearch();
+        return true;
+    }
+    private void resetSearch() {
+        offset=previewIndex=0;
+        rotation=0;
+        dirty=true;
+    }
+    @Override public boolean keyPressed(int key,int scan,int mods) {
+        if(typing) {
+            if(key==259 && !query.isEmpty()) query=query.substring(0,query.length()-1);
+            else if(key==256 || key==257) { typing=false;dirty=true;return true; }
+            else if(key!=259) return false;
+            resetSearch();
+            return true;
+        }
+        if(key==256 && page>=CATALOGUE) { go(page==FIND?0:14);return true; }
+        return super.keyPressed(key,scan,mods);
+    }
+    private void searchField(int x,int y,int w) {
+        String label=query.isEmpty()?"Rechercher…":query;
+        button(x,y,w-52,46,typing?PURPLE:PANEL,-1,label+(typing?" ▏":""),"Saisir un nom",()->typing=true);
+        button(x+w-45,y,45,46,TILE,-1,"×","Effacer",()->{query="";typing=true;resetSearch();});
+    }
+    private void browse(int x,int y,int w,int count,int size) {
+        int max=Math.max(0,count-size);
+        offset=Math.min(max,offset);
+        button(x,y,50,42,TILE,-1,"‹","Précédent",()->offset=Math.max(0,offset-size));
+        art.text(count==0?"Aucun résultat":(offset+1)+" – "+Math.min(offset+size,count)+" / "+count,x+w/2,y+21,19,WHITE,w-114);
+        button(x+w-50,y,50,42,TILE,-1,"›","Suivant",()->offset=Math.min(max,offset+size));
+    }
+    private void rewardSearch() {
+        searchField(228,118,496);
+        button(740,118,240,46,TILE,-1,allTracks?"Tous les Pass":TRACKS[track],"Changer de filtre",()->{allTracks=!allTracks;resetSearch();});
+        button(997,118,231,46,LUXE,28,"Retour au Pass","",()->go(0));
+        var hits=MarketSearch.rewards(query,allTracks?-1:track);
+        browse(230,606,505,hits.size(),6);
+        if(hits.isEmpty()) {previewItem=-1;return;}
+        if(previewIndex<offset || previewIndex>=Math.min(offset+6,hits.size())) previewIndex=offset;
+        for(int i=0;i<6 && i+offset<hits.size();i++) {
+            int index=offset+i,y=188+i*68;
+            var hit=hits.get(index);
+            var prize=hit.prize();
+            art.box(230,y,505,59,index==previewIndex?PURPLE:TILE);
+            art.icon(prize.item(),268,y+29,49);
+            art.text(prize.title(),500,y+17,19,WHITE,385);
+            art.text(TRACKS[hit.row()]+" • Niveau "+hit.level(),500,y+41,17,GOLD,385);
+            area(230,y,505,59,"Aperçu 3D",()->{previewIndex=index;rotation=0;});
+        }
+        var selected=hits.get(previewIndex);
+        previewItem=selected.prize().item();
+        art.box(755,185,476,466,LUXE);
+        art.text(Loot.name(previewItem),994,224,25,GOLD,421);
+        art.text(TRACKS[selected.row()]+" • Niveau "+selected.level(),994,509,22,WHITE,408);
+        art.text("Glisser pour tourner",994,548,17,LILAC,405);
+        button(823,578,341,52,PURPLE,11,"Voir le palier","",()->{
+            chooseTrack(selected.row());
+            first=selected.level()-3;
+            scroll(0);
+        });
+    }
+
+    private String offerHint(int id) {
+        return "Ajouter au panier • "+Shop.OFFERS[id].name()+"\n"+java.util.Arrays.stream(Shop.OFFERS[id].items())
+                .map(Prize::title).collect(java.util.stream.Collectors.joining("\n"));
+    }
+    private void marketLinks(int y) {
+        int n=java.util.Arrays.stream(Shop.basket(state)).sum();
+        button(232,y,242,49,page==CATALOGUE?PURPLE:TILE,-1,"Catalogue • Recherche","",()->go(CATALOGUE));
+        button(483,y,228,49,page==CART?PURPLE:TILE,92,"Panier ("+n+")","",()->go(CART));
+        button(720,y,204,49,page==RECEIPTS?PURPLE:TILE,12,"Historique","",()->go(RECEIPTS));
+        long now=state.getLong("now");
+        long seconds=Math.max(0,3600-now%3600-(System.currentTimeMillis()-synced)/1000);
+        button(933,y,296,49,AMBER,23,"Flash −25 %% • %02d:%02d".formatted(seconds/60,seconds%60),
+                Shop.OFFERS[Shop.flash(now)].name(),()->{go(CATALOGUE);query=Shop.OFFERS[Shop.flash(now)].name();typing=false;});
+    }
+    private void market() {
+        marketLinks(115);
+        button(229,183,177,43,TILE,28,"Boutique","",()->go(14));
+        long now=state.getLong("now");
+        if(page==RECEIPTS) {
+            var lines=state.getString("purchases").lines().toList();
+            art.text("Mes 30 derniers achats",805,204,24,GOLD,660);
+            browse(478,604,514,lines.size(),5);
+            for(int i=0;i<5 && offset+i<lines.size();i++) {
+                String[] parts=lines.get(offset+i).split("\t",2);
+                int y=239+i*71;
+                art.box(232,y,994,61,TILE);
+                art.text(parts[0],730,y+17,18,LILAC,960);
+                if(parts.length==2) art.text(parts[1],730,y+42,20,WHITE,960);
+                area(232,y,994,61,String.join("\n",parts),()->{});
+            }
+            return;
+        }
+        int[] counts=Shop.basket(state);
+        int cost=Shop.total(counts,now),balance=value("gems")-cost;
+        boolean cart=page==CART;
+        if(cart) button(425,183,196,43,PANEL,-1,"Vider le panier","",()->send("emptyCart",0));
+        else searchField(422,181,450);
+        art.text("Solde • "+value("gems")+" ◆",1064,204,21,GOLD,322);
+        List<Integer> ids=MarketSearch.offers(query);
+        if(cart) ids.removeIf(i->counts[i]==0);
+        browse(235,604,286,ids.size(),5);
+        for(int i=0;i<5 && i+offset<ids.size();i++) {
+            int id=ids.get(i+offset),y=240+i*66;
+            var offer=Shop.OFFERS[id];
+            boolean flash=id==Shop.flash(now);
+            art.box(232,y,994,56,flash?LUXE:TILE);
+            art.icon(offer.items()[0].item(),270,y+28,49);
+            art.text(offer.name(),464,y+28,21,WHITE,314);
+            art.text((flash?"−25 %   ":"")+Shop.price(id,now)+" ◆",718,y+28,20,flash?GOLD:LILAC,169);
+            area(232,y,567,56,offerHint(id),()->send("addCart",id));
+            button(814,y+7,49,42,PANEL,-1,"−","Retirer un article",()->send("subCart",id));
+            art.text("× "+counts[id],910,y+28,21,WHITE,76);
+            button(956,y+7,49,42,PURPLE,-1,"+",offerHint(id),()->send("addCart",id));
+            art.text(counts[id]*Shop.price(id,now)+" ◆",1112,y+28,20,GOLD,179);
+        }
+        if(ids.isEmpty()) art.text(cart?"Ton panier est vide":"Aucune offre trouvée",727,402,26,LILAC,750);
+        art.text("Total • "+cost+" ◆",740,599,22,WHITE,386);
+        art.text("Après achat • "+balance+" ◆",740,631,20,balance<0?0xff7070:GREEN,386);
+        String quote=Shop.quote(state,now);
+        button(955,590,266,58,cart && balance>=0 && cost>0?READY:PURPLE,92,
+                !cart?"Voir le panier":quote.equals(approvedQuote)?"Confirmer":"Acheter","",()->{
+            if(!cart) go(CART);
+            else if(cost==0 || balance<0) notifyPlayer(cost==0?"Panier vide":"Cristaux insuffisants");
+            else if(!quote.equals(approvedQuote)) approvedQuote=quote;
+            else { approvedQuote="";PassNetwork.checkout(state); }
+        });
+    }
+
     private void store(){
         int[] starts={216,365,507,654,820,974,1124,1254};
         for(int i=0;i<7;i++){
@@ -546,19 +706,30 @@ final class PassScreen extends StarlingScreen {
             art.text(category==1?"Packs":"Cosmétiques",(starts[category]+starts[category+1])/2,132,20,WHITE,130);
         }
         int[] offers=category==0?new int[]{0,1,2,3}:category==1?new int[]{0,2,3,6}:new int[]{4,5,6,3};
+        int flash=Shop.flash(state.getLong("now"));
+        int swap=0;
+        for(int i=1;i<offers.length;i++) if(offers[i]==flash) swap=i;
+        if(category==0) {
+            offers[swap]=offers[0];
+            offers[0]=flash;
+        }
+        // Keep the entire welcome banner above the market controls.
+        var sheet=CrateArt.sheet("pass0");
+        art.g.drawImage(sheet,207,171,1255,317,
+                207*sheet.getWidth()/1280,171*sheet.getHeight()/720,
+                1255*sheet.getWidth()/1280,344*sheet.getHeight()/720,null);
+        clear(207,317,1048,62);
+        marketLinks(323);
         for(int i=0;i<4;i++){
             int id=offers[i],x=347+258*i;
             var offer=Shop.OFFERS[id];
-            if(category!=0){
-                clear(x-109,396,218,101);
-                art.icon(offer.items()[0].item(),x,456,72);
-            }
-            clear(x-106,392,212,29);
+            clear(x-109,391,218,139);
             art.text(offer.name(),x,405,20,WHITE,205);
-            art.box(x-63,496,126,37,PURPLE);
-            art.text(purchaseText(id,"◆ "+offer.cost()),x,517,19,LILAC,112);
-            String hint=offer.name()+"\n"+java.util.Arrays.stream(offer.items()).map(Prize::title).collect(java.util.stream.Collectors.joining("\n"));
-            area(x-118,382,236,155,hint,()->order("offer",id));
+            art.icon(offer.items()[0].item(),x,457,66);
+            if(id==flash) art.text("−25 %",x+72,447,17,GOLD,64);
+            art.box(x-87,495,174,37,PURPLE);
+            art.text("+  "+Shop.price(id,state.getLong("now"))+" ◆",x,514,19,WHITE,155);
+            area(x-118,382,236,155,offerHint(id),()->send("addCart",id));
         }
         area(224,550,490,124,"Boutique du Pass",()->go(6));
         area(728,550,517,124,"Crates",()->link("crates"));
@@ -585,7 +756,7 @@ final class PassScreen extends StarlingScreen {
         }
         paintRail(art,sections);
         clear(456,310,786,201);
-        art.text(category<2?"Pass de la saison • "+(offset+1)+" – "+(offset+3)+" / 7":"Packs et progression",761,330,23,GOLD,580);
+        art.text(category<2?"Pass de la saison • "+(offset+1)+" – "+(offset+3)+" / "+(TRACKS.length-1):"Packs et progression",761,330,23,GOLD,580);
         for(int i=0;i<3;i++){
             int row=offset+1+i,x=480+247*i;
             if(category>=2){

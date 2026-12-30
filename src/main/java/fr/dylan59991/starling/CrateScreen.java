@@ -89,7 +89,7 @@ final class CrateScreen extends StarlingScreen {
     }
     @Override protected boolean scrollContent(double delta) {
         int by=delta<0?1:-1;
-        if(page==0)selected=Math.floorMod(selected+by,12);
+        if(page==0)selected=Math.floorMod(selected+by,TYPES.length);
         else offset=Math.max(0,offset+by);
         dirty=true;
         return true;
@@ -170,15 +170,17 @@ final class CrateScreen extends StarlingScreen {
             if(i==selected){art.g.setColor(new java.awt.Color(GOLD));art.g.setStroke(new java.awt.BasicStroke(3));art.g.drawRoundRect(x,y,100,98,15,15);}
             area(x,y,101,99,TYPES[i]+" • "+value("key"+i)+" clés",()->selected=k);
         }
-        area(242,160,50,251,"Précédente",()->selected=(selected+11)%12);
-        area(856,160,57,251,"Suivante",()->selected=(selected+1)%12);
+        button(258,418,205,40,selected==BIRTHDAY?PURPLE:LUXE,93,"Anniversaire","Sélectionner la crate anniversaire",()->selected=BIRTHDAY);
+        area(242,160,50,251,"Précédente",()->selected=Math.floorMod(selected-1,TYPES.length));
+        area(856,160,57,251,"Suivante",()->selected=(selected+1)%TYPES.length);
         for(int n=-1;n<=1;n++){
-            int id=selected==4?new int[]{2,4,3}[n+1]:Math.floorMod(selected+n,12);
+            int id=selected==4?new int[]{2,4,3}[n+1]:Math.floorMod(selected+n,TYPES.length);
             int x=585+n*208;
             if(selected!=4){
                 art.box(x-100,183,200,207,n==0?LUXE:PANEL);
                 int u=409+141*(id%6),v=id<6?665:800;
-                art.g.drawImage(CrateArt.sheet("crates2"),x-77,200,x+77,343,u-49,v-42,u+49,v+42,null);
+                if(id==BIRTHDAY) art.icon(93,x,269,138);
+                else art.g.drawImage(CrateArt.sheet("crates2"),x-77,200,x+77,343,u-49,v-42,u+49,v+42,null);
                 art.text(TYPES[id],x,363,21,GOLD,178);
             }
             area(x-92,179,187,209,"Voir • "+TYPES[id],()->{selected=id;go(8);});
@@ -218,10 +220,10 @@ final class CrateScreen extends StarlingScreen {
         art.box(247,229,718,443,PANEL);
         art.text("Mes clés • "+value("fragments")+" fragments",602,253,23,GOLD,570);
         offset=Math.min(offset,1);
-        for(int i=0;i<8 && 8*offset+i<12;i++){
+        for(int i=0;i<8 && 8*offset+i<TYPES.length;i++){
             int id=i+8*offset,x=265+172*(i%4),y=283+167*(i/4);
             art.box(x,y,161,155,id==selected?LUXE:TILE);
-            art.icon(226+id,x+80,y+46,83);
+            art.icon(physical(id),x+80,y+46,83);
             art.text(TYPES[id],x+80,y+102,18,WHITE,147);
             art.text("× "+value("key"+id),x+80,y+132,19,GOLD,138);
             area(x,y,161,155,"Sélectionner",()->selected=id);
@@ -229,7 +231,7 @@ final class CrateScreen extends StarlingScreen {
         nav(490,621,2);
         art.box(988,161,278,500,LUXE);
         art.text("Clé "+TYPES[selected],1127,193,23,GOLD,257);
-        art.icon(226+selected,1127,290,149);
+        art.icon(physical(selected),1127,290,149);
         art.text(value("physical"+selected)+" en inventaire",1127,391,20,WHITE,245);
         art.text(value("key"+selected)+" virtuelles",1127,427,20,LILAC,245);
         art.text("Clic droit sur la clé en main",1127,478,18,GOLD,248);
@@ -246,12 +248,12 @@ final class CrateScreen extends StarlingScreen {
     }
     private void shop(){
         art.box(247,153,1017,523,PANEL);
-        for(int i=0;i<12;i++){
-            int k=i,x=266+248*(i%4),y=174+164*(i/4);
-            art.box(x,y,232,146,LUXE);
-            art.icon(226+i,x+116,y+38,70);
-            art.text(TYPES[i],x+116,y+82,19,WHITE,215);
-            button(x+20,y+99,192,39,PURPLE,4,""+CrateNetwork.price(i),"Acheter une clé virtuelle",()->send("buy",k,1));
+        for(int i=0;i<TYPES.length;i++){
+            int k=i,x=261+198*(i%5),y=174+164*(i/5);
+            art.box(x,y,186,146,LUXE);
+            art.icon(physical(i),x+93,y+38,70);
+            art.text(TYPES[i],x+93,y+82,19,WHITE,171);
+            button(x+10,y+99,166,39,PURPLE,4,""+CrateNetwork.price(i),"Acheter une clé virtuelle",()->send("buy",k,1));
         }
     }
     private void grid(){
@@ -280,7 +282,7 @@ final class CrateScreen extends StarlingScreen {
         offset=Math.min(offset,(end-start-1)/5);
         for(int i=0;i<5 && start+offset*5+i<end;i++){
             int id=start+offset*5+i,y=234+76*i,n=progress(state,id);
-            art.box(260,y,977,67,LUXE);art.icon(226+id,307,y+33,55);
+            art.box(260,y,977,67,LUXE);art.icon(physical(id),307,y+33,55);
             art.text(LABELS[id],505,y+33,22,GOLD,320);
             art.bar(694,y+23,213,n,GOALS[id],0xc533ff);
             art.text(n+"/"+GOALS[id],795,y+33,16,WHITE,185);
@@ -292,9 +294,9 @@ final class CrateScreen extends StarlingScreen {
         art.box(240,149,1020,524,PANEL);
         tabs("Gestion","Lots","Clés","Événement","Logs");
         if(sub==4){lines(state.getString("log"));return;}
-        for(int i=0;i<12;i++){
-            int k=i,x=266+331*(i%3),y=239+78*(i/3);
-            button(x,y,311,60,flag("off"+i)?PANEL:READY,226+i,TYPES[i]+(flag("off"+i)?" • OFF":" • ON"),"Gérer "+TYPES[i],()->{
+        for(int i=0;i<TYPES.length;i++){
+            int k=i,x=259+248*(i%4),y=239+78*(i/4);
+            button(x,y,231,60,flag("off"+i)?PANEL:READY,physical(i),TYPES[i]+(flag("off"+i)?" • OFF":" • ON"),"Gérer "+TYPES[i],()->{
                 selected=k;
                 switch(sub){
                     case 0->send("toggle",k,0);
