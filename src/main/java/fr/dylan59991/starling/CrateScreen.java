@@ -41,8 +41,11 @@ final class CrateScreen extends StarlingScreen {
         }
     }
     private void send(String action,int id,int amount){
-        CrateNetwork.NET.sendToServer(new CrateNetwork.Click(action,id,amount,value("rev")));
+        CrateNetwork.NET.sendToServer(new CrateNetwork.Click(action,id,amount,value("rev"),rules().getInt("rev")));
     }
+    private CompoundTag rules(){return state.getCompound("studio");}
+    private int custom,quantity=1;
+    private static final int[] BATCHES={1,5,10,50};
     private int value(String key) { return state.getInt(key); }
     private boolean flag(String key) { return state.getBoolean(key); }
     private void notifyPlayer(String text) {
@@ -50,6 +53,7 @@ final class CrateScreen extends StarlingScreen {
     }
     private void go(int next) {
         page = next;
+        confirmBatch=-1;
         sub = 0;
         offset = 0;
         dirty = true;
@@ -127,7 +131,7 @@ final class CrateScreen extends StarlingScreen {
         art = null;
     }
 
-    private static final String[] TITLES={"Crates","Clés","Boutique","Collection","Historique","Succès","Événements","Administration","Aperçu","Statistiques","Récompenses obtenues"};
+    private static final String[] TITLES={"Crates","Clés","Boutique","Collection","Historique","Succès","Événements","Administration","Aperçu","Statistiques","Récompenses obtenues","Crates du serveur"};
     private void mask(int x,int y,int w,int h){
         art.g.setColor(new java.awt.Color(0x160c21));art.g.fillRect(x,y,w,h);
     }
@@ -161,6 +165,7 @@ final class CrateScreen extends StarlingScreen {
             case 3,8->grid();
             case 5->achievements();
             case 7->admin();
+            case 11->customCrates();
             default->report();
         }
     }
@@ -171,6 +176,7 @@ final class CrateScreen extends StarlingScreen {
             area(x,y,101,99,TYPES[i]+" • "+value("key"+i)+" clés",()->selected=k);
         }
         button(258,418,205,40,selected==BIRTHDAY?PURPLE:LUXE,93,"Anniversaire","Sélectionner la crate anniversaire",()->selected=BIRTHDAY);
+        button(694,418,207,40,TILE,0,"Serveur ("+rules().getInt("count")+")","Crates personnalisées",()->go(11));
         area(242,160,50,251,"Précédente",()->selected=Math.floorMod(selected-1,TYPES.length));
         area(856,160,57,251,"Suivante",()->selected=(selected+1)%TYPES.length);
         for(int n=-1;n<=1;n++){
@@ -206,7 +212,60 @@ final class CrateScreen extends StarlingScreen {
         if(flag("off"+selected))art.box(939,538,307,58,PANEL);
         if(flag("off"+selected))art.text("Fermée",1094,568,22,GOLD,280);
         area(936,529,325,73,"Ouvrir",()->send("open",selected,1));
-        for(int i:new int[]{5,10})area(i==5?943:1105,611,145,54,i+" clés",()->send("open",selected,i));
+        mask(935,605,320,63);
+        for(int i=1;i<BATCHES.length;i++){
+            int n=BATCHES[i];
+            button(939+(i-1)*106,612,99,49,n==50?LUXE:TILE,-1,
+                    confirmBatch==selected && n==50?"Confirmer":"×"+n,n+" clés",()->open(selected,n,false));
+        }
+    }
+    private int confirmBatch=-1;
+    private void open(int id,int n,boolean custom) {
+        int token=custom?id+TYPES.length:id;
+        if(n==50 && confirmBatch!=token){
+            confirmBatch=token;
+            notifyPlayer("Confirmer l’utilisation de 50 clés");
+            return;
+        }
+        confirmBatch=-1;
+        send(custom?"custom":"open",id,n);
+    }
+    private void customCrates(){
+        art.box(241,147,1021,530,PANEL);
+        button(262,165,204,44,TILE,28,"Crates","",()->go(0));
+        int size=rules().getInt("count");
+        if(size==0){
+            art.text("Aucune crate personnalisée",747,363,29,GOLD,782);
+            art.text("Création dans /pass • Administration • Atelier",747,414,21,LILAC,871);
+            return;
+        }
+        custom=Math.min(custom,size-1);
+        offset=Math.min(offset,Math.max(0,size-6));
+        for(int i=0;i<6 && i+offset<size;i++){
+            int k=i+offset;
+            button(265,233+i*61,304,52,custom==k?PURPLE:TILE,93,rules().getString("name"+k),"Sélectionner",()->{custom=k;confirmBatch=-1;});
+        }
+        if(size>6) {
+            button(269,606,144,43,TILE,-1,"Précédent","",()->offset=Math.max(0,offset-6));
+            button(421,606,144,43,TILE,-1,"Suivant","",()->offset=Math.min(size-6,offset+6));
+        }
+        int base=rules().getInt("base"+custom),bonus=rules().getInt("bonus"+custom);
+        boolean closed=rules().getBoolean("disabled"+custom)||flag("off"+base);
+        art.box(598,174,633,475,LUXE);
+        art.text(rules().getString("name"+custom),916,216,30,GOLD,572);
+        art.icon(bonus,917,294,98);
+        art.text("Bonus garanti • "+name(bonus),915,367,21,WHITE,585);
+        button(661,391,514,44,TILE,physical(base),"Voir les lots • "+TYPES[base],"Aperçu de la table",()->{selected=base;go(8);});
+        art.text(value("customKey"+custom)+" clés • Rare sous "+Math.max(1,value("pity")-value("miss"+(TYPES.length+custom)))+" tirages",915,462,21,LILAC,550);
+        for(int i=0;i<BATCHES.length;i++){
+            int n=BATCHES[i];
+            button(661+i*130,489,120,43,n==quantity?PURPLE:TILE,-1,"×"+n,"Quantité",()->{quantity=n;confirmBatch=-1;});
+        }
+        if(closed)art.text("Crate fermée",915,585,22,GOLD,432);
+        else {
+            button(625,557,279,57,AMBER,4,"Clés • "+quantity*rules().getInt("cost"+custom),"Acheter "+quantity+" clé(s)",()->send("customBuy",custom,quantity));
+            button(925,557,279,57,READY,78,confirmBatch==custom+TYPES.length?"Confirmer":"Ouvrir ×"+quantity,"",()->open(custom,quantity,true));
+        }
     }
     private void tabs(String... names){
         int w=704/names.length;
@@ -339,8 +398,13 @@ final class CrateScreen extends StarlingScreen {
         }
         if(page==10){
             int[] items=state.getIntArray("last");
-            for(int i=0;i<items.length;i++){
-                int id=items[i],x=359+i%5*193,y=315+i/5*160;
+            int pages=Math.max(1,(items.length+9)/10);
+            offset=Math.min(offset,pages-1);
+            if(state.contains("lastBonus") && value("lastBonus")>=0)
+                art.text("Bonus • "+name(value("lastBonus"))+" × "+items.length,738,187,19,GOLD,463);
+            if(pages>1)nav(273,588,pages);
+            for(int i=0;i<10 && i+10*offset<items.length;i++){
+                int id=items[i+10*offset],x=359+i%5*193,y=315+i/5*160;
                 art.icon(id,x,y,107);art.text(name(id),x,y+71,16,GOLD,179);
             }
             button(573,577,317,61,READY,-1,"Continuer","",()->go(0));

@@ -14,10 +14,11 @@ import java.util.*;
 @Mod.EventBusSubscriber(modid = Starling.MOD_ID)
 public final class PassNetwork {
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation("starling", "pass"), () -> "4", "4"::equals, "4"::equals);
+            new ResourceLocation("starling", "pass"), () -> "5", "5"::equals, "5"::equals);
     record Request(String action, int id, int season,String target) {}
     record Response(CompoundTag state, String message, boolean open) {}
     private static final Map<ServerPlayer, Integer> LAST = new WeakHashMap<>();
+    private static final Map<ServerPlayer, Integer> REFRESH = new WeakHashMap<>();
 
     static void register() {
         CHANNEL.messageBuilder(Request.class, 0, NetworkDirection.PLAY_TO_SERVER)
@@ -26,13 +27,19 @@ public final class PassNetwork {
                 .consumerMainThread((r,c) -> {
                     ServerPlayer player = c.get().getSender();
                     if (player == null || !player.isAlive() || player.isSpectator()) return;
-                    if (LAST.getOrDefault(player, -1) == player.tickCount) return;
-                    LAST.put(player, player.tickCount);
+                    // A passive refresh and a purchase can arrive during the same server tick.
+                    var limiter=r.action.equals("refresh")?REFRESH:LAST;
+                    if (limiter.getOrDefault(player, -1) == player.tickCount) return;
+                    limiter.put(player, player.tickCount);
                     var state = PassData.state(player);
                     String message = state.tag().getInt("season") != r.season ? "Nouvelle saison"
+                             : r.action.equals("studio") ? Studio.manage(player,state.data().root,r.id,r.target)
                              : r.action.equals("admin") ? Administration.act(player,state.data().root,r.target,r.id)
                             : state.data().root.getBoolean("paused") && !Administration.allowed(player,state.data().root)
                                 ? "Pass en maintenance"
+                                : r.action.equals("coupon") ? Club.coupon(state.tag(),r.target)
+                                : (r.action.equals("track") || r.action.equals("reward") || r.action.equals("all") || r.action.equals("pack") || r.action.equals("event") || r.action.equals("buy"))
+                                    && !r.target.equals(""+state.data().root.getCompound("studio").getInt("rev")) ? "Offre modifiée • Vérifie les détails"
                                 : r.action.equals("checkout") ? Shop.checkout(state,player,r.target,java.time.Instant.now().getEpochSecond())
                                 : state.act(player, r.action, r.id);
                     state=PassData.state(player);
@@ -44,8 +51,8 @@ public final class PassNetwork {
                 .consumerMainThread((r,c) -> PassScreen.receive(r)).add();
     }
 
-    static void request(String action, int id, int season) {
-        CHANNEL.sendToServer(new Request(action,id,season,""));
+    static void request(String action, int id, int season,String value) {
+        CHANNEL.sendToServer(new Request(action,id,season,value));
     }
 
     static void checkout(CompoundTag state) {
@@ -58,6 +65,13 @@ public final class PassNetwork {
 
     private static void send(ServerPlayer p, PassData.State state, String message, boolean open) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Response(state.snapshot(p), message, open));
+    }
+
+    @SubscribeEvent public static void promotions(net.minecraftforge.event.TickEvent.PlayerTickEvent e) {
+        if(e.phase!=net.minecraftforge.event.TickEvent.Phase.END || !(e.player instanceof ServerPlayer player)
+                || player.tickCount%600!=40)return;
+        String alert=Club.alert(PassData.state(player).tag(),java.time.Instant.now().getEpochSecond());
+        if(!alert.isEmpty())player.sendSystemMessage(net.minecraft.network.chat.Component.literal(alert));
     }
 
     @SubscribeEvent public static void commands(RegisterCommandsEvent e) {

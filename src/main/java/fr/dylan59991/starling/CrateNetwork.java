@@ -26,13 +26,13 @@ import static fr.dylan59991.starling.Pets.add;
 public final class CrateNetwork {
     static int pity=10;
     static int[] rates=DEFAULT;
-    static final SimpleChannel NET=NetworkRegistry.newSimpleChannel(new ResourceLocation("starling","crates"),()->"2","2"::equals,"2"::equals);
-    record Click(String action,int id,int amount,int rev){}
+    static final SimpleChannel NET=NetworkRegistry.newSimpleChannel(new ResourceLocation("starling","crates"),()->"3","3"::equals,"3"::equals);
+    record Click(String action,int id,int amount,int rev,int edition){}
     record View(CompoundTag data,int page,String msg){}
     static void register(){
         NET.messageBuilder(Click.class,0,NetworkDirection.PLAY_TO_SERVER)
-            .encoder((r,b)->{b.writeUtf(r.action,16);b.writeInt(r.id);b.writeInt(r.amount);b.writeInt(r.rev);})
-            .decoder(b->new Click(b.readUtf(16),b.readInt(),b.readInt(),b.readInt()))
+            .encoder((r,b)->{b.writeUtf(r.action,16);b.writeInt(r.id);b.writeInt(r.amount);b.writeInt(r.rev);b.writeInt(r.edition);})
+            .decoder(b->new Click(b.readUtf(16),b.readInt(),b.readInt(),b.readInt(),b.readInt()))
             .consumerMainThread((r,c)->handle(c.get().getSender(),r)).add();
         NET.messageBuilder(View.class,1,NetworkDirection.PLAY_TO_CLIENT)
             .encoder((r,b)->{b.writeNbt(r.data);b.writeInt(r.page);b.writeUtf(r.msg);})
@@ -146,43 +146,65 @@ public final class CrateNetwork {
             t.putInt("physical"+i,p.getInventory().countItem(CrateItems.KEYS.get(i).get()));
             t.putBoolean("off"+i,state.data().root.getBoolean("crateOff"+i));
         }
+        t.put("studio",state.data().root.getCompound("studio").copy());
         t.putBoolean("event",state.data().root.getBoolean("crateEvent"));
         if(p.hasPermissions(2))t.putString("log",state.data().root.getString("crateLog"));
         NET.send(PacketDistributor.PLAYER.with(()->p),new View(t,page,msg));
         return 1;
     }
     private static final Map<ServerPlayer,Integer> LAST=new WeakHashMap<>();
+    private static final Map<ServerPlayer,Integer> SYNC=new WeakHashMap<>();
     static void handle(ServerPlayer p,Click r){
-        if(p==null || !p.isAlive() || p.isSpectator() || r.id<0 || r.id>=TYPES.length || LAST.getOrDefault(p,-1)==p.tickCount)return;
-        LAST.put(p,p.tickCount);
+        var limiter=r.action.equals("sync")?SYNC:LAST;
+        if(p==null || !p.isAlive() || p.isSpectator() || r.id<0 || r.id>=TYPES.length || limiter.getOrDefault(p,-1)==p.tickCount)return;
+        limiter.put(p,p.tickCount);
         var state=PassData.state(p);
         var t=account(state.tag());
         String msg="";
         if(!r.action.equals("sync")){
-            if(r.rev!=t.getInt("rev"))msg="Solde actualisé";
+            if(r.rev!=t.getInt("rev") || r.edition!=state.data().root.getCompound("studio").getInt("rev"))msg="Solde actualisé";
             else {add(t,"rev",1); msg=act(p,state,t,r);}
         }
         show(p,-1,msg);
     }
+    static boolean batch(int n){return n==1 || n==5 || n==10 || n==50;}
+
     static String act(ServerPlayer p,PassData.State state,CompoundTag t,Click r){
         int c=r.id,n=r.amount;
         var root=state.data().root;
         var rng=ThreadLocalRandom.current();
-        String key="key"+c;
+        var rules=root.getCompound("studio");
+        boolean custom=r.action.equals("custom") || r.action.equals("customBuy");
+        int slot=c;
+        if(custom) {
+            if(slot<0 || slot>=rules.getInt("count") || rules.getBoolean("disabled"+slot))return "Crate indisponible";
+            c=rules.getInt("base"+slot);
+        }
+        String key=custom?"customKey"+slot:"key"+c;
         switch(r.action){
-            case "open" -> {
+            case "open","custom","customBuy" -> {
                 if(root.getBoolean("crateOff"+c))return "Crate désactivée";
-                if((n!=1 && n!=5 && n!=10) || !Pets.pay(t,key,n))return "Clés insuffisantes";
+                if(!batch(n))return "Quantité invalide";
+                if(r.action.equals("customBuy")){
+                    if(t.getInt(key)>Integer.MAX_VALUE-n || !Pets.pay(state.tag(),"coins",n*rules.getInt("cost"+slot)))return "Solde insuffisant ou plafond atteint";
+                    add(t,key,n);
+                    return "+"+n+" clé(s) • "+rules.getString("name"+slot);
+                }
+                if(!Pets.pay(t,key,n))return "Clés insuffisantes";
                 add(t,"used",n);
                 int[] results=new int[n];
+                int bonus=custom?rules.getInt("bonus"+slot):-1;
+                t.putInt("lastBonus",bonus);
+                String label=custom?rules.getString("name"+slot):TYPES[c];
                 for(int i=0;i<n;i++){
-                    int rank=roll(t,c,weights(c,rates),pity,rng);
+                    int rank=roll(t,custom?TYPES.length+slot:c,weights(c,rates),pity,rng);
                     var prize=select(c,rank,rng);
                     Rewards.deliver(p,state,prize);
+                    if(custom)Rewards.deliver(p,state,new Catalog.Prize(bonus,1));
                     int id=results[i]=prize.item();
                     if(!t.getBoolean("seen"+id)){t.putBoolean("seen"+id,true);add(t,"unique",1);}
                     add(t,"fragments",root.getBoolean("crateEvent")?2:1);
-                    String line=Instant.now().toString().substring(0,16).replace('T',' ')+" • "+TYPES[c]+" • "+TYPES[rank]+" • "+prize.title();
+                    String line=Instant.now().toString().substring(0,16).replace('T',' ')+" • "+label+" • "+TYPES[rank]+" • "+prize.title()+(custom?" + "+name(bonus):"");
                     t.putString("history",line+"\n"+t.getString("history").lines().limit(49).collect(java.util.stream.Collectors.joining("\n")));
                 }
                 t.putIntArray("last",results);

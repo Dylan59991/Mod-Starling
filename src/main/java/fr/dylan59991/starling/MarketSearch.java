@@ -13,18 +13,22 @@ final class MarketSearch {
                 .replaceAll("\\p{M}","").strip();
     }
     private static final class Index {
-        static final List<Hit> PRIZES=build();
-        private static List<Hit> build() {
+        static final List<Hit> PRIZES=build(new net.minecraft.nbt.CompoundTag());
+        private static List<Hit> build(net.minecraft.nbt.CompoundTag rules) {
             List<Hit> out=new ArrayList<>();
             for(int r=0;r<TRACKS.length;r++) for(int n=1;n<=trackLength(r);n++)
-                for(Prize p:bundle(TRACK_START[r]+n-1))
+                for(Prize p:Studio.rewards(rules,TRACK_START[r]+n-1))
                     out.add(new Hit(r,n,p,normalize(Loot.name(p.item())+" "+TRACKS[r]+" "+n)));
             return List.copyOf(out);
         }
     }
     static List<Hit> rewards(String query,int row) {
+        return rewards(query,row,new net.minecraft.nbt.CompoundTag());
+    }
+    static List<Hit> rewards(String query,int row,net.minecraft.nbt.CompoundTag rules) {
         String q=normalize(query);
-        return Index.PRIZES.stream().filter(h->(row<0 || h.row==row) && h.text.contains(q)).toList();
+        var source=rules.getAllKeys().stream().anyMatch(k->k.startsWith("r") && !k.equals("rev"))?Index.build(rules):Index.PRIZES;
+        return source.stream().filter(h->(row<0 || h.row==row) && h.text.contains(q)).toList();
     }
     static List<Integer> offers(String query) {
         String q=normalize(query);

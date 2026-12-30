@@ -11,7 +11,7 @@ import static fr.dylan59991.starling.Catalog.*;
 /** A single authoritative ledger per world, independent of dimension and player respawns. */
 final class PassData extends SavedData {
     final CompoundTag root;
-    private PassData(CompoundTag root) { this.root = root; }
+    PassData(CompoundTag root) { this.root = root; }
 
     @Override public CompoundTag save(CompoundTag out) { return out.merge(root); }
 
@@ -55,6 +55,7 @@ final class PassData extends SavedData {
             next.putBoolean("zeroBased",true);
             next.putInt("gems", tag.getInt("gems"));
             next.putInt("coins", tag.getInt("coins"));
+            Club.migrate(tag,next);
             next.putString("purchases",tag.getString("purchases"));
             next.putIntArray("basket",Shop.basket(tag));
             next.putInt("basketRev",tag.getInt("basketRev"));
@@ -181,7 +182,7 @@ final class PassData extends SavedData {
             Festival.withPet(tag,goal,amount);
             if (goal == Goal.MONSTER) {
                 tag.putInt("kills", Math.min(250, tag.getInt("kills") + amount));
-                if(!data.root.getBoolean("off")) tag.putInt("event", Math.min(40,tag.getInt("event")+amount));
+                if(!Studio.closed(data.root,Instant.now().getEpochSecond())) tag.putInt("event", Math.min(40,tag.getInt("event")+amount));
                 var world = data.root;
                 world.putInt("community", Math.min(5000, world.getInt("community") + amount));
             }
@@ -200,14 +201,17 @@ final class PassData extends SavedData {
             tag.putInt("gems", tag.getInt("gems") + gems);
         }
 
+        private CompoundTag rules(){return data==null?new CompoundTag():data.root.getCompound("studio");}
+
         private boolean claim(ServerPlayer p, int id) {
             if (!available(tag, id)) return false;
             tag.putBoolean("taken" + id, true);
-            for (Prize reward:bundle(id)) Rewards.deliver(p,this,reward);
+            for (Prize reward:Studio.rewards(rules(),id)) Rewards.deliver(p,this,reward);
             return true;
         }
 
         private String buy(ServerPlayer player, int id) {
+            if(id==0)return act(player,"track",1);
             if (id<0 || id>=COSTS.length || tag.getBoolean("buy"+id)) return "Offre indisponible";
             if (tag.getInt("gems")<COSTS[id]) return "Cristaux insuffisants";
             tag.putInt("gems",tag.getInt("gems")-COSTS[id]);
@@ -217,6 +221,8 @@ final class PassData extends SavedData {
         }
 
         private String pack(ServerPlayer p,int id) {
+            if(id==0)return act(p,"track",2);
+            if((id==1 || id==2) && rules().getBoolean("stop"+id))return "Vente suspendue";
             int levels, cost;
             switch(id) {
                 case 0 -> { levels=0; cost=PRICES[2]; }
@@ -249,11 +255,17 @@ final class PassData extends SavedData {
                 case "read": tag.putBoolean("unread",false); return "";
                 case "elite": return Elite.claim(this,p,id);
                 case "chest": return Elite.milestone(this,p,id);
+                case "favorite":return Club.toggle(tag,id);
+                case "subscribe":return Club.subscribe(tag,id,Instant.now().getEpochSecond());
+                case "alerts":
+                    tag.putBoolean("alerts",!tag.getBoolean("alerts"));
+                    return tag.getBoolean("alerts")?"Alertes activées":"Alertes désactivées";
                 case "track":
                     if(id<=0 || id>=TRACKS.length || unlocked(tag,id)) return "Pass indisponible ou déjà actif";
-                    if(!Pets.pay(tag,"gems",PRICES[id])) return "Cristaux insuffisants";
+                    if(rules().getBoolean("stop"+id))return "Vente suspendue";
+                    if(!Pets.pay(tag,"gems",Studio.price(rules(),id))) return "Cristaux insuffisants";
                     tag.putBoolean(license(id),true);
-                    return Shop.receipt(tag,"Pass "+TRACKS[id],PRICES[id],Instant.now().getEpochSecond());
+                    return Shop.receipt(tag,"Pass "+TRACKS[id],Studio.price(rules(),id),Instant.now().getEpochSecond());
                 case "exchange": return Shop.exchange(tag,id);
                 case "addCart": return Shop.change(tag,id,1);
                 case "subCart": return Shop.change(tag,id,-1);
@@ -262,7 +274,7 @@ final class PassData extends SavedData {
                 case "pack": return pack(p,id);
                 case "buy": return buy(p, id);
                 case "reward":
-                    return claim(p, id) ? bundle(id).stream().map(Prize::title).collect(java.util.stream.Collectors.joining(" + ")) : "Indisponible";
+                    return claim(p, id) ? Studio.rewards(rules(),id).stream().map(Prize::title).collect(java.util.stream.Collectors.joining(" + ")) : "Indisponible";
                 case "all":
                     int count = 0;
                     for (int i = 0; i < REWARD_COUNT; i++) if (claim(p, i)) count++;
@@ -301,10 +313,11 @@ final class PassData extends SavedData {
                     if (id == 3) Rewards.deliver(p, this, new Prize(0, 1));
                     return "Défi validé • +" + boost(tag,BONUSES[id]) + " XP et 30 cristaux";
                 case "event":
-                    if (data.root.getBoolean("off") || tag.getBoolean("eventDone") || tag.getInt("event") < 20+20*data.root.getInt("eventType")) break;
+                    if (Studio.closed(data.root,Instant.now().getEpochSecond()) || tag.getBoolean("eventDone") || tag.getInt("event") < Studio.goal(data.root)) break;
                     tag.putBoolean("eventDone", true);
-                    earn(boost(tag,500), 25);
-                    return "+"+boost(tag,500)+" XP et 25 cristaux";
+                    int eventXp=boost(tag,Studio.xp(rules())), gems=Studio.gems(rules());
+                    earn(eventXp,gems);
+                    return "+"+eventXp+" XP et "+gems+" cristaux";
             }
             return "Objectif incomplet ou déjà récupéré";
         }

@@ -20,7 +20,8 @@ final class Administration {
         out.putBoolean("creative",p.isCreative());
         out.putBoolean("admin",allowed(p,root));
         out.putBoolean("paused",root.getBoolean("paused"));
-        out.putBoolean("off",root.getBoolean("off"));
+        out.put("studio",root.getCompound("studio").copy());
+        out.putBoolean("off",Studio.closed(root,Instant.now().getEpochSecond()));
         out.putInt("eventType",root.getInt("eventType"));
         if(!allowed(p,root)) return;
         out.putBoolean("operator",operator(p));
@@ -49,7 +50,8 @@ final class Administration {
             case 2 -> { profile.earn(1000,0); log="+1 niveau (plafonné)"; }
             case 3 -> { profile.earn(0,100); log="+100 cristaux"; }
             case 4 -> {
-                root.putBoolean("off",!root.getBoolean("off"));
+                root.putBoolean("off",!Studio.closed(root,Instant.now().getEpochSecond()));
+                root.getCompound("studio").remove("until");
                 log=root.getBoolean("off")?"Événement désactivé":"Événement activé";
             }
             case 5 -> {

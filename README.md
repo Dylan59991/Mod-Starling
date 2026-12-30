@@ -1,8 +1,8 @@
 # Starling
 
-[Télécharger Starling 0.8.0 pour Forge 1.20.1](releases/starling-1.20.1-0.8.0.jar)
+[Télécharger Starling 0.9.0 pour Forge 1.20.1](releases/starling-1.20.1-0.9.0.jar)
 
-[Boutique, Pass et crate Anniversaire en jeu](docs/0.8.0/README.md) · [Menus défilants 0.7.4 en jeu](docs/0.7.4/README.md) · [Œufs virtuels 0.7.3 en jeu](docs/0.7.3/README.md) · [Infobulles 0.7.2 en jeu](docs/0.7.2/README.md) · [Battle Pass 0.7.1 en jeu](docs/0.7.1/README.md) · [Galerie de la version 0.7.0 en jeu](docs/0.7.0/README.md)
+[Atelier, Club et ouvertures ×50 en jeu](docs/0.9.0/README.md) · [Boutique, Pass et crate Anniversaire en jeu](docs/0.8.0/README.md) · [Menus défilants 0.7.4 en jeu](docs/0.7.4/README.md) · [Œufs virtuels 0.7.3 en jeu](docs/0.7.3/README.md) · [Infobulles 0.7.2 en jeu](docs/0.7.2/README.md) · [Battle Pass 0.7.1 en jeu](docs/0.7.1/README.md) · [Galerie de la version 0.7.0 en jeu](docs/0.7.0/README.md)
 
 Minecraft Java 1.20.1 · Forge 47.4.0 · Java 17
 
@@ -12,19 +12,53 @@ Minecraft Java 1.20.1 · Forge 47.4.0 · Java 17
 
 Les commandes de départ sont `/pass`, `/crates` et `/familier`. L’onglet créatif Starling contient les 226 objets enregistrés, dont les clés physiques et les 150 reliques. Les soldes virtuels et le bestiaire appartiennent au compte du joueur dans le monde.
 
+## Starling 0.9.0
+
+Installer le même JAR sur le serveur et les clients. Les parcours existants gardent leurs identifiants. Les cinq nouveaux ajoutent 500 paliers, soit 2 250 au total.
+
+### Atelier d’administration
+
+Ouvrir **/pass → roue dentée → Atelier**. Il faut être en mode Créatif avec le niveau opérateur 2 ou être le propriétaire du monde solo. Une délégation de cadeaux ne donne pas accès à ces réglages. Cliquer une deuxième fois sur la validation pour enregistrer. Les paramètres sont communs au monde et restent en place lors d’un changement de saison.
+
+- **Pass** — ajuster le prix d’un parcours payant et suspendre ou reprendre sa vente. La suspension conserve les accès déjà acquis et s’applique aussi aux packs donnant ce parcours. Les packs ont leur propre tarif.
+- **Récompenses** — choisir un Pass, un niveau et un emplacement dans le lot. Saisir un nom puis utiliser les flèches pour sélectionner un objet et régler sa quantité. Une modification se retrouve dans la recherche 3D et dans les prochaines distributions. Elle ne redonne pas un lot déjà réclamé. **Restaurer le lot initial** retire la modification de cet emplacement.
+- **Crates** — créer jusqu’à 12 coffres personnalisés. Choisir un nom, une des 13 tables existantes, un prix en pièces et un bonus garanti à chaque tirage. Les coffres peuvent être modifiés ou fermés sans effacer les clés des joueurs. Une table désactivée ferme également les coffres qui en dépendent.
+- **Événements** — lancer une invasion de 20 monstres ou un assaut de 40, choisir la durée en heures, l’XP de base et les cristaux. Un seul événement de combat est actif à la fois. Changer d’événement conserve la progression du jour et la limite d’une récompense par jour. Le bouton Arrêter permet de le fermer plus tôt.
+- **Sauvegardes** — à chaque sauvegarde du monde principal, le mod copie les données Starling dans `starling-backups/` dans le dossier du monde. Les dix copies les plus récentes sont conservées. Pour restaurer, arrêter le serveur, faire une copie de sécurité du monde puis copier le fichier choisi à la place de `data/starling_pass.dat`. Les inventaires Minecraft et la configuration Forge sont sauvegardés séparément. Restaurer les données de la même date pour éviter les écarts de solde et d’inventaire.
+
+### Ouvertures groupées
+
+Dans **/crates**, sélectionner une crate, cliquer sur **×50** puis confirmer. Les 50 clés du même type doivent être disponibles au départ. Chaque tirage compte pour la garantie de rareté, les statistiques et l’historique. Parcourir les résultats avec les flèches ou la molette. Les objets en excès tombent aux pieds du joueur. Prévoir de la place dans l’inventaire.
+
+Le bouton **Serveur** ouvre les coffres personnalisés. Choisir la quantité avant d’acheter les clés virtuelles du coffre en pièces. Ce stock est indépendant de la clé de la table d’origine. Le bonus garanti est indiqué en haut des résultats.
+
+### Boutique et Club
+
+Dans **/pass → Boutique → Catalogue**, trier les prix actuels, choisir une rareté et cliquer sur l’étoile d’une offre pour l’enregistrer. Sélectionner **Comparer** sur deux offres pour lire leur contenu côte à côte. La remise du Club s’applique au total du panier de la boutique générale. Les Pass, les échanges de devises et les boutiques spécialisées conservent leurs prix.
+
+| Avantage | Conditions |
+|---|---|
+| Abonnement 7 jours | 120 cristaux du jeu, réduction de 10 % |
+| Abonnement 30 jours | 390 cristaux du jeu, réduction de 15 % |
+| Coupons | `STARLING10` pour 10 % ou `DRAGON15` pour 15 %, chacun utilisable une fois par joueur dans le monde |
+| Fidélité | 1 point par tranche de 10 cristaux payés par commande. Échanger 100 points contre 20 % |
+| Alertes | Sur activation, un message en jeu par vente flash concernée, limité aux favoris si la liste est remplie |
+
+Les abonnements expirent sans renouvellement automatique, même hors connexion. Un seul coupon ou échange de points peut accompagner l’abonnement. Les deux taux s’additionnent après la remise flash. Le prix est arrondi au cristal. Seule la validation réussie du panier consomme le coupon ou les points. Ces avantages et les favoris survivent au changement de saison.
+
 ## Boutique, nouveaux Pass et crate Anniversaire • 0.8.0
 
 Installer la même version sur le client et le serveur. Les anciens paliers et leurs récompenses conservent leurs identifiants.
 
 ### Panier de la boutique générale
 
-Dans **/pass → Boutique**, cliquer sur une offre pour ajouter une unité. **Catalogue • Recherche** permet de saisir le nom d’une offre ou d’un objet inclus. Les touches + et − ajustent les quantités. Le panier est sauvegardé par joueur et accepte 64 articles. Vérifier le total et le solde prévu avant de cliquer sur **Acheter**, puis **Confirmer**. Les objets physiques qui dépassent la capacité de l’inventaire tombent aux pieds du joueur avec leur propriétaire défini.
+Dans **/pass → Boutique**, cliquer sur une offre pour ajouter une unité. **Catalogue • Recherche** permet de saisir le nom d’une offre ou d’un objet inclus. Les boutons + et − ajustent les quantités. Le panier est sauvegardé par joueur et accepte 64 articles. Vérifier le total et le solde prévu avant de cliquer sur **Acheter**, puis **Confirmer**. Les objets physiques qui dépassent la capacité de l’inventaire tombent aux pieds du joueur avec leur propriétaire défini.
 
 Une offre bénéficie de 25 % de réduction par heure, avec un prix arrondi au cristal le plus proche. Cliquer sur **Flash** pour la retrouver. Le serveur vérifie le prix au moment du paiement et demande une nouvelle confirmation si la promotion a changé. **Historique** conserve les 30 derniers achats effectués depuis la mise à jour dans la boutique générale et les achats de parcours et packs du Pass. Les achats directs des boutiques de familiers et de crates restent séparés.
 
 ### Recherche et aperçu 3D
 
-Dans **/pass → Pass**, utiliser les flèches de la rangée supérieure pour parcourir les 13 Pass. **Recherche 3D** retrouve un objet, une récompense ou un parcours même sans accents. Cliquer sur **Tous les Pass** limite les résultats au parcours courant. La molette fait défiler les résultats. Cliquer sur une ligne pour voir l’objet en rotation et glisser sur le modèle pour le tourner. **Voir le palier** ouvre son emplacement sans le réclamer. Les récompenses virtuelles sans modèle sont représentées sur un cube illustré.
+Dans **/pass → Pass**, utiliser les flèches de la rangée supérieure pour parcourir les 18 Pass. **Recherche 3D** retrouve un objet, une récompense ou un parcours même sans accents. Cliquer sur **Tous les Pass** limite les résultats au parcours courant. La molette fait défiler les résultats. Cliquer sur une ligne pour voir l’objet en rotation et glisser sur le modèle pour le tourner. **Voir le palier** ouvre son emplacement sans le réclamer. Les récompenses virtuelles sans modèle sont représentées sur un cube illustré.
 
 ### Anniversaire
 
@@ -58,7 +92,7 @@ Remplacer le précédent JAR de Starling dans `mods` avant de redémarrer. Ce co
 
 ## Guide du Pass et des crates
 
-### Les treize Pass
+### Les dix-huit Pass
 
 Dans `/pass`, cliquer sur **Pass** pour afficher les récompenses, puis sur la bannière du parcours pour rejoindre la boutique. La molette et le curseur vertical permettent de parcourir les paliers, catégories de missions et offres. Survoler un palier affiche le détail du lot. **Tout** récupère les lots disponibles de tous les parcours actifs. Confirmer les achats par un second clic.
 
@@ -77,6 +111,11 @@ Dans `/pass`, cliquer sur **Pass** pour afficher les récompenses, puis sur la b
 | Spatial | 100 | 890 |
 | Japonais | 100 | 890 |
 | Préhistorique | 100 | 890 |
+| Viking | 100 | 890 |
+| Égyptien | 100 | 890 |
+| Cyberpunk | 100 | 890 |
+| Atlantide | 100 | 890 |
+| Dragon | 100 | 890 |
 
 Le premier monde commence en saison 1. Chaque joueur commence au niveau 0. Seul le parcours gratuit est actif. Les parcours partagent leur progression et chacun s’arrête à son propre plafond. Un achat donne accès aux niveaux déjà atteints. Les joueurs des versions précédentes gardent leur niveau, les paliers récupérés et les achats Premium et Élite. Noël et Halloween nécessitent désormais un déblocage pour retirer les lots restants.
 
@@ -90,7 +129,7 @@ Tenir une clé physique en main et faire un clic droit dans le vide pour crédit
 
 | Commande | Fonction |
 |---|---|
-| `/crates` | Choisir le coffre puis ouvrir 1, 5 ou 10 fois |
+| `/crates` | Choisir le coffre puis ouvrir 1, 5, 10 ou 50 fois |
 | `/crates keys` | Voir les clés, en fusionner trois, échanger des fragments |
 | `/crates preview` | Parcourir le butin et les raretés |
 | `/crates history` | Consulter les 50 derniers tirages |
@@ -123,7 +162,7 @@ Les 100 nouvelles espèces portent les numéros 250 à 349. Les œufs Brillant e
 
 ## Compilation et contrôle en jeu
 
-1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.8.0.jar`.
+1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.9.0.jar`.
 2. Lancer `./gradlew runClient`. Sous Windows, remplacer `./gradlew` par `.\gradlew.bat`.
 3. Créer un monde en mode Créatif, ouvrir l’inventaire avec E et parcourir les pages avec les flèches.
 4. Survoler l’étoile pour vérifier le nom Starling, puis cliquer dessus. Vérifier la présence des objets, des clés et des blocs. La barre d’accès rapide conserve les objets du joueur.

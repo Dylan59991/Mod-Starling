@@ -25,7 +25,7 @@ final class PassScreen extends StarlingScreen {
     private CompoundTag state;
     private int rank, track, category, back=13, adminTab;
     private String target="";
-    private static final int CATALOGUE=18, CART=19, RECEIPTS=20, FIND=21, TRACK_WINDOW=6;
+    private static final int CATALOGUE=18, CART=19, RECEIPTS=20, FIND=21, CLUB=22, COMPARE=23, TRACK_WINDOW=6;
     private String query="",approvedQuote="";
     private boolean typing,allTracks=true;
     private int trackStart,previewIndex,previewItem=-1;
@@ -49,6 +49,10 @@ final class PassScreen extends StarlingScreen {
         else if (mc.screen instanceof PassScreen screen) {
             screen.dirty |= !screen.state.equals(response.state());
             int previous=level(screen.value("xp"));
+            if(!screen.rules().equals(response.state().getCompound("studio"))) {
+                screen.confirm=-1;
+                screen.editor.loaded=false;
+            }
             screen.state = response.state();
             screen.synced=System.currentTimeMillis();
             if(!screen.approvedQuote.equals(Shop.quote(screen.state,screen.state.getLong("now")))) screen.approvedQuote="";
@@ -62,15 +66,17 @@ final class PassScreen extends StarlingScreen {
         }
     }
 
+    private CompoundTag rules(){return state.getCompound("studio");}
     private int value(String key) { return state.getInt(key); }
     private boolean flag(String key) { return state.getBoolean(key); }
-    private void send(String action, int id) { PassNetwork.request(action, id, value("season")); }
+    private void send(String action, int id) { PassNetwork.request(action,id,value("season"),""+rules().getInt("rev")); }
     private void notifyPlayer(String text) {
         hover.message(text,3200);
     }
     private void go(int next) {
         if (next == 8) { chooseTrack(1); return; }
         page = next;
+        editor.focus=0;
         typing=page==CATALOGUE || page==FIND;
         query=approvedQuote="";
         previewIndex=0;
@@ -331,7 +337,7 @@ final class PassScreen extends StarlingScreen {
         String[] names={"Accueil","Boutique","Pass","Classement","Paramètres"};
         int selected=switch(page) {
             case 13 -> 0;
-            case 14,15,16,CATALOGUE,CART,RECEIPTS -> 1;
+            case 14,15,16,CATALOGUE,CART,RECEIPTS,CLUB,COMPARE -> 1;
             case 5 -> 3;
             case 17 -> 4;
             default -> 2;
@@ -448,7 +454,7 @@ final class PassScreen extends StarlingScreen {
         art.g.setPaint(new java.awt.GradientPaint(800,0,new java.awt.Color(0x10041d),875,0,new java.awt.Color(0x10041d,true)));
         art.g.fillRect(800,188,75,105);
         art.text("Pass "+TRACKS[track],588,217,34,GOLD,390);
-        art.text(active?"Saison "+value("season")+"  •  "+limit+" niveaux":"Débloquer • "+PRICES[track]+" cristaux",588,264,21,WHITE,384);
+        art.text(active?"Saison "+value("season")+"  •  "+limit+" niveaux":rules().getBoolean("stop"+track)?"Vente suspendue":"Débloquer • "+Studio.price(rules(),track)+" cristaux",588,264,21,WHITE,384);
         area(220,175,1020,124,"Boutique du Pass",()->{go(6);offset=Shop.pageFor(track);});
         clear(280,330,49,32);
         art.text(""+level,304,346,26,GOLD,48);
@@ -462,7 +468,7 @@ final class PassScreen extends StarlingScreen {
         area(1207,399,53,143,"Suivant",()->scroll(7));
         for(int i=0;i<7;i++){
             int x=282+132*i,num=first+i,id=TRACK_START[track]+num-1;
-            var prizes=bundle(id);
+            var prizes=Studio.rewards(rules(),id);
             boolean taken=flag("taken"+id),available=PassData.available(state,id);
             Runnable select=()->{
                 if(available)send("reward",id);
@@ -490,7 +496,7 @@ final class PassScreen extends StarlingScreen {
         clear(249,600,451,56);
         for(int k=0;k<5;k++){
             int num=(k+1)*limit/5;
-            var p=bundle(TRACK_START[track]+num-1).get(0);
+            var p=Studio.rewards(rules(),TRACK_START[track]+num-1).get(0);
             art.icon(p.item(),279+k*61,629,46);
             area(251+k*61,597,59,61,HoverCard.prize(p,track,num),()->{first=num-3;scroll(0);});
         }
@@ -553,6 +559,7 @@ final class PassScreen extends StarlingScreen {
     }
     private void link(String command){minecraft.player.connection.sendCommand(command);}
     @Override public boolean charTyped(char c,int modifiers) {
+        if(page==12 && adminTab==10 && editor.focus!=0){dirty=true;return editor.type(c);}
         if(!typing || Character.isISOControl(c) || query.length()>=40) return false;
         query+=c;
         resetSearch();
@@ -564,7 +571,18 @@ final class PassScreen extends StarlingScreen {
         dirty=true;
     }
     @Override public boolean keyPressed(int key,int scan,int mods) {
+        if(page==12 && adminTab==10 && editor.focus!=0){
+            dirty=true;
+            if(key==259)return editor.type('\b');
+            if(key==256 || key==257){editor.focus=0;return true;}
+            return false;
+        }
         if(typing) {
+            if(isPaste(key)) {
+                String pasted=minecraft.keyboardHandler.getClipboard();
+                pasted.chars().limit(40).forEach(ch->charTyped((char)ch,mods));
+                return true;
+            }
             if(key==259 && !query.isEmpty()) query=query.substring(0,query.length()-1);
             else if(key==256 || key==257) { typing=false;dirty=true;return true; }
             else if(key!=259) return false;
@@ -590,7 +608,7 @@ final class PassScreen extends StarlingScreen {
         searchField(228,118,496);
         button(740,118,240,46,TILE,-1,allTracks?"Tous les Pass":TRACKS[track],"Changer de filtre",()->{allTracks=!allTracks;resetSearch();});
         button(997,118,231,46,LUXE,28,"Retour au Pass","",()->go(0));
-        var hits=MarketSearch.rewards(query,allTracks?-1:track);
+        var hits=MarketSearch.rewards(query,allTracks?-1:track,rules());
         browse(230,606,505,hits.size(),6);
         if(hits.isEmpty()) {previewItem=-1;return;}
         if(previewIndex<offset || previewIndex>=Math.min(offset+6,hits.size())) previewIndex=offset;
@@ -623,18 +641,21 @@ final class PassScreen extends StarlingScreen {
     }
     private void marketLinks(int y) {
         int n=java.util.Arrays.stream(Shop.basket(state)).sum();
-        button(232,y,242,49,page==CATALOGUE?PURPLE:TILE,-1,"Catalogue • Recherche","",()->go(CATALOGUE));
-        button(483,y,228,49,page==CART?PURPLE:TILE,92,"Panier ("+n+")","",()->go(CART));
-        button(720,y,204,49,page==RECEIPTS?PURPLE:TILE,12,"Historique","",()->go(RECEIPTS));
+        button(230,y,191,49,page==CATALOGUE?PURPLE:TILE,-1,"Catalogue","",()->go(CATALOGUE));
+        button(426,y,172,49,page==CART?PURPLE:TILE,92,"Panier ("+n+")","",()->go(CART));
+        button(604,y,169,49,page==RECEIPTS?PURPLE:TILE,12,"Historique","",()->go(RECEIPTS));
         long now=state.getLong("now");
         long seconds=Math.max(0,3600-now%3600-(System.currentTimeMillis()-synced)/1000);
-        button(933,y,296,49,AMBER,23,"Flash −25 %% • %02d:%02d".formatted(seconds/60,seconds%60),
-                Shop.OFFERS[Shop.flash(now)].name(),()->{go(CATALOGUE);query=Shop.OFFERS[Shop.flash(now)].name();typing=false;});
+        button(779,y,172,49,page==CLUB?PURPLE:LUXE,11,"Club","Abonnements, coupons, fidélité",()->go(CLUB));
+        button(957,y,274,49,AMBER,23,"Flash −25 %% • %02d:%02d".formatted(seconds/60,seconds%60),
+                Shop.OFFERS[Shop.flash(now)].name(),()->{go(CATALOGUE);favorites=false;rarity=-1;query=Shop.OFFERS[Shop.flash(now)].name();typing=false;});
     }
     private void market() {
         marketLinks(115);
         button(229,183,177,43,TILE,28,"Boutique","",()->go(14));
         long now=state.getLong("now");
+        if(page==CLUB){club(now);return;}
+        if(page==COMPARE){compare(now);return;}
         if(page==RECEIPTS) {
             var lines=state.getString("purchases").lines().toList();
             art.text("Mes 30 derniers achats",805,204,24,GOLD,660);
@@ -650,27 +671,42 @@ final class PassScreen extends StarlingScreen {
             return;
         }
         int[] counts=Shop.basket(state);
-        int cost=Shop.total(counts,now),balance=value("gems")-cost;
+        int cost=Club.due(state,Shop.total(counts,now),now),balance=value("gems")-cost;
         boolean cart=page==CART;
         if(cart) button(425,183,196,43,PANEL,-1,"Vider le panier","",()->send("emptyCart",0));
         else searchField(422,181,450);
         art.text("Solde • "+value("gems")+" ◆",1064,204,21,GOLD,322);
-        List<Integer> ids=MarketSearch.offers(query);
+        if(cart){
+            button(230,239,482,46,LUXE,11,"Club et coupons • −"+Club.discount(state,now)+" %","Voir mes avantages",()->go(CLUB));
+            art.text("Gain • "+cost/10+" points de fidélité",970,261,21,GOLD,478);
+        } else filters();
+        List<Integer> ids=cart?MarketSearch.offers(""):Club.catalogue(state,query,rarity,favorites,sort,now);
         if(cart) ids.removeIf(i->counts[i]==0);
-        browse(235,604,286,ids.size(),5);
-        for(int i=0;i<5 && i+offset<ids.size();i++) {
-            int id=ids.get(i+offset),y=240+i*66;
+        browse(235,604,286,ids.size(),4);
+        for(int i=0;i<4 && i+offset<ids.size();i++) {
+            int id=ids.get(i+offset),y=300+i*68;
             var offer=Shop.OFFERS[id];
             boolean flash=id==Shop.flash(now);
             art.box(232,y,994,56,flash?LUXE:TILE);
             art.icon(offer.items()[0].item(),270,y+28,49);
-            art.text(offer.name(),464,y+28,21,WHITE,314);
+            art.text(offer.name(),464,y+17,19,WHITE,314);
+            art.text(Loot.TYPES[Club.RARITY[id]],464,y+39,15,LILAC,298);
             art.text((flash?"−25 %   ":"")+Shop.price(id,now)+" ◆",718,y+28,20,flash?GOLD:LILAC,169);
             area(232,y,567,56,offerHint(id),()->send("addCart",id));
             button(814,y+7,49,42,PANEL,-1,"−","Retirer un article",()->send("subCart",id));
             art.text("× "+counts[id],910,y+28,21,WHITE,76);
             button(956,y+7,49,42,PURPLE,-1,"+",offerHint(id),()->send("addCart",id));
-            art.text(counts[id]*Shop.price(id,now)+" ◆",1112,y+28,20,GOLD,179);
+            if(cart)art.text(counts[id]*Shop.price(id,now)+" ◆",1112,y+28,20,GOLD,179);
+            else {
+                button(1035,y+7,68,42,Club.favorite(state,id)?AMBER:PANEL,-1,Club.favorite(state,id)?"★":"☆","Favori",()->send("favorite",id));
+                button(1111,y+7,97,42,left==id||right==id?PURPLE:PANEL,-1,"Comparer","Sélectionner deux offres",()->{
+                    if(id==left)left=-1;
+                    else if(id==right)right=-1;
+                    else if(left<0)left=id;
+                    else right=id;
+                    if(left>=0 && right>=0)go(COMPARE);
+                });
+            }
         }
         if(ids.isEmpty()) art.text(cart?"Ton panier est vide":"Aucune offre trouvée",727,402,26,LILAC,750);
         art.text("Total • "+cost+" ◆",740,599,22,WHITE,386);
@@ -683,6 +719,67 @@ final class PassScreen extends StarlingScreen {
             else if(!quote.equals(approvedQuote)) approvedQuote=quote;
             else { approvedQuote="";PassNetwork.checkout(state); }
         });
+    }
+
+        private int sort,rarity=-1,left=-1,right=-1;
+    private boolean favorites;
+    private void filters(){
+        button(229,240,226,45,TILE,-1,new String[]{"Prix • Défaut","Prix croissant","Prix décroissant"}[sort],
+                "Changer le tri",()->{sort=(sort+1)%3;offset=0;});
+        button(464,240,237,45,rarity<0?TILE:PURPLE,-1,rarity<0?"Toutes les raretés":Loot.TYPES[rarity],
+                "Changer la rareté",()->{
+                    do {rarity=rarity==7?-1:rarity+1;}while(rarity==1 || rarity==5 || rarity==6);
+                    offset=0;
+                });
+        button(710,240,215,45,favorites?AMBER:TILE,-1,favorites?"★ Mes favoris":"☆ Favoris",
+                "Filtrer les favoris",()->{favorites=!favorites;offset=0;});
+        int count=(left<0?0:1)+(right<0?0:1);
+        button(936,240,289,45,count==2?PURPLE:TILE,-1,"Comparer • "+count+" / 2","Cliquer sur Comparer dans deux lignes",()->{
+            if(count==2)go(COMPARE);
+            else {left=right=-1;notifyPlayer("Sélectionne deux offres avec Comparer");}
+        });
+    }
+    private void compare(long now){
+        button(424,183,240,43,PURPLE,-1,"Catalogue","",()->go(CATALOGUE));
+        button(970,183,250,43,TILE,-1,"Tout effacer","",()->{left=right=-1;go(CATALOGUE);});
+        for(int i=0;i<2;i++) {
+            int id=i==0?left:right,x=230+506*i;
+            var offer=Shop.OFFERS[id];
+            art.box(x,245,488,405,LUXE);
+            art.icon(offer.items()[0].item(),x+244,305,83);
+            art.text(offer.name(),x+244,366,24,GOLD,440);
+            art.text(Loot.TYPES[Club.RARITY[id]]+" • "+Shop.price(id,now)+" cristaux",x+244,406,21,LILAC,445);
+            for(int j=0;j<offer.items().length;j++)
+                art.text(offer.items()[j].title(),x+244,448+33*j,20,WHITE,441);
+            button(x+26,562,260,55,READY,92,"Ajouter",offerHint(id),()->send("addCart",id));
+            button(x+294,562,168,55,TILE,-1,"Changer","",()->{if(id==left)left=-1;else right=-1;go(CATALOGUE);});
+        }
+    }
+    private void club(long now){
+        art.text("Club Starling",729,202,29,GOLD,512);
+        art.text(value("gems")+" cristaux",1094,202,21,WHITE,250);
+        int rate=Club.membership(state,now);
+        for(int i=0;i<2;i++) {
+            int id=i,x=232+505*i;
+            art.box(x,237,488,148,i==0?TILE:LUXE);
+            art.text(Club.DAYS[i]+" jours • −"+Club.BONUS[i]+" % sur le panier",x+244,269,22,GOLD,444);
+            int after=value("gems")-Club.COST[i];
+            String remaining="Actif • "+((state.getLong("memberUntil")-now+3599)/3600)+" h restantes";
+            button(x+31,298,423,47,rate==0?PURPLE:PANEL,11,
+                    rate==0?purchaseText(id,Club.COST[i]+" cristaux"):rate==Club.BONUS[i]?remaining:"Abonnement déjà actif",
+                    "Sans renouvellement automatique",()->{if(rate==0)order("subscribe",id);});
+            art.text(rate>0?"Sans renouvellement automatique":"Solde après achat • "+after,x+244,364,17,LILAC,442);
+        }
+        button(234,409,422,51,typing?PURPLE:PANEL,-1,(query.isEmpty()?"Saisir un coupon":query)+(typing?" ▏":""),"Saisir un code",()->typing=true);
+        button(668,409,239,51,TILE,-1,"Appliquer","Un seul coupon par panier",()->{
+            if(query.isBlank()){notifyPlayer("Saisis un code");return;}
+            PassNetwork.request("coupon",0,value("season"),query);typing=false;
+        });
+        button(919,409,297,51,TILE,-1,"Retirer • "+value("coupon")+" %","",()->{query="";PassNetwork.request("coupon",0,value("season"),"");});
+        art.text(value("points")+" points • 1 point par tranche de 10 cristaux dépensés",731,493,21,WHITE,970);
+        button(234,526,475,50,value("points")>=100?READY:TILE,-1,"100 points → −20 %","Débit à la validation du panier",()->PassNetwork.request("coupon",0,value("season"),"FIDELITE"));
+        button(727,526,489,50,flag("alerts")?READY:TILE,82,"Alertes flash • "+(flag("alerts")?"Oui":"Non"),"Favoris ou toutes les offres sans favoris",()->send("alerts",0));
+        art.text("Remise sur le panier • "+Club.discount(state,now)+" % après la vente flash",726,615,22,GOLD,950);
     }
 
     private void store(){
@@ -775,7 +872,7 @@ final class PassScreen extends StarlingScreen {
             art.icon(TRACK_ICONS[row],x+112,394,70);
             art.text("Pass "+TRACKS[row],x+112,438,21,GOLD,209);
             art.box(x+14,457,195,36,PURPLE);
-            art.text(active?"Voir le pass":purchaseText(row,"◆ "+PRICES[row]),x+112,475,19,WHITE,180);
+            art.text(active?"Voir le pass":rules().getBoolean("stop"+row)?"Suspendu":purchaseText(row,"◆ "+Studio.price(rules(),row)),x+112,475,19,WHITE,180);
             area(x,354,223,148,"Pass "+TRACKS[row]+"\n"+trackLength(row)+" niveaux"+(row==2?" • +50 % XP":""),()->{
                 if(active)chooseTrack(row);
                 else order("track",row);
@@ -819,7 +916,7 @@ final class PassScreen extends StarlingScreen {
             case 3 -> {
                 int goal=20+20*value("eventType");
                 eventCard(306,94,goal==20?"Invasion astrale":"Assaut lunaire",value("event"),goal,
-                        "+"+boost(state,500)+" XP  •  25 cristaux",flag("eventDone"),flag("off"),()->send("event",0));
+                        "+"+boost(state,Studio.xp(rules()))+" XP  •  "+Studio.gems(rules())+" cristaux"+(rules().getLong("until")>0?" • "+Math.max(0,(rules().getLong("until")-state.getLong("now")+59)/60)+" min":""),flag("eventDone"),flag("off"),()->send("event",0));
                 eventCard(484,25,"Défi communautaire",value("community"),PassData.TARGETS[3],
                         "+"+boost(state,PassData.BONUSES[3])+" XP  •  30 cristaux et un coffre",
                         flag("challenge3"),false,()->send("challenge",3));
@@ -886,7 +983,7 @@ final class PassScreen extends StarlingScreen {
 
     private void offer(int row,int id) {
         row(row,id==0?11:id<=2?27:OFFERS[id],EXTRAS[id],
-                flag("buy"+id)?"Activé":purchaseText(id,COSTS[id]+" cristaux"),()->purchase(id));
+                flag("buy"+id)?"Activé":purchaseText(id,(id==0?Studio.price(rules(),1):COSTS[id])+" cristaux"),()->purchase(id));
     }
 
     private String purchaseText(int id,String label) { return confirm==id?"Confirmer • "+label:label; }
@@ -989,7 +1086,9 @@ final class PassScreen extends StarlingScreen {
     }
 
     private void adminPage(int tab) {
+        editor.pending="";
         adminTab=tab;
+        editor.focus=0;
         offset=0;
         confirm=-1;
     }
@@ -1012,7 +1111,7 @@ final class PassScreen extends StarlingScreen {
 
     private void administration() {
         art.icon(83,255,140,51);
-        art.text("Administration du Pass",506,140,28,GOLD,417);
+        art.text("Administration",411,140,27,GOLD,242);
         button(1024,118,205,44,TILE,28,"Retour au pass","",()->go(0));
         if(!flag("admin")) {
             art.text("Droits d’administration requis",755,371,28,GOLD,870);
@@ -1030,6 +1129,8 @@ final class PassScreen extends StarlingScreen {
             button(226+i%5*202,180+i/5*45,193,38,adminTab==i?PURPLE:PANEL,symbols[i],tabs[i],"",()->adminPage(tab));
         }
         button(733,118,279,44,TILE,84,"Cible : "+target,"Sélectionner un joueur",()->adminPage(1));
+        if(flag("operator"))button(546,118,173,44,PURPLE,83,"Atelier","Éditeurs du serveur",()->{adminPage(10);editor.loaded=false;});
+        if(adminTab==10 && flag("operator")) {editor.draw();return;}
         if(adminTab==0) {
             String[] stats={"En ligne","Participants","Saison","Fin de saison"};
             String[] numbers={""+value("online"),""+value("total"),""+value("season"),"J-"+value("days")};
@@ -1105,5 +1206,159 @@ final class PassScreen extends StarlingScreen {
         adminButton(482,609,243,83,flag("paused")?"Relancer":"Maintenance",6);
         button(735,609,243,40,TILE,89,"Permissions","",()->adminPage(7));
         button(988,609,243,40,TILE,85,"Logs du pass","",()->adminPage(8));
+    }
+    private final Editor editor=new Editor();
+    private final class Editor {
+        int tab,row=1,level=1,slot,item,amount=1,price,custom,base,focus,goal,duration=24,xp,gems;
+        String name="",filter="",pending="";
+        boolean loaded,stop;
+
+        boolean type(char c){
+            String old=focus==1?name:filter;
+            String value=old;
+            if(c=='\b')value=old.isEmpty()?"":old.substring(0,old.length()-1);
+            else if(old.length()<22 && (Character.isLetterOrDigit(c) || " -_'".indexOf(c)>=0))value+=c;
+            if(focus==1)name=value;
+            else {
+                filter=value;
+                var ids=options();
+                if(!ids.isEmpty())item=ids.get(0);
+                amount=1;
+            }
+            pending="";
+            return true;
+        }
+        List<Integer> options(){
+            String term=MarketSearch.normalize(filter);
+            return term.isEmpty()?Studio.ITEMS:Studio.ITEMS.stream()
+                    .filter(i->MarketSearch.normalize(Loot.name(i)).contains(term)).toList();
+        }
+        int tier(){return TRACK_START[row]+level-1;}
+        void load(){
+            loaded=true;
+            pending=filter="";
+            focus=0;
+            amount=1;
+            if(tab==0){
+                row=Math.max(1,row);
+                price=Studio.price(rules(),row);
+                stop=rules().getBoolean("stop"+row);
+            } else if(tab==1){
+                level=Math.min(level,trackLength(row));
+                var list=Studio.rewards(rules(),tier());
+                slot=Math.min(slot,list.size()-1);
+                var p=list.get(slot);
+                item=p.item();
+                amount=Math.min(p.amount(),Studio.limit(item));
+            } else if(tab==2){
+                boolean exists=custom<rules().getInt("count");
+                name=exists?rules().getString("name"+custom):"";
+                base=exists?rules().getInt("base"+custom):2;
+                price=exists?rules().getInt("cost"+custom):1500;
+                item=exists?rules().getInt("bonus"+custom):1;
+            } else {
+                goal=value("eventType");
+                xp=Studio.xp(rules());
+                gems=Studio.gems(rules());
+            }
+        }
+        void step(int x,int y,int w,String label,java.util.function.IntConsumer change) {
+            button(x,y,46,46,TILE,-1,"−","Précédent",()->{change.accept(-1);pending="";});
+            art.box(x+51,y,w-102,46,PANEL);
+            art.text(label,x+w/2,y+23,20,WHITE,w-117);
+            button(x+w-46,y,46,46,TILE,-1,"+","Suivant",()->{change.accept(1);pending="";});
+        }
+        void apply(int x,int w,int action,String label,String args) {
+            String request=rules().getInt("rev")+":"+args;
+            String key=action+"/"+request;
+            button(x,602,w,50,key.equals(pending)?AMBER:READY,-1,key.equals(pending)?"Confirmer":label,"Cliquer deux fois pour appliquer",()->{
+                if(pending.equals(key)) {
+                    PassNetwork.request("studio",action,value("season"),request);
+                    pending="";
+                } else pending=key;
+            });
+        }
+        boolean picker(int y){
+            var ids=options();
+            button(237,y,353,46,focus==2?PURPLE:TILE,-1,filter.isEmpty()?"Chercher un objet…":filter,"Saisir le nom",()->focus=2);
+            button(596,y,46,46,TILE,-1,"×","Effacer",()->{filter="";focus=2;});
+            boolean valid=ids.contains(item);
+            if(valid)art.icon(item,689,y+22,49);
+            step(728,y,490,valid?Loot.name(item):"Aucun résultat",by->{
+                if(ids.isEmpty())return;
+                item=ids.get(Math.floorMod(ids.indexOf(item)+by,ids.size()));
+                amount=1;
+            });
+            return valid;
+        }
+        void draw(){
+            if(!loaded)load();
+            String[] labels={"Pass","Récompenses","Crates","Événements","Sauvegardes"};
+            for(int i=0;i<5;i++){
+                int k=i;
+                button(226+i*202,280,193,44,i==tab?PURPLE:TILE,-1,labels[i],"",()->{tab=k;loaded=false;});
+            }
+            if(tab<2)step(237,350,465,"Pass "+TRACKS[row],by->{
+                int first=tab==0?1:0;
+                row=first+Math.floorMod(row-first+by,TRACKS.length-first);
+                level=1;slot=0;loaded=false;
+            });
+            switch(tab){
+                case 0 -> {
+                    step(729,350,488,price+" cristaux",by->price=Math.max(1,Math.min(100000,price+by*10)));
+                    button(237,428,465,52,stop?AMBER:READY,TRACK_ICONS[row],stop?"Vente suspendue":"Vente ouverte","Changer la disponibilité",()->stop=!stop);
+                    step(729,431,488,"Ajuster de 100",by->price=Math.max(1,Math.min(100000,price+by*100)));
+                    art.text("Les joueurs ayant déjà ce Pass gardent leurs "+trackLength(row)+" niveaux.",727,544,21,LILAC,950);
+                    button(238,602,442,50,TILE,93,"Modifier les lots","",()->{tab=1;loaded=false;});
+                    apply(729,488,0,"Enregistrer le Pass",row+":"+price+":"+(stop?1:0));
+                }
+                case 1 -> {
+                    step(728,350,302,"Niveau "+level,by->{level=1+Math.floorMod(level-1+by,trackLength(row));loaded=false;});
+                    step(1040,350,178,"10",by->{level=1+Math.floorMod(level-1+10*by,trackLength(row));loaded=false;});
+                    var list=Studio.rewards(rules(),tier());
+                    step(237,412,465,"Lot "+(slot+1)+" / "+list.size(),by->{slot=Math.floorMod(slot+by,list.size());loaded=false;});
+                    art.text("Actuel • "+list.get(slot).title(),970,435,20,GOLD,502);
+                    boolean ok=picker(474);
+                    int max=Studio.limit(item);
+                    step(237,534,465,"Quantité • "+amount,by->amount=Math.min(max,Math.max(1,amount+by)));
+                    if(max>1)step(730,534,485,"Ajuster de "+(max>64?100:10),by->amount=Math.min(max,Math.max(1,amount+by*(max>64?100:10))));
+                    else art.text("Objet individuel",964,557,20,LILAC,406);
+                    String args=tier()+":"+slot+":";
+                    apply(237,465,1,"Restaurer le lot initial",args+"-1:0");
+                    if(ok)apply(730,485,1,"Remplacer le lot",args+item+":"+amount);
+                }
+                case 2 -> {
+                    int count=rules().getInt("count");
+                    boolean exists=custom<count;
+                    step(237,350,465,exists?"Crate "+(custom+1):"Nouvelle crate",by->{
+                        custom=Math.floorMod(custom+by,Math.min(count+1,Studio.MAX_CRATES));loaded=false;
+                    });
+                    button(730,350,487,46,focus==1?PURPLE:TILE,-1,name.isEmpty()?"Nom de la crate…":name,"Saisir le nom",()->focus=1);
+                    step(237,411,465,"Lots • "+Loot.TYPES[base],by->base=Math.floorMod(base+by,Loot.TYPES.length));
+                    step(730,411,487,price+" pièces / clé",by->price=Math.max(50,Math.min(100000,price+50*by)));
+                    art.text("Bonus garanti par clé • "+Loot.name(item),728,488,21,GOLD,930);
+                    boolean ok=picker(519);
+                    if(exists)apply(237,465,4,rules().getBoolean("disabled"+custom)?"Réactiver":"Fermer la crate",custom+":0:0");
+                    if(ok && !name.isBlank())apply(730,487,2,exists?"Modifier":"Créer",custom+":"+price+":"+item+":"+base+":"+name);
+                }
+                case 3 -> {
+                    step(237,350,465,goal==0?"Invasion • 20 monstres":"Assaut • 40 monstres",by->goal=1-goal);
+                    step(730,350,487,"Durée • "+duration+" h",by->duration=Math.min(720,Math.max(1,duration+by)));
+                    step(237,429,465,xp+" XP",by->xp=Math.min(10000,Math.max(50,xp+50*by)));
+                    step(730,429,487,gems+" cristaux",by->gems=Math.min(1000,Math.max(0,gems+5*by)));
+                    long end=rules().getLong("until");
+                    art.text(flag("off")?"Événement fermé":end==0?"Actif sans date de fin":"Actif • "+Math.max(0,(end-state.getLong("now"))/60)+" min restantes",725,527,22,GOLD,935);
+                    art.text("Une récompense par jour. La progression du jour reste acquise.",725,564,19,LILAC,936);
+                    adminButton(237,608,465,23,flag("off")?"Relancer sans limite":"Arrêter",4);
+                    apply(730,487,3,"Démarrer pour "+duration+" h",goal+":"+xp+":"+gems+":"+duration);
+                }
+                case 4 -> {
+                    art.icon(85,725,391,83);
+                    art.text("Sauvegarde automatique de Starling",728,463,28,GOLD,937);
+                    art.text("À chaque sauvegarde du monde • 10 dernières copies",728,520,22,WHITE,904);
+                    art.text("Dossier du monde / starling-backups",728,569,22,LILAC,898);
+                }
+            }
+        }
     }
 }

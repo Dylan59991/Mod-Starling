@@ -74,7 +74,7 @@ final class Shop {
     // Only the server stores quantities and computes prices. A new sale or a
     // previously processed checkout invalidates the client's confirmation.
     static String quote(CompoundTag t,long now) {
-        return t.getInt("basketRev")+"/"+now/3600;
+        return t.getInt("basketRev")+"/"+now/3600+"/"+Club.discount(t,now);
     }
 
     static String checkout(PassData.State state,ServerPlayer p,String expected,long now) {
@@ -101,7 +101,9 @@ final class Shop {
         }
         if(quantity==0) return "Panier vide";
         int cost=total(counts,now);
+        if(cart)cost=Club.due(t,cost,now);
         if(!Pets.pay(t,"gems",cost)) return "Cristaux insuffisants";
+        Club.credit(t,cost,cart);
         if(cart) clear(t);
         var names=new java.util.StringJoiner(", ");
         for(int i=0;i<counts.length;i++) {

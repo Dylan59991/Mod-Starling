@@ -12,7 +12,7 @@ final class UpdateChecks {
         odds();
         exchange();
         pets();
-        System.out.println("OK: 13 pass licenses, 13 crate pools, pity thresholds, exchanges, talents, fusion, breeding and team trips.");
+        System.out.println("OK: 18 pass licenses, 13 crate pools, pity thresholds, exchanges, talents, fusion, breeding and team trips.");
     }
     private static void tracks(){
         var t=new CompoundTag();

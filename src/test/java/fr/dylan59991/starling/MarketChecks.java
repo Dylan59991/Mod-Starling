@@ -18,7 +18,7 @@ final class MarketChecks {
         assert MarketSearch.rewards("trident",8).size()==4;
         assert MarketSearch.rewards("trident",9).isEmpty();
         assert MarketSearch.rewards("oeuf de renifleur",12).size()==40;
-        assert TRACKS.length==13 && REWARD_COUNT==1750;
+        assert TRACKS.length==18 && REWARD_COUNT==2250;
         for(int i=8;i<13;i++) {
             assert trackLength(i)==100 && TRACK_START[i]==1250+100*(i-8);
             for(int n=0;n<100;n++) {
