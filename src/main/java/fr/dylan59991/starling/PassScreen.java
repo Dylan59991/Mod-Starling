@@ -27,9 +27,8 @@ final class PassScreen extends Screen {
     private int rank, track, category, back=13, adminTab;
     private String target="";
     private int page=13, group, first, offset, confirm = -1, ticks;
-    private String notice = "";
-    private long noticeUntil;
     private boolean dirty = true;
+    private final HoverCard hover = new HoverCard();
     private DynamicTexture texture;
     private ResourceLocation location;
     private PassArt art;
@@ -61,8 +60,7 @@ final class PassScreen extends Screen {
     private boolean flag(String key) { return state.getBoolean(key); }
     private void send(String action, int id) { PassNetwork.request(action, id, value("season")); }
     private void notifyPlayer(String text) {
-        notice = text;
-        noticeUntil = System.currentTimeMillis() + 3200;
+        hover.message(text,3200);
     }
     private void go(int next) {
         if (next == 8) { chooseTrack(1); return; }
@@ -91,6 +89,7 @@ final class PassScreen extends Screen {
             send("refresh",0);
     }
     @Override public void removed() {
+        hover.release();
         if (location != null) minecraft.getTextureManager().release(location);
         texture = null;
         location = null;
@@ -173,15 +172,7 @@ final class PassScreen extends Screen {
         gg.blit(location,-640,-360,0,0,1280,720,1280,720);
         gg.pose().popPose();
         Area a = at(mx,my);
-        String line = System.currentTimeMillis() < noticeUntil ? notice : a == null ? "" : a.hint;
-        if (!line.isEmpty()) {
-            float k = Math.min(1f, (width-8f)/font.width(line));
-            gg.pose().pushPose();
-            gg.pose().translate(width/2f,height/2f+345*scale(),0);
-            gg.pose().scale(k,k,1);
-            gg.drawCenteredString(font,line,0,-4,0xfff0cc);
-            gg.pose().popPose();
-        }
+        hover.render(gg,mx,my,width,height,scale(),a == null ? "" : a.hint);
     }
 
     private void compose() {
@@ -366,14 +357,16 @@ final class PassScreen extends Screen {
         art.box(x,y,width,64,TILE);
         art.icon(m.icon(),x+35,y+32,49);
         int w=width-260;
-        art.text(slot>=9 && n==0?"Objectif secret":m.title(),x+68+w/2,y+17,18,WHITE,w);
+        String title=slot>=9 && n==0?"Objectif secret":m.title();
+        art.text(title,x+68+w/2,y+17,18,WHITE,w);
         art.bar(x+68,y+36,w,n,m.target(),ready?GREEN:0xd33cff);
         art.text(n+" / "+m.target(),x+68+w/2,y+44,15,WHITE,w);
         art.text("+"+PassData.missionXp(state,m)+" XP",x+width-148,y+20,16,WHITE,83);
         art.text("+5 ◆",x+width-148,y+44,16,LILAC,80);
         art.box(x+width-100,y+12,90,40,ready?READY:PANEL);
         art.text(done?"Validée":ready?"Récupérer":"En cours",x+width-55,y+32,16,WHITE,81);
-        area(x,y,width,64,"",()->{
+        String progress=done?"Validée":n+" / "+m.target();
+        area(x,y,width,64,title+"\n"+progress+" • +"+PassData.missionXp(state,m)+" XP • 5 cristaux",()->{
             if(ready)send("mission",m.id()==1802?MISSIONS.size()+slot:m.id());
             else if(page==13){group=0;go(1);}
             else notifyPlayer(done?"Mission déjà validée":n+" / "+m.target());
@@ -440,11 +433,18 @@ final class PassScreen extends Screen {
             int x=282+132*i,num=first+i,id=TRACK_START[track]+num-1;
             var prizes=bundle(id);
             boolean taken=flag("taken"+id),available=PassData.available(state,id);
+            Runnable select=()->{
+                if(available)send("reward",id);
+                else if(!active){go(6);offset=Shop.pageFor(track);}
+                else notifyPlayer(taken?"Déjà récupéré":"Niveau "+num+" requis");
+            };
             art.diamond(x+60,411,""+num,num==level);
             art.box(x,441,120,95,available?LUXE:TILE);
             for(int j=0;j<prizes.size();j++){
                 var p=prizes.get(j);
                 int step=114/prizes.size(),cx=x+3+step*j+step/2;
+                // Match the exact icon cell before the wider tier area. Both use the same click.
+                area(x+3+step*j,441,step,60,HoverCard.prize(p,track,num),select);
                 art.icon(p.item(),cx,469,Math.min(step,49));
                 if(p.amount()>1)art.text("×"+p.amount(),cx,490,14,WHITE,step);
             }
@@ -452,19 +452,16 @@ final class PassScreen extends Screen {
                 art.box(x+6,502,108,28,AMBER);
                 art.text("Récupérer",x+60,516,16,WHITE,98);
             }else art.icon(taken?18:17,x+60,517,28);
-            var hint=prizes.stream().map(Prize::title).collect(java.util.stream.Collectors.joining(" + "));
-            area(x,390,120,150,hint,()->{
-                if(available)send("reward",id);
-                else if(!active){go(6);offset=Shop.pageFor(track);}
-                else notifyPlayer(taken?"Déjà récupéré":"Niveau "+num+" requis");
-            });
+            String hint="Pass "+TRACKS[track]+" • Niveau "+num+"\n"
+                    +prizes.stream().map(Prize::title).collect(java.util.stream.Collectors.joining("\n"));
+            area(x,390,120,150,hint,select);
         }
         clear(249,600,451,56);
         for(int k=0;k<5;k++){
             int num=(k+1)*limit/5;
             var p=bundle(TRACK_START[track]+num-1).get(0);
             art.icon(p.item(),279+k*61,629,46);
-            area(251+k*61,597,59,61,"Niveau "+num+" • "+p.title(),()->{first=num-3;scroll(0);});
+            area(251+k*61,597,59,61,HoverCard.prize(p,track,num),()->{first=num-3;scroll(0);});
         }
         button(557,606,145,44,PURPLE,-1,"Tout ("+ready+")","Tout récupérer",()->send("all",0));
         area(762,557,458,113,"Voir les missions",()->go(1));
@@ -556,7 +553,7 @@ final class PassScreen extends Screen {
             art.text(offer.name(),x,405,20,WHITE,205);
             art.box(x-63,496,126,37,PURPLE);
             art.text(purchaseText(id,"◆ "+offer.cost()),x,517,19,LILAC,112);
-            String hint=java.util.Arrays.stream(offer.items()).map(Prize::title).collect(java.util.stream.Collectors.joining(" + "));
+            String hint=offer.name()+"\n"+java.util.Arrays.stream(offer.items()).map(Prize::title).collect(java.util.stream.Collectors.joining("\n"));
             area(x-118,382,236,155,hint,()->order("offer",id));
         }
         area(224,550,490,124,"Boutique du Pass",()->go(6));
@@ -604,7 +601,7 @@ final class PassScreen extends Screen {
             art.text("Pass "+TRACKS[row],x+112,438,21,GOLD,209);
             art.box(x+14,457,195,36,PURPLE);
             art.text(active?"Voir le pass":purchaseText(row,"◆ "+PRICES[row]),x+112,475,19,WHITE,180);
-            area(x,354,223,148,trackLength(row)+" niveaux"+(row==2?" • +50 % XP":""),()->{
+            area(x,354,223,148,"Pass "+TRACKS[row]+"\n"+trackLength(row)+" niveaux"+(row==2?" • +50 % XP":""),()->{
                 if(active)chooseTrack(row);
                 else order("track",row);
             });
@@ -692,7 +689,7 @@ final class PassScreen extends Screen {
         String status=disabled?"Désactivé":taken?"Validé":ready?"Récupérer":"En cours";
         art.box(951,y+50,237,55,ready?READY:PANEL);
         art.text(status,1069,y+77,22,taken?GREEN:WHITE,214);
-        area(232,y,988,156,reward,()->{
+        area(232,y,988,156,title+"\nMonstres vaincus "+Math.min(progress,goal)+" / "+goal+"\n"+reward,()->{
             if(ready)claim.run();
             else notifyPlayer(status);
         });
@@ -704,7 +701,7 @@ final class PassScreen extends Screen {
         art.icon(icon,269,y+26,47);
         art.text(label,599,y+26,21,WHITE,570);
         art.text(action,1052,y+26,19,GOLD,284);
-        area(231,y,984,53,"",run);
+        area(231,y,984,53,label+"\n"+action,run);
     }
 
     private void challenge(int row,int id,String label) {
@@ -766,7 +763,7 @@ final class PassScreen extends Screen {
             art.text(i==0?"×50":i==1?"×20":"×1",1040,y+55,16,WHITE,73);
             art.box(1104,y+16,119,41,ready?READY:TILE);
             art.text(ready?"Récupérer":"En cours",1163,y+36,17,WHITE,109);
-            area(466,y,773,73,"Défi "+(id%100+1)+" • "+c.title(),()->send("elite",id));
+            area(466,y,773,73,c.title()+"\nDéfi "+(id%100+1)+" • "+n+" / "+c.target()+" • +"+boost(state,c.xp())+" XP",()->send("elite",id));
         }
         art.box(230,544,1000,115,TILE);
         art.text("Récompenses de palier • "+Elite.RANKS[rank],594,560,21,GOLD,560);
@@ -779,7 +776,7 @@ final class PassScreen extends Screen {
             art.icon(i%2==0?0:25,x,596,49);
             if(taken || value("won"+rank)<20*(i+1)) art.icon(taken?18:17,x+29,586,24);
             art.text(""+(i+1)*20,x,644,16,WHITE,52);
-            area(x-55,572,110,86,"Coffre + 50 cristaux",()->send("chest",id));
+            area(x-55,572,110,86,"Coffre "+Elite.RANKS[rank]+"\n"+value("won"+rank)+" / "+((i+1)*20)+" défis • 50 cristaux",()->send("chest",id));
         }
         art.text("Progression : "+completed+" / 5",1138,599,17,LILAC,168);
     }

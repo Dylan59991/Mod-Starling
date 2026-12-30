@@ -21,9 +21,8 @@ final class CrateScreen extends Screen {
     private final List<Area> areas = new ArrayList<>();
     private CompoundTag state;
     private int page,selected=4,offset,sub,ticks;
-    private String notice="";
-    private long noticeUntil;
     private boolean dirty=true;
+    private final HoverCard hover = new HoverCard();
     private DynamicTexture texture;
     private ResourceLocation location;
     private PassArt art;
@@ -49,8 +48,7 @@ final class CrateScreen extends Screen {
     private int value(String key) { return state.getInt(key); }
     private boolean flag(String key) { return state.getBoolean(key); }
     private void notifyPlayer(String text) {
-        notice = text;
-        noticeUntil = System.currentTimeMillis() + 3200;
+        hover.message(text,3200);
     }
     private void go(int next) {
         page = next;
@@ -72,6 +70,7 @@ final class CrateScreen extends Screen {
     @Override public boolean isPauseScreen() { return false; }
     @Override public void tick(){if(++ticks%100==0)send("sync",0,0);}
     @Override public void removed() {
+        hover.release();
         if (location != null) minecraft.getTextureManager().release(location);
         texture = null;
         location = null;
@@ -107,15 +106,7 @@ final class CrateScreen extends Screen {
         gg.blit(location,-640,-360,0,0,1280,720,1280,720);
         gg.pose().popPose();
         Area a = at(mx,my);
-        String line = System.currentTimeMillis() < noticeUntil ? notice : a == null ? "" : a.hint;
-        if (!line.isEmpty()) {
-            float k = Math.min(1f, (width-8f)/font.width(line));
-            gg.pose().pushPose();
-            gg.pose().translate(width/2f,height/2f+345*scale(),0);
-            gg.pose().scale(k,k,1);
-            gg.drawCenteredString(font,line,0,-4,0xfff0cc);
-            gg.pose().popPose();
-        }
+        hover.render(gg,mx,my,width,height,scale(),a == null ? "" : a.hint);
     }
 
     private void compose() {
@@ -200,7 +191,7 @@ final class CrateScreen extends Screen {
             int id=choices.get((selected+i)%choices.size());
             art.box(951+i*60,271,52,49,TILE);
             art.icon(id,977+i*60,295,44);
-            area(951+i*60,271,52,49,name(id)+" • "+TYPES[rarity],()->go(8));
+            area(951+i*60,271,52,49,name(id)+"\n"+TYPES[rarity],()->go(8));
         }
         area(937,119,311,202,"Prévisualiser",()->go(8));
         int[] odds=weights(selected,state.getIntArray("rates"));
@@ -274,7 +265,7 @@ final class CrateScreen extends Screen {
             int id=list.get(offset*40+i),x=263+98*(i%10),y=231+96*(i/10);
             art.box(x,y,88,85,flag("seen"+id)?LUXE:TILE);
             art.icon(id,x+44,y+41,65);
-            String hint=name(id)+" • "+TYPES[rank(id)]+(flag("seen"+id)?" • Obtenu":"");
+            String hint=name(id)+"\n"+TYPES[rank(id)]+(flag("seen"+id)?" • Obtenu":"");
             area(x,y,88,85,hint,()->notifyPlayer(hint));
         }
         nav(640,621,pages);

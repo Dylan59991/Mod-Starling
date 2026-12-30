@@ -31,14 +31,15 @@ final class PetScreen extends Screen {
     private final List<Area> areas=new ArrayList<>();
     private CompoundTag t;
     private PassArt a;
+    private final HoverCard hover = new HoverCard();
     private DynamicTexture texture;
     private ResourceLocation location;
     private boolean dirty=true,typing;
     private int option,partner=1,shopTheme,shopPage;
     private static final String[] SLOT_HINT={"Collier / Écharpe","Plastron / Harnais","Bottes / Cape","Médaillon / Chapeau / Couronne","Ailes"};
     private int tab,selected,preview,offset,rank=-1,elementFilter=-1,egg,slot,type,previous,ticks,poolPage;
-    private String query="",notice="",confirm="";
-    private long updated,until,deadline,spinStart;
+    private String query="",confirm="";
+    private long updated,deadline,spinStart;
     private int[] wins={};
     private int[] reel;
     private int origin;
@@ -73,7 +74,7 @@ final class PetScreen extends Screen {
         long n=Math.max(0,seconds);
         return "%02d h %02d min %02d s".formatted(n/3600,n/60%60,n%60);
     }
-    private void note(String s) { notice=s; until=System.currentTimeMillis()+2800; }
+    private void note(String s) { hover.message(s,2800); }
     private void go(int next) {
         typing=false; confirm=""; offset=0; dirty=true;
         if(next==1 || next==2) { query=""; rank=elementFilter=-1; preview=selected; }
@@ -87,7 +88,7 @@ final class PetScreen extends Screen {
         String key=action+"/"+id+"/"+option;
         long ms=System.currentTimeMillis();
         if(key.equals(confirm) && ms<deadline) {
-            confirm=""; until=0; send(action,id,option);
+            confirm=""; hover.dismiss(); send(action,id,option);
         } else {
             confirm=key; deadline=ms+4000; note("Confirmer • "+label+" • Clique à nouveau");
         }
@@ -116,6 +117,7 @@ final class PetScreen extends Screen {
         if(tab==SPIN && System.currentTimeMillis()-spinStart>=4600) go(RESULT);
     }
     @Override public void removed() {
+        hover.release();
         if(location!=null) minecraft.getTextureManager().release(location);
         texture=null; location=null; dirty=true;
     }
@@ -170,17 +172,7 @@ final class PetScreen extends Screen {
         if(tab==SPIN) carousel(gg);
         gg.pose().popPose();
         Area hit=at(mx,my);
-        String msg=System.currentTimeMillis()<until?notice:hit==null?"":hit.hint;
-        if(!msg.isBlank()) {
-            float k=Math.min(1f,(width-8f)/font.width(msg));
-            gg.pose().pushPose();
-            gg.pose().translate(width*.5f,height*.5f+394*scale(),0);
-            gg.pose().scale(k,k,1);
-            int half=font.width(msg)/2+4;
-            gg.fill(-half,-7,half,6,0xe2140621);
-            gg.drawCenteredString(font,msg,0,-4,0xffffda91);
-            gg.pose().popPose();
-        }
+        hover.render(gg,mx,my,width,height,scale(),hit == null ? "" : hit.hint);
     }
 
     private void compose() {
@@ -649,7 +641,7 @@ final class PetScreen extends Screen {
         int[] choices=IntStream.range(0,COUNT).filter(i->inPool(i,pool)).toArray();
         for(int i=0;i<reel.length;i++) reel[i]=choices[(i*7+v("draw"))%choices.length];
         reel[34]=wins[0];
-        until=0;spinStart=System.currentTimeMillis();
+        hover.dismiss();spinStart=System.currentTimeMillis();
         go(SPIN);
     }
 

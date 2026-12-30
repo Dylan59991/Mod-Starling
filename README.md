@@ -1,8 +1,8 @@
 # Starling
 
-[Télécharger Starling 0.7.1 pour Forge 1.20.1](releases/starling-1.20.1-0.7.1.jar)
+[Télécharger Starling 0.7.2 pour Forge 1.20.1](releases/starling-1.20.1-0.7.2.jar)
 
-[Battle Pass 0.7.1 en jeu](docs/0.7.1/README.md) · [Galerie de la version 0.7.0 en jeu](docs/0.7.0/README.md)
+[Infobulles 0.7.2 en jeu](docs/0.7.2/README.md) · [Battle Pass 0.7.1 en jeu](docs/0.7.1/README.md) · [Galerie de la version 0.7.0 en jeu](docs/0.7.0/README.md)
 
 Minecraft Java 1.20.1 · Forge 47.4.0 · Java 17
 
@@ -11,6 +11,12 @@ Minecraft Java 1.20.1 · Forge 47.4.0 · Java 17
 [Projets Blockbench des 350 familiers](blockbench/README.md) · [150 portraits classiques](docs/familiers-3d.png) · [100 portraits de fête](docs/familiers-fetes.png) · [120 accessoires de fête](docs/accessoires-fetes.png)
 
 Les commandes de départ sont `/pass`, `/crates` et `/familier`. L’onglet créatif Starling contient les 225 objets enregistrés, dont les clés physiques et les 150 reliques. Les soldes virtuels et le bestiaire appartiennent au compte du joueur dans le monde.
+
+## Infobulles de la version 0.7.2
+
+Dans `/pass`, `/crates` et `/familier`, les informations de survol apparaissent près du curseur. L’infobulle change de côté près des bords. Déplacer la souris hors de la zone la masque.
+
+Dans le Pass, survoler une icône donne le nom de l’objet et son niveau. Une pile affiche aussi la quantité. Survoler le numéro du palier permet de voir le lot complet. Un clic sur une icône garde la même action qu’un clic sur le palier. Pour consulter la progression du défi communautaire, ouvrir **Événements** puis survoler sa carte.
 
 ## Correctif du Battle Pass 0.7.1
 
@@ -80,7 +86,7 @@ Les 100 nouvelles espèces portent les numéros 250 à 349. Les œufs Brillant e
 
 ## Compilation et contrôle en jeu
 
-1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.7.1.jar`.
+1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.7.2.jar`.
 2. Lancer `./gradlew runClient`. Sous Windows, remplacer `./gradlew` par `.\gradlew.bat`.
 3. Créer un monde en mode Créatif, ouvrir l’inventaire avec E et parcourir les pages avec les flèches.
 4. Survoler l’étoile pour vérifier le nom Starling, puis cliquer dessus. Vérifier la présence des objets, des clés et des blocs. La barre d’accès rapide conserve les objets du joueur.
