@@ -3,8 +3,13 @@ plugins {
 }
 
 group = 'fr.dylan59991.starling'
-version = '1.20.1-0.7.0'
+version = '1.20.1-0.7.1'
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+// Keep the historical painting in the repository only.
+tasks.named('processResources') {
+    exclude 'assets/starling/textures/gui/frame.png'
+}
 
 minecraft {
     mappings channel: 'official', version: '1.20.1'

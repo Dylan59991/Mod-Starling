@@ -16,7 +16,6 @@ final class PassArt {
         }
     }
 
-    private static final BufferedImage FRAME = load("frame");
     private static final BufferedImage[] ICONS = new BufferedImage[98];
     static {
         for (int i = 0; i < ICONS.length; i++) ICONS[i] = load(Integer.toString(i));
@@ -34,7 +33,6 @@ final class PassArt {
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-        if (height == 720) g.drawImage(FRAME, 0, 0, 1280, 720, null);
     }
 
     void icon(int id, int x, int y, int size) {

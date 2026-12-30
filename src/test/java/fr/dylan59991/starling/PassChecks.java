@@ -7,6 +7,12 @@ import static fr.dylan59991.starling.Catalog.*;
 /** Deterministic contract checks without a running game or a network. */
 public final class PassChecks {
     public static void main(String[] args) {
+        String gui = "/assets/starling/textures/gui/";
+        assert PassChecks.class.getResource(gui + "frame.png") == null : "Legacy Pass background packaged";
+        for (int sheet = 0; sheet < 7; sheet++) {
+            assert PassChecks.class.getResource(gui + "update/pass" + sheet + ".png") != null
+                    : "Missing Pass artwork " + sheet;
+        }
         var titles = new HashSet<String>();
         assert MISSIONS.size() == 2300;
         for (int i=0;i<MISSIONS.size();i++) {
