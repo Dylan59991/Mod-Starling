@@ -106,6 +106,7 @@ public final class PassChecks {
         ModelChecks.run();
         UpdateChecks.run();
         HoverChecks.run();
+        TabScrollChecks.run();
         System.out.println("OK: 2300 missions, 500 challenges, 1250 reward bundles, 50 items, caps, notifications, duplicate claims, currency.");
     }
 }

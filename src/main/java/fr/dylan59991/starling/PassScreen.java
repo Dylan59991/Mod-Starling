@@ -3,7 +3,6 @@ package fr.dylan59991.starling;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -16,7 +15,7 @@ import static fr.dylan59991.starling.Catalog.*;
 import static fr.dylan59991.starling.PassArt.*;
 import static fr.dylan59991.starling.PassArt.Style.*;
 
-final class PassScreen extends Screen {
+final class PassScreen extends StarlingScreen {
     private static final String[] PAGES = {"Récompenses","Missions","Défis d’Élite","Événements",
             "Saison","Classement","Boutique Pass","Archives","Pass Premium","Améliorations",
             "Notifications","Collection","Administration"};
@@ -27,14 +26,13 @@ final class PassScreen extends Screen {
     private int rank, track, category, back=13, adminTab;
     private String target="";
     private int page=13, group, first, offset, confirm = -1, ticks;
-    private boolean dirty = true;
     private final HoverCard hover = new HoverCard();
     private DynamicTexture texture;
     private ResourceLocation location;
     private PassArt art;
 
     private PassScreen(CompoundTag state) {
-        super(Component.literal("Starling Pass"));
+        super(Component.literal("Starling Pass"),720);
         this.state = state;
         first = Math.max(1, Math.min(trackLength(track)-6, level(value("xp")) - 3));
     }
@@ -96,21 +94,20 @@ final class PassScreen extends Screen {
         dirty = true;
     }
 
-    private float scale() { return Math.min(width/1280f,height/720f); }
     private Area at(double x,double y) {
-        double u = (x-width/2.0)/scale()+640, v = (y-height/2.0)/scale()+360;
+        double u=artX(x),v=artY(y);
         for (Area a : areas) if (a.bounds.contains(u,v)) return a;
         return null;
     }
-    @Override public boolean mouseClicked(double x,double y,int button) {
+    @Override protected boolean clickContent(double x,double y) {
         Area a = at(x,y);
-        if (button != 0 || a == null) return false;
+        if (a == null) return false;
         if(railHeight>0 && a.bounds.x==1230) {dragging=true;drag(y);}
         else a.click.run();
         dirty = true;
         return true;
     }
-    @Override public boolean mouseScrolled(double x,double y,double delta) {
+    @Override protected boolean scrollContent(double delta) {
         int by=delta<0?1:-1;
         if(page==0)scroll(by);
         else if(page==14){
@@ -138,7 +135,7 @@ final class PassScreen extends Screen {
         areas.add(0,new Area(new Rectangle(1230,top,22,height),"Défiler",()->{}));
     }
     private void drag(double y){
-        int pos=(int)Math.round(((y-height/2.0)/scale()+360-railTop-16)*railMax/(railHeight-32));
+        int pos=(int)Math.round((artY(y)-railTop-16)*railMax/(railHeight-32));
         pos=Math.max(0,Math.min(railMax,pos));
         if(page==0)first=pos+1;
         else if(page==1)group=pos;
@@ -147,7 +144,7 @@ final class PassScreen extends Screen {
         dirty=true;
     }
     @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){
-        if(!dragging)return false;
+        if(!dragging)return super.mouseDragged(x,y,button,dx,dy);
         drag(y);return true;
     }
     @Override public boolean mouseReleased(double x,double y,int button){
@@ -175,7 +172,8 @@ final class PassScreen extends Screen {
         hover.render(gg,mx,my,width,height,scale(),a == null ? "" : a.hint);
     }
 
-    private void compose() {
+    @Override protected void compose() {
+        beginMenu();
         dirty = false;
         areas.clear();
         railHeight=0;
@@ -234,14 +232,6 @@ final class PassScreen extends Screen {
         // Keep the new Pass frame, including the castle, lantern and gold corners.
         clear(211,106,1039,566);
         clear(211,169,1044,55);
-        if (page == 5 || page == 17) {
-            // Restore the inactive Pass row and highlight the selected sidebar entry.
-            slice(0,0,263,188,68,0,263,188,68);
-            int y = page == 5 ? 338 : 411;
-            art.box(8,y,173,58,PURPLE);
-            art.icon(page==5?21:83,44,y+29,45);
-            art.text(page==5?"Classement":"Paramètres",120,y+29,21,WHITE,105);
-        }
         if (page == 12) return;
         if (page == 17) {
             banner(83,"Paramètres","Accès rapides du Starling Pass",116);
@@ -313,10 +303,24 @@ final class PassScreen extends Screen {
     private void reference(int image) {
         art.g.drawImage(CrateArt.sheet("pass"+image),0,0,1280,720,null);
         int[] left={13,14,0,5,17};
-        for(int i=0;i<5;i++){
-            int next=left[i];
-            area(4,(page==13?151:117)+i*73,182,68,"",()->go(next));
+        int[] icons={96,92,11,21,83};
+        String[] names={"Accueil","Boutique","Pass","Classement","Paramètres"};
+        int selected=switch(page) {
+            case 13 -> 0;
+            case 14,15,16 -> 1;
+            case 5 -> 3;
+            case 17 -> 4;
+            default -> 2;
+        };
+        int top=page==13?151:117;
+        clear(0,top-10,page==13?207:190,390);
+        sidebar.layout(7,top,181,360,left.length,4,selected);
+        for(int i=sidebar.first();i<sidebar.end();i++){
+            int next=left[i],y=top+(i-sidebar.first())*94;
+            art.tab(7,y,155,78,icons[i],names[i],i==selected);
+            area(7,y,155,78,"",()->go(next));
         }
+        paintRail(art,sidebar);
         // Original counters have different positions and widths on each painting.
         // Recreate both frames to handle totals with up to ten digits.
         int x=image==0?935:image==1?885:900;
@@ -566,20 +570,20 @@ final class PassScreen extends Screen {
             int dest=destinations[i];
             area(positions[i],97,positions[i+1]-positions[i],72,"",()->go(dest));
         }
-        int[] sections={0,1,2,3,9,11,14};
-        for(int i=0;i<7;i++){
-            int dest=sections[i];
-            area(215,351+i*44,217,43,"",()->{
+        int[] destinationsByRow={0,1,2,3,9,11,14};
+        String[] categoryLabels={"Recommandé","Passes","Niveaux","Packs d’avancement","Bonus & utilitaires","Récompenses exclusives","Cosmétiques"};
+        int[] categoryIcons={19,11,27,93,0,24,91};
+        clear(213,349,222,316);
+        sections.layout(220,354,210,302,categoryLabels.length,5,category);
+        for(int i=sections.first();i<sections.end();i++){
+            int dest=destinationsByRow[i],y=354+62*(i-sections.first());
+            art.tab(220,y,184,54,categoryIcons[i],categoryLabels[i],i==category);
+            area(220,y,184,54,categoryLabels[i],()->{
                 if(dest>=9){go(dest);category=3;}
                 else {category=dest;offset=0;confirm=-1;}
             });
         }
-        if(category!=0){
-            clear(218,350,207,50);
-            button(222,355,198,40,TILE,19,"Recommandé","",()->{category=offset=0;confirm=-1;});
-            art.box(222,355+category*44,198,40,PURPLE);
-            art.text(new String[]{"","Passes","Niveaux","Packs d’avancement"}[category],321,375,18,WHITE,181);
-        }
+        paintRail(art,sections);
         clear(456,310,786,201);
         art.text(category<2?"Pass de la saison • "+(offset+1)+" – "+(offset+3)+" / 7":"Packs et progression",761,330,23,GOLD,580);
         for(int i=0;i<3;i++){

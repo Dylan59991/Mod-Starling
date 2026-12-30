@@ -3,7 +3,6 @@ package fr.dylan59991.starling;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -16,19 +15,18 @@ import static fr.dylan59991.starling.Loot.*;
 import static fr.dylan59991.starling.PassArt.*;
 import static fr.dylan59991.starling.PassArt.Style.*;
 
-final class CrateScreen extends Screen {
+final class CrateScreen extends StarlingScreen {
     private record Area(Rectangle bounds, String hint, Runnable click) {}
     private final List<Area> areas = new ArrayList<>();
     private CompoundTag state;
     private int page,selected=4,offset,sub,ticks;
-    private boolean dirty=true;
     private final HoverCard hover = new HoverCard();
     private DynamicTexture texture;
     private ResourceLocation location;
     private PassArt art;
 
     CrateScreen(CrateNetwork.View r){
-        super(Component.literal("Starling • Crates"));
+        super(Component.literal("Starling • Crates"),720);
         page=r.page();state=r.data();
     }
     static void receive(CrateNetwork.View r){
@@ -77,20 +75,19 @@ final class CrateScreen extends Screen {
         dirty = true;
     }
 
-    private float scale() { return Math.min(width/1280f,height/720f); }
     private Area at(double x,double y) {
-        double u = (x-width/2.0)/scale()+640, v = (y-height/2.0)/scale()+360;
+        double u=artX(x),v=artY(y);
         for (Area a : areas) if (a.bounds.contains(u,v)) return a;
         return null;
     }
-    @Override public boolean mouseClicked(double x,double y,int button) {
+    @Override protected boolean clickContent(double x,double y) {
         Area a = at(x,y);
-        if (button != 0 || a == null) return false;
+        if (a == null) return false;
         a.click.run();
         dirty = true;
         return true;
     }
-    @Override public boolean mouseScrolled(double x,double y,double delta) {
+    @Override protected boolean scrollContent(double delta) {
         int by=delta<0?1:-1;
         if(page==0)selected=Math.floorMod(selected+by,12);
         else offset=Math.max(0,offset+by);
@@ -109,7 +106,8 @@ final class CrateScreen extends Screen {
         hover.render(gg,mx,my,width,height,scale(),a == null ? "" : a.hint);
     }
 
-    private void compose() {
+    @Override protected void compose() {
+        beginMenu();
         dirty = false;
         areas.clear();
         art = new PassArt();
@@ -140,13 +138,18 @@ final class CrateScreen extends Screen {
         art.text(""+value("coins"),1002,52,21,WHITE,101);
         art.text(""+value("gems"),1180,52,21,WHITE,100);
         area(902,24,354,56,"Boutique de clés",()->go(2));
-        for(int i=0;i<8;i++){
-            int k=i,y=150+61*i;
-            if(i==7 && !flag("admin")){mask(10,y-3,212,59);continue;}
-            if(sheet==2 && page!=0 && (i==0 || i==page))
-                button(18,y,194,53,i==page?PURPLE:PANEL,i==0?0:22,TITLES[i],"",()->go(k));
-            else area(16,y,200,53,TITLES[i],()->go(k));
+        int[] icons={0,78,4,22,12,21,20,83};
+        int count=flag("admin")?8:7;
+        int active=page>=8?0:page;
+        // The labels and selected glow are baked into the original paintings.
+        mask(9,139,220,504);
+        sidebar.layout(16,150,206,479,count,6,active);
+        for(int i=sidebar.first();i<sidebar.end();i++) {
+            int k=i,y=150+83*(i-sidebar.first());
+            art.tab(16,y,180,64,icons[i],TITLES[i],i==active);
+            area(16,y,180,64,"",()->go(k));
         }
+        paintRail(art,sidebar);
         if(sheet==2 && page!=0){
             mask(924,121,337,46);
             art.box(438,87,395,42,PANEL);art.text(TITLES[page],636,108,24,GOLD,370);

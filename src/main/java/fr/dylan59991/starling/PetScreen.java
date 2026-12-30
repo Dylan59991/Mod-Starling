@@ -2,7 +2,6 @@ package fr.dylan59991.starling;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -21,7 +20,7 @@ import static fr.dylan59991.starling.PassArt.*;
 import static fr.dylan59991.starling.PassArt.Style.*;
 import static fr.dylan59991.starling.PetArt.*;
 
-final class PetScreen extends Screen {
+final class PetScreen extends StarlingScreen {
     private static final String[] TABS={"Accueil","Collection","Bestiaire","Évolution","Incubateur",
             "Équipement","Compétences","Expéditions","Boutique"};
     private static final int[] ICONS={151,22,150,152,160,9,26,153,0};
@@ -34,7 +33,7 @@ final class PetScreen extends Screen {
     private final HoverCard hover = new HoverCard();
     private DynamicTexture texture;
     private ResourceLocation location;
-    private boolean dirty=true,typing;
+    private boolean typing;
     private int option,partner=1,shopTheme,shopPage;
     private static final String[] SLOT_HINT={"Collier / Écharpe","Plastron / Harnais","Bottes / Cape","Médaillon / Chapeau / Couronne","Ailes"};
     private int tab,selected,preview,offset,rank=-1,elementFilter=-1,egg,slot,previous,ticks,poolPage;
@@ -46,7 +45,7 @@ final class PetScreen extends Screen {
     private int piece,gearFilter=-1,gearPage,setFilter=-1;
 
     private PetScreen(CompoundTag state) {
-        super(Component.literal("Starling • Familiers"));
+        super(Component.literal("Starling • Familiers"),H);
         t=state;
         updated=System.currentTimeMillis();
         selected=v("active")>=0?v("active"):mine()[0];
@@ -121,21 +120,19 @@ final class PetScreen extends Screen {
         if(location!=null) minecraft.getTextureManager().release(location);
         texture=null; location=null; dirty=true;
     }
-    private float scale() { return Math.min(width/(float)W,height/(float)H); }
     private Area at(double x,double y) {
-        double u=(x-width*.5)/scale()+640, v=(y-height*.5)/scale()+426;
+        double u=artX(x),v=artY(y);
         for(var area:areas) if(area.bounds.contains(u,v)) return area;
         return null;
     }
-    @Override public boolean mouseClicked(double x,double y,int b) {
-        if(b!=0) return false;
+    @Override protected boolean clickContent(double x,double y) {
         Area hit=at(x,y);
         typing=false; dirty=true;
         if(hit==null) return false;
         hit.action.run();
         return true;
     }
-    @Override public boolean mouseScrolled(double x,double y,double delta) {
+    @Override protected boolean scrollContent(double delta) {
         int step=delta<0?1:-1;
         if(tab==1 || tab==2) offset=Math.max(0,offset+step);
         else if(tab==0) cycle(step);
@@ -175,7 +172,8 @@ final class PetScreen extends Screen {
         hover.render(gg,mx,my,width,height,scale(),hit == null ? "" : hit.hint);
     }
 
-    private void compose() {
+    @Override protected void compose() {
+        beginMenu();
         dirty=false; areas.clear();
         a=new PassArt(H);
         scene(a,3,0,0,W,H);
@@ -240,11 +238,17 @@ final class PetScreen extends Screen {
         String[] names={"Accueil","Caractéristiques","Collection","Bestiaire","Équipement","Compétences","Arbre de talents","Évolution","Fusion","Reproduction","Incubateur","Expéditions","Personnalisation","Échanges","Ouverture","Boutique","Administration"};
         int[] tabs={0,12,1,2,5,6,13,20,14,15,4,16,18,17,9,19,21};
         int[] icons={151,24,22,150,9,26,19,152,1,160,160,153,11,78,160,4,85};
-        for(int i=0;i<names.length;i++){
-            int dest=tabs[i];
-            if(dest==21 && !t.getBoolean("op"))continue;
-            button(x,y+i*38,w,34,tab==dest?PURPLE:TILE,icons[i],names[i],"",()->go(dest));
+        int count=t.getBoolean("op")?tabs.length:tabs.length-1;
+        int active=tab==8?19:tab==3?20:tab==7?16:tab;
+        int index=0;
+        while(index<count && tabs[index]!=active) index++;
+        sidebar.layout(x,y,w,600,count,9,index);
+        for(int i=sidebar.first();i<sidebar.end();i++){
+            int dest=tabs[i],top=y+(i-sidebar.first())*68;
+            a.tab(x,top,w-26,56,icons[i],names[i],i==index);
+            area(x,top,w-26,56,"",()->go(dest));
         }
+        paintRail(a,sidebar);
     }
 
     private void cycle(int step) {
@@ -629,12 +633,14 @@ final class PetScreen extends Screen {
         ribbon(a,640,138,528,80,"Ouverture de Familier",37);
         a.box(26,182,288,598,LUXE);
         gold("Mes œufs",170,210,25,263);
-        for(int i=0;i<ELEMENT.length;i++) {
-            int k=i,y=237+53*i,stock=v("egg"+i);
-            button(40,y,260,49,egg==i?PURPLE:PANEL,eggIcon(i),"","Œuf • "+ELEMENT[i],()->selectEgg(k));
-            label(ELEMENT[i],153,y+24,20,115);
-            a.text("× "+stock,258,y+24,19,stock>0?GOLD:0xb8a5c4,69);
+        sections.layout(39,237,263,523,ELEMENT.length,8,egg);
+        for(int i=sections.first();i<sections.end();i++) {
+            int k=i,y=237+67*(i-sections.first()),stock=v("egg"+i);
+            button(40,y,235,54,egg==i?PURPLE:PANEL,eggIcon(i),"","Œuf • "+ELEMENT[i],()->selectEgg(k));
+            label(ELEMENT[i],147,y+27,20,105);
+            a.text("× "+stock,236,y+27,19,stock>0?GOLD:0xb8a5c4,61);
         }
+        paintRail(a,sections);
         a.box(964,220,292,468,LUXE);
         gold("Récompenses possibles",1110,256,22,272);
         int[] choices=IntStream.range(0,COUNT).filter(i->element(i)==egg).toArray();

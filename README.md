@@ -1,8 +1,8 @@
 # Starling
 
-[Télécharger Starling 0.7.3 pour Forge 1.20.1](releases/starling-1.20.1-0.7.3.jar)
+[Télécharger Starling 0.7.4 pour Forge 1.20.1](releases/starling-1.20.1-0.7.4.jar)
 
-[Œufs virtuels 0.7.3 en jeu](docs/0.7.3/README.md) · [Infobulles 0.7.2 en jeu](docs/0.7.2/README.md) · [Battle Pass 0.7.1 en jeu](docs/0.7.1/README.md) · [Galerie de la version 0.7.0 en jeu](docs/0.7.0/README.md)
+[Menus défilants 0.7.4 en jeu](docs/0.7.4/README.md) · [Œufs virtuels 0.7.3 en jeu](docs/0.7.3/README.md) · [Infobulles 0.7.2 en jeu](docs/0.7.2/README.md) · [Battle Pass 0.7.1 en jeu](docs/0.7.1/README.md) · [Galerie de la version 0.7.0 en jeu](docs/0.7.0/README.md)
 
 Minecraft Java 1.20.1 · Forge 47.4.0 · Java 17
 
@@ -12,13 +12,19 @@ Minecraft Java 1.20.1 · Forge 47.4.0 · Java 17
 
 Les commandes de départ sont `/pass`, `/crates` et `/familier`. L’onglet créatif Starling contient les 225 objets enregistrés, dont les clés physiques et les 150 reliques. Les soldes virtuels et le bestiaire appartiennent au compte du joueur dans le monde.
 
+## Menus défilants de la version 0.7.4
+
+Survoler la colonne de gauche de `/familier`, `/pass` ou `/crates` et tourner la molette. Les flèches déplacent la liste d’un cran. On peut aussi cliquer dans la barre ou faire glisser le curseur violet. Cliquer sur un onglet pour l’ouvrir.
+
+Le menu affiche neuf onglets à la fois pour les familiers, quatre pour le Pass et six pour les crates. L’ordre et les droits d’accès restent identiques. La liste **Mes œufs** dans **Ouverture** et les catégories de la **Boutique du Pass** disposent de leur propre barre. Faire défiler une colonne laisse la sélection et la progression intactes.
+
 ## Œufs virtuels de la version 0.7.3
 
-Dans **/familier → Ouverture**, sélectionne un type dans **Mes œufs** ou utilise la molette. La liste de droite montre les familiers possibles. Choisis **Ouvrir 1 œuf** ou **Ouvrir 10 œufs**. Par exemple, avec trois œufs de Noël et sept d’Halloween, tu peux ouvrir un œuf de chaque fête séparément. Pour en ouvrir dix ensemble, il en faut dix du même type.
+Dans **/familier → Ouverture**, clique sur un type dans **Mes œufs** ou utilise la molette au centre de l’écran. La liste de droite montre les familiers possibles. Choisis **Ouvrir 1 œuf** ou **Ouvrir 10 œufs**. Par exemple, avec trois œufs de Noël et sept d’Halloween, tu peux ouvrir un œuf de chaque fête séparément. Pour en ouvrir dix ensemble, il en faut dix du même type.
 
 Le Pass, les crates et la boutique créditent directement le stock du joueur. L’incubateur utilise ce même stock et prélève un seul œuf au lancement. L’éclosion reste gratuite. Les ouvertures immédiates comptent pour les missions d’ouverture et d’éclosion, y compris celles de la fête correspondante.
 
-Installer la 0.7.3 sur le client et le serveur. Lors du premier accès aux familiers, chaque ancienne clé de familier devient un œuf classique. Les œufs sont distribués à tour de rôle entre Feu, Glace, Nature, Ombre, Lumière et Astral. Les œufs déjà possédés et les incubations en cours sont conservés. Les crates qui donnaient une clé de familier donnent désormais un œuf Astral.
+Installer la même version sur le client et le serveur. Lors du premier accès aux familiers, chaque ancienne clé de familier devient un œuf classique. Les œufs sont distribués à tour de rôle entre Feu, Glace, Nature, Ombre, Lumière et Astral. Les œufs déjà possédés et les incubations en cours sont conservés. Les crates qui donnaient une clé de familier donnent désormais un œuf Astral.
 
 ## Infobulles de la version 0.7.2
 
@@ -94,7 +100,7 @@ Les 100 nouvelles espèces portent les numéros 250 à 349. Les œufs Brillant e
 
 ## Compilation et contrôle en jeu
 
-1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.7.3.jar`.
+1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.7.4.jar`.
 2. Lancer `./gradlew runClient`. Sous Windows, remplacer `./gradlew` par `.\gradlew.bat`.
 3. Créer un monde en mode Créatif, ouvrir l’inventaire avec E et parcourir les pages avec les flèches.
 4. Survoler l’étoile pour vérifier le nom Starling, puis cliquer dessus. Vérifier la présence des objets, des clés et des blocs. La barre d’accès rapide conserve les objets du joueur.

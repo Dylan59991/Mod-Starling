@@ -99,6 +99,13 @@ final class PassArt {
         g.fillPolygon(new int[]{x+5,x+r,x+w-r,x+w-5},new int[]{y+10,y+4,y+4,y+10},4);
     }
 
+    void tab(int x,int y,int width,int height,int icon,String title,boolean selected) {
+        box(x,y,width,height,selected?Style.PURPLE:Style.PANEL);
+        int size=Math.min(height-11,42);
+        PetArt.tile(this,icon,x+size/2+6,y+height/2,size);
+        text(title,x+(width+size)/2,y+height/2,22,selected?GOLD:WHITE,width-size-13);
+    }
+
     void gradient(int y, int h, int a, int b) {
         g.setPaint(new GradientPaint(0,y,new Color(a),0,y+h,new Color(b)));
     }
