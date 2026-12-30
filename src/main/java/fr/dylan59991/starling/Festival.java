@@ -40,7 +40,7 @@ final class Festival {
         series(list,"xWalk","Marcher %d m avec un familier de Noël",200,170);
         for(Goal goal:Goal.values())
             series(list,petKey(goal),goal.text+" avec un familier",goal.count,goal.icon);
-        series(list,"petDraw","Ouvrir des familiers avec des clés × %d",2,78);
+        series(list,"petDraw","Ouvrir des œufs de familier instantanément × %d",2,98);
         series(list,"petHatch","Faire éclore des œufs × %d",1,98);
         series(list,"petTrip","Terminer des expéditions × %d",1,22);
         series(list,"petSkill","Améliorer des compétences × %d",1,26);

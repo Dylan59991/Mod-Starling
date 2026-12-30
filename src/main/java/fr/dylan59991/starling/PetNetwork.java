@@ -17,7 +17,7 @@ import java.util.concurrent.ThreadLocalRandom;
 @Mod.EventBusSubscriber(modid=Starling.MOD_ID)
 public final class PetNetwork {
     private static final SimpleChannel CHANNEL=NetworkRegistry.newSimpleChannel(
-            new ResourceLocation("starling","pets"),()->"3","3"::equals,"3"::equals);
+            new ResourceLocation("starling","pets"),()->"4","4"::equals,"4"::equals);
     record Request(String action,int id,int option,int revision) {}
     record Response(CompoundTag state,String message,boolean open) {}
     private static final WeakHashMap<ServerPlayer,Integer> LAST=new WeakHashMap<>();

@@ -18,7 +18,7 @@ final class Loot {
         if(i<400) return FAMILY[(i-250)/15]+" "+DESIGN[(i-250)%15];
         if(i<750) return Bestiary.name(i-400);
         if(i<810) return PetGear.name(i-750);
-        return switch(i){case 810,811->"Œuf • "+Pets.ELEMENT[i-802];case 812->"Poudre astrale";case 813->"Clé de familier";case 814->"XP du Pass";case 815->"Cristal physique";default->"Pièce physique";};
+        return switch(i){case 810,811->"Œuf • "+Pets.ELEMENT[i-802];case 812->"Poudre astrale";case 813->"Œuf • "+Pets.ELEMENT[5];case 814->"XP du Pass";case 815->"Cristal physique";default->"Pièce physique";};
     }
     static int rank(int id) {
         if(id>=400 && id<750) return Bestiary.rarity(id-400)+2;

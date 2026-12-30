@@ -69,7 +69,7 @@ final class CrateItems {
             else if(i<810){
                 if(PetGear.power(t,i-750)>0) Pets.add(t,"dust",10);
                 else t.putInt("power"+(i-750),1);
-            } else Pets.add(t,i<812?"egg"+(i-802):i==812?"dust":"keys",n);
+            } else Pets.add(t,i<812?"egg"+(i-802):i==812?"dust":"egg5",n);
             Pets.add(t,"rev",1);
         }
     }

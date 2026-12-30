@@ -1,8 +1,8 @@
 # Starling
 
-[Télécharger Starling 0.7.2 pour Forge 1.20.1](releases/starling-1.20.1-0.7.2.jar)
+[Télécharger Starling 0.7.3 pour Forge 1.20.1](releases/starling-1.20.1-0.7.3.jar)
 
-[Infobulles 0.7.2 en jeu](docs/0.7.2/README.md) · [Battle Pass 0.7.1 en jeu](docs/0.7.1/README.md) · [Galerie de la version 0.7.0 en jeu](docs/0.7.0/README.md)
+[Œufs virtuels 0.7.3 en jeu](docs/0.7.3/README.md) · [Infobulles 0.7.2 en jeu](docs/0.7.2/README.md) · [Battle Pass 0.7.1 en jeu](docs/0.7.1/README.md) · [Galerie de la version 0.7.0 en jeu](docs/0.7.0/README.md)
 
 Minecraft Java 1.20.1 · Forge 47.4.0 · Java 17
 
@@ -11,6 +11,14 @@ Minecraft Java 1.20.1 · Forge 47.4.0 · Java 17
 [Projets Blockbench des 350 familiers](blockbench/README.md) · [150 portraits classiques](docs/familiers-3d.png) · [100 portraits de fête](docs/familiers-fetes.png) · [120 accessoires de fête](docs/accessoires-fetes.png)
 
 Les commandes de départ sont `/pass`, `/crates` et `/familier`. L’onglet créatif Starling contient les 225 objets enregistrés, dont les clés physiques et les 150 reliques. Les soldes virtuels et le bestiaire appartiennent au compte du joueur dans le monde.
+
+## Œufs virtuels de la version 0.7.3
+
+Dans **/familier → Ouverture**, sélectionne un type dans **Mes œufs** ou utilise la molette. La liste de droite montre les familiers possibles. Choisis **Ouvrir 1 œuf** ou **Ouvrir 10 œufs**. Par exemple, avec trois œufs de Noël et sept d’Halloween, tu peux ouvrir un œuf de chaque fête séparément. Pour en ouvrir dix ensemble, il en faut dix du même type.
+
+Le Pass, les crates et la boutique créditent directement le stock du joueur. L’incubateur utilise ce même stock et prélève un seul œuf au lancement. L’éclosion reste gratuite. Les ouvertures immédiates comptent pour les missions d’ouverture et d’éclosion, y compris celles de la fête correspondante.
+
+Installer la 0.7.3 sur le client et le serveur. Lors du premier accès aux familiers, chaque ancienne clé de familier devient un œuf classique. Les œufs sont distribués à tour de rôle entre Feu, Glace, Nature, Ombre, Lumière et Astral. Les œufs déjà possédés et les incubations en cours sont conservés. Les crates qui donnaient une clé de familier donnent désormais un œuf Astral.
 
 ## Infobulles de la version 0.7.2
 
@@ -49,7 +57,7 @@ Les **500 missions supplémentaires** déclinent 25 objectifs en 20 paliers de q
 
 ### Crates et clés
 
-Tenir une clé physique en main et faire un clic droit dans le vide pour créditer une clé virtuelle du même type. L’ouverture consomme les clés virtuelles. Le Pass et les crates fournissent les deux formes de clés. Les clés des familiers restent séparées.
+Tenir une clé physique en main et faire un clic droit dans le vide pour créditer une clé virtuelle du même type. L’ouverture consomme les clés virtuelles. Le Pass et les crates fournissent les deux formes de clés. Ces clés servent uniquement aux crates.
 
 | Commande | Fonction |
 |---|---|
@@ -86,7 +94,7 @@ Les 100 nouvelles espèces portent les numéros 250 à 349. Les œufs Brillant e
 
 ## Compilation et contrôle en jeu
 
-1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.7.2.jar`.
+1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.7.3.jar`.
 2. Lancer `./gradlew runClient`. Sous Windows, remplacer `./gradlew` par `.\gradlew.bat`.
 3. Créer un monde en mode Créatif, ouvrir l’inventaire avec E et parcourir les pages avec les flèches.
 4. Survoler l’étoile pour vérifier le nom Starling, puis cliquer dessus. Vérifier la présence des objets, des clés et des blocs. La barre d’accès rapide conserve les objets du joueur.
@@ -109,10 +117,10 @@ Dans **/familier → Boutique**, choisir **Halloween** ou **Noël**. Ces collect
 
 | Par fête | Prix unitaire | Où les retrouver |
 |---|---:|---|
-| Œuf spécial, 50 espèces possibles | 500 pièces | Incubateur → Mes œufs |
+| Œuf spécial, 50 espèces possibles | 500 pièces | Ouverture ou Incubateur → Mes œufs |
 | 60 accessoires, quatre pages de 15 | 400 pièces | Équipement → Halloween ou Noël |
 
-Chaque œuf spécial donne uniquement une espèce de sa fête. Le bouton **Bestiaire** ouvre les 50 fiches correspondantes. Les quatre ouvertures par clé et les six œufs classiques gardent leurs groupes d’origine. Un œuf prêt attend dans son emplacement si la collection est pleine.
+Chaque œuf spécial donne uniquement une espèce de sa fête. Le bouton **Bestiaire** ouvre les 50 fiches correspondantes. Un œuf prêt attend dans son emplacement si la collection est pleine.
 
 Les accessoires se portent dès le niveau 1, y compris sur les 150 espèces classiques. Les écharpes et colliers utilisent la case collier, les harnais la case plastron, les capes la case bottes et les coiffes la case médaillon. Les ailes ont leur propre case. Deux pièces Halloween ajoutent 10 % d’attaque, deux pièces Noël ajoutent 10 % de défense. Quatre pièces de la même fête ajoutent 20 % de vitesse. Les accessoires sont visibles sur le compagnon invoqué. Les portraits du menu représentent le modèle de base.
 
@@ -139,21 +147,21 @@ Une partie commencée en 0.5.0 conserve le trio actif, ses compteurs et les réc
 
 ### Première visite
 
-Chaque joueur commence avec un renard de braise, un loup de givre, un dragon d’améthyste et un cerf des bois, 12 clés d’ouverture, 8 œufs et 14 équipements. Les clés d’ouverture sont propres aux familiers. La clé astrale du coffre Starling conserve son usage.
+Chaque joueur commence avec un renard de braise, un loup de givre, un dragon d’améthyste et un cerf des bois, 20 œufs classiques et 14 équipements. La clé astrale du coffre Starling conserve son usage.
 
 - **Accueil** — Choisir un portrait ou utiliser les flèches et la molette. Invoquer un compagnon pour qu’il suive le joueur dans le monde, le rappeler ou changer de comportement. Libérer demande un second clic et supprime la progression du familier en échange de 10 poudres. Le dernier compagnon reste protégé et les équipements sont conservés.
 - **Collection et bestiaire** — Parcourir 350 fiches avec les filtres de rareté, d’élément et la recherche sans accents. Cliquer sur la prime de 50 cristaux une fois par espèce acquise. Les silhouettes verrouillées donnent accès aux informations de découverte. La boutique permet d’étendre la capacité de 120 à 350 par groupes de 10 places.
-- **Ouverture** — Chaque type propose un groupe différent d’espèces. Dépenser 1 ou 10 clés pour recevoir immédiatement le résultat côté serveur. Les portraits défilent puis le premier tirage s’arrête au centre. « Passer » ou Espace montre tous les résultats. Un doublon donne 100 XP au familier et 5 poudres. Le niveau maximal est 100. Tant que la capacité est inférieure à 350, il faut assez de place pour toutes les découvertes possibles avant l’ouverture.
+- **Ouverture** — Chaque type propose un groupe différent d’espèces. Dépenser 1 ou 10 œufs du même type pour recevoir immédiatement le résultat côté serveur. Les portraits défilent puis le premier tirage s’arrête au centre. « Passer » ou Espace montre tous les résultats. Un doublon donne 100 XP au familier et 5 poudres. Le niveau maximal est 100. Tant que la capacité est inférieure à 350, il faut assez de place pour toutes les découvertes possibles avant l’ouverture.
 - **Incubateur** — Sélectionner l’œuf puis cliquer sur « Incuber ». L’incubation dure 3 heures réelles, même hors connexion. Deux emplacements supplémentaires coûtent 500 et 1 000 cristaux. Terminer l’attente coûte 100 cristaux. « Faire éclore » révèle un familier de l’élément choisi.
 - **Pass** — Chaque groupe de cinq niveaux contient une récompense d’œufs classiques au cinquième niveau ou au quatrième si le cinquième a déjà trois récompenses. Cela représente 20 lots gratuits d’un œuf, 20 lots Premium de deux et 30 lots Élite de trois. Les œufs sont crédités dans « Mes œufs », y compris avec « Tout récupérer ». Les paliers déjà récupérés restent validés.
-- **Expéditions** — Envoyer un familier pour 5, 30 ou 120 minutes. Il devient indisponible jusqu’à récupération des pièces, clés et XP. Une seule expédition à la fois.
-- **Boutique** — Dépenser des pièces pour obtenir des œufs, des clés, de la poudre ou des places supplémentaires. Les achats et les améliorations se confirment par un second clic.
+- **Expéditions** — Envoyer un familier pour 5, 30 ou 120 minutes. Il devient indisponible jusqu’à récupération des pièces, des œufs et de l’XP. Une seule expédition à la fois.
+- **Boutique** — Dépenser des pièces pour obtenir des œufs, de la poudre ou des places supplémentaires. Les achats et les améliorations se confirment par un second clic.
 
 | Rareté | Commun | Peu commun | Rare | Épique | Légendaire | Mythique |
 |---|---:|---:|---:|---:|---:|---:|
 | Probabilité par tirage | 41 % | 25 % | 17 % | 10 % | 5 % | 2 % |
 
-Ces taux s’appliquent aux quatre groupes d’ouverture et aux huit types d’œufs. Le serveur choisit uniformément parmi les espèces de la rareté tirée dans le groupe sélectionné.
+Ces taux s’appliquent aux dix types d’œufs. Le serveur choisit uniformément parmi les espèces de la rareté tirée dans le groupe sélectionné.
 
 ### Combat, évolution et équipement
 
@@ -224,11 +232,11 @@ Ces captures viennent de deux copies d’un monde solo de test avec un Pass au n
 
 ![Incubation d’un œuf de feu](docs/familier-incubateur.png)
 
-![Ouverture avec les clés](docs/familier-ouverture.png)
+![Ouverture des œufs de Noël](docs/0.7.3/stock.png)
 
 ![Animation de tirage](docs/familier-roulette.png)
 
-[Résultat de dix ouvertures](docs/familier-resultats.png) · [Collection](docs/familier-collection.png) · [Bestiaire](docs/familier-bestiaire.png) · [Évolution](docs/familier-evolution.png) · [Compétences](docs/familier-competences.png) · [Expéditions](docs/familier-expeditions.png) · [Boutique](docs/familier-boutique.png)
+[Résultat de dix ouvertures](docs/0.7.3/lot.png) · [Collection](docs/familier-collection.png) · [Bestiaire](docs/familier-bestiaire.png) · [Évolution](docs/familier-evolution.png) · [Compétences](docs/familier-competences.png) · [Expéditions](docs/familier-expeditions.png) · [Boutique](docs/familier-boutique.png)
 
 ## Captures F2 de la version 0.3.0
 

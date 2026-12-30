@@ -10,7 +10,6 @@ final class Pets {
     static final String[] ELEMENT={"Feu","Glace","Nature","Ombre","Lumière","Astral","Halloween","Noël","Brillant","Stellaire"};
     static final String[] RARITY={"Commun","Peu commun","Rare","Épique","Légendaire","Mythique"};
     static final String[] MODE={"Défensif","Offensif","Passif"};
-    static final String[] TYPES={"Standard","Épique","Légendaire","de Saison"};
     static final String[] SKILLS={"Impact","Instinct","Égide","Étoile filante"};
     static final String[] ROUTES={"Clairière","Mines de cristal","Ruines royales"};
     static final int[] ODDS={41,25,17,10,5,2};
@@ -18,20 +17,30 @@ final class Pets {
     static final int FESTIVE_EGG_PRICE=500;
     static final int HATCH=3*3600;
 
+    static int eggPrice(int egg) {
+        return egg<6?200:egg<8?FESTIVE_EGG_PRICE:900;
+    }
+
     static CompoundTag data(CompoundTag wallet) {
         if(!wallet.contains("pets")) {
             var t=new CompoundTag();
             t.putInt("capacity",120);
-            t.putInt("keys",12);
             t.putInt("active",-1);
             t.putInt("away",-1);
             t.putBoolean("slot0",true);
-            for(int i=0;i<6;i++) t.putInt("egg"+i,i<2?2:1);
+            for(int i=0;i<6;i++) t.putInt("egg"+i,i<2?4:3);
             for(int i=0;i<14;i++) t.putInt("power"+i,1);
             for(int i=0;i<4;i++) award(t,i);
             wallet.put("pets",t);
         }
-        return wallet.getCompound("pets");
+        var pets=wallet.getCompound("pets");
+        // Pre-0.7.3 balances migrate once, without granting seasonal eggs.
+        if(pets.contains("keys")) {
+            int keys=Math.max(0,pets.getInt("keys"));
+            for(int i=0;i<6;i++) add(pets,"egg"+i,keys/6+(i<keys%6?1:0));
+            pets.remove("keys");
+        }
+        return pets;
     }
 
     static void add(CompoundTag t,String key,int n) {
@@ -93,11 +102,16 @@ final class Pets {
         return choices[rng.nextInt(choices.length)];
     }
 
-    private static String reveal(CompoundTag t,int pool,int count,RandomGenerator rng) {
+    private static String reveal(CompoundTag wallet,CompoundTag t,int egg,int count,RandomGenerator rng,boolean track) {
+        if(track) {
+            PassData.advance(wallet,"petHatch",count);
+            if(egg==6 || egg==7) PassData.advance(wallet,egg==6?"hEgg":"xEgg",count);
+        }
+        t.putInt("lastEgg",egg);
         int[] result=new int[count];
         int duplicates=0;
         for(int i=0;i<count;i++) {
-            result[i]=draw(pool,rng);
+            result[i]=draw(4+egg,rng);
             if(owned(t,result[i])) duplicates++;
             award(t,result[i]);
         }
@@ -116,17 +130,17 @@ final class Pets {
         final String poor="Pièces insuffisantes", gems="Cristaux insuffisants", full="Agrandis ta collection dans la boutique";
         switch(action) {
             case "open" -> {
-                if(id>=4 || (option!=1 && option!=10)) return "Ouverture invalide";
+                if(id>=ELEMENT.length || (option!=1 && option!=10)) return "Ouverture invalide";
                 if(t.getInt("capacity")<COUNT && ownedCount(t)+option>t.getInt("capacity")) return full;
-                if(!pay(t,"keys",option)) return "Clés insuffisantes";
+                if(!pay(t,"egg"+id,option)) return "Stock insuffisant • Œuf "+ELEMENT[id];
                 if(track) PassData.advance(wallet,"petDraw",option);
-                return reveal(t,id,option,rng);
+                return reveal(wallet,t,id,option,rng,track);
             }
             case "holidayEgg" -> {
                 if(id<6 || id>=8) return "Œuf inconnu";
-                if(!pay(wallet,"coins",FESTIVE_EGG_PRICE)) return poor;
+                if(!pay(wallet,"coins",eggPrice(id))) return poor;
                 add(t,"egg"+id,1);
-                return "Œuf • "+ELEMENT[id]+" ajouté à l’incubateur";
+                return "Œuf • "+ELEMENT[id]+" ajouté au stock";
             }
             case "holidayGear" -> {
                 if(id<Holiday.FIRST || id>=PetGear.SIZE) return "Accessoire inconnu";
@@ -134,14 +148,9 @@ final class Pets {
             }
             case "shop" -> {
                 if(id<6) {
-                    if(!pay(wallet,"coins",200)) return poor;
+                    if(!pay(wallet,"coins",eggPrice(id))) return poor;
                     add(t,"egg"+id,1);
-                    return "Œuf ajouté à l’incubateur";
-                }
-                if(id==6) {
-                    if(!pay(wallet,"coins",300)) return poor;
-                    add(t,"keys",1);
-                    return "Clé obtenue";
+                    return "Œuf • "+ELEMENT[id]+" ajouté au stock";
                 }
                 if(id==7 && t.getInt("capacity")<COUNT) {
                     if(!pay(wallet,"coins",1000)) return poor;
@@ -181,12 +190,7 @@ final class Pets {
                 if(end>now) return "Incubation en cours";
                 if(t.getInt("capacity")<COUNT && ownedCount(t)>=t.getInt("capacity")) return full;
                 t.remove(timer);
-                int egg=t.getInt("element"+id);
-                if(track) {
-                    PassData.advance(wallet,"petHatch",1);
-                    if(egg==6 || egg==7) PassData.advance(wallet,egg==6?"hEgg":"xEgg",1);
-                }
-                return reveal(t,4+egg,1,rng);
+                return reveal(wallet,t,t.getInt("element"+id),1,rng,track);
             }
             case "return" -> {
                 if(t.getInt("away")!=id || now<t.getLong("arrival")) return "Expédition en cours ou terminée";
@@ -194,9 +198,9 @@ final class Pets {
                 if(track) PassData.advance(wallet,"petTrip",1);
                 t.putInt("away",-1);
                 add(wallet,"coins",100*n*n);
-                add(t,"keys",n);
+                add(t,"egg"+(n-1),n);
                 train(t,id,50*n);
-                return "+"+(100*n*n)+" pièces • "+n+" clé(s) • "+(50*n)+" XP";
+                return "+"+(100*n*n)+" pièces • "+n+" × Œuf "+ELEMENT[n-1]+" • "+(50*n)+" XP";
             }
         }
         if(action.startsWith("lab"))return PetLab.act(wallet,t,action,id,option,now,track);

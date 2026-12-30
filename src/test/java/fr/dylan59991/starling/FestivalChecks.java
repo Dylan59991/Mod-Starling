@@ -118,6 +118,12 @@ final class FestivalChecks {
         assert h.getInt("n0")==0;
         Pets.act(h,"hatch",0,0,100+Pets.HATCH,rng);
         assert h.getInt("n0")==1;
+        var direct=active("xEgg");
+        Holiday.deliver(direct,new Catalog.Prize(105,1));
+        Pets.act(direct,"open",6,1,1,rng);
+        assert direct.getInt("n0")==0 && Pets.data(direct).getInt("egg7")==1;
+        Pets.act(direct,"open",7,1,2,rng);
+        assert direct.getInt("n0")==1 && Pets.data(direct).getInt("egg7")==0;
         var draw=active("petDraw");
         Pets.act(draw,"open",0,1,1,rng,false);
         assert draw.getInt("n1")==0;

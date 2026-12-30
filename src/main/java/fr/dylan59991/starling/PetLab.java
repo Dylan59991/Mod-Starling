@@ -30,7 +30,7 @@ final class PetLab {
             award(t,id);return name(id)+" obtenu";
         }
         if(action.equals("labEgg")){
-            if(opt<8 || opt>9 || !pay(wallet,"coins",900))return "Il faut 900 pièces";
+            if(opt<8 || opt>9 || !pay(wallet,"coins",eggPrice(opt)))return "Il faut 900 pièces";
             add(t,"egg"+opt,1);return "Œuf obtenu";
         }
         if(action.equals("labPack")){

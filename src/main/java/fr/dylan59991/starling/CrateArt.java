@@ -23,7 +23,7 @@ final class CrateArt {
             a.g.drawImage(CACHE.computeIfAbsent(path,PassArt::load),x-size/2,y-size/2,size,size,null);
         }else if(i<750)PetArt.pet(a,i-400,x,y,size);
         else if(i<810)PetArt.tile(a,PetArt.gearIcon(i-750),x,y,size);
-        else if(i<=811)PetArt.pet(a,i==810?250:300,x,y,size);
-        else a.icon(new int[]{26,78,19,1,4}[i-812],x,y,size);
+        else if(i<=811)PetArt.tile(a,PetArt.eggIcon(i-802),x,y,size);
+        else a.icon(new int[]{26,103,19,1,4}[i-812],x,y,size);
     }
 }
