@@ -26,7 +26,7 @@ import static fr.dylan59991.starling.Pets.add;
 public final class CrateNetwork {
     static int pity=10;
     static int[] rates=DEFAULT;
-    static final SimpleChannel NET=NetworkRegistry.newSimpleChannel(new ResourceLocation("starling","crates"),()->"3","3"::equals,"3"::equals);
+    static final SimpleChannel NET=NetworkRegistry.newSimpleChannel(new ResourceLocation("starling","crates"),()->"4","4"::equals,"4"::equals);
     record Click(String action,int id,int amount,int rev,int edition){}
     record View(CompoundTag data,int page,String msg){}
     static void register(){
@@ -174,7 +174,7 @@ public final class CrateNetwork {
         var root=state.data().root;
         var rng=ThreadLocalRandom.current();
         var rules=root.getCompound("studio");
-        boolean custom=r.action.equals("custom") || r.action.equals("customBuy");
+        boolean custom=r.action.equals("custom");
         int slot=c;
         if(custom) {
             if(slot<0 || slot>=rules.getInt("count") || rules.getBoolean("disabled"+slot))return "Crate indisponible";
@@ -182,14 +182,9 @@ public final class CrateNetwork {
         }
         String key=custom?"customKey"+slot:"key"+c;
         switch(r.action){
-            case "open","custom","customBuy" -> {
+            case "open","custom" -> {
                 if(root.getBoolean("crateOff"+c))return "Crate désactivée";
                 if(!batch(n))return "Quantité invalide";
-                if(r.action.equals("customBuy")){
-                    if(t.getInt(key)>Integer.MAX_VALUE-n || !Pets.pay(state.tag(),"coins",n*rules.getInt("cost"+slot)))return "Solde insuffisant ou plafond atteint";
-                    add(t,key,n);
-                    return "+"+n+" clé(s) • "+rules.getString("name"+slot);
-                }
                 if(!Pets.pay(t,key,n))return "Clés insuffisantes";
                 add(t,"used",n);
                 int[] results=new int[n];
@@ -209,10 +204,6 @@ public final class CrateNetwork {
                 }
                 t.putIntArray("last",results);
                 return n+" ouverture(s) • "+name(results[n-1]);
-            }
-            case "buy" -> {
-                if(!Pets.pay(state.tag(),"coins",price(c)))return "Pièces insuffisantes";
-                add(t,key,1);return "Clé ajoutée";
             }
             case "fuse" -> {
                 if(c>=7 || !Pets.pay(t,key,3))return "Trois clés de rang inférieur requises";
@@ -237,5 +228,5 @@ public final class CrateNetwork {
         }
         return "Action inconnue";
     }
-    static int price(int c){return 300+150*c;}
+
 }

@@ -1,8 +1,8 @@
 # Starling
 
-[Télécharger Starling 0.9.0 pour Forge 1.20.1](releases/starling-1.20.1-0.9.0.jar)
+[Télécharger Starling 0.10.0 pour Forge 1.20.1](releases/starling-1.20.1-0.10.0.jar)
 
-[Atelier, Club et ouvertures ×50 en jeu](docs/0.9.0/README.md) · [Boutique, Pass et crate Anniversaire en jeu](docs/0.8.0/README.md) · [Menus défilants 0.7.4 en jeu](docs/0.7.4/README.md) · [Œufs virtuels 0.7.3 en jeu](docs/0.7.3/README.md) · [Infobulles 0.7.2 en jeu](docs/0.7.2/README.md) · [Battle Pass 0.7.1 en jeu](docs/0.7.1/README.md) · [Galerie de la version 0.7.0 en jeu](docs/0.7.0/README.md)
+[Starling Market en jeu](docs/0.10.0/README.md) · [Atelier, Club et ouvertures ×50 en jeu](docs/0.9.0/README.md) · [Boutique, Pass et crate Anniversaire en jeu](docs/0.8.0/README.md) · [Menus défilants 0.7.4 en jeu](docs/0.7.4/README.md) · [Œufs virtuels 0.7.3 en jeu](docs/0.7.3/README.md) · [Infobulles 0.7.2 en jeu](docs/0.7.2/README.md) · [Battle Pass 0.7.1 en jeu](docs/0.7.1/README.md) · [Galerie de la version 0.7.0 en jeu](docs/0.7.0/README.md)
 
 Minecraft Java 1.20.1 · Forge 47.4.0 · Java 17
 
@@ -10,7 +10,35 @@ Minecraft Java 1.20.1 · Forge 47.4.0 · Java 17
 
 [Projets Blockbench des 350 familiers](blockbench/README.md) · [150 portraits classiques](docs/familiers-3d.png) · [100 portraits de fête](docs/familiers-fetes.png) · [120 accessoires de fête](docs/accessoires-fetes.png)
 
-Les commandes de départ sont `/pass`, `/crates` et `/familier`. L’onglet créatif Starling contient les 226 objets enregistrés, dont les clés physiques et les 150 reliques. Les soldes virtuels et le bestiaire appartiennent au compte du joueur dans le monde.
+Les commandes de départ sont `/boutique`, `/pass`, `/crates` et `/familier`. L’onglet créatif Starling contient les 226 objets enregistrés, dont les clés physiques et les 150 reliques. Les soldes virtuels et le bestiaire appartiennent au compte du joueur dans le monde.
+
+## Starling Market • 0.10.0
+
+**/boutique** ouvre le marché commun. Les anciens onglets de vente du Pass, des familiers et des crates ont été retirés. Les raccourcis pour obtenir des œufs, de l’équipement, des clés ou un Pass ouvrent directement la bonne catégorie. Les menus d’origine restent accessibles par **/pass**, **/familier** et **/crates**.
+
+La colonne de gauche défile à la molette ou avec la barre verticale. Les raccourcis de l’accueil donnent aussi accès à la recherche, aux Pass, au panier, au Club et à l’historique. Cliquer sur le logo revient à l’accueil. Les trois compteurs indiquent les pièces, les cristaux et les points de fidélité. Leurs boutons **+** ouvrent respectivement les échanges de pièces, de cristaux et le Club.
+
+| Rubrique | Contenu |
+|---|---|
+| Blocs & Déco, Ressources, Armes, Armures, Outils, Consommables | Objets Starling et lots de matériaux |
+| Familiers | 350 espèces, places supplémentaires, raccourcis vers les œufs, l’équipement, les poudres et le pack Éclosion |
+| Crates & Clés | 13 clés classiques et les clés virtuelles des crates personnalisées du monde |
+| Cosmétiques | Ailes, cape, couronne et accessoires |
+| Packs et Boosters | Packs d’objets, options Premium et Élite, niveaux et bonus d’XP |
+| Événements | Offres du jour, œufs de fête et accessoires d’Halloween et de Noël |
+| Marché Noir | Les 150 reliques et des objets spéciaux |
+| Battle Pass | Les 17 parcours payants. Le parcours gratuit est actif dès le départ |
+| Œufs et Accessoires | 10 types d’œufs virtuels et 180 équipements de familiers |
+
+### Commande groupée
+
+Cliquer sur un article ou sur **+** l’ajoute au panier. **Maj + clic** ajoute dix unités d’un article cumulable. Le panier conserve jusqu’à 64 unités, y compris les anciens articles de la version 0.9.0. Les prix en pièces et en cristaux sont calculés séparément. La recherche porte sur la rubrique ouverte. **Catalogue** recherche dans tout le marché. Le tri classe les prix par monnaie.
+
+Le serveur vérifie le panier avant la distribution. Un achat impossible bloque toute la commande. Retirer la ligne concernée avec **−** puis confirmer à nouveau. Les œufs, clés, équipements, Pass et familiers sont crédités dans leur système d’origine. Pour les objets physiques, prévoir de la place dans l’inventaire. Le surplus tombe au sol aux pieds du joueur.
+
+La réduction du Club, les coupons et les points de fidélité s’appliquent aux articles en cristaux, hors licences et progression du Pass, abonnements et échanges. L’historique réunit les 30 derniers paiements. Cliquer sur **Flash** dans le bandeau des offres vedettes pour retrouver la promotion horaire. Les cinq remises en pièces changent de place chaque jour à minuit UTC. Le prix du lot est arrondi à la dizaine inférieure. Vérifier le total après un changement de promotion.
+
+Les Ailes Astrales sont des élytres avec Solidité III. L’Épée Céleste est une épée astrale avec Tranchant V. Givrelin est un pack contenant le Renard givré, dix œufs de Glace et cinquante poudres. Un renard déjà obtenu suit les règles de doublon du bestiaire. Le lot Crate Mythique donne dix clés virtuelles Mythiques.
 
 ## Starling 0.9.0
 
@@ -30,11 +58,11 @@ Ouvrir **/pass → roue dentée → Atelier**. Il faut être en mode Créatif av
 
 Dans **/crates**, sélectionner une crate, cliquer sur **×50** puis confirmer. Les 50 clés du même type doivent être disponibles au départ. Chaque tirage compte pour la garantie de rareté, les statistiques et l’historique. Parcourir les résultats avec les flèches ou la molette. Les objets en excès tombent aux pieds du joueur. Prévoir de la place dans l’inventaire.
 
-Le bouton **Serveur** ouvre les coffres personnalisés. Choisir la quantité avant d’acheter les clés virtuelles du coffre en pièces. Ce stock est indépendant de la clé de la table d’origine. Le bonus garanti est indiqué en haut des résultats.
+Le bouton **Serveur** ouvre les coffres personnalisés. Obtenir les clés virtuelles dans **/boutique → Crates & Clés** avant de choisir la quantité à ouvrir. Ce stock est indépendant de la clé de la table d’origine. Le bonus garanti est indiqué en haut des résultats.
 
 ### Boutique et Club
 
-Dans **/pass → Boutique → Catalogue**, trier les prix actuels, choisir une rareté et cliquer sur l’étoile d’une offre pour l’enregistrer. Sélectionner **Comparer** sur deux offres pour lire leur contenu côte à côte. La remise du Club s’applique au total du panier de la boutique générale. Les Pass, les échanges de devises et les boutiques spécialisées conservent leurs prix.
+Dans **/boutique → Catalogue**, trier les prix actuels, choisir une rareté et cliquer sur l’étoile d’une offre pour l’enregistrer. Sélectionner **Comparer** sur deux offres pour lire leur contenu côte à côte. Voir les conditions du Club dans le guide Starling Market.
 
 | Avantage | Conditions |
 |---|---|
@@ -42,7 +70,7 @@ Dans **/pass → Boutique → Catalogue**, trier les prix actuels, choisir une r
 | Abonnement 30 jours | 390 cristaux du jeu, réduction de 15 % |
 | Coupons | `STARLING10` pour 10 % ou `DRAGON15` pour 15 %, chacun utilisable une fois par joueur dans le monde |
 | Fidélité | 1 point par tranche de 10 cristaux payés par commande. Échanger 100 points contre 20 % |
-| Alertes | Sur activation, un message en jeu par vente flash concernée, limité aux favoris si la liste est remplie |
+| Alertes | Sur activation, un message en jeu par vente flash concernée, limité aux favoris si au moins un article de la rotation horaire figure parmi eux |
 
 Les abonnements expirent sans renouvellement automatique, même hors connexion. Un seul coupon ou échange de points peut accompagner l’abonnement. Les deux taux s’additionnent après la remise flash. Le prix est arrondi au cristal. Seule la validation réussie du panier consomme le coupon ou les points. Ces avantages et les favoris survivent au changement de saison.
 
@@ -52,9 +80,9 @@ Installer la même version sur le client et le serveur. Les anciens paliers et l
 
 ### Panier de la boutique générale
 
-Dans **/pass → Boutique**, cliquer sur une offre pour ajouter une unité. **Catalogue • Recherche** permet de saisir le nom d’une offre ou d’un objet inclus. Les boutons + et − ajustent les quantités. Le panier est sauvegardé par joueur et accepte 64 articles. Vérifier le total et le solde prévu avant de cliquer sur **Acheter**, puis **Confirmer**. Les objets physiques qui dépassent la capacité de l’inventaire tombent aux pieds du joueur avec leur propriétaire défini.
+Dans **/boutique**, cliquer sur une offre pour ajouter une unité. **Catalogue • Recherche** permet de saisir le nom d’une offre ou d’un objet inclus. Les boutons + et − ajustent les quantités. Le panier est sauvegardé par joueur et accepte 64 articles. Vérifier le total et le solde prévu avant de cliquer sur **Acheter**, puis **Confirmer**. Les objets physiques qui dépassent la capacité de l’inventaire tombent aux pieds du joueur avec leur propriétaire défini.
 
-Une offre bénéficie de 25 % de réduction par heure, avec un prix arrondi au cristal le plus proche. Cliquer sur **Flash** pour la retrouver. Le serveur vérifie le prix au moment du paiement et demande une nouvelle confirmation si la promotion a changé. **Historique** conserve les 30 derniers achats effectués depuis la mise à jour dans la boutique générale et les achats de parcours et packs du Pass. Les achats directs des boutiques de familiers et de crates restent séparés.
+Une offre bénéficie de 25 % de réduction par heure, avec un prix arrondi au cristal le plus proche. Cliquer sur **Flash** pour la retrouver. Le serveur vérifie le prix au moment du paiement et demande une nouvelle confirmation si la promotion a changé. **Historique** conserve les 30 derniers achats effectués depuis la mise à jour dans la boutique générale et les achats de parcours et packs du Pass. Depuis la 0.10.0 les paiements des familiers et des crates sont également consignés dans cet historique.
 
 ### Recherche et aperçu 3D
 
@@ -62,13 +90,13 @@ Dans **/pass → Pass**, utiliser les flèches de la rangée supérieure pour pa
 
 ### Anniversaire
 
-Dans **/crates**, sélectionner **Anniversaire** ou faire défiler les coffres. La clé virtuelle coûte 2 100 pièces dans la boutique des crates ou 180 cristaux hors promotion dans la boutique générale. Chacun des cinq nouveaux parcours distribue une clé virtuelle aux niveaux 10, 30, 50, 70 et 90 et une clé physique aux niveaux 20, 40, 60, 80 et 100. Le coffre contient notamment des gâteaux, des cookies, des fusées, des œufs et des clés. Les commandes acceptent par exemple `/crates give @s anniversaire 1 physical` et `/crates simulate anniversaire 1000`.
+Dans **/crates**, sélectionner **Anniversaire** ou faire défiler les coffres. La clé virtuelle coûte 2 100 pièces dans **/boutique → Crates & Clés** ou 180 cristaux hors promotion dans la boutique générale. Chacun des cinq nouveaux parcours distribue une clé virtuelle aux niveaux 10, 30, 50, 70 et 90 et une clé physique aux niveaux 20, 40, 60, 80 et 100. Le coffre contient notamment des gâteaux, des cookies, des fusées, des œufs et des clés. Les commandes acceptent par exemple `/crates give @s anniversaire 1 physical` et `/crates simulate anniversaire 1000`.
 
 ## Menus défilants de la version 0.7.4
 
 Survoler la colonne de gauche de `/familier`, `/pass` ou `/crates` et tourner la molette. Les flèches déplacent la liste d’un cran. On peut aussi cliquer dans la barre ou faire glisser le curseur violet. Cliquer sur un onglet pour l’ouvrir.
 
-Le menu affiche neuf onglets à la fois pour les familiers, quatre pour le Pass et six pour les crates. L’ordre et les droits d’accès restent identiques. La liste **Mes œufs** dans **Ouverture** et les catégories de la **Boutique du Pass** disposent de leur propre barre. Faire défiler une colonne laisse la sélection et la progression intactes.
+Le menu affiche neuf onglets à la fois pour les familiers, quatre pour le Pass et six pour les crates. L’ordre et les droits d’accès restent identiques. La liste **Mes œufs** dans **Ouverture** et les catégories de **Starling Market** disposent de leur propre barre. Faire défiler une colonne laisse la sélection et la progression intactes.
 
 ## Œufs virtuels de la version 0.7.3
 
@@ -162,7 +190,7 @@ Les 100 nouvelles espèces portent les numéros 250 à 349. Les œufs Brillant e
 
 ## Compilation et contrôle en jeu
 
-1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.9.0.jar`.
+1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.10.0.jar`.
 2. Lancer `./gradlew runClient`. Sous Windows, remplacer `./gradlew` par `.\gradlew.bat`.
 3. Créer un monde en mode Créatif, ouvrir l’inventaire avec E et parcourir les pages avec les flèches.
 4. Survoler l’étoile pour vérifier le nom Starling, puis cliquer dessus. Vérifier la présence des objets, des clés et des blocs. La barre d’accès rapide conserve les objets du joueur.
@@ -177,16 +205,16 @@ Les 100 nouvelles espèces portent les numéros 250 à 349. Les œufs Brillant e
 
 ## Familiers
 
-Ouvrir **`/familier`** ou **`/familiers`** dans le chat. Installer la même version sur le serveur et les clients. Fermer avec Échap. Les menus s’adaptent à l’écran sur une base de 1 280 × 852. La collection et le Pass partagent les pièces et les cristaux. Il n’y a aucun achat de cristaux.
+Ouvrir **`/familier`** ou **`/familiers`** dans le chat. Installer la même version sur le serveur et les clients. Fermer avec Échap. Les menus s’adaptent à l’écran sur une base de 1 280 × 852. La collection et le Pass partagent les pièces et les cristaux. Les échanges de cristaux se font uniquement en monnaie du jeu.
 
 ### Halloween et Noël en 0.6.0
 
-Dans **/familier → Boutique**, choisir **Halloween** ou **Noël**. Ces collections restent disponibles toute l’année. Les achats utilisent les pièces Starling. Cliquer une seconde fois dans les quatre secondes pour confirmer.
+Les œufs et les accessoires de fête sont regroupés sous **/boutique → Événements**. Rechercher un accessoire par son nom. Ces collections restent disponibles toute l’année. Les achats utilisent les pièces Starling. Valider dans **Panier → Acheter → Confirmer**.
 
 | Par fête | Prix unitaire | Où les retrouver |
 |---|---:|---|
 | Œuf spécial, 50 espèces possibles | 500 pièces | Ouverture ou Incubateur → Mes œufs |
-| 60 accessoires, quatre pages de 15 | 400 pièces | Équipement → Halloween ou Noël |
+| 60 accessoires | 400 pièces | Équipement → Halloween ou Noël |
 
 Chaque œuf spécial donne uniquement une espèce de sa fête. Le bouton **Bestiaire** ouvre les 50 fiches correspondantes. Un œuf prêt attend dans son emplacement si la collection est pleine.
 
@@ -223,7 +251,7 @@ Chaque joueur commence avec un renard de braise, un loup de givre, un dragon d�
 - **Incubateur** — Sélectionner l’œuf puis cliquer sur « Incuber ». L’incubation dure 3 heures réelles, même hors connexion. Deux emplacements supplémentaires coûtent 500 et 1 000 cristaux. Terminer l’attente coûte 100 cristaux. « Faire éclore » révèle un familier de l’élément choisi.
 - **Pass** — Chaque groupe de cinq niveaux contient une récompense d’œufs classiques au cinquième niveau ou au quatrième si le cinquième a déjà trois récompenses. Cela représente 20 lots gratuits d’un œuf, 20 lots Premium de deux et 30 lots Élite de trois. Les œufs sont crédités dans « Mes œufs », y compris avec « Tout récupérer ». Les paliers déjà récupérés restent validés.
 - **Expéditions** — Envoyer un familier pour 5, 30 ou 120 minutes. Il devient indisponible jusqu’à récupération des pièces, des œufs et de l’XP. Une seule expédition à la fois.
-- **Boutique** — Dépenser des pièces pour obtenir des œufs, de la poudre ou des places supplémentaires. Les achats et les améliorations se confirment par un second clic.
+- **/boutique → Familiers** — Dépenser des pièces pour obtenir des œufs, de la poudre ou des places supplémentaires. Confirmer les achats dans le panier.
 
 | Rareté | Commun | Peu commun | Rare | Épique | Légendaire | Mythique |
 |---|---:|---:|---:|---:|---:|---:|
@@ -247,7 +275,7 @@ Installer le même JAR sur le serveur et les clients. Utiliser `/pass` dans le c
 
 - **Récompenses** — Gratuit, Premium, Halloween et Noël comptent 100 niveaux chacun. Élite et Été en comptent 150, Saint-Valentin 250 et Pâques 300. Compter 1 000 XP par niveau, départ au niveau 0. Chaque case comprend un lot de 1 à 3 récompenses. Les flèches et la molette parcourent les niveaux. Une carte donne sa récompense. « Tout récupérer » traite tous les paliers accessibles, y compris les pages hors écran. Les objets en surplus tombent aux pieds du joueur.
 - **Missions** — 2 300 missions. Chaque catégorie suit trois objectifs en parallèle. Valider chaque mission terminée puis cliquer sur le coffre bonus pour passer à la série suivante. Les missions quotidiennes se renouvellent à minuit UTC et les hebdomadaires tous les sept jours depuis le début de la saison.
-- **Boutique Pass** — Cliquer deux fois sur une offre pour confirmer. Élite ajoute 50 % d’XP sur les objectifs. Chaque parcours se débloque séparément.
+- **/boutique → Battle Pass** — Ajouter le parcours au panier puis valider. Élite ajoute 50 % d’XP sur les objectifs. Chaque parcours se débloque séparément.
 - **Packs** — Démarrage (Premium et 10 niveaux) à 1 390, Prestige (Élite, 25 niveaux et couronne) à 2 490, Progression (10 niveaux) à 900 cristaux. Un niveau coûte 100 cristaux et 25 niveaux en coûtent 1 990. Le serveur refuse les achats au-delà du plafond.
 - Collection : dans les paramètres, ouvrir « Collection ». Cliquer sur un objet pour aller à son premier palier Élite. Les 50 objets se répètent sur les 150 niveaux. Le bâton lance une boule de feu et la potion de mana réinitialise son délai. La clé ouvre le coffre astral de la collection. La cloche affiche les 30 derniers changements de niveau.
 - Défis d’Élite : cinq rangs de 100 défis accessibles à tous. Trois objectifs avancent en parallèle par rang. Après validation, un nouvel objectif prend la place du précédent. Cliquer sur les coffres de palier tous les 20 défis. Pour les donjons, détruire un générateur. Les boss sont le Wither et le dragon, le boss d’ombre est le Warden.

@@ -69,6 +69,6 @@ final class Club {
         if(!t.getBoolean("alerts") || t.getLong("alertHour")==now/3600 ||
                 t.getInt("favorites")!=0 && !favorite(t,id))return "";
         t.putLong("alertHour",now/3600);
-        return "★ Vente flash • "+Shop.OFFERS[id].name()+" • −25 % • "+Shop.price(id,now)+" cristaux • /pass";
+        return "★ Vente flash • "+Shop.OFFERS[id].name()+" • −25 % • "+Shop.price(id,now)+" cristaux • /boutique";
     }
 }

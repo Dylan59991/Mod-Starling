@@ -22,7 +22,7 @@ import static fr.dylan59991.starling.PetArt.*;
 
 final class PetScreen extends StarlingScreen {
     private static final String[] TABS={"Accueil","Collection","Bestiaire","Évolution","Incubateur",
-            "Équipement","Compétences","Expéditions","Boutique"};
+            "Équipement","Compétences","Expéditions"};
     private static final int[] ICONS={151,22,150,152,160,9,26,153,0};
     private static final int OPEN=9,SPIN=10,RESULT=11;
     private static final int W=1280,H=852;
@@ -34,7 +34,7 @@ final class PetScreen extends StarlingScreen {
     private DynamicTexture texture;
     private ResourceLocation location;
     private boolean typing;
-    private int option,partner=1,shopTheme,shopPage;
+    private int option,partner=1;
     private static final String[] SLOT_HINT={"Collier / Écharpe","Plastron / Harnais","Bottes / Cape","Médaillon / Chapeau / Couronne","Ailes"};
     private int tab,selected,preview,offset,rank=-1,elementFilter=-1,egg,slot,previous,ticks,poolPage;
     private String query="",confirm="";
@@ -136,9 +136,8 @@ final class PetScreen extends StarlingScreen {
         int step=delta<0?1:-1;
         if(tab==1 || tab==2) offset=Math.max(0,offset+step);
         else if(tab==0) cycle(step);
-        else if(tab==19 && option==0 || tab==17 || tab==21) offset+=step;
+        else if(tab==17 || tab==21) offset+=step;
         else if(tab==4 || tab==OPEN) selectEgg(Math.floorMod(egg+step,ELEMENT.length));
-        else if(tab==8 && shopTheme>0) shopPage=Math.floorMod(shopPage+step,Holiday.PER_THEME/15);
         else if(tab==5) gearPage=Math.floorMod(gearPage+step,Math.max(1,(gearList().length+13)/14));
         else return false;
         dirty=true;
@@ -183,8 +182,7 @@ final class PetScreen extends StarlingScreen {
             case 1,2 -> collection();
             case 4 -> incubator();
             case 5 -> equipment();
-            case 8 -> shop();
-            case 12,13,14,15,16,17,18,19,20,21 -> lab();
+            case 12,13,14,15,16,17,18,20,21 -> lab();
             case OPEN -> opening();
             case SPIN,RESULT -> reveal();
             default -> management();
@@ -209,13 +207,12 @@ final class PetScreen extends StarlingScreen {
         poolPage=0;
     }
     private void eggShop() {
-        go(19);
-        option=1;
+        MarketNetwork.open(15);
     }
     private void wallet(boolean showEgg) {
         int y=showEgg?27:69;
         if(showEgg) button(890,y,173,47,LUXE,eggIcon(egg),"× "+v("egg"+egg),"Obtenir des œufs",this::eggShop);
-        else button(890,y,173,47,LUXE,4,""+v("coins"),"Boutique • Œufs et accessoires",()->go(8));
+        else button(890,y,173,47,LUXE,4,""+v("coins"),"Starling Market • Familiers",()->MarketNetwork.open(7));
         button(1080,y,166,47,LUXE,1,""+v("gems"),"Cristaux gagnés • Incubateur",()->go(4));
     }
     private void header() {
@@ -235,11 +232,11 @@ final class PetScreen extends StarlingScreen {
         navigation(35,169,208);
     }
     private void navigation(int x,int y,int w) {
-        String[] names={"Accueil","Caractéristiques","Collection","Bestiaire","Équipement","Compétences","Arbre de talents","Évolution","Fusion","Reproduction","Incubateur","Expéditions","Personnalisation","Échanges","Ouverture","Boutique","Administration"};
-        int[] tabs={0,12,1,2,5,6,13,20,14,15,4,16,18,17,9,19,21};
-        int[] icons={151,24,22,150,9,26,19,152,1,160,160,153,11,78,160,4,85};
+        String[] names={"Accueil","Caractéristiques","Collection","Bestiaire","Équipement","Compétences","Arbre de talents","Évolution","Fusion","Reproduction","Incubateur","Expéditions","Personnalisation","Échanges","Ouverture","Administration"};
+        int[] tabs={0,12,1,2,5,6,13,20,14,15,4,16,18,17,9,21};
+        int[] icons={151,24,22,150,9,26,19,152,1,160,160,153,11,78,160,85};
         int count=t.getBoolean("op")?tabs.length:tabs.length-1;
-        int active=tab==8?19:tab==3?20:tab==7?16:tab;
+        int active=tab==3?20:tab==7?16:tab;
         int index=0;
         while(index<count && tabs[index]!=active) index++;
         sidebar.layout(x,y,w,600,count,9,index);
@@ -433,66 +430,7 @@ final class PetScreen extends StarlingScreen {
             area(x,705,55,81,ELEMENT[k]+" • Sélectionner pour un emplacement libre",()->egg=k);
         }
         button(971,681,257,54,PURPLE,eggIcon(egg),"Ouverture","Ouvrir immédiatement • "+ELEMENT[egg],()->go(OPEN));
-        button(971,742,257,54,TILE,0,"Obtenir des œufs","Boutique",this::eggShop);
-    }
-
-    private void holidayShop() {
-        int elem=5+shopTheme, first=PetGear.first(elem);
-        String title="Œuf • "+ELEMENT[elem];
-        a.box(268,245,956,111,LUXE);
-        tile(a,eggIcon(elem),329,300,102);
-        gold(title,484,282,24,213);
-        label("50 familiers",484,320,19,213);
-        button(610,270,181,59,AMBER,4,""+FESTIVE_EGG_PRICE,"Acheter cet œuf",()->
-                ask("holidayEgg",elem,0,title+" • "+FESTIVE_EGG_PRICE+" pièces"));
-        button(803,270,198,59,TILE,22,"Bestiaire","Les 50 familiers",()->{
-            go(2); elementFilter=elem; preview=ORIGINAL+(elem-6)*50;
-        });
-        button(1012,270,193,59,PURPLE,160,"Incuber","Mes œufs • "+v("egg"+elem),()->{egg=elem;go(4);});
-        for(int i=0;i<15;i++) {
-            int p=first+shopPage*15+i,x=268+i%5*193,y=368+i/5*113;
-            boolean owned=PetGear.power(t,p)>0;
-            a.box(x,y,184,106,owned?LUXE:TILE);
-            gold(PetGear.name(p),x+92,y+22,17,168);
-            tile(a,gearIcon(p),x+42,y+66,73);
-            if(owned) {
-                button(x+78,y+45,98,42,PURPLE,-1,PetGear.owner(t,p)<0?"Équiper":"Porté","Voir la pièce",()->{
-                    go(5);setFilter=elem;gearFilter=-1;gearPage=(p-first)/14;piece=p;
-                });
-            } else {
-                button(x+78,y+45,98,42,PANEL,4,""+PetGear.price(p),"Acheter • "+PetGear.name(p),()->
-                        ask("holidayGear",p,0,PetGear.name(p)+" • "+PetGear.price(p)+" pièces"));
-            }
-        }
-        int pages=Holiday.PER_THEME/15;
-        arrow(528,746,-1,()->shopPage=Math.floorMod(shopPage-1,pages));
-        gold("60 accessoires   •   "+(shopPage+1)+" / "+pages,746,746,23,342);
-        arrow(964,746,1,()->shopPage=(shopPage+1)%pages);
-    }
-
-    private void shop() {
-        for(int i=0;i<3;i++) {
-            int k=i;
-            button(269+323*i,188,309,47,i==shopTheme?PURPLE:TILE,i==0?160:eggIcon(5+i),
-                    i==0?"Classique":ELEMENT[5+i],"",()->{shopTheme=k;shopPage=0;});
-        }
-        if(shopTheme!=0) { holidayShop(); return; }
-        for(int i=0;i<9;i++) {
-            int k=i,x=269+i%3*323,y=246+i/3*145;
-            if(i==6) {
-                button(x,y,309,134,LUXE,160,"Tous les œufs","Voir les dix types d’œufs",this::eggShop);
-                continue;
-            }
-            int price=i<6?200:i==7?1000:100;
-            String name=i<6?"Œuf • "+ELEMENT[i]:i==7?"10 places":"5 poudres astrales";
-            a.box(x,y,309,134,PANEL);
-            tile(a,i<6?154+i:i==7?22:26,x+54,y+69,87);
-            gold(name,x+198,y+39,21,197);
-            button(x+107,y+68,181,49,LUXE,4,""+price,"Acheter avec des pièces",()->ask("shop",k,0,name+" • "+price+" pièces"));
-        }
-        button(270,703,297,66,PURPLE,160,"Ouverture","Mes œufs",()->go(OPEN));
-        button(589,703,298,66,TILE,160,"Incubateur","",()->go(4));
-        button(907,703,311,66,TILE,9,"Équipement","Acheter ou améliorer des pièces",()->go(5));
+        button(971,742,257,54,TILE,0,"Obtenir des œufs","Starling Market",this::eggShop);
     }
 
     private void management() {
@@ -503,7 +441,7 @@ final class PetScreen extends StarlingScreen {
         a.box(294,582,393,100,PANEL);
         gold("Niveau "+level(t,id)+"   •   Stade "+s+"/4",490,612,23,360);
         label("Poudre astrale • "+v("dust"),490,652,21,360);
-        button(293,713,393,54,TILE,0,"Boutique","",()->go(8));
+        button(293,713,393,54,TILE,0,"Starling Market","",()->MarketNetwork.open(7));
         a.box(733,194,493,576,PANEL);
         if(tab==3) {
             gold("Évolution du familier",980,242,31,435);
@@ -616,7 +554,7 @@ final class PetScreen extends StarlingScreen {
         label("Équipé • "+n+"/5",1120,554,19,187);
         a.text("2 • +10 % "+PetGear.BONUS[s],1120,598,17,n>=2?GREEN:LILAC,186);
         a.text("4 • +20 % vitesse",1120,643,17,n>=4?GREEN:LILAC,186);
-        if(lv==0) button(735,707,162,55,LUXE,4,""+PetGear.price(p),"Acheter cette pièce",()->ask("purchase",id,p,"Acheter • "+PetGear.price(p)+" pièces"));
+        if(lv==0) button(735,707,162,55,LUXE,4,"Marché","Accessoires de familiers",()->MarketNetwork.open(16));
         else button(735,707,162,55,PURPLE,9,"Équiper","Remplace la pièce portée",()->send("equip",id,p));
         button(905,707,164,55,TILE,152,"Améliorer",lv*5+" poudres",()->ask("upgrade",id,p,"Améliorer • "+lv*5+" poudres"));
         button(1077,707,144,55,LUXE,-1,"Retirer","",()->send("remove",id,p));
@@ -625,8 +563,7 @@ final class PetScreen extends StarlingScreen {
     private void opening() {
         scene(a,2,235,77,810,746);
         button(36,31,104,59,LUXE,28,"","Retour",()->{
-            if(previous==19) eggShop();
-            else go(previous);
+            go(previous);
         });
         wallet(true);
         a.text("Starling",640,58,65,0xffcbff,430);
@@ -740,7 +677,6 @@ final class PetScreen extends StarlingScreen {
             case 16 -> map(id);
             case 17 -> trades(id);
             case 18 -> customize(id);
-            case 19 -> market();
             case 20 -> upgrade(id);
             case 21 -> operators();
         }
@@ -904,58 +840,6 @@ final class PetScreen extends StarlingScreen {
             card(a,option==0?skins[i]:id,x,521,216,165,v(key+id)==i,false);
             button(x,702,216,56,v(key+id)==i?READY:TILE,-1,title,"Appliquer",()->send(option==0?"labSkin":option==2?"labFx":"labPose",id,k));
         }
-    }
-    private void market(){
-        panel(908,14,350,55,v("coins")+" pièces • "+v("gems")+" cristaux");
-        String[] groups={"Familiers","Œufs","Équipement","Consommables","Packs"};
-        for(int i=0;i<5;i++){
-            int k=i;
-            button(224+i*147,177,142,54,option==i?AMBER:PANEL,-1,groups[i],"",()->{option=k;offset=0;});
-        }
-        a.box(221,246,752,474,PANEL);
-        a.box(978,143,291,656,LUXE);
-        int id=preview;
-        if(option==1) {
-            gold("Œuf • "+ELEMENT[egg],1123,207,26,252);
-            tile(a,eggIcon(egg),1123,355,202);
-            label("En stock • "+v("egg"+egg),1123,491,24,245);
-            gold(eggPrice(egg)+" pièces",1123,539,22,247);
-            button(998,596,253,66,PURPLE,160,"Ouverture","Voir les récompenses",()->go(OPEN));
-            button(998,678,253,66,TILE,160,"Incubateur","Sélectionner cet œuf",()->go(4));
-        } else {
-            portrait(id,994,181,258,258);
-            label(RARITY[rarity(id)],1123,479,21,240);
-            for(int i=0;i<3;i++)label(new String[]{"Vie","Attaque","Défense"}[i]+" • "+stat(t,id,i),1123,536+i*46,21,245);
-            button(998,683,253,66,READY,1,owned(t,id)?"Obtenu":"Acheter • "+PetLab.price(id),"",()->ask("labBuy",id,0,name(id)));
-        }
-        if(option==0){
-            offset=Math.floorMod(offset,(COUNT+7)/8);
-            for(int i=0;i<8 && 8*offset+i<COUNT;i++){
-                int k=(8*offset+i+250)%COUNT,x=235+i%4*182,y=259+i/4*211;
-                card(a,k,x,y,171,149,id==k,false);
-                area(x,y,171,198,name(k),()->preview=k);
-                label(name(k),x+85,y+169,17,170);
-                gold(PetLab.price(k)+" cristaux",x+85,y+192,16,166);
-            }
-            arrow(261,696,-1,()->offset--);arrow(934,696,1,()->offset++);
-            label((offset+1)+" / "+((COUNT+7)/8),597,695,18,160);
-        }else if(option==1){
-            for(int i=0;i<ELEMENT.length;i++){
-                int k=i,x=237+i%5*145,y=267+i/5*210,price=eggPrice(i);
-                tile(a,eggIcon(i),x+68,y+51,99);
-                label("Stock • "+v("egg"+i),x+68,y+111,17,135);
-                area(x,y,138,125,"Voir l’œuf • "+ELEMENT[i],()->selectEgg(k));
-                button(x,y+128,138,59,i==egg?PURPLE:TILE,-1,ELEMENT[i],"Acheter • "+price+" pièces",()->{
-                    selectEgg(k);
-                    ask(k<6?"shop":k<8?"holidayEgg":"labEgg",k,k<8?0:k,"Œuf "+ELEMENT[k]+" • "+price+" pièces");
-                });
-            }
-        }else {
-            button(322,428,550,74,PURPLE,0,option==4?"Pack • 2 œufs et 15 poudres • 1 800 pièces":option==2?"Boutique des accessoires":"Œufs, places et poudres","",()->{
-                if(option==4)ask("labPack",0,0,"1 800 pièces");else {shopTheme=option==2?1:0;go(8);}
-            });
-        }
-        button(236,739,718,68,LUXE,0,"Boutique classique • Halloween et Noël","",()->go(8));
     }
     private void upgrade(int id){
         portrait(id,289,209,263,301);portrait(id,625,209,271,301);

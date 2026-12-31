@@ -57,7 +57,8 @@ final class PassData extends SavedData {
             next.putInt("coins", tag.getInt("coins"));
             Club.migrate(tag,next);
             next.putString("purchases",tag.getString("purchases"));
-            next.putIntArray("basket",Shop.basket(tag));
+            next.putIntArray("basket",tag.getIntArray("basket"));
+            if(tag.contains("marketStars"))next.put("marketStars",tag.getCompound("marketStars"));
             next.putInt("basketRev",tag.getInt("basketRev"));
             if(tag.contains("crates")) next.put("crates",tag.getCompound("crates"));
             if (tag.contains("pets")) next.put("pets",tag.getCompound("pets"));
@@ -157,6 +158,8 @@ final class PassData extends SavedData {
         return id-TRACK_START[row]<level(t.getInt("xp"));
     }
 
+    static int packPrice(int id){return switch(id){case 1->1390;case 2->2490;case 3,110->900;case 125->1990;default->(id-100)*100;};}
+
     record State(PassData data, CompoundTag tag) {
         CompoundTag snapshot(ServerPlayer p) {
             var copy = tag.copy();
@@ -226,13 +229,13 @@ final class PassData extends SavedData {
             int levels, cost;
             switch(id) {
                 case 0 -> { levels=0; cost=PRICES[2]; }
-                case 1 -> { levels=10; cost=1390; }
-                case 2 -> { levels=25; cost=2490; }
-                case 3 -> { levels=10; cost=900; }
+                case 1 -> { levels=10; cost=packPrice(id); }
+                case 2 -> { levels=25; cost=packPrice(id); }
+                case 3 -> { levels=10; cost=packPrice(id); }
                 default -> {
                     if(id<=100 || id>400) return "Quantité invalide";
                     levels=id-100;
-                    cost=levels==25?1990:levels==10?900:levels*100;
+                    cost=packPrice(id);
                 }
             }
             if ((id==1 && tag.getBoolean("buy0")) || ((id==0 || id==2) && tag.getBoolean("elitePass")))

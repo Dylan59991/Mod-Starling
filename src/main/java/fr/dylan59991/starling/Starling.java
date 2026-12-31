@@ -23,6 +23,7 @@ public final class Starling {
         CollectionItems.BLOCKS.register(context.getModEventBus());
         Rewards.ITEMS.register(context.getModEventBus());
         PassNetwork.register();
+        MarketNetwork.register();
         PetNetwork.register();
         Companion.TYPES.register(context.getModEventBus());
         TABS.register("main", () -> CreativeModeTab.builder()

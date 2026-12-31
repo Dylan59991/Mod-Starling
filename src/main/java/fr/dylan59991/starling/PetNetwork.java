@@ -17,7 +17,7 @@ import java.util.concurrent.ThreadLocalRandom;
 @Mod.EventBusSubscriber(modid=Starling.MOD_ID)
 public final class PetNetwork {
     private static final SimpleChannel CHANNEL=NetworkRegistry.newSimpleChannel(
-            new ResourceLocation("starling","pets"),()->"4","4"::equals,"4"::equals);
+            new ResourceLocation("starling","pets"),()->"5","5"::equals,"5"::equals);
     record Request(String action,int id,int option,int revision) {}
     record Response(CompoundTag state,String message,boolean open) {}
     private static final WeakHashMap<ServerPlayer,Integer> LAST=new WeakHashMap<>();
@@ -42,6 +42,7 @@ public final class PetNetwork {
         var wallet=state.tag();
         var pets=Pets.data(wallet);
         String msg="";
+        if(java.util.Set.of("shop","purchase","holidayEgg","holidayGear","labBuy","labEgg","labPack").contains(r.action)){MarketNetwork.show(p,7,"");return;}
         if(!r.action.equals("sync")) {
             if(pets.getInt("rev")!=r.revision) msg="Données mises à jour";
             else {

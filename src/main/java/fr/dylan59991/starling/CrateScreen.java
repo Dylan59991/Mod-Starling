@@ -131,7 +131,7 @@ final class CrateScreen extends StarlingScreen {
         art = null;
     }
 
-    private static final String[] TITLES={"Crates","Clés","Boutique","Collection","Historique","Succès","Événements","Administration","Aperçu","Statistiques","Récompenses obtenues","Crates du serveur"};
+    private static final String[] TITLES={"Crates","Clés","Marché","Collection","Historique","Succès","Événements","Administration","Aperçu","Statistiques","Récompenses obtenues","Crates du serveur"};
     private void mask(int x,int y,int w,int h){
         art.g.setColor(new java.awt.Color(0x160c21));art.g.fillRect(x,y,w,h);
     }
@@ -141,16 +141,16 @@ final class CrateScreen extends StarlingScreen {
         mask(948,35,115,34);mask(1127,35,120,34);
         art.text(""+value("coins"),1002,52,21,WHITE,101);
         art.text(""+value("gems"),1180,52,21,WHITE,100);
-        area(902,24,354,56,"Boutique de clés",()->go(2));
-        int[] icons={0,78,4,22,12,21,20,83};
-        int count=flag("admin")?8:7;
-        int active=page>=8?0:page;
+        area(902,24,354,56,"Starling Market • Clés",()->MarketNetwork.open(8));
+        int[] pages={0,1,3,4,5,6,7},icons={0,78,22,12,21,20,83};
+        int count=flag("admin")?7:6;
+        int active=page>=8?0:page>2?page-1:page;
         // The labels and selected glow are baked into the original paintings.
         mask(9,139,220,504);
         sidebar.layout(16,150,206,479,count,6,active);
         for(int i=sidebar.first();i<sidebar.end();i++) {
-            int k=i,y=150+83*(i-sidebar.first());
-            art.tab(16,y,180,64,icons[i],TITLES[i],i==active);
+            int k=pages[i],y=150+83*(i-sidebar.first());
+            art.tab(16,y,180,64,icons[i],TITLES[k],i==active);
             area(16,y,180,64,"",()->go(k));
         }
         paintRail(art,sidebar);
@@ -161,7 +161,7 @@ final class CrateScreen extends StarlingScreen {
         switch(page){
             case 0->main();
             case 1->keys();
-            case 2->shop();
+
             case 3,8->grid();
             case 5->achievements();
             case 7->admin();
@@ -263,7 +263,7 @@ final class CrateScreen extends StarlingScreen {
         }
         if(closed)art.text("Crate fermée",915,585,22,GOLD,432);
         else {
-            button(625,557,279,57,AMBER,4,"Clés • "+quantity*rules().getInt("cost"+custom),"Acheter "+quantity+" clé(s)",()->send("customBuy",custom,quantity));
+            button(625,557,279,57,TILE,4,"Obtenir des clés","Starling Market",()->MarketNetwork.open(8));
             button(925,557,279,57,READY,78,confirmBatch==custom+TYPES.length?"Confirmer":"Ouvrir ×"+quantity,"",()->open(custom,quantity,true));
         }
     }
@@ -294,26 +294,16 @@ final class CrateScreen extends StarlingScreen {
         art.text(value("physical"+selected)+" en inventaire",1127,391,20,WHITE,245);
         art.text(value("key"+selected)+" virtuelles",1127,427,20,LILAC,245);
         art.text("Clic droit sur la clé en main",1127,478,18,GOLD,248);
-        art.text("Pass • Crates • Boutique",1127,512,17,WHITE,246);
-        String[] actions={"Voir la crate",selected<7?"3 → "+TYPES[selected+1]:"Rang maximal",(5+selected)+" fragments → 1 clé","Boutique"};
+        art.text("Pass • Crates • Marché",1127,512,17,WHITE,246);
+        String[] actions={"Voir la crate",selected<7?"3 → "+TYPES[selected+1]:"Rang maximal",(5+selected)+" fragments → 1 clé","Marché"};
         button(1006,572,242,58,PURPLE,-1,actions[sub],"",()->{
-            if(sub==0)go(0);else if(sub==3)go(2);else send(sub==1?"fuse":"fragment",selected,1);
+            if(sub==0)go(0);else if(sub==3)MarketNetwork.open(8);else send(sub==1?"fuse":"fragment",selected,1);
         });
     }
     private void nav(int x,int y,int pages){
         button(x,y,50,39,TILE,-1,"‹","Précédent",()->offset=Math.floorMod(offset-1,pages));
         art.text((offset+1)+" / "+pages,x+111,y+19,19,WHITE,103);
         button(x+171,y,50,39,TILE,-1,"›","Suivant",()->offset=(offset+1)%pages);
-    }
-    private void shop(){
-        art.box(247,153,1017,523,PANEL);
-        for(int i=0;i<TYPES.length;i++){
-            int k=i,x=261+198*(i%5),y=174+164*(i/5);
-            art.box(x,y,186,146,LUXE);
-            art.icon(physical(i),x+93,y+38,70);
-            art.text(TYPES[i],x+93,y+82,19,WHITE,171);
-            button(x+10,y+99,166,39,PURPLE,4,""+CrateNetwork.price(i),"Acheter une clé virtuelle",()->send("buy",k,1));
-        }
     }
     private void grid(){
         art.box(241,147,1021,530,PANEL);

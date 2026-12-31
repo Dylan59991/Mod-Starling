@@ -10,6 +10,7 @@ final class Loot {
     static final String[] IDS={"commune","inhabituelle","rare","epique","legendaire","mythique","divine","cosmique","familiers","pass","event","mystere","anniversaire"};
     // 238 and 250 already belong to other rewards in existing saves.
     static final int BIRTHDAY=12, BIRTHDAY_KEY=817, BIRTHDAY_TOKEN=818;
+    static int keyPrice(int type){return 300+150*type;}
     static int physical(int type){return type==BIRTHDAY?BIRTHDAY_KEY:226+type;}
     static int virtual(int type){return type==BIRTHDAY?BIRTHDAY_TOKEN:238+type;}
     static final int[] DEFAULT={400,250,150,100,60,30,9,1};
