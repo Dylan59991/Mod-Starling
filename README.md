@@ -1,8 +1,8 @@
 # Starling
 
-[Télécharger Starling 0.10.0 pour Forge 1.20.1](releases/starling-1.20.1-0.10.0.jar)
+[Télécharger Starling 0.11.0 pour Forge 1.20.1](releases/starling-1.20.1-0.11.0.jar)
 
-[Starling Market en jeu](docs/0.10.0/README.md) · [Atelier, Club et ouvertures ×50 en jeu](docs/0.9.0/README.md) · [Boutique, Pass et crate Anniversaire en jeu](docs/0.8.0/README.md) · [Menus défilants 0.7.4 en jeu](docs/0.7.4/README.md) · [Œufs virtuels 0.7.3 en jeu](docs/0.7.3/README.md) · [Infobulles 0.7.2 en jeu](docs/0.7.2/README.md) · [Battle Pass 0.7.1 en jeu](docs/0.7.1/README.md) · [Galerie de la version 0.7.0 en jeu](docs/0.7.0/README.md)
+[Boutique Premium, catalogue et offres flash en jeu](docs/0.11.0/README.md) · [Starling Market en jeu](docs/0.10.0/README.md) · [Atelier, Club et ouvertures ×50 en jeu](docs/0.9.0/README.md) · [Boutique, Pass et crate Anniversaire en jeu](docs/0.8.0/README.md) · [Menus défilants 0.7.4 en jeu](docs/0.7.4/README.md) · [Œufs virtuels 0.7.3 en jeu](docs/0.7.3/README.md) · [Infobulles 0.7.2 en jeu](docs/0.7.2/README.md) · [Battle Pass 0.7.1 en jeu](docs/0.7.1/README.md) · [Galerie de la version 0.7.0 en jeu](docs/0.7.0/README.md)
 
 Minecraft Java 1.20.1 · Forge 47.4.0 · Java 17
 
@@ -11,6 +11,17 @@ Minecraft Java 1.20.1 · Forge 47.4.0 · Java 17
 [Projets Blockbench des 350 familiers](blockbench/README.md) · [150 portraits classiques](docs/familiers-3d.png) · [100 portraits de fête](docs/familiers-fetes.png) · [120 accessoires de fête](docs/accessoires-fetes.png)
 
 Les commandes de départ sont `/boutique`, `/pass`, `/crates` et `/familier`. L’onglet créatif Starling contient les 226 objets enregistrés, dont les clés physiques et les 150 reliques. Les soldes virtuels et le bestiaire appartiennent au compte du joueur dans le monde.
+
+## Catalogue, Premium et offres flash • 0.11.0
+
+Dans **/boutique**, utiliser la colonne de gauche pour ouvrir les nouveaux écrans. La boutique contient 850 offres de base, auxquelles s’ajoutent les clés des crates créées dans le monde.
+
+- **Catalogue** propose deux présentations. La grille affiche dix produits par page et la liste cinq, avec un bouton de comparaison. Le tri par popularité compte les unités achetées dans ce monde depuis la mise à jour. Sélectionner une ou plusieurs raretés, déplacer les deux extrémités de la barre de prix ou filtrer les promotions et les favoris. La recherche ignore les accents. **En stock** masque notamment les Pass acquis, les équipements possédés et les clés de crates désactivées.
+- **Boutique Premium** propose huit exclusivités, des packs, des cosmétiques et des articles rares. Les StarGems correspondent aux cristaux violets déjà gagnés dans le jeu. Aucun paiement en argent réel.
+- **Offres Flash** affiche cinq offres spéciales dont les réductions tournent chaque heure. Le bouton **Objets du mod** ouvre la [liste complète des 226 objets physiques de Starling](docs/0.11.0/objets.md). Les cinq articles en tête de liste bénéficient d’une remise horaire de 35 à 60 %. Les autres restent au prix normal. Survoler un article pour connaître le délai avant sa prochaine remise. La sélection couvre tout le registre en 46 créneaux au maximum.
+- **Promotions en cours** rassemble aussi les offres du jour et la vente horaire à −25 %. Un changement de tarif rend la confirmation précédente invalide. Vérifier le total avant de confirmer à nouveau.
+
+La Monture Éthérée se présente sous forme de cristal. Un clic droit dans le vide en terrain dégagé consomme le cristal et invoque un cheval apprivoisé, sellé et lumineux. Tenir le cristal Aura Astrale dans l’une des mains pour afficher un cercle de particules. Les autres éditions utilisent les modèles existants avec des enchantements et des noms spécifiques. Les lots Crate Premium, Crate Flash et Crate Légendaire donnent respectivement dix clés Divines, cinq clés Épiques et trois clés Légendaires virtuelles.
 
 ## Starling Market • 0.10.0
 
@@ -36,7 +47,7 @@ Cliquer sur un article ou sur **+** l’ajoute au panier. **Maj + clic** ajoute 
 
 Le serveur vérifie le panier avant la distribution. Un achat impossible bloque toute la commande. Retirer la ligne concernée avec **−** puis confirmer à nouveau. Les œufs, clés, équipements, Pass et familiers sont crédités dans leur système d’origine. Pour les objets physiques, prévoir de la place dans l’inventaire. Le surplus tombe au sol aux pieds du joueur.
 
-La réduction du Club, les coupons et les points de fidélité s’appliquent aux articles en cristaux, hors licences et progression du Pass, abonnements et échanges. L’historique réunit les 30 derniers paiements. Cliquer sur **Flash** dans le bandeau des offres vedettes pour retrouver la promotion horaire. Les cinq remises en pièces changent de place chaque jour à minuit UTC. Le prix du lot est arrondi à la dizaine inférieure. Vérifier le total après un changement de promotion.
+La réduction du Club, les coupons et les points de fidélité s’appliquent aux articles en cristaux, hors licences et progression du Pass, abonnements et échanges. L’historique réunit les 30 derniers paiements. Depuis les offres vedettes, cliquer sur **Flash → Promotions en cours** pour retrouver la promotion horaire. Les cinq remises en pièces changent de place chaque jour à minuit UTC. Le prix du lot est arrondi à la dizaine inférieure. Vérifier le total après un changement de promotion.
 
 Les Ailes Astrales sont des élytres avec Solidité III. L’Épée Céleste est une épée astrale avec Tranchant V. Givrelin est un pack contenant le Renard givré, dix œufs de Glace et cinquante poudres. Un renard déjà obtenu suit les règles de doublon du bestiaire. Le lot Crate Mythique donne dix clés virtuelles Mythiques.
 
@@ -62,7 +73,7 @@ Le bouton **Serveur** ouvre les coffres personnalisés. Obtenir les clés virtue
 
 ### Boutique et Club
 
-Dans **/boutique → Catalogue**, trier les prix actuels, choisir une rareté et cliquer sur l’étoile d’une offre pour l’enregistrer. Sélectionner **Comparer** sur deux offres pour lire leur contenu côte à côte. Voir les conditions du Club dans le guide Starling Market.
+Dans **/boutique → Catalogue**, trier les prix actuels, choisir une rareté et cliquer sur l’étoile d’une offre pour l’enregistrer. Passer en vue liste puis sélectionner **Comparer** sur deux offres pour lire leur contenu côte à côte. Voir les conditions du Club dans le guide Starling Market.
 
 | Avantage | Conditions |
 |---|---|
@@ -82,7 +93,7 @@ Installer la même version sur le client et le serveur. Les anciens paliers et l
 
 Dans **/boutique**, cliquer sur une offre pour ajouter une unité. **Catalogue • Recherche** permet de saisir le nom d’une offre ou d’un objet inclus. Les boutons + et − ajustent les quantités. Le panier est sauvegardé par joueur et accepte 64 articles. Vérifier le total et le solde prévu avant de cliquer sur **Acheter**, puis **Confirmer**. Les objets physiques qui dépassent la capacité de l’inventaire tombent aux pieds du joueur avec leur propriétaire défini.
 
-Une offre bénéficie de 25 % de réduction par heure, avec un prix arrondi au cristal le plus proche. Cliquer sur **Flash** pour la retrouver. Le serveur vérifie le prix au moment du paiement et demande une nouvelle confirmation si la promotion a changé. **Historique** conserve les 30 derniers achats effectués depuis la mise à jour dans la boutique générale et les achats de parcours et packs du Pass. Depuis la 0.10.0 les paiements des familiers et des crates sont également consignés dans cet historique.
+Une offre bénéficie de 25 % de réduction par heure, avec un prix arrondi au cristal le plus proche. Cliquer sur **Flash → Promotions en cours** pour la retrouver. Le serveur vérifie le prix au moment du paiement et demande une nouvelle confirmation si la promotion a changé. **Historique** conserve les 30 derniers achats effectués depuis la mise à jour dans la boutique générale et les achats de parcours et packs du Pass. Depuis la 0.10.0 les paiements des familiers et des crates sont également consignés dans cet historique.
 
 ### Recherche et aperçu 3D
 
@@ -190,7 +201,7 @@ Les 100 nouvelles espèces portent les numéros 250 à 349. Les œufs Brillant e
 
 ## Compilation et contrôle en jeu
 
-1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.10.0.jar`.
+1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.11.0.jar`.
 2. Lancer `./gradlew runClient`. Sous Windows, remplacer `./gradlew` par `.\gradlew.bat`.
 3. Créer un monde en mode Créatif, ouvrir l’inventaire avec E et parcourir les pages avec les flèches.
 4. Survoler l’étoile pour vérifier le nom Starling, puis cliquer dessus. Vérifier la présence des objets, des clés et des blocs. La barre d’accès rapide conserve les objets du joueur.

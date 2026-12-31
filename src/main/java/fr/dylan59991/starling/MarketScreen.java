@@ -29,6 +29,13 @@ final class MarketScreen extends StarlingScreen {
     private int page,offset,ticks,banner,sort,rarity=-1,left=-1,right=-1,confirm=-1;
     private String query="",approved="";
     private boolean typing,favorites;
+    private MarketFilters filters=new MarketFilters();
+    private int premiumTab;
+    private int priceDrag;
+    private static final int[] NAV={0,ALL,1,2,3,4,5,6,7,8,9,10,PREMIUM_PAGE,11,FLASH,12,13,14,15,16,CART,HISTORY,CLUB};
+    private static final int[] ICONS={96,22,32,45,55,61,50,70,10,78,8,93,11,27,19,20,30,11,98,76,92,12,11};
+    private static final int[] COLORS={0xffe6bc,0x83ef65,0x71caff,0xe688ff,0xffbe53,0xff7660,0xb6acff,0xf4ddff};
+
 
     private MarketScreen(MarketNetwork.View view){
         super(Component.literal("Starling Market"),720);
@@ -63,7 +70,9 @@ final class MarketScreen extends StarlingScreen {
     private void go(int next){
         page=next;offset=0;confirm=-1;
         query=approved="";
-        typing=page==ALL;
+        filters=new MarketFilters();
+        premiumTab=priceDrag=0;
+        typing=false;
         favorites=false;rarity=-1;sort=0;
         dirty=true;
     }
@@ -87,6 +96,7 @@ final class MarketScreen extends StarlingScreen {
     @Override protected boolean scrollContent(double delta){
         int by=delta<0?1:-1;
         if(page==0)banner=Math.floorMod(banner+by,4);
+        else if(page==PREMIUM_PAGE)premiumTab=Math.floorMod(premiumTab+by,4);
         else offset=Math.max(0,offset+by);
         dirty=true;
         return true;
@@ -108,7 +118,7 @@ final class MarketScreen extends StarlingScreen {
     }
     @Override public boolean isPauseScreen(){return false;}
     @Override public void tick(){
-        if(++ticks%20==0 && page==0)dirty=true;
+        if(++ticks%20==0 && (page==0 || page==FLASH))dirty=true;
         if(ticks%100==0)send("sync",0);
     }
     @Override public void removed(){
@@ -133,6 +143,7 @@ final class MarketScreen extends StarlingScreen {
         art.g.drawImage(CrateArt.sheet("market"),0,0,1280,720,null);
         header();
         if(page==0)home();
+        else if(page==ALL || page==PREMIUM_PAGE || page==FLASH)showcase();
         else{
             art.g.setColor(new Color(0x100b1f));
             art.g.fillRect(798,116,338,24);
@@ -168,16 +179,18 @@ final class MarketScreen extends StarlingScreen {
             area(x[i],58,146,40,tips[i],()->go(dest[k]));
         }
         area(489,0,303,116,"Accueil • Starling Market",()->go(0));
-        sidebar.layout(36,121,235,525,TABS.length,14,page);
-        int[] icons={96,32,45,55,61,50,70,10,78,8,93,27,20,30,11,98,76,22,92,12,11};
+        int selected=-1;
+        for(int i=0;i<NAV.length;i++)if(NAV[i]==page)selected=i;
+        sidebar.layout(36,121,235,526,NAV.length,16,selected);
+        art.g.setColor(new Color(0x10091b));
+        art.g.fillRect(35,120,222,526);
         for(int i=sidebar.first();i<sidebar.end();i++){
-            int k=i,y=121+(i-sidebar.first())*37+(i-sidebar.first())/2;
-            if(page!=0 || sidebar.first()>0){
-                art.g.setColor(new Color(0x110b1c));
-                art.g.fillRect(36,y-1,215,39);
-                art.tab(41,y+1,204,32,icons[i],TABS[i],i==page);
-            }
-            area(37,y,211,36,TABS[i],()->go(k));
+            int id=NAV[i],y=122+(i-sidebar.first())*33;
+            String name=id==PREMIUM_PAGE?"Boutique Premium":id==FLASH?"Offres Flash":TABS[id];
+            art.box(40,y,205,29,id==page?PURPLE:PANEL);
+            art.icon(ICONS[i],66,y+14,28);
+            art.text(name,160,y+14,17,id==page?GOLD:WHITE,155);
+            area(37,y,211,32,name,()->go(id));
         }
         paintRail(art,sidebar);
     }
@@ -192,7 +205,12 @@ final class MarketScreen extends StarlingScreen {
         }
     }
     private String hint(Product p){return p.name()+" • "+p.price()+p.unit()+"\n"+p.detail()+"\nAjouter au panier"+(p.unique()?"":" • Maj + clic pour 10");}
-    private void add(int id){send(hasShiftDown()?"addTen":"addCart",id);}
+    private void add(int id){
+        var product=market.get(id);
+        if(closed(product,rules())){note("Crate fermée");return;}
+        if(product.kind()==Kind.TRACK && !available(product,state,rules())){note("Pass indisponible ou déjà actif");return;}
+        send(hasShiftDown()?"addTen":"addCart",id);
+    }
     private void home(){
         int[] slides={0,14,Shop.flash(now),7};
         if(banner>0){
@@ -216,7 +234,7 @@ final class MarketScreen extends StarlingScreen {
         area(1078,149,58,120,"Suivant",()->banner=(banner+1)%4);
         area(353,140,720,132,banner==0?hint(market.get(0)):"Découvrir",()->{
             if(banner==0)add(0);
-            else if(banner==2){go(ALL);query=Shop.OFFERS[Shop.flash(now)].name();typing=false;}
+            else if(banner==2)go(FLASH);
             else go(slides[banner]);
         });
         String[] labels={"Recherche","Pass","Panier ("+count()+")","Club","Historique"};
@@ -246,7 +264,7 @@ final class MarketScreen extends StarlingScreen {
             area(x,528,198,157,hint(market.get(id)),()->add(id));
         }
         art.text("Flash −25 % • "+Shop.OFFERS[Shop.flash(now)].name(),915,498,18,GOLD,396);
-        area(706,479,427,37,"Voir la vente flash",()->{go(ALL);query=Shop.OFFERS[Shop.flash(now)].name();typing=false;});
+        area(706,479,427,37,"Voir la vente flash",()->go(FLASH));
     }
     private void browse(int length,int size,int x,int y,int width){
         int max=Math.max(0,length-size);
@@ -284,7 +302,7 @@ final class MarketScreen extends StarlingScreen {
         int top=pets?294:253;
         if(!cart){
             button(306,top,245,32,TILE,new String[]{"Tri par prix","Prix croissant","Prix décroissant"}[sort],"Par monnaie",()->{sort=(sort+1)%3;offset=0;});
-            button(562,top,263,32,rarity<0?TILE:PURPLE,rarity<0?"Toutes les raretés":Loot.TYPES[rarity],"Changer la rareté",()->{rarity=rarity==7?-1:rarity+1;offset=0;});
+            button(562,top,263,32,rarity<0?TILE:PURPLE,rarity<0?"Toutes les raretés":MarketFilters.RANKS[rarity],"Changer la rareté",()->{rarity=rarity==7?-1:rarity+1;offset=0;});
             int n=(left<0?0:1)+(right<0?0:1);
             button(836,top,288,32,n==2?PURPLE:TILE,"Comparer • "+n+" / 2","Choisis deux offres avec ⇄",()->{
                 if(n==2)go(COMPARE);
@@ -297,12 +315,12 @@ final class MarketScreen extends StarlingScreen {
             var p=list.get(offset+i);
             int id=p.id(),y=cart?255+64*i:top+43+i*58;
             int h=cart?55:49;
-            boolean daily=id>=10 && id<15;
-            boolean flash=id==Shop.flash(now) || daily;
+            int discount=FlashSales.discount(id,now);
+            boolean flash=discount!=0;
             art.box(306,y,818,h,flash?LUXE:TILE);
-            art.icon(p.icon(),338,y+h/2,h-4);
+            productArt(p,338,y+h/2,h-4);
             art.text(p.name(),484,y+15,18,WHITE,226);
-            art.text((flash?"−"+(daily?sale(id-10,now):25)+" % • ":"")+Loot.TYPES[p.rank()],484,y+35,15,flash?GOLD:LILAC,226);
+            art.text((flash?"−"+discount+" % • ":"")+MarketFilters.RANKS[p.rank()],484,y+35,15,flash?GOLD:LILAC,226);
             art.icon(p.coins()?4:1,624,y+h/2,27);
             art.text(""+p.price(),674,y+h/2,18,GOLD,62);
             area(306,y,399,h,hint(p),()->add(id));
@@ -338,6 +356,277 @@ final class MarketScreen extends StarlingScreen {
             else {approved="";send("checkout",0);}
         });
     }
+    private void showcase(){
+        var sheet=CrateArt.sheet("market_layers");
+        int section=page==PREMIUM_PAGE?0:page==ALL?1:2;
+        int[] cuts={2,226,427,626};
+        int bottom=section==0?271:section==1?232:296;
+        art.box(272,112,984,583,LUXE);
+        art.g.setColor(new Color(0x10071b));
+        art.g.fillRect(278,118,972,571);
+        art.g.drawImage(sheet,280,122,1248,bottom,2,cuts[section],1252,cuts[section+1]-2,null);
+        art.g.setColor(new Color(GOLD));
+        art.g.fillRect(278,bottom,972,3);
+        // Keep the central crest above the new panels.
+        var oldClip=art.g.getClip();
+        art.g.clip(new java.awt.Polygon(new int[]{489,793,740,641,546},new int[]{102,102,122,136,122},5));
+        art.g.drawImage(CrateArt.sheet("market"),0,0,1280,720,null);
+        art.g.setClip(oldClip);
+        button(1111,17,144,33,TILE,"Panier ("+count()+")","Voir ma commande",()->go(CART));
+        switch(page){
+            case PREMIUM_PAGE -> premium();
+            case FLASH -> flash();
+            default -> grid();
+        }
+    }
+
+    private void sprite(int tile,int x,int y,int w,int h){
+        var sheet=CrateArt.sheet("market_layers");
+        int sx=tile%4*313,sy=tile<4?645:939;
+        art.g.drawImage(sheet,x-w/2,y-h/2,x+(w+1)/2,y+(h+1)/2,sx+3,sy,sx+310,sy+242,null);
+    }
+    private static final class OriginalArt {
+        static final java.awt.image.BufferedImage[] ITEMS=java.util.Arrays.stream(Catalog.ITEMS)
+                .map(key->PassArt.load("../item/"+key)).toArray(java.awt.image.BufferedImage[]::new);
+    }
+    private void productArt(Product p,int x,int y,int size){
+        int id=p.id();
+        if(id>=900 && id<=912){
+            var original=OriginalArt.ITEMS[id-900];
+            art.g.drawImage(original,x-size/2,y-size/2,size,size,null);
+        }
+        else if(id>=930 && id<=937)sprite(id-930,x,y,size,size);
+        else if(id==942 || id==943 || id==944 || id==959)
+            sprite(id==942?5:id==944?0:6,x,y,size,size);
+        else art.icon(p.icon(),x,y,size);
+    }
+    private void cartIcon(int x,int y){
+        art.box(x-17,y-14,34,28,LUXE);
+        var g=art.g;
+        g.setColor(new Color(GOLD));
+        g.fillPolygon(new int[]{x-10,x+11,x+8,x-7},new int[]{y-6,y-6,y+3,y+3},4);
+        g.fillRect(x-13,y-9,6,3);
+        g.fillOval(x-7,y+5,5,5);
+        g.fillOval(x+5,y+5,5,5);
+    }
+    private void purchaseZone(Product p,int x,int y,int w,int h,String extra){
+        String text=hint(p);
+        if(!extra.isEmpty())text=p.name()+" • "+p.price()+p.unit()+"\n"+extra+"\n"+p.detail()+"\nAjouter au panier";
+        area(x,y,w,h,text,()->add(p.id()));
+    }
+    private void premium(){
+        art.text("Boutique Premium",718,174,44,GOLD,398);
+        art.text("Articles exclusifs achetables avec des StarGems !",718,222,19,WHITE,400);
+        String[] names={"Exclusivités","Packs Premium","Cosmétiques","Articles Rares"};
+        int[] icons={19,93,8,1};
+        int[][] groups={
+                {930,931,932,933,934,935,936,937},
+                {0,2,130,131,16,18,936,935},
+                {930,931,932,937,15,4,5,944},
+                {933,934,935,17,1,3,6,8}
+        };
+        for(int i=0;i<4;i++){
+            int k=i,x=290+239*i;
+            art.box(x,285,229,42,premiumTab==i?PURPLE:LUXE);
+            art.icon(icons[i],x+30,306,36);
+            art.text(names[i],x+131,306,20,WHITE,174);
+            area(x,282,230,47,names[i],()->premiumTab=k);
+        }
+        for(int i=0;i<8;i++){
+            int x=290+i%4*239,y=341+i/4*170;
+            var p=market.get(groups[premiumTab][i]);
+            art.box(x,y,229,159,LUXE);
+            art.g.setColor(new Color(0x10071b));
+            art.g.fillRect(x+6,y+7,217,144);
+            if(p.id()>=930 && p.id()<=937)sprite(p.id()-930,x+115,y+53,155,94);
+            else productArt(p,x+115,y+53,92);
+            if(p.id()==936)art.text("×10",x+194,y+83,18,WHITE,50);
+            art.text(p.id()==936?"Crate Premium":p.name(),x+115,y+107,18,WHITE,213);
+            art.box(x+8,y+123,213,31,TILE);
+            art.icon(1,x+77,y+138,28);
+            art.text(""+p.price(),x+133,y+138,21,WHITE,100);
+            purchaseZone(p,x,y,229,159,"");
+        }
+    }
+    private void flash(){
+        art.text("Offres Flash",628,178,54,GOLD,403);
+        art.text("Des réductions exceptionnelles",633,222,22,WHITE,397);
+        art.text("pendant une durée limitée !",633,248,22,WHITE,397);
+        long seconds=Math.max(0,3600-now%3600-(System.currentTimeMillis()-synced)/1000);
+        art.box(514,270,500,48,LUXE);
+        art.text("Fin de l’offre dans   %02d min %02d s".formatted(seconds/60,seconds%60),765,294,23,WHITE,477);
+        for(int i=0;i<5;i++){
+            int x=287+192*i,y=335;
+            var p=market.get(940+i);
+            art.box(x,y,184,268,LUXE);
+            art.g.setColor(new Color(0x10071b));
+            art.g.fillRect(x+6,y+8,172,251);
+            productArt(p,x+94,412,120);
+            if(i==1 || i==3)art.text(i==1?"×64":"×5",x+147,450,17,WHITE,51);
+            var old=art.g.getTransform();
+            art.g.rotate(-.22,x+42,358);
+            art.g.setColor(new Color(0xc51729));
+            art.g.fillRoundRect(x-3,340,86,36,9,9);
+            art.text("−"+FlashSales.discount(p.id(),now)+"%",x+40,358,25,WHITE,77);
+            art.g.setTransform(old);
+            art.text(p.name().split(" ×")[0],x+92,483,18,WHITE,168);
+            art.text(MarketFilters.RANKS[p.rank()],x+92,512,17,COLORS[p.rank()],152);
+            art.icon(p.coins()?4:1,x+27,542,21);
+            art.text(""+market.original(p),x+76,542,17,LILAC,70);
+            art.g.setColor(new Color(0xff6262));
+            art.g.fillRect(x+41,542,70,2);
+            art.box(x+11,557,121,35,TILE);
+            art.icon(p.coins()?4:1,x+29,574,25);
+            art.text(""+p.price(),x+85,574,22,GOLD,78);
+            cartIcon(x+154,574);
+            purchaseZone(p,x,y,184,269,"");
+        }
+        button(301,627,258,44,TILE,"Promotions en cours","",()->{go(ALL);filters.promo=true;});
+        button(578,627,383,44,PURPLE,"Objets du mod ("+FlashSales.ITEMS.size()+")","Liste complète et prochaines offres",()->{
+            go(ALL);filters.physical=true;filters.stock=false;filters.sort=4;
+        });
+        button(981,627,248,44,TILE,"Panier ("+count()+")","",()->go(CART));
+    }
+    private void grid(){
+        boolean mod=filters.physical;
+        art.text(mod?"Objets du mod":"Catalogue des Articles",736,165,36,GOLD,448);
+        art.text(mod?"Survole un objet pour voir sa prochaine promotion":"Parcourez tous les articles disponibles sur Starling !",
+                739,201,17,WHITE,446);
+        button(293,244,382,35,typing?PURPLE:PANEL,query.isEmpty()?"Rechercher un article…":query+(typing?" ▏":""),"Recherche sans accents",()->typing=true);
+        if(!query.isBlank())button(680,244,30,35,TILE,"×","Effacer",()->{query="";offset=0;});
+        button(717,244,192,35,TILE,"Trier • "+MarketFilters.SORTS[filters.sort],"Changer le tri",()->{
+            filters.sort=(filters.sort+1)%(mod?5:4);offset=0;
+        });
+        String selection=filters.mask==0?"Toutes":Integer.bitCount(filters.mask)>1?"Multiple":MarketFilters.RANKS[Integer.numberOfTrailingZeros(filters.mask)];
+        button(919,244,212,35,TILE,"Rareté • "+selection,"Changer la rareté",()->{
+            filters.mask=filters.mask==0?1:Integer.bitCount(filters.mask)>1 || filters.mask==128?0:filters.mask<<1;offset=0;
+        });
+        button(1143,244,41,35,filters.rows?TILE:PURPLE,"▦","Grille",()->{filters.rows=false;offset=0;});
+        button(1192,244,41,35,filters.rows?PURPLE:TILE,"☰","Liste",()->{filters.rows=true;offset=0;});
+        filterPanel();
+        var list=filters.select(market,state,query,favorites,now);
+        int size=filters.rows?5:10;
+        int pages=Math.max(1,(list.size()+size-1)/size);
+        offset=Math.min(pages-1,offset);
+        int first=offset*size;
+        for(int i=0;i<size && first+i<list.size();i++){
+            var p=list.get(first+i);
+            if(filters.rows)row(p,295+i*63);
+            else card(p,471+i%5*154,295+i/5*161);
+        }
+        if(list.isEmpty())art.text("Aucun résultat",850,443,25,LILAC,550);
+        button(474,626,164,37,mod?PURPLE:TILE,mod?"Tout le catalogue":"Objets du mod","",()->{
+            go(ALL);filters.physical=!mod;filters.stock=mod;filters.sort=mod?0:4;
+        });
+        button(653,626,41,37,TILE,"‹","Précédent",()->offset=Math.max(0,offset-1));
+        int begin=Math.max(0,Math.min(pages-5,offset-2));
+        for(int i=0;i<5 && begin+i<pages;i++){
+            int k=begin+i;
+            button(708+i*52,626,42,37,k==offset?PURPLE:TILE,""+(k+1),"Page "+(k+1),()->offset=k);
+        }
+        button(973,626,41,37,TILE,"›","Suivant",()->offset=Math.min(pages-1,offset+1));
+        button(1030,626,199,37,TILE,"Panier ("+count()+")","",()->go(CART));
+        art.text(list.size()+(list.size()==1?" article • Page ":" articles • Page ")+(offset+1)+" / "+pages,845,678,15,LILAC,465);
+    }
+    private void filterPanel(){
+        art.box(288,290,169,386,LUXE);
+        art.g.setColor(new Color(0x160b20));
+        art.g.fillRect(294,297,157,371);
+        art.text("Filtres",372,309,20,GOLD,148);
+        for(int i=0;i<8;i++){
+            int k=i;
+            check(337+20*i,MarketFilters.RANKS[i],COLORS[i],(filters.mask & 1<<i)!=0,()->filters.mask^=1<<k);
+        }
+        art.text("Prix",373,501,17,GOLD,120);
+        int x1=308+filters.min*128/MarketFilters.LIMIT,x2=308+filters.max*128/MarketFilters.LIMIT;
+        art.g.setColor(new Color(0x493455));art.g.fillRect(308,516,128,6);
+        art.g.setColor(new Color(0xf079fc));art.g.fillRect(x1,516,x2-x1,6);
+        art.g.setColor(new Color(GOLD));art.g.fillOval(x1-7,512,14,14);art.g.fillOval(x2-7,512,14,14);
+        art.text(filters.min+"  –  "+(filters.max==MarketFilters.LIMIT?"∞":filters.max),373,538,16,WHITE,146);
+        check(561,"En stock",GOLD,filters.stock,()->filters.stock=!filters.stock);
+        check(584,"Promotions",GOLD,filters.promo,()->filters.promo=!filters.promo);
+        check(607,"Favoris",GOLD,favorites,()->favorites=!favorites);
+        button(301,630,142,34,TILE,"Réinitialiser","Réinitialiser les filtres",()->{
+            boolean mod=filters.physical;
+            go(ALL);filters.physical=mod;filters.stock=!mod;filters.sort=mod?4:0;
+        });
+    }
+    private void check(int y,String title,int color,boolean value,Runnable toggle){
+        art.g.setColor(new Color(color));art.g.drawRoundRect(305,y-7,14,14,4,4);
+        if(value)art.text("✓",312,y,18,GOLD,16);
+        art.text(title,385,y,16,WHITE,118);
+        area(300,y-9,146,19,"",()->{toggle.run();offset=0;});
+    }
+    private void price(double x){
+        int value=(int)Math.round(Math.max(0,Math.min(1,(artX(x)-308)/128))*100)*500;
+        if(priceDrag==0)priceDrag=value<(filters.min+filters.max)/2 || value==0?1:2;
+        if(filters.min==filters.max)priceDrag=value<filters.min?1:2;
+        if(priceDrag==1)filters.min=Math.min(value,filters.max);
+        else filters.max=Math.max(value,filters.min);
+        offset=0;dirty=true;
+    }
+    @Override public boolean mouseClicked(double x,double y,int button){
+        if(page==ALL && button==0 && artX(x)>=299 && artX(x)<=446 && Math.abs(artY(y)-519)<=10){
+            price(x);return true;
+        }
+        return super.mouseClicked(x,y,button);
+    }
+    @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){
+        if(button==0 && priceDrag!=0){price(x);return true;}
+        return super.mouseDragged(x,y,button,dx,dy);
+    }
+    @Override public boolean mouseReleased(double x,double y,int button){
+        priceDrag=0;
+        return super.mouseReleased(x,y,button);
+    }
+    private String schedule(Product p){
+        int rate=FlashSales.discount(p.id(),now);
+        if(rate>0)return "Promotion en cours • −"+rate+" %";
+        if(!filters.physical)return "";
+        long remaining=FlashSales.hoursUntil(p.id(),now)*3600L-now%3600;
+        long minutes=(remaining+59)/60;
+        return "Prochaine offre dans "+minutes/60+" h "+minutes%60+" min";
+    }
+    private void card(Product p,int x,int y){
+        int id=p.id(),rate=FlashSales.discount(id,now);
+        boolean available=available(p,state,rules());
+        art.box(x,y,141,148,LUXE);
+        art.g.setColor(new Color(0x10071b));art.g.fillRect(x+6,y+7,129,134);
+        productArt(p,x+71,y+49,85);
+        art.text(p.name(),x+71,y+99,16,WHITE,131);
+        art.box(x+7,y+112,127,30,TILE);
+        art.icon(p.coins()?4:1,x+20,y+127,20);
+        art.text(available?""+p.price():"Indispo.",x+63,y+127,17,WHITE,60);
+        cartIcon(x+115,y+127);
+        if(rate>0){
+            art.g.setColor(new Color(0xad1630));art.g.fillRoundRect(x+80,y+6,56,22,6,6);
+            art.text("−"+rate+"%",x+108,y+17,15,WHITE,50);
+        }
+        art.text(favorite(state,id)?"★":"☆",x+17,y+17,23,GOLD,26);
+        area(x,y,33,33,"Favori",()->send("favorite",id));
+        purchaseZone(p,x,y,141,148,schedule(p));
+    }
+    private void row(Product p,int y){
+        int id=p.id();
+        art.box(470,y,759,55,TILE);
+        productArt(p,504,y+27,50);
+        art.text(p.name(),643,y+16,17,WHITE,215);
+        String extra=schedule(p);
+        art.text(extra.isEmpty()?MarketFilters.RANKS[p.rank()]:extra,642,y+38,15,COLORS[p.rank()],218);
+        art.icon(p.coins()?4:1,770,y+27,25);
+        art.text(""+p.price(),829,y+27,18,GOLD,75);
+        purchaseZone(p,470,y,401,55,extra);
+        button(876,y+8,46,39,PURPLE,"+",hint(p),()->add(id));
+        button(936,y+8,50,39,TILE,favorite(state,id)?"★":"☆","Favori",()->send("favorite",id));
+        button(1000,y+8,211,39,id==left || id==right?PURPLE:PANEL,"Comparer","Sélectionner deux articles",()->{
+            if(id==left)left=-1;
+            else if(id==right)right=-1;
+            else if(left<0)left=id;
+            else right=id;
+            if(left>=0 && right>=0)go(COMPARE);
+        });
+    }
+
     private void history(){
         var lines=state.getString("purchases").lines().toList();
         art.text("Mes 30 derniers achats",715,227,25,GOLD,701);
@@ -361,9 +650,9 @@ final class MarketScreen extends StarlingScreen {
             var p=market.get(id);
             if(p==null){left=right=-1;go(ALL);return;}
             art.box(x,221,397,428,LUXE);
-            art.icon(p.icon(),x+198,296,105);
+            productArt(p,x+198,296,105);
             art.text(p.name(),x+198,383,23,GOLD,362);
-            art.text(Loot.TYPES[p.rank()]+" • "+p.price()+p.unit(),x+198,421,19,LILAC,360);
+            art.text(MarketFilters.RANKS[p.rank()]+" • "+p.price()+p.unit(),x+198,421,19,LILAC,360);
             int y=462;
             for(var line:p.detail().split("\n")){
                 art.text(line,x+198,y,18,WHITE,365);

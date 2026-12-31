@@ -15,7 +15,7 @@ import java.util.WeakHashMap;
 @Mod.EventBusSubscriber(modid="starling")
 public final class MarketNetwork {
     static final SimpleChannel NET=NetworkRegistry.newSimpleChannel(new ResourceLocation("starling","market"),
-            ()->"1","1"::equals,"1"::equals);
+            ()->"2","2"::equals,"2"::equals);
     record Action(String action,int id,String quote,String text){}
     record View(CompoundTag data,int page,String message){}
     private static final WeakHashMap<ServerPlayer,Integer> LAST=new WeakHashMap<>(),REFRESH=new WeakHashMap<>();
@@ -47,6 +47,14 @@ public final class MarketNetwork {
         var state=PassData.state(p);
         var copy=state.tag().copy();
         copy.remove("crates");copy.remove("pets");
+        var pets=Pets.data(state.tag());
+        var held=new CompoundTag();
+        for(int i=0;i<Bestiary.COUNT;i++)if(Pets.owned(pets,i))held.putBoolean("pet"+i,true);
+        for(int i=0;i<PetGear.SIZE;i++)if(PetGear.power(pets,i)>0)held.putBoolean("gear"+i,true);
+        copy.put("held",held);
+        copy.putInt("capacity",pets.getInt("capacity"));
+        copy.putInt("room",pets.getInt("capacity")-Pets.ownedCount(pets));
+        copy.put("sales",state.data().root.getCompound("marketSales").copy());
         copy.put("studio",rules(state.data().root));
         copy.putLong("now",Instant.now().getEpochSecond());
         NET.send(PacketDistributor.PLAYER.with(()->p),new View(copy,page,message));
@@ -57,7 +65,7 @@ public final class MarketNetwork {
         if(limiter.getOrDefault(p,-1)==p.tickCount)return;
         limiter.put(p,p.tickCount);
         if(r.action.equals("open")){
-            if(r.id>=0 && r.id<=Market.GEMS && r.id!=Market.COMPARE)show(p,r.id,"");
+            if(r.id>=0 && r.id<=Market.FLASH && r.id!=Market.COMPARE)show(p,r.id,"");
             return;
         }
         var state=PassData.state(p);

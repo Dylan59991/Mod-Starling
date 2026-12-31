@@ -66,9 +66,13 @@ final class Club {
     }
     static String alert(CompoundTag t,long now) {
         int id=Shop.flash(now);
-        if(!t.getBoolean("alerts") || t.getLong("alertHour")==now/3600 ||
-                t.getInt("favorites")!=0 && !favorite(t,id))return "";
+        if(!t.getBoolean("alerts") || t.getLong("alertHour")==now/3600)return "";
+        String offer=FlashSales.alert(t,now);
+        if(offer.isEmpty()){
+            if(!favorite(t,id) && (t.getInt("favorites")!=0 || FlashSales.ITEMS.stream().anyMatch(key->Market.favorite(t,key))))return "";
+            offer=Shop.OFFERS[id].name()+" • −25 % • "+Shop.price(id,now)+" cristaux";
+        }
         t.putLong("alertHour",now/3600);
-        return "★ Vente flash • "+Shop.OFFERS[id].name()+" • −25 % • "+Shop.price(id,now)+" cristaux • /boutique";
+        return "★ Vente flash • "+offer+" • /boutique";
     }
 }

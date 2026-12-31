@@ -77,7 +77,7 @@ final class UnifiedMarketChecks {
         assert m.get(10).price()!=tomorrow.get(10).price();
         for(int i=10;i<15;i++){
             var prize=m.get(i).prizes().get(0);
-            assert m.get(i).price()<m.get(prize.item()-2).price()*prize.amount();
+            assert m.get(i).price()<m.original(m.get(prize.item()-2))*prize.amount();
         }
         for(int i=0;i<70;i++)m.update(wallet,"addCart",16);
         assert Arrays.stream(Market.basket(wallet)).sum()==64;

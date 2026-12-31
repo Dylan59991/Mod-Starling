@@ -12,6 +12,7 @@ final class Market {
     static final String[] TABS={"Accueil","Blocs & Déco","Ressources","Armes","Armures","Outils",
             "Consommables","Familiers","Crates & Clés","Cosmétiques","Packs","Boosters","Événements",
             "Marché Noir","Battle Pass","Œufs","Accessoires","Catalogue","Panier","Historique","Club"};
+    static final int PREMIUM_PAGE=24,FLASH=25;
     static final int ALL=17,CART=18,HISTORY=19,CLUB=20,COMPARE=21,COINS=22,GEMS=23;
     private static final int[] SALES={20,40,25,30,25};
     static int sale(int index,long now){
@@ -45,7 +46,7 @@ final class Market {
                 case CUSTOM -> "Clé virtuelle du serveur";
                 case BOOST -> "Bonus pour la saison en cours";
                 case PACK -> "Progression du Battle Pass";
-                case GIFT -> switch(ref){
+                case GIFT -> ref>=930?PremiumGoods.edition(ref).details():switch(ref){
                     case 0 -> "Élytres • Solidité III";
                     case 1 -> "Renard givré • 10 œufs Glace et 50 poudres";
                     default -> "Épée astrale • Tranchant V";
@@ -54,14 +55,22 @@ final class Market {
             };
         }
     }
+    private final long time;
+    private final Map<Integer,Integer> regular=new HashMap<>();
+    int original(Product p){return regular.getOrDefault(p.id,p.price);}
     private final Map<Integer,Product> entries=new LinkedHashMap<>();
     private void add(int id,int tab,String label,int icon,int rank,int price,boolean coins,Kind kind,int ref,Prize... items){
+        if(FlashSales.physical(id) || id>=940 && id<945){
+            regular.put(id,price);
+            price=FlashSales.price(id,price,time);
+        }
         if(entries.put(id,new Product(id,tab,label,icon,rank,price,coins,kind,ref,List.of(items)))!=null)
             throw new IllegalStateException("Offre en double "+id);
     }
     Product get(int id){return entries.get(id);}
     Collection<Product> all(){return entries.values();}
     Market(CompoundTag rules,long now){
+        time=now;
         int[] tabs={10,8,10,15,9,9,15,8,8};
         for(int i=0;i<Shop.OFFERS.length;i++){
             var o=Shop.OFFERS[i];
@@ -106,6 +115,52 @@ final class Market {
             int id=250+i;
             add(750+i,13,Loot.name(id),id,Loot.rank(id),125+50*Loot.rank(id),false,Kind.ITEM,0,new Prize(id,1));
         }
+        for(int i=0;i<ITEMS.length;i++){
+            int reward=FlashSales.giftId(i);
+            add(900+i,13,NAMES[i]+" • Original",i,3,200+40*i,true,Kind.ITEM,0,new Prize(reward,1));
+        }
+        for(int i=0;i<Loot.TYPES.length;i++){
+            int item=Loot.physical(i);
+            add(913+i,8,Loot.name(item),item,Math.min(7,i),Loot.keyPrice(i),true,Kind.ITEM,0,new Prize(item,1));
+        }
+        for(var e:PremiumGoods.EDITIONS){
+            int tab=e.id()<940?PREMIUM_PAGE:e.id()<945?FLASH:switch(e.id()){
+                case 951,952 -> 5;
+                case 954 -> 4;
+                default -> 3;
+            };
+            add(e.id(),tab,e.name(),e.icon(),e.rank(),e.price(),e.coins(),Kind.GIFT,e.id());
+        }
+        add(936,PREMIUM_PAGE,"Crate Premium ×10",93,6,4490,false,Kind.ITEM,0,new Prize(Loot.virtual(6),10));
+        add(941,FLASH,"Minerai Astral ×64",42,2,6400,true,Kind.ITEM,0,new Prize(42,64));
+        add(943,FLASH,"Crate Flash ×5",93,3,2500,false,Kind.ITEM,0,new Prize(Loot.virtual(3),5));
+        add(955,1,"Bloc Astral ×64",39,2,4800,true,Kind.ITEM,0,new Prize(39,64));
+        add(956,2,"Minerai de Nébula ×32",44,3,6400,true,Kind.ITEM,0,new Prize(44,32));
+        add(957,6,"Potion d’EXP+ ×8",73,3,2750,true,Kind.ITEM,0,new Prize(73,8));
+        add(958,8,"Clé Mythique",Loot.physical(5),5,1990,true,Kind.ITEM,0,new Prize(Loot.physical(5),1),new Prize(812,50));
+        add(959,8,"Crate Légendaire",93,4,2990,true,Kind.ITEM,0,new Prize(Loot.virtual(4),3));
+    }
+
+    static boolean closed(Product p,CompoundTag rules){
+        for(Prize prize:p.prizes){
+            int type=FlashSales.keyType(prize.item());
+            if(type>=0 && rules.getBoolean("off"+type))return true;
+        }
+        return p.kind==Kind.CUSTOM && (rules.getBoolean("disabled"+p.ref) || rules.getBoolean("off"+rules.getInt("base"+p.ref)));
+    }
+    static boolean available(Product p,CompoundTag state,CompoundTag rules){
+        if(closed(p,rules))return false;
+        int i=p.ref;
+        return switch(p.kind){
+            case TRACK -> !unlocked(state,i) && !rules.getBoolean("stop"+i);
+            case PACK -> (i>2 || !unlocked(state,i) && !rules.getBoolean("stop"+i)) &&
+                    level(state.getInt("xp"))+(i==1?10:i==2?25:i-100)<=Math.max(cap(state),i==2?150:100);
+            case BOOST -> !state.getBoolean("buy"+i);
+            case PET -> !state.getCompound("held").getBoolean("pet"+i) && state.getInt("room")>0;
+            case GEAR -> !state.getCompound("held").getBoolean("gear"+i);
+            case PLACES -> state.getInt("capacity")+10<=Bestiary.COUNT;
+            default -> true;
+        };
     }
     static int[] basket(CompoundTag t){return Arrays.copyOf(t.getIntArray("basket"),SIZE);}
     static boolean favorite(CompoundTag t,int id){
@@ -191,16 +246,9 @@ final class Market {
             if(n==0)continue;
             names.add(n+" × "+p.name);
             switch(p.kind){
-                case ITEM -> {
-                    for(Prize prize:p.prizes){
-                        int item=prize.item();
-                        int type=item==Loot.BIRTHDAY_TOKEN?Loot.BIRTHDAY:item>=238 && item<250?item-238:-1;
-                        if(type>=0 && rules.getBoolean("off"+type))return "Crate fermée • "+p.name;
-                    }
-                }
+                case ITEM -> { if(closed(p,rules))return "Crate fermée • "+p.name; }
                 case CUSTOM -> {
-                    if(rules.getBoolean("disabled"+i) || rules.getBoolean("off"+rules.getInt("base"+i)))
-                        return "Crate fermée • "+p.name;
+                    if(closed(p,rules))return "Crate fermée • "+p.name;
                     Pets.add(crates,"customKey"+i,n);
                 }
                 case TRACK,PACK -> {
@@ -247,6 +295,13 @@ final class Market {
             if(p.kind==Kind.GIFT && p.ref!=1)gift.accept(p.ref);
             if(p.kind==Kind.PACK && p.ref==2)deliver.accept(new Prize(76,1));
         }
+        if(state.data()!=null){
+            var root=state.data().root;
+            var sales=root.getCompound("marketSales");
+            for(var p:entries.values())if(amounts[p.id]>0)
+                sales.putLong(""+p.id,sales.getLong(""+p.id)+amounts[p.id]);
+            root.put("marketSales",sales);
+        }
         return receipt(t,names.toString(),bill.coins,bill.gems,now);
     }
     static String receipt(CompoundTag t,String name,int coins,int gems,long now){
@@ -259,6 +314,7 @@ final class Market {
         return "Achat effectué • "+total+"\nSolde • "+balance;
     }
     static void special(ServerPlayer p,int id){
+        if(id>=930){PremiumGoods.give(p,id);return;}
         var stack=id==0?net.minecraft.world.item.Items.ELYTRA.getDefaultInstance()
                 :CollectionItems.TYPES.get(23).get().getDefaultInstance();
         stack.setHoverName(net.minecraft.network.chat.Component.literal(FEATURED[id]));
