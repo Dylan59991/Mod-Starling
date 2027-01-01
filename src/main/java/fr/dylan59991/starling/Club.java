@@ -6,7 +6,7 @@ import java.util.*;
 final class Club {
     static final int[] DAYS={7,30}, COST={120,390}, BONUS={10,15};
     static final int[] RARITY={2,7,0,4,4,3,3,3,4};
-    static final String[] KEYS={"favorites","alerts","alertHour","memberUntil","memberRate","points","coupon","welcomeUsed","starUsed"};
+    static final String[] KEYS={"favorites","alerts","alertHour","remind","warned","memberUntil","memberRate","points","coupon","welcomeUsed","starUsed"};
     static void migrate(CompoundTag from,CompoundTag to) {
         for(var key:KEYS) if(from.contains(key))to.put(key,from.get(key).copy());
     }
@@ -65,12 +65,18 @@ final class Club {
         return list;
     }
     static String alert(CompoundTag t,long now) {
+        return alert(t,now,new CompoundTag());
+    }
+    static String alert(CompoundTag t,long now,CompoundTag office) {
         int id=Shop.flash(now);
         if(!t.getBoolean("alerts") || t.getLong("alertHour")==now/3600)return "";
-        String offer=FlashSales.alert(t,now);
+        String offer=FlashSales.alert(t,now,office);
         if(offer.isEmpty()){
             if(!favorite(t,id) && (t.getInt("favorites")!=0 || FlashSales.ITEMS.stream().anyMatch(key->Market.favorite(t,key))))return "";
-            offer=Shop.OFFERS[id].name()+" • −25 % • "+Shop.price(id,now)+" cristaux";
+            int rate=MarketOffice.rate(office,id,now);
+            if(rate<=0 || MarketOffice.stock(office,id)==0)return "";
+            int price=Math.max(1,(Shop.OFFERS[id].cost()*(100-rate)+50)/100);
+            offer=Shop.OFFERS[id].name()+" • −"+rate+" % • "+price+" cristaux";
         }
         t.putLong("alertHour",now/3600);
         return "★ Vente flash • "+offer+" • /boutique";

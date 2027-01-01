@@ -15,7 +15,7 @@ import java.util.WeakHashMap;
 @Mod.EventBusSubscriber(modid="starling")
 public final class MarketNetwork {
     static final SimpleChannel NET=NetworkRegistry.newSimpleChannel(new ResourceLocation("starling","market"),
-            ()->"2","2"::equals,"2"::equals);
+            ()->"3","3"::equals,"3"::equals);
     record Action(String action,int id,String quote,String text){}
     record View(CompoundTag data,int page,String message){}
     private static final WeakHashMap<ServerPlayer,Integer> LAST=new WeakHashMap<>(),REFRESH=new WeakHashMap<>();
@@ -30,7 +30,10 @@ public final class MarketNetwork {
                 .consumerMainThread((r,c)->MarketScreen.receive(r)).add();
     }
     @SubscribeEvent public static void registerCommands(RegisterCommandsEvent e){
-        e.getDispatcher().register(Commands.literal("boutique").executes(c->{
+        e.getDispatcher().register(Commands.literal("boutique")
+                .then(Commands.literal("admin").requires(source->source.getEntity() instanceof ServerPlayer p && MarketOffice.allowed(p))
+                .executes(c->{show(c.getSource().getPlayerOrException(),MarketOffice.ADMIN,"");return 1;}))
+                .executes(c->{
             ServerPlayer p=c.getSource().getPlayerOrException();
             if(p.isSpectator())return 0;
             show(p,0,"");
@@ -38,19 +41,22 @@ public final class MarketNetwork {
         }));
     }
     static void open(int page){NET.sendToServer(new Action("open",page,"",""));}
-    private static CompoundTag rules(CompoundTag root){
+    static CompoundTag rules(CompoundTag root){
         var rules=root.getCompound("studio").copy();
         for(int i=0;i<Loot.TYPES.length;i++)rules.putBoolean("off"+i,root.getBoolean("crateOff"+i));
+        rules.put(MarketOffice.KEY,root.getCompound(MarketOffice.KEY).copy());
         return rules;
     }
     static void show(ServerPlayer p,int page,String message){
         var state=PassData.state(p);
         var copy=state.tag().copy();
-        copy.remove("crates");copy.remove("pets");
+        copy.remove("crates");copy.remove("pets");copy.remove("warned");
         var pets=Pets.data(state.tag());
         var held=new CompoundTag();
         for(int i=0;i<Bestiary.COUNT;i++)if(Pets.owned(pets,i))held.putBoolean("pet"+i,true);
         for(int i=0;i<PetGear.SIZE;i++)if(PetGear.power(pets,i)>0)held.putBoolean("gear"+i,true);
+        PremiumGoods.describe(p,state.tag(),held);
+        copy.putBoolean("marketAdmin",MarketOffice.allowed(p));
         copy.put("held",held);
         copy.putInt("capacity",pets.getInt("capacity"));
         copy.putInt("room",pets.getInt("capacity")-Pets.ownedCount(pets));
@@ -75,9 +81,28 @@ public final class MarketNetwork {
         long now=Instant.now().getEpochSecond();
         String message="";
         if(!r.action.equals("sync")){
-            if(root.getBoolean("paused") && !Administration.allowed(p,root))message="Maintenance en cours";
+            boolean admin=java.util.Set.of("stock","rate","plan","cancel","export").contains(r.action);
+            if(admin && !MarketOffice.allowed(p))message="Opérateur en créatif requis";
+            else if(root.getBoolean("paused") && !Administration.allowed(p,root))message="Maintenance en cours";
             else if(!r.quote.equals(Market.quote(t,rules,now)))message="Prix ou panier modifié • Réessaie";
-            else message=switch(r.action){
+            else if(admin){
+                if(r.action.equals("export")){
+                    if(now-root.getLong("lastExport")<10)message="Patiente dix secondes entre les exports";
+                    else{
+                        root.putLong("lastExport",now);
+                        message=MarketJournal.export(p);
+                        p.sendSystemMessage(net.minecraft.network.chat.Component.literal(message));
+                    }
+                }else message=MarketOffice.edit(root,new Market(rules,now),r.action,r.id,r.text,now);
+            }else{
+                int coins=t.getInt("coins"),gems=t.getInt("gems");
+                String details=r.action+" #"+r.id;
+                message=switch(r.action){
+                case "remind" -> {
+                    boolean enabled=!t.getBoolean("remind");
+                    t.putBoolean("remind",enabled);
+                    yield enabled?"Rappel à cinq minutes activé":"Rappel désactivé";
+                }
                 case "favorite","addCart","addTen","subCart" -> new Market(rules,now).update(t,r.action,r.id);
                 case "emptyCart" -> Shop.clear(t);
                 case "coupon" -> Club.coupon(t,r.text);
@@ -91,10 +116,21 @@ public final class MarketNetwork {
                     }
                     yield result;
                 }
-                case "checkout" -> new Market(rules,now).checkout(state,rules,r.quote,now,
-                        reward->Rewards.deliver(p,state,reward),id->Market.special(p,id));
+                case "checkout" -> {
+                    var market=new Market(rules,now);
+                    int[] counts=Market.basket(t);
+                    var lines=new java.util.StringJoiner(" | ");
+                    for(var item:market.all())if(counts[item.id()]>0)
+                        lines.add("#"+item.id()+" "+item.name()+" x"+counts[item.id()]+" @"+item.price()+item.unit());
+                    details=lines.toString();
+                    yield market.checkout(state,rules,r.quote,now,
+                            reward->Rewards.deliver(p,state,reward),id->Market.special(p,id));
+                }
                 default -> "Action inconnue";
-            };
+                };
+                if(t.getInt("coins")<coins || t.getInt("gems")<gems)
+                    message=MarketJournal.record(p,r.action,details,now,coins,gems,message);
+            }
         }
         show(p,-1,message);
     }

@@ -56,13 +56,25 @@ final class Market {
         }
     }
     private final long time;
+    final CompoundTag office;
+    int rate(int id){return MarketOffice.rate(office,id,time);}
+    int stock(int id){return MarketOffice.stock(office,id);}
+    int priceAt(Product product,long instant){
+        return discounted(product.id,original(product),instant);
+    }
+    private int discounted(int id,int base,long at){
+        int rate=MarketOffice.rate(office,id,at);
+        if(id>=10 && id<15 && MarketOffice.override(office,id,at)<0)
+            return base*(100-rate)/1000*10;
+        return Math.max(1,(base*(100-rate)+50)/100);
+    }
     private final Map<Integer,Integer> regular=new HashMap<>();
     int original(Product p){return regular.getOrDefault(p.id,p.price);}
     private final Map<Integer,Product> entries=new LinkedHashMap<>();
     private void add(int id,int tab,String label,int icon,int rank,int price,boolean coins,Kind kind,int ref,Prize... items){
-        if(FlashSales.physical(id) || id>=940 && id<945){
+        if(rate(id)>0){
             regular.put(id,price);
-            price=FlashSales.price(id,price,time);
+            price=discounted(id,price,time);
         }
         if(entries.put(id,new Product(id,tab,label,icon,rank,price,coins,kind,ref,List.of(items)))!=null)
             throw new IllegalStateException("Offre en double "+id);
@@ -71,16 +83,16 @@ final class Market {
     Collection<Product> all(){return entries.values();}
     Market(CompoundTag rules,long now){
         time=now;
+        office=rules.getCompound(MarketOffice.KEY);
         int[] tabs={10,8,10,15,9,9,15,8,8};
         for(int i=0;i<Shop.OFFERS.length;i++){
             var o=Shop.OFFERS[i];
-            add(i,tabs[i],o.name(),o.items()[0].item(),Club.RARITY[i],Shop.price(i,now),false,Kind.ITEM,0,o.items());
+            add(i,tabs[i],o.name(),o.items()[0].item(),Club.RARITY[i],o.cost(),false,Kind.ITEM,0,o.items());
         }
         // Daily prices match the artwork. Use raw material rather than convertible wallet currency.
         int[] ids={45,50,80,70,61}, qty={64,1,1,8,1};
         for(int i=0;i<ids.length;i++){
-            // Round down to the next ten coins in the customer's favour.
-            int price=regularPrice(ids[i]-32)*qty[i]*(100-sale(i,now))/1000*10;
+            int price=regularPrice(ids[i]-32)*qty[i];
             add(10+i,12,Loot.name(ids[i])+" ×"+qty[i],ids[i],i+2,price,true,Kind.ITEM,0,new Prize(ids[i],qty[i]));
         }
         for(int i=0;i<3;i++)add(15+i,new int[]{9,7,3}[i],FEATURED[i],new int[]{8,628,55}[i],6,SPECIAL[i],false,Kind.GIFT,i);
@@ -149,7 +161,7 @@ final class Market {
         return p.kind==Kind.CUSTOM && (rules.getBoolean("disabled"+p.ref) || rules.getBoolean("off"+rules.getInt("base"+p.ref)));
     }
     static boolean available(Product p,CompoundTag state,CompoundTag rules){
-        if(closed(p,rules))return false;
+        if(closed(p,rules) || MarketOffice.stock(rules.getCompound(MarketOffice.KEY),p.id)==0)return false;
         int i=p.ref;
         return switch(p.kind){
             case TRACK -> !unlocked(state,i) && !rules.getBoolean("stop"+i);
@@ -182,6 +194,7 @@ final class Market {
             int amount=action.equals("addTen") && !offer.unique()?10:1;
             if(Arrays.stream(counts).sum()+amount>Shop.LIMIT)return "Panier plein • 64 articles";
             if(offer.unique() && counts[id]>0)return "Déjà dans le panier";
+            if(stock(id)>=0 && counts[id]+amount>stock(id))return "Stock insuffisant • "+stock(id)+" disponible(s)";
             counts[id]+=amount;
         }else if(action.equals("subCart") && counts[id]>0) counts[id]--;
         else return "Article absent";
@@ -221,13 +234,16 @@ final class Market {
         return new Bill(coins,gems+net,net,size);
     }
     static String quote(CompoundTag t,CompoundTag rules,long now){
-        return Shop.quote(t,now)+"/"+t.getInt("coupon")+"/"+rules.getInt("rev")+"/"+t.getInt("season");
+        return Shop.quote(t,now)+"/"+t.getInt("coupon")+"/"+rules.getInt("rev")+"/"+t.getInt("season")+"/"+MarketOffice.revision(rules.getCompound(MarketOffice.KEY),now);
     }
     // Validate the entire order against a working copy before debiting or spawning any items.
     String checkout(PassData.State state,CompoundTag rules,String expected,long now,
                     Consumer<Prize> deliver,Consumer<Integer> gift){
         var t=state.tag();
         if(!quote(t,rules,now).equals(expected))return "Offres modifiées • Confirme à nouveau";
+        var live=state.data()==null?office:state.data().root.getCompound(MarketOffice.KEY);
+        if(MarketOffice.revision(live,now)!=MarketOffice.revision(office,time) || time/3600!=now/3600)
+            return "Boutique actualisée • Vérifie les prix";
         Bill bill=bill(t,now);
         if(bill==null || bill.size==0)return "Panier vide ou invalide";
         var stage=t.copy();
@@ -244,6 +260,8 @@ final class Market {
         for(Product p:entries.values()){
             int n=amounts[p.id],i=p.ref;
             if(n==0)continue;
+            int available=MarketOffice.stock(live,p.id);
+            if(available>=0 && available<n)return "Stock insuffisant • "+p.name;
             names.add(n+" × "+p.name);
             switch(p.kind){
                 case ITEM -> { if(closed(p,rules))return "Crate fermée • "+p.name; }
@@ -286,6 +304,7 @@ final class Market {
         if(levels>0 && level(stage.getInt("xp"))+levels>cap(stage))return "Plafond du Pass dépassé";
         Pets.add(crates,"rev",1);
         Pets.add(pets,"rev",1);
+        MarketOffice.take(live,amounts);
         t.merge(stage);
         Shop.clear(t);
         if(levels>0)state.earn(levels*1000,0);

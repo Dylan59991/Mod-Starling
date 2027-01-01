@@ -23,9 +23,11 @@ final class PrizePreview {
     }
 
     static void render(GuiGraphics gg,int id,float yaw) {
+        render(gg,model(id),id,yaw);
+    }
+    static void render(GuiGraphics gg,ItemStack item,int id,float yaw) {
         var mc=Minecraft.getInstance();
         var pose=gg.pose();
-        var item=model(id);
         gg.flush();
         pose.pushPose();
         try {

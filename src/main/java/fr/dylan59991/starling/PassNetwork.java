@@ -65,7 +65,13 @@ public final class PassNetwork {
     @SubscribeEvent public static void promotions(net.minecraftforge.event.TickEvent.PlayerTickEvent e) {
         if(e.phase!=net.minecraftforge.event.TickEvent.Phase.END || !(e.player instanceof ServerPlayer player)
                 || player.tickCount%600!=40)return;
-        String alert=Club.alert(PassData.state(player).tag(),java.time.Instant.now().getEpochSecond());
+        var state=PassData.state(player);
+        long now=java.time.Instant.now().getEpochSecond();
+        String alert=Club.alert(state.tag(),now,state.data().root.getCompound(MarketOffice.KEY));
+        if(state.tag().getBoolean("remind")){
+            String reminder=FlashSales.reminder(state.tag(),MarketNetwork.rules(state.data().root),now);
+            if(!reminder.isEmpty())player.sendSystemMessage(net.minecraft.network.chat.Component.literal(reminder));
+        }
         if(!alert.isEmpty())player.sendSystemMessage(net.minecraft.network.chat.Component.literal(alert));
     }
 

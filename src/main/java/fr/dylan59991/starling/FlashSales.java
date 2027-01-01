@@ -40,14 +40,43 @@ final class FlashSales {
         if(item==Loot.BIRTHDAY_KEY || item==Loot.BIRTHDAY_TOKEN)return Loot.BIRTHDAY;
         return item>=226 && item<250?(item-226)%12:-1;
     }
-    static String alert(CompoundTag t,long now){
+    static String alert(CompoundTag t,long now,CompoundTag office){
         for(int i=0;i<BATCH;i++){
             int id=ITEMS.get((start(now)+i)%ITEMS.size());
-            if(Market.favorite(t,id)){
-                var p=new Market(new CompoundTag(),now).get(id);
-                return p.name()+" • −"+discount(id,now)+" % • "+p.price()+p.unit();
+            if(Market.favorite(t,id) && MarketOffice.rate(office,id,now)>0 && MarketOffice.stock(office,id)!=0){
+                var rules=new CompoundTag();
+                rules.put(MarketOffice.KEY,office);
+                var p=new Market(rules,now).get(id);
+                return p.name()+" • −"+MarketOffice.rate(office,id,now)+" % • "+p.price()+p.unit();
             }
         }
         return "";
+    }
+
+    static String reminder(CompoundTag t,CompoundTag rules,long now){
+        if(!t.getBoolean("remind"))return "";
+        var office=rules.getCompound(MarketOffice.KEY);
+        var warned=t.getCompound("warned");
+        for(String key:List.copyOf(warned.getAllKeys()))if(warned.getLong(key)<=now)warned.remove(key);
+        boolean due=3600-now%3600<=300;
+        if(!due)for(var key:office.getAllKeys())if(key.startsWith("rates")){
+            var list=office.getLongArray(key);
+            if(list.length>0 && list[list.length-2]>now && list[list.length-2]<=now+300){due=true;break;}
+        }
+        if(!due)return "";
+        StringJoiner summary=new StringJoiner(", ");
+        int total=0;
+        var market=new Market(rules,now);
+        for(var p:market.all()){
+            int id=p.id();
+            long end=MarketOffice.until(office,id,now);
+            if(end<=now || end>now+300 || warned.getLong(""+id)==end || market.rate(id)==0 ||
+                    market.stock(id)==0 || Market.closed(p,rules))continue;
+            warned.putLong(""+id,end);
+            if(total++<2)summary.add(p.name());
+        }
+        t.put("warned",warned);
+        if(total==0)return "";
+        return "★ Fin des remises dans 5 min ou moins • "+summary+(total>2?" et "+(total-2)+" autres":"")+" • /boutique";
     }
 }

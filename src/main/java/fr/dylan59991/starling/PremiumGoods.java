@@ -34,6 +34,10 @@ public final class PremiumGoods {
         new Edition(953,"Arc Lunaire",57,3,2990,false,"Arc astral • Puissance V"),
         new Edition(954,"Armure Éthérée",61,4,18900,true,"Plastron astral • Protection IV")
     };
+    private static final int[] DAILY={930,931,932,934,935,944};
+    static int daily(long time){
+        return DAILY[Math.floorMod(time/MarketOffice.DAY,DAILY.length)];
+    }
     static Edition edition(int id){
         for(var e:EDITIONS)if(e.id==id)return e;
         throw new IllegalArgumentException("Édition "+id);
@@ -44,15 +48,42 @@ public final class PremiumGoods {
         return stack;
     }
     private static Item astral(int i){return CollectionItems.TYPES.get(i).get();}
+    static void describe(ServerPlayer player,net.minecraft.nbt.CompoundTag state,net.minecraft.nbt.CompoundTag held){
+        var inventory=player.getInventory();
+        for(int i=0;i<inventory.getContainerSize();i++){
+            var stack=inventory.getItem(i);
+            if(stack.isEmpty())continue;
+            int id=stack.hasTag()?stack.getTag().getInt("StarlingEdition"):0;
+            if(id==0 && stack.hasCustomHoverName()){
+                String name=stack.getHoverName().getString();
+                for(var edition:EDITIONS)if(name.equals(edition.name) || name.startsWith(edition.name+" • "))id=edition.id;
+            }
+            if(id==935 || id==942){
+                for(int part=0;part<4;part++)if(stack.is(astral(28+part)))
+                    held.putInt("parts"+id,held.getInt("parts"+id) | (1<<part));
+            }else if(id>0)held.putBoolean("edition"+id,true);
+            if(stack.is(Rewards.TYPES.get(8).get()))held.putBoolean("cape",true);
+            if(stack.is(Items.ELYTRA) && stack.getHoverName().getString().equals(Market.FEATURED[0]))held.putBoolean("wings",true);
+            if(stack.is(astral(23)) && stack.getHoverName().getString().equals(Market.FEATURED[2]))held.putBoolean("sword",true);
+            if(stack.is(CollectionItems.TYPES.get(44).get()))held.putBoolean("crown",true);
+        }
+
+        var crates=Loot.account(state);
+        for(int i=0;i<Loot.TYPES.length;i++)held.putInt("keys"+i,crates.getInt("key"+i));
+        for(int i=0;i<Pets.ELEMENT.length;i++)held.putInt("eggs"+i,Pets.data(state).getInt("egg"+i));
+    }
     static void give(ServerPlayer p,int id){
+        int count=id==935 || id==942?4:1;
+        for(int i=0;i<count;i++)Rewards.give(p,preview(id,i));
+    }
+    static ItemStack preview(int id,int part){
         String name=edition(id).name;
         if(id==935 || id==942){
-            for(int i=28;i<=31;i++){
-                var piece=enchanted(astral(i),ALL_DAMAGE_PROTECTION,id==935?4:3);
-                if(id==935)piece.enchant(UNBREAKING,3);
-                Rewards.give(p,piece.setHoverName(Component.literal(name+" • "+Catalog.STARLING_ITEMS[i])));
-            }
-            return;
+            int i=28+Math.floorMod(part,4);
+            var piece=enchanted(astral(i),ALL_DAMAGE_PROTECTION,id==935?4:3);
+            if(id==935)piece.enchant(UNBREAKING,3);
+            piece.getOrCreateTag().putInt("StarlingEdition",id);
+            return piece.setHoverName(Component.literal(name+" • "+Catalog.STARLING_ITEMS[i]));
         }
         var stack=switch(id){
             case 930,944 -> enchanted(Items.ELYTRA,UNBREAKING,id==930?3:2);
@@ -69,11 +100,11 @@ public final class PremiumGoods {
         switch(id){
             case 930,932,944 -> stack.enchant(MENDING,1);
             case 931 -> stack.enchant(UNBREAKING,3);
-            case 933,937 -> stack.getOrCreateTag().putInt("StarlingEdition",id);
             case 934 -> stack.enchant(BLOCK_FORTUNE,3);
             case 940 -> stack.enchant(FIRE_ASPECT,2);
         }
-        Rewards.give(p,stack.setHoverName(Component.literal(name)));
+        stack.getOrCreateTag().putInt("StarlingEdition",id);
+        return stack.setHoverName(Component.literal(name));
     }
     private static boolean tagged(ItemStack stack,int id){
         return stack.is(Items.AMETHYST_SHARD) && stack.hasTag() && stack.getTag().getInt("StarlingEdition")==id;

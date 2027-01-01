@@ -1,8 +1,8 @@
 # Starling
 
-[Télécharger Starling 0.11.0 pour Forge 1.20.1](releases/starling-1.20.1-0.11.0.jar)
+[Télécharger Starling 0.12.0 pour Forge 1.20.1](releases/starling-1.20.1-0.12.0.jar)
 
-[Boutique Premium, catalogue et offres flash en jeu](docs/0.11.0/README.md) · [Starling Market en jeu](docs/0.10.0/README.md) · [Atelier, Club et ouvertures ×50 en jeu](docs/0.9.0/README.md) · [Boutique, Pass et crate Anniversaire en jeu](docs/0.8.0/README.md) · [Menus défilants 0.7.4 en jeu](docs/0.7.4/README.md) · [Œufs virtuels 0.7.3 en jeu](docs/0.7.3/README.md) · [Infobulles 0.7.2 en jeu](docs/0.7.2/README.md) · [Battle Pass 0.7.1 en jeu](docs/0.7.1/README.md) · [Galerie de la version 0.7.0 en jeu](docs/0.7.0/README.md)
+[Administration, aperçu Premium et calendrier Flash en jeu](docs/0.12.0/README.md) · [Boutique Premium, catalogue et offres flash en jeu](docs/0.11.0/README.md) · [Starling Market en jeu](docs/0.10.0/README.md) · [Atelier, Club et ouvertures ×50 en jeu](docs/0.9.0/README.md) · [Boutique, Pass et crate Anniversaire en jeu](docs/0.8.0/README.md) · [Menus défilants 0.7.4 en jeu](docs/0.7.4/README.md) · [Œufs virtuels 0.7.3 en jeu](docs/0.7.3/README.md) · [Infobulles 0.7.2 en jeu](docs/0.7.2/README.md) · [Battle Pass 0.7.1 en jeu](docs/0.7.1/README.md) · [Galerie de la version 0.7.0 en jeu](docs/0.7.0/README.md)
 
 Minecraft Java 1.20.1 · Forge 47.4.0 · Java 17
 
@@ -11,6 +11,34 @@ Minecraft Java 1.20.1 · Forge 47.4.0 · Java 17
 [Projets Blockbench des 350 familiers](blockbench/README.md) · [150 portraits classiques](docs/familiers-3d.png) · [100 portraits de fête](docs/familiers-fetes.png) · [120 accessoires de fête](docs/accessoires-fetes.png)
 
 Les commandes de départ sont `/boutique`, `/pass`, `/crates` et `/familier`. L’onglet créatif Starling contient les 226 objets enregistrés, dont les clés physiques et les 150 reliques. Les soldes virtuels et le bestiaire appartiennent au compte du joueur dans le monde.
+
+## Administration, aperçu Premium et calendrier Flash • 0.12.0
+
+Installer la même version sur le client et le serveur. Le protocole réseau de la boutique a changé.
+
+### Gérer la boutique
+
+Ouvrir **`/boutique admin`** ou cliquer sur **Administration** en haut de la boutique. Il faut être en Créatif et avoir les droits d’opérateur de niveau 2 ou être le propriétaire du monde solo. Le serveur vérifie les droits à chaque modification.
+
+- **Prix et stocks** permet de rechercher puis sélectionner une offre. Choisir une remise de 0 à 95 %, cliquer sur la durée puis sur **Appliquer**. Les durées proposées vont de 15 minutes à 7 jours. **Fixe** maintient la remise jusqu’à modification. Une remise manuelle remplace la remise automatique de cette offre, y compris à 0 %. **Rétablir le tarif automatique** réactive la rotation.
+- **Stock partagé** fixe le nombre de lots disponibles pour tout le monde. Régler la quantité puis cliquer sur **Enregistrer**. Zéro suspend les ventes. **Illimité** retire le plafond. Maj accélère les réglages par pas de dix. Le panier ne réserve aucune unité. Le serveur vérifie encore le tarif et la quantité à la confirmation.
+- **Popularité** classe les offres par unités vendues dans ce monde et indique leur part des ventes. Cliquer sur une ligne ouvre son éditeur.
+- **Vitrines** programme un article sur la première bannière de l’accueil dès maintenant ou à une heure UTC dans les sept prochains jours. La durée va de 1 à 168 heures. Le planning accepte 48 créneaux sans chevauchement. **Retirer** annule un créneau.
+- **Export CSV** copie le journal des paniers validés, abonnements et échanges de devises depuis la version 0.12.0 dans `<monde>/starling-market/transactions-<horodatage>.csv` sur le serveur. Ouvrir en UTF-8 avec le séparateur point-virgule. Les prix de ligne précèdent les avantages personnels. Les débits et les soldes tiennent compte de ces avantages. Le journal contient les UUID des joueurs et reste dans le dossier du monde.
+
+### Examiner un article Premium
+
+Dans **`/boutique` → Boutique Premium**, cliquer sur l’illustration pour voir les effets, les enchantements et le contenu du lot. La zone du prix ajoute directement l’article au panier. Le bandeau présente un équipement différent chaque jour à minuit UTC. Les éditions utilisent leurs modèles d’objets en jeu. Cliquer pour arrêter la rotation, glisser horizontalement ou utiliser la molette, puis reprendre la rotation automatique. **Pièce suivante** parcourt les quatre pièces d’armure.
+
+La possession reflète l’inventaire et les objets portés ou les droits et quantités virtuels du compte. Les coffres placés dans le monde ne sont pas inspectés. L’estimation utilise le taux de base de 10 pièces par cristal sur le prix unitaire après réductions applicables. Seul le panier détermine le total à payer.
+
+### Suivre les offres Flash
+
+Le compteur principal indique le prochain renouvellement horaire. Chaque offre a aussi son propre décompte ou la mention **Fixe**, **Hors promo** ou **Épuisé**. **Tri par remise** classe les cinq offres. **Promotions en cours** étend ce tri à tout le catalogue.
+
+**Calendrier** et **Historique** couvrent chacun sept jours glissants par tranches horaires UTC, heure courante comprise. Les remises automatiques sont recalculées selon la rotation et les modifications manuelles sont conservées. Les montants sont estimés avec les tarifs de base actuels. Pour un prix réellement payé, consulter le reçu ou le CSV. Cliquer sur une offre retrouve son prix actuel dans le catalogue.
+
+Activer **Rappel 5 min** pour recevoir un message en jeu dans les cinq dernières minutes. Le serveur vérifie les joueurs connectés toutes les 30 secondes, regroupe les échéances et ne répète pas le même rappel. Cette option est distincte des alertes de favoris du Club.
 
 ## Catalogue, Premium et offres flash • 0.11.0
 
@@ -201,7 +229,7 @@ Les 100 nouvelles espèces portent les numéros 250 à 349. Les œufs Brillant e
 
 ## Compilation et contrôle en jeu
 
-1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.11.0.jar`.
+1. Depuis la racine, lancer `./gradlew build`. Le JAR attendu est `build/libs/starling-1.20.1-0.12.0.jar`.
 2. Lancer `./gradlew runClient`. Sous Windows, remplacer `./gradlew` par `.\gradlew.bat`.
 3. Créer un monde en mode Créatif, ouvrir l’inventaire avec E et parcourir les pages avec les flèches.
 4. Survoler l’étoile pour vérifier le nom Starling, puis cliquer dessus. Vérifier la présence des objets, des clés et des blocs. La barre d’accès rapide conserve les objets du joueur.
